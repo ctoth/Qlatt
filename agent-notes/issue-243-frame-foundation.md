@@ -104,3 +104,38 @@ include, not the base spelling. Removed that extra manifest path; the earlier
 async base-path failure was fallback after the missing child fixture resource.
 Measurement acceptance remains outstanding; do not merge or close #243 on the
 strength of old baseline reports or hosted correctness checks alone.
+
+## Fresh measurement state (2026-10-21)
+Candidate dd5878cb passed all seven hosted checks and complete Claude/root review. The existing #243 benchmark was authorized as the requested measurement deliverable, not a local CI gate. Baseline ad9c73d5 and candidate dd5878cb stayed frozen; original baseline harness and previously built baseline WASM files were preserved.
+Fresh baseline Node and browser runs completed sequentially with one warm-up and five measured passes per frontend/mode. Reports are C:/temp/qlatt-frame-revision-20261021/baseline-node.json and baseline-browser.json, with round-trip-verified gzip copies from the existing pack script. All three frontend hashes match across Node/browser and ordinary/tooling modes.
+Candidate Node command: `node scripts/frame-baseline.mjs node C:/temp/qlatt-frame-revision-20261021/after-node.json.gz C:/temp/qlatt-frame-revision-20261021/baseline-node.json.gz`. All measurement passes finished, but exact comparison failed. The following is a transcription of exec session61288 tool-result chunk ede16e, not a separately captured process log:
+```text
+Error: Output differs: qlatt-english, tooling=false, phrase 0: The quick brown fox jumps over the lazy dog.
+track.1.params.effort: -0.012756909992912827 -> -0.012775017743080198
+    at file:///C:/Users/Q/code/Qlatt-issue-243/scripts/frame-baseline.mjs:177:19
+Node.js v22.18.0
+```
+Exit1; the harness writes only after comparison, so no after-node report exists. Candidate browser was not started. No baseline substitution, threshold change or rerun. Source inspection shows effort is copied unchanged from Segment and produced by the phrase contour duration ratio; exact upstream cause is not yet established. Next isolate that first difference through bounded evidence before any further measurement. Historical reports remain unchanged; #243 is not accepted for merge.
+
+## First-difference diagnosis (2026-10-21)
+Q explicitly authorized investigation, fixing and continuation. The diagnostic script scripts/frame-first-difference.mjs uses existing Vite SSR and TTS entry points to print original Segment duration/effort writes and focused tree inputs. My first baseline probe incorrectly retained candidate cwd, so the old loader read candidate YAML and rejected newer declarations; correcting cwd to the selected worktree fixed the probe setup. That failed setup is not comparison evidence.
+Both successful probes reproduce the benchmark effort difference in the original vocal_effort Segment write, before Frame copying. The first DH duration remains72ms. Final N/brown duration changes66→65ms, V/over67→66ms, Z/lazy70→68ms, each at cluster_shortening; other final Segment durations agree. Their cluster_position changes0→1. Baseline N's syllable lists B,R,AW,N,B_CL,AE1,W,B_REL,R; candidate lists B,B_CL,B_REL,R,R,AW,AE1,W,N. This is the actual positional tree change implemented by independent commit927c9683. Its docs/splice-tree-golden-review.md explicitly records this phrase's voicedTime2.822→2.818 and resulting effort contour change. The same unchanged contour formula gives -36/2822=-0.012756909992912827 and -36/2818=-0.012775017743080198.
+Captured compact stdout was persisted through apply_patch under C:/temp/qlatt-frame-revision-20261021/first-phrase-{baseline,candidate}-stdout.txt; focused candidate tree output is first-phrase-candidate-clusters-stdout.txt. These are captured tool stdout, not separately redirected process logs. Vite's candidate dependency pre-scan warned that @bacon/core was not installed; the bounded frontend SSR probe nevertheless completed exit0. No backend or browser execution claim.
+The frozen ad9 control predates the intentionally merged tree correction; comparing it with the integrated candidate cannot isolate Frame parity or performance. Supervisor independently verified the evidence and approved comparable control447d28f57b2e26f026686ded7c227a806dd66a72, the actual git merge-base of dd5878cb and origin/master and the second parent of the branch's d3d8ebc6 integration. Preserve old reports and baseline; use a separately labeled control worktree/output directory. No production rollback or relaxed equality/tolerance. Next provision that control and run sequential Node/browser control/candidate measurements with the existing one-warm-up/five-pass harness.
+
+Aligned control Node completed exit0 into control-node.json.gz. Browser control failed before measurements: inherited candidate node_modules lacked @bacon/core pinned in package/lock394603ae; Vite's optimizer reload destroyed page.evaluate's execution context (exec39941, terminal chunk2a30b9). Reusing installed dependencies without reconciling the integrated lock was my setup mistake. Supervisor authorized npm ci in candidate, shared by nested control, then repeat comparable measurements. Preserve the pre-provision Node report as incomplete-environment evidence and use locked-control/locked-candidate names for replacements. Existing native artifact is from installed package ce3ed1d (node_modules/.package-lock.json), SHA25606EDB9BCAC123EA4A1BC3A59EA77908412D23DD2D64B301609C6E93A5FF93E03; preserve before npm ci. This verifies package association and copied bytes, not an independently attested native build.
+
+npm ci completed successfully; Bacon is present and installed versions are Vite8.3.4, yaml2.9.1, Playwright1.63.0, CEL8.0.0 on Node22.18.0. Native artifact retained its verified hash without restoration. Locked control Node completed exit0. I then incorrectly passed its Node report to the browser control: harness lines154–162 reject different mode/browserVersion before serialization. Correct invocation contract: controls have no comparison argument; candidate Node compares locked-control-node, candidate browser compares locked-control-browser. Let the erroneous invocation finish and retain its terminal failure; then repeat only browser control with the correct command. Do not change source or label this as synthesis mismatch.
+
+## Measurement 2026-12
+Goal: verdict for PR #256 — MERGE only if every synthesis field is exactly identical
+to a control at the merged origin/master and ordinary-browser time is at most 2x the
+control for every frontend; otherwise NOT MERGE with the numbers. Output directory
+C:/temp/qlatt-frame-revision-202612/. Control worktree
+C:/Users/Q/code/Qlatt-issue-243-control-dec (detached at the merged origin/master).
+Plan: commit pending note/script; merge origin/master; npm ci, WASM build,
+typecheck, check, touched tests; control worktree; control node/browser, candidate
+node/browser; alternating browser timing rounds (>=3 each).
+
+### Progress
+- Started 2026-12-11.

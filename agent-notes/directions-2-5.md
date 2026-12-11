@@ -4,14 +4,15 @@
 Q 2026-12-11: "can we handle 2-5? and subagent on the cleanup?" then "Make it so!"
 - 2: #316 compile frame-rule expressions to closures; corpus hashes identical; speedup measured.
 - 3: PR #256 merged with master, agreed measurement (exact output, <=2x browser per frontend), verdict.
-- 4: native build. HELD: my stock-take framed it as "with Faust kernels", but the DSP crates are already native Rust (#84 closed); the native blockers are #238 (Rust CEL semantics), #86, #89. Put to Q.
+- 4: native build: #238 Rust CEL semantics evaluator with differential tests (Q's choice after I corrected the Faust framing: DSP crates are already native Rust, #84 closed).
 - 5: cleanup by a subagent: stale worktrees, root untracked files, dependabot report.
 Not included: push, PRs, merge/close #256, dependabot merges, any post.
 
 ## State
 - 2: agent `compile-frame-closures` in C:/Users/Q/code/Qlatt-campaign-316 (fast-forwarded to origin/master 9edcc6de; prior inventory note campaign-issue-316.md there).
 - 3: agent `pr256-measure` in C:/Users/Q/code/Qlatt-issue-243.
-- 5: agent `housekeeping` (sonnet).
+- 5: agent `housekeeping` (sonnet), worktree C:/Users/Q/code/Qlatt-housekeeping.
+- 4: Q chose "#238 Rust CEL semantics" (question tool, 2026-12-11). Agent `rust-cel-semantics`, worktree C:/Users/Q/code/Qlatt-issue-238. The #85 spike (686556bf) and validation fix (b0a8e04a) were never pushed and are not on master; the agent cherry-picks them.
 
 ## Decisions and why
 - #316 compatibility: compile an expression when every AST node is supported; otherwise that expression keeps the interpreter, chosen at rulepack compile time, recorded and counted; a test requires every bundled frame expression to compile. Why: the earlier attempt stopped because cel-js exposes no evaluator API and full CEL coverage is out of scope; #316 itself says "A host that ports the engine may keep interpreting."

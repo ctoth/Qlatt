@@ -1,0 +1,1372 @@
+{
+ "contract": 1,
+ "id": "dialect-probes",
+ "kind": "probe",
+ "sampleRate": 44100,
+ "document": {
+  "name": "dialect-probes",
+  "params": {
+   "x": {
+    "default": 5.5
+   },
+   "y": {
+    "default": 2
+   }
+  },
+  "constants": {
+   "dbFloorDb": -72,
+   "dbCeilingDb": 96,
+   "dbPerDoubling": 6,
+   "ndbCor": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "ndbCorBinHz": 50,
+   "ndbCorMinHz": 50,
+   "ndbCorMaxHz": 550,
+   "klsynAmpTable": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28,
+    32,
+    35,
+    40,
+    45,
+    51,
+    57,
+    64,
+    71,
+    80,
+    90,
+    101,
+    114,
+    128,
+    142,
+    159,
+    179,
+    202,
+    227,
+    256,
+    284,
+    318,
+    359,
+    405,
+    455,
+    512,
+    568,
+    638,
+    719,
+    811,
+    911,
+    1024,
+    1137,
+    1276,
+    1438,
+    1622,
+    1823,
+    2048,
+    2273,
+    2552,
+    2875,
+    3244,
+    3645,
+    4096,
+    4547,
+    5104,
+    5751,
+    6488,
+    7291,
+    8192,
+    9093,
+    10207,
+    11502,
+    12976,
+    14582,
+    16384,
+    18350,
+    20644,
+    23429,
+    26214,
+    29491,
+    32767
+   ],
+   "klsynAmpScale": 0.001,
+   "m": {
+    "a": 1
+   }
+  },
+  "realize": {
+   "mixed_add": {
+    "expr": "x + 2"
+   },
+   "mixed_add_reverse": {
+    "expr": "2 + x"
+   },
+   "mixed_subtract": {
+    "expr": "x - 2"
+   },
+   "mixed_subtract_reverse": {
+    "expr": "2 - x"
+   },
+   "mixed_multiply": {
+    "expr": "x * 2"
+   },
+   "mixed_multiply_reverse": {
+    "expr": "2 * x"
+   },
+   "mixed_divide": {
+    "expr": "x / 2"
+   },
+   "mixed_divide_reverse": {
+    "expr": "2 / x"
+   },
+   "mixed_remainder": {
+    "expr": "x % 2"
+   },
+   "mixed_remainder_reverse": {
+    "expr": "2 % x"
+   },
+   "integer_division": {
+    "expr": "5 / 2"
+   },
+   "integer_remainder_negative": {
+    "expr": "-5 % 3"
+   },
+   "integer_division_by_zero": {
+    "expr": "5 / 0"
+   },
+   "integer_modulo_by_zero": {
+    "expr": "5 % 0"
+   },
+   "integer_overflow": {
+    "expr": "9223372036854775807 + 1"
+   },
+   "integer_literal": {
+    "expr": "7"
+   },
+   "double_remainder": {
+    "expr": "x % y"
+   },
+   "double_remainder_negative": {
+    "expr": "-5.5 % 2.0"
+   },
+   "double_division_by_zero": {
+    "expr": "x / 0"
+   },
+   "double_remainder_by_zero": {
+    "expr": "x % 0"
+   },
+   "negate": {
+    "expr": "-x"
+   },
+   "round_tie_positive": {
+    "expr": "round(2.5)"
+   },
+   "round_tie_negative": {
+    "expr": "round(-2.5)"
+   },
+   "round_small_negative": {
+    "expr": "round(-0.4)"
+   },
+   "round_input": {
+    "expr": "round(x)"
+   },
+   "floor_negative": {
+    "expr": "floor(-0.5)"
+   },
+   "ceil_negative": {
+    "expr": "ceil(-0.5)"
+   },
+   "mod_negative_dividend": {
+    "expr": "mod(-1, 12)"
+   },
+   "mod_negative_divisor": {
+    "expr": "mod(1, -12)"
+   },
+   "mod_zero_result": {
+    "expr": "mod(-12, 12)"
+   },
+   "mod_large_divisor": {
+    "expr": "mod(1, 1e20)"
+   },
+   "mod_zero_divisor": {
+    "expr": "mod(1, 0)"
+   },
+   "mod_input": {
+    "expr": "mod(x, 2)"
+   },
+   "invalid_string_argument": {
+    "expr": "dbToLinear('a')"
+   },
+   "missing_argument": {
+    "expr": "pow(1)"
+   },
+   "invalid_input": {
+    "expr": "sqrt(x)"
+   },
+   "extra_argument": {
+    "expr": "pow(1, 2, 3)"
+   },
+   "unknown_function": {
+    "expr": "nosuch(1)"
+   },
+   "ignored_second_argument": {
+    "expr": "dbToLinear(0, 'ignored')"
+   },
+   "min_zero_signs": {
+    "expr": "min(0.0, -0.0)"
+   },
+   "max_zero_signs": {
+    "expr": "max(-0.0, 0.0)"
+   },
+   "min_input": {
+    "expr": "min(x, y)"
+   },
+   "db_floor": {
+    "expr": "dbToLinear(-72)"
+   },
+   "db_above_floor": {
+    "expr": "dbToLinear(-71.9)"
+   },
+   "db_ceiling": {
+    "expr": "dbToLinear(200)"
+   },
+   "db_input": {
+    "expr": "dbToLinear(x)"
+   },
+   "klsyn_negative": {
+    "expr": "dbToLinearKlsyn(-0.5)"
+   },
+   "klsyn_index": {
+    "expr": "dbToLinearKlsyn(13)"
+   },
+   "klsyn_clamped": {
+    "expr": "dbToLinearKlsyn(1000)"
+   },
+   "proximity_below": {
+    "expr": "proximity(49.9)"
+   },
+   "proximity_start": {
+    "expr": "proximity(50)"
+   },
+   "proximity_end": {
+    "expr": "proximity(549.9)"
+   },
+   "proximity_above": {
+    "expr": "proximity(550)"
+   },
+   "resonator": {
+    "expr": "resonatorMagnitudeDb(1000, 500, 90, sampleRate)"
+   },
+   "missing_field": {
+    "expr": "m.missing"
+   },
+   "unknown_variable": {
+    "expr": "undefinedVar"
+   },
+   "has_missing": {
+    "expr": "has(m.missing) ? 1 : 2"
+   },
+   "optional_missing": {
+    "expr": "m.?missing.orValue(3)"
+   },
+   "dead_branch": {
+    "expr": "true ? 1 : undefinedVar"
+   },
+   "dead_and": {
+    "expr": "false && undefinedVar"
+   },
+   "dead_or": {
+    "expr": "true || undefinedVar"
+   },
+   "absorbed_or": {
+    "expr": "undefinedVar || true"
+   },
+   "absorbed_and": {
+    "expr": "undefinedVar && false"
+   },
+   "unabsorbed_or": {
+    "expr": "undefinedVar || false"
+   },
+   "non_bool_left": {
+    "expr": "x || true"
+   },
+   "non_bool_right": {
+    "expr": "true && x"
+   },
+   "failed_left_non_bool_right": {
+    "expr": "undefinedVar || x"
+   },
+   "non_bool_condition": {
+    "expr": "x ? 1 : 2"
+   },
+   "string_concatenation": {
+    "expr": "'a' + 'b'"
+   },
+   "string_number": {
+    "expr": "'a' + 1"
+   },
+   "comparison": {
+    "expr": "x < 6"
+   },
+   "comparison_reverse": {
+    "expr": "6 < x"
+   },
+   "equality_mixed": {
+    "expr": "x == 5"
+   },
+   "equality_mixed_reverse": {
+    "expr": "5 == x"
+   },
+   "realized_input": {
+    "expr": "mixed_add * 2",
+    "deps": [
+     "mixed_add"
+    ],
+    "citations": [
+     "probe"
+    ]
+   }
+  }
+ },
+ "sources": {},
+ "order": [
+  "equality_mixed_reverse",
+  "equality_mixed",
+  "comparison_reverse",
+  "comparison",
+  "string_number",
+  "string_concatenation",
+  "non_bool_condition",
+  "failed_left_non_bool_right",
+  "non_bool_right",
+  "non_bool_left",
+  "unabsorbed_or",
+  "absorbed_and",
+  "absorbed_or",
+  "dead_or",
+  "dead_and",
+  "dead_branch",
+  "optional_missing",
+  "has_missing",
+  "unknown_variable",
+  "missing_field",
+  "resonator",
+  "proximity_above",
+  "proximity_end",
+  "proximity_start",
+  "proximity_below",
+  "klsyn_clamped",
+  "klsyn_index",
+  "klsyn_negative",
+  "db_input",
+  "db_ceiling",
+  "db_above_floor",
+  "db_floor",
+  "min_input",
+  "max_zero_signs",
+  "min_zero_signs",
+  "ignored_second_argument",
+  "unknown_function",
+  "extra_argument",
+  "invalid_input",
+  "missing_argument",
+  "invalid_string_argument",
+  "mod_input",
+  "mod_zero_divisor",
+  "mod_large_divisor",
+  "mod_zero_result",
+  "mod_negative_divisor",
+  "mod_negative_dividend",
+  "ceil_negative",
+  "floor_negative",
+  "round_input",
+  "round_small_negative",
+  "round_tie_negative",
+  "round_tie_positive",
+  "negate",
+  "double_remainder_by_zero",
+  "double_division_by_zero",
+  "double_remainder_negative",
+  "double_remainder",
+  "integer_literal",
+  "integer_overflow",
+  "integer_modulo_by_zero",
+  "integer_division_by_zero",
+  "integer_remainder_negative",
+  "integer_division",
+  "mixed_remainder_reverse",
+  "mixed_remainder",
+  "mixed_divide_reverse",
+  "mixed_divide",
+  "mixed_multiply_reverse",
+  "mixed_multiply",
+  "mixed_subtract_reverse",
+  "mixed_subtract",
+  "mixed_add_reverse",
+  "mixed_add",
+  "realized_input"
+ ],
+ "tolerance": {
+  "mixed_add": "exact",
+  "mixed_add_reverse": "exact",
+  "mixed_subtract": "exact",
+  "mixed_subtract_reverse": "exact",
+  "mixed_multiply": "exact",
+  "mixed_multiply_reverse": "exact",
+  "mixed_divide": "exact",
+  "mixed_divide_reverse": "exact",
+  "mixed_remainder": "exact",
+  "mixed_remainder_reverse": "exact",
+  "integer_division": "exact",
+  "integer_remainder_negative": "exact",
+  "integer_division_by_zero": "exact",
+  "integer_modulo_by_zero": "exact",
+  "integer_overflow": "exact",
+  "integer_literal": "exact",
+  "double_remainder": "exact",
+  "double_remainder_negative": "exact",
+  "double_division_by_zero": "exact",
+  "double_remainder_by_zero": "exact",
+  "negate": "exact",
+  "round_tie_positive": "exact",
+  "round_tie_negative": "exact",
+  "round_small_negative": "exact",
+  "round_input": "exact",
+  "floor_negative": "exact",
+  "ceil_negative": "exact",
+  "mod_negative_dividend": "exact",
+  "mod_negative_divisor": "exact",
+  "mod_zero_result": "exact",
+  "mod_large_divisor": "exact",
+  "mod_zero_divisor": "exact",
+  "mod_input": "exact",
+  "invalid_string_argument": "transcendental",
+  "missing_argument": "transcendental",
+  "invalid_input": "exact",
+  "extra_argument": "transcendental",
+  "unknown_function": "exact",
+  "ignored_second_argument": "transcendental",
+  "min_zero_signs": "exact",
+  "max_zero_signs": "exact",
+  "min_input": "exact",
+  "db_floor": "transcendental",
+  "db_above_floor": "transcendental",
+  "db_ceiling": "transcendental",
+  "db_input": "transcendental",
+  "klsyn_negative": "exact",
+  "klsyn_index": "exact",
+  "klsyn_clamped": "exact",
+  "proximity_below": "exact",
+  "proximity_start": "exact",
+  "proximity_end": "exact",
+  "proximity_above": "exact",
+  "resonator": "transcendental",
+  "missing_field": "exact",
+  "unknown_variable": "exact",
+  "has_missing": "exact",
+  "optional_missing": "exact",
+  "dead_branch": "exact",
+  "dead_and": "exact",
+  "dead_or": "exact",
+  "absorbed_or": "exact",
+  "absorbed_and": "exact",
+  "unabsorbed_or": "exact",
+  "non_bool_left": "exact",
+  "non_bool_right": "exact",
+  "failed_left_non_bool_right": "exact",
+  "non_bool_condition": "exact",
+  "string_concatenation": "exact",
+  "string_number": "exact",
+  "comparison": "exact",
+  "comparison_reverse": "exact",
+  "equality_mixed": "exact",
+  "equality_mixed_reverse": "exact",
+  "realized_input": "exact"
+ },
+ "frames": [
+  {
+   "id": "defaults",
+   "why": "x = 5.5, y = 2",
+   "params": {}
+  },
+  {
+   "id": "x-zero",
+   "why": "x = 0",
+   "params": {
+    "x": 0
+   }
+  },
+  {
+   "id": "x-five",
+   "why": "x = 5.0 (paired with integer division)",
+   "params": {
+    "x": 5
+   }
+  },
+  {
+   "id": "x-tie",
+   "why": "x = 0.49999999999999994",
+   "params": {
+    "x": 0.49999999999999994
+   }
+  },
+  {
+   "id": "x-nan",
+   "why": "x = NaN",
+   "params": {
+    "x": {
+     "$f64": "NaN"
+    }
+   }
+  },
+  {
+   "id": "x-infinite",
+   "why": "x = -Infinity",
+   "params": {
+    "x": {
+     "$f64": "-Infinity"
+    }
+   }
+  }
+ ],
+ "reference": [
+  {
+   "frame": "defaults",
+   "values": {
+    "x": 5.5,
+    "y": 2,
+    "mixed_add": 7.5,
+    "mixed_add_reverse": 7.5,
+    "mixed_subtract": 3.5,
+    "mixed_subtract_reverse": -3.5,
+    "mixed_multiply": 11,
+    "mixed_multiply_reverse": 11,
+    "mixed_divide": 2.75,
+    "mixed_divide_reverse": 0.36363636363636365,
+    "mixed_remainder": 1.5,
+    "mixed_remainder_reverse": 2,
+    "integer_division": 2,
+    "integer_remainder_negative": -2,
+    "integer_literal": 7,
+    "double_remainder": 1.5,
+    "double_remainder_negative": -1.5,
+    "double_division_by_zero": {
+     "$f64": "Infinity"
+    },
+    "double_remainder_by_zero": {
+     "$f64": "NaN"
+    },
+    "negate": -5.5,
+    "round_tie_positive": 3,
+    "round_tie_negative": -3,
+    "round_small_negative": 0,
+    "round_input": 6,
+    "floor_negative": -1,
+    "ceil_negative": {
+     "$f64": "-0"
+    },
+    "mod_negative_dividend": 11,
+    "mod_negative_divisor": -11,
+    "mod_zero_result": 0,
+    "mod_large_divisor": 1,
+    "mod_input": 1.5,
+    "invalid_input": 2.345207879911715,
+    "ignored_second_argument": 1,
+    "min_zero_signs": {
+     "$f64": "-0"
+    },
+    "max_zero_signs": 0,
+    "min_input": 2,
+    "db_floor": 0,
+    "db_above_floor": 0.0002469774024174614,
+    "db_ceiling": 65536,
+    "db_input": 1.887748625363387,
+    "klsyn_negative": 0,
+    "klsyn_index": 0.006,
+    "klsyn_clamped": 32.767,
+    "proximity_below": 0,
+    "proximity_start": 10,
+    "proximity_end": 1,
+    "proximity_above": 0,
+    "resonator": 36.384212417008264,
+    "has_missing": 2,
+    "optional_missing": 3,
+    "dead_branch": 1,
+    "dead_and": false,
+    "dead_or": true,
+    "absorbed_or": true,
+    "absorbed_and": false,
+    "non_bool_left": true,
+    "string_concatenation": "ab",
+    "comparison": true,
+    "comparison_reverse": false,
+    "equality_mixed": false,
+    "equality_mixed_reverse": false,
+    "realized_input": 15,
+    "sampleRate": 44100
+   },
+   "absent": [],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  },
+  {
+   "frame": "x-zero",
+   "values": {
+    "x": 0,
+    "mixed_add": 2,
+    "mixed_add_reverse": 2,
+    "mixed_subtract": -2,
+    "mixed_subtract_reverse": 2,
+    "mixed_multiply": 0,
+    "mixed_multiply_reverse": 0,
+    "mixed_divide": 0,
+    "mixed_divide_reverse": {
+     "$f64": "Infinity"
+    },
+    "mixed_remainder": 0,
+    "mixed_remainder_reverse": {
+     "$f64": "NaN"
+    },
+    "double_remainder": 0,
+    "double_division_by_zero": {
+     "$f64": "NaN"
+    },
+    "negate": {
+     "$f64": "-0"
+    },
+    "round_input": 0,
+    "mod_input": 0,
+    "invalid_input": 0,
+    "min_input": 0,
+    "db_input": 1,
+    "realized_input": 4
+   },
+   "absent": [],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  },
+  {
+   "frame": "x-five",
+   "values": {
+    "x": 5,
+    "mixed_add": 7,
+    "mixed_add_reverse": 7,
+    "mixed_subtract": 3,
+    "mixed_subtract_reverse": -3,
+    "mixed_multiply": 10,
+    "mixed_multiply_reverse": 10,
+    "mixed_divide": 2.5,
+    "mixed_divide_reverse": 0.4,
+    "mixed_remainder": 1,
+    "double_remainder": 1,
+    "negate": -5,
+    "round_input": 5,
+    "mod_input": 1,
+    "invalid_input": 2.23606797749979,
+    "db_input": 1.7817974362806788,
+    "equality_mixed": true,
+    "equality_mixed_reverse": true,
+    "realized_input": 14
+   },
+   "absent": [],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  },
+  {
+   "frame": "x-tie",
+   "values": {
+    "x": 0.49999999999999994,
+    "mixed_add": 2.5,
+    "mixed_add_reverse": 2.5,
+    "mixed_subtract": -1.5,
+    "mixed_subtract_reverse": 1.5,
+    "mixed_multiply": 0.9999999999999999,
+    "mixed_multiply_reverse": 0.9999999999999999,
+    "mixed_divide": 0.24999999999999997,
+    "mixed_divide_reverse": 4.000000000000001,
+    "mixed_remainder": 0.49999999999999994,
+    "mixed_remainder_reverse": 2.220446049250313e-16,
+    "double_remainder": 0.49999999999999994,
+    "negate": -0.49999999999999994,
+    "round_input": 0,
+    "mod_input": 0.49999999999999994,
+    "invalid_input": 0.7071067811865475,
+    "min_input": 0.49999999999999994,
+    "db_input": 1.0594630943592953,
+    "realized_input": 5
+   },
+   "absent": [],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  },
+  {
+   "frame": "x-nan",
+   "values": {
+    "x": {
+     "$f64": "NaN"
+    },
+    "mixed_add": {
+     "$f64": "NaN"
+    },
+    "mixed_add_reverse": {
+     "$f64": "NaN"
+    },
+    "mixed_subtract": {
+     "$f64": "NaN"
+    },
+    "mixed_subtract_reverse": {
+     "$f64": "NaN"
+    },
+    "mixed_multiply": {
+     "$f64": "NaN"
+    },
+    "mixed_multiply_reverse": {
+     "$f64": "NaN"
+    },
+    "mixed_divide": {
+     "$f64": "NaN"
+    },
+    "mixed_divide_reverse": {
+     "$f64": "NaN"
+    },
+    "mixed_remainder": {
+     "$f64": "NaN"
+    },
+    "mixed_remainder_reverse": {
+     "$f64": "NaN"
+    },
+    "double_remainder": {
+     "$f64": "NaN"
+    },
+    "double_division_by_zero": {
+     "$f64": "NaN"
+    },
+    "negate": {
+     "$f64": "NaN"
+    },
+    "comparison": false,
+    "realized_input": {
+     "$f64": "NaN"
+    }
+   },
+   "absent": [
+    "round_input",
+    "mod_input",
+    "invalid_input",
+    "min_input",
+    "db_input"
+   ],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "db_input",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "min_input",
+     "kind": "builtin",
+     "message": "min expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "invalid_input",
+     "kind": "builtin",
+     "message": "sqrt expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_input",
+     "kind": "builtin",
+     "message": "mod expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "round_input",
+     "kind": "builtin",
+     "message": "round expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  },
+  {
+   "frame": "x-infinite",
+   "values": {
+    "x": {
+     "$f64": "-Infinity"
+    },
+    "mixed_add": {
+     "$f64": "-Infinity"
+    },
+    "mixed_add_reverse": {
+     "$f64": "-Infinity"
+    },
+    "mixed_subtract": {
+     "$f64": "-Infinity"
+    },
+    "mixed_subtract_reverse": {
+     "$f64": "Infinity"
+    },
+    "mixed_multiply": {
+     "$f64": "-Infinity"
+    },
+    "mixed_multiply_reverse": {
+     "$f64": "-Infinity"
+    },
+    "mixed_divide": {
+     "$f64": "-Infinity"
+    },
+    "mixed_divide_reverse": {
+     "$f64": "-0"
+    },
+    "mixed_remainder": {
+     "$f64": "NaN"
+    },
+    "double_remainder": {
+     "$f64": "NaN"
+    },
+    "double_division_by_zero": {
+     "$f64": "-Infinity"
+    },
+    "negate": {
+     "$f64": "Infinity"
+    },
+    "realized_input": {
+     "$f64": "-Infinity"
+    }
+   },
+   "absent": [
+    "round_input",
+    "mod_input",
+    "invalid_input",
+    "min_input",
+    "db_input"
+   ],
+   "errors": [
+    {
+     "rule": "string_number",
+     "kind": "no_such_overload",
+     "message": "no such overload: string + int"
+    },
+    {
+     "rule": "non_bool_condition",
+     "kind": "no_such_overload",
+     "message": "Ternary condition must be bool, got 'double'"
+    },
+    {
+     "rule": "failed_left_non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "non_bool_right",
+     "kind": "no_such_overload",
+     "message": "Logical operator requires bool operands, got 'double'"
+    },
+    {
+     "rule": "unabsorbed_or",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "unknown_variable",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: undefinedVar"
+    },
+    {
+     "rule": "missing_field",
+     "kind": "no_such_key",
+     "message": "No such key: missing"
+    },
+    {
+     "rule": "db_input",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "min_input",
+     "kind": "builtin",
+     "message": "min expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "unknown_function",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'nosuch(int)'"
+    },
+    {
+     "rule": "extra_argument",
+     "kind": "no_matching_overload",
+     "message": "found no matching overload for 'pow(int, int, int)'"
+    },
+    {
+     "rule": "invalid_input",
+     "kind": "builtin",
+     "message": "sqrt expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "missing_argument",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "invalid_string_argument",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_input",
+     "kind": "builtin",
+     "message": "mod expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "mod_zero_divisor",
+     "kind": "builtin",
+     "message": "mod(a, b): zero divisor"
+    },
+    {
+     "rule": "round_input",
+     "kind": "builtin",
+     "message": "round expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "integer_overflow",
+     "kind": "integer_overflow",
+     "message": "integer overflow: 9223372036854775808"
+    },
+    {
+     "rule": "integer_modulo_by_zero",
+     "kind": "modulo_by_zero",
+     "message": "modulo by zero"
+    },
+    {
+     "rule": "integer_division_by_zero",
+     "kind": "division_by_zero",
+     "message": "division by zero"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 1
+  }
+ ],
+ "baseProvenance": [
+  {
+   "subject": "realize:realized_input",
+   "citations": [
+    "probe"
+   ]
+  }
+ ]
+}

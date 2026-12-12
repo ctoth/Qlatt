@@ -443,6 +443,14 @@ function checkEnvironment(variables: Iterable<string>): Environment {
   return env;
 }
 
+let dynamicCheckEnv: Environment | undefined;
+
+/** The environment that checks an expression whose variables are all dynamic. */
+function dynamicCheckEnvironment(): Environment {
+  dynamicCheckEnv ??= createCelEnvironment(null, true);
+  return dynamicCheckEnv;
+}
+
 /**
  * Coerce @marcbachmann/cel-js results: BigInt (CEL int) → JS number.
  * The rest of the codebase expects plain JS numbers everywhere. Lists are
@@ -551,19 +559,23 @@ export function validateExpressionSyntax(
     if (relationError) return relationError;
   }
 
-  if (options.variables) {
-    try {
-      const checked = checkEnvironment(options.variables).check(expression);
-      if (!checked.valid) {
-        const message =
-          checked.error instanceof Error
-            ? checked.error.message
-            : String(checked.error ?? "CEL type check failed");
-        if (message.includes("Unknown variable")) throw new Error(message);
-      }
-    } catch (error) {
-      return error instanceof Error ? error.message : String(error);
+  // Parsing alone defers macro-shape and type errors until evaluation. Check
+  // every expression, including dormant dispatch branches, without executing
+  // it. Programmatic callers may use dynamic variables, but must still obey
+  // CEL's macro and operator contracts. Keep the specialized checks above first.
+  try {
+    const env =
+      options.variables === undefined
+        ? dynamicCheckEnvironment()
+        : checkEnvironment(options.variables);
+    const checked = env.check(expression);
+    if (!checked.valid) {
+      return checked.error instanceof Error
+        ? checked.error.message
+        : String(checked.error ?? "CEL type check failed");
     }
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
   }
 
   return null;

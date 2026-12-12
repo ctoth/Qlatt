@@ -13,15 +13,15 @@ const experiments = ["klatt80-baseline", "qlatt-beauty"];
 // docs/splice-tree-golden-review.md.
 const defaultHashes: Record<string, string> = {
   // #54: cited accent/phrase effort; the zero-effort control below preserves #64.
-  "klatt80-baseline": "18537d5a2ac6e32b00a72452981057f009930c59317cf94014dad0a774b72eb6",
+  "klatt80-baseline": "dc4267df2e04ed72dd913376950ed60474190648f740f00fa3c7bef647b49c83",
   // #53: beauty requests jitter=0.25, now percent CV (Schoentgen Model II).
-  "qlatt-beauty": "c038e7026e193607cc29f5aaf9f63e1d29f0497c01cc327bd3a5b405e85f57f5",
+  "qlatt-beauty": "0283229b7e8c184204d7e291291dd6fb94e637c6d76f6e5ca2ab33c027c37657",
 };
 // Captured with jitter explicitly disabled on unchanged #53 base 32c63af5.
 const zeroJitterHashes: Record<string, string> = {
   // #54: default effort contour, with jitter disabled.
-  "klatt80-baseline": "18537d5a2ac6e32b00a72452981057f009930c59317cf94014dad0a774b72eb6",
-  "qlatt-beauty": "c5759ff8bef0a80aebb52106a4234609901076653fa2c5672f844538949163fb",
+  "klatt80-baseline": "dc4267df2e04ed72dd913376950ed60474190648f740f00fa3c7bef647b49c83",
+  "qlatt-beauty": "126a70c64febbc8da37d128903bc33d73ce492d44050b6981f5bad3f3099360b",
 };
 const frontend = (experiment: string) =>
   experiment === "qlatt-beauty" ? "qlatt-beauty" : "qlatt-english";
@@ -65,7 +65,7 @@ describe.each(experiments)("%s Klatt 1990 voice quality", (experimentId) => {
     const output = await render(experimentId, { effort: 0, jitter: 0 });
     expect(hash(output.samples)).toBe(
       experimentId === "klatt80-baseline"
-        ? "d61d47a6ade9523f1f7c4aba66691098ab05a9d0844dc3b5d3d1e71bb5cd3d6f"
+        ? "f7cd7eff1b1d5421569b12011d92cb71c9dfe8ca64349f365f8a1490966d05d6"
         : zeroJitterHashes[experimentId],
     );
   }, 30000);

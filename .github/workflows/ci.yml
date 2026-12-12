@@ -46,7 +46,7 @@ jobs:
         run: |
           source=$(node -p "require('./package-lock.json').packages['node_modules/node-web-audio-api'].resolved.split('/').pop()")
           rust=$(rustc --version | cut -d' ' -f2)
-          echo "key=node-web-audio-api-${{ runner.os }}-${{ runner.arch }}-rust-$rust-$source" >> "$GITHUB_OUTPUT"
+          echo "key=node-web-audio-api-${{ runner.os }}-${{ runner.arch }}-rust-$rust-$source-${{ hashFiles('.github/node-web-audio-api.Cargo.lock') }}" >> "$GITHUB_OUTPUT"
 
       - name: Look up the node-web-audio-api build
         id: cache
@@ -71,7 +71,14 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install --yes libasound2-dev
           printf '\n[workspace]\n' >> node_modules/node-web-audio-api/Cargo.toml
-          npm --prefix node_modules/node-web-audio-api run build:only
+          # The package ships no Cargo.lock and asks for web-audio-api "1.2", so an
+          # unlocked build takes whatever crates.io has that day; web-audio-api
+          # 1.8.0 moved k-rate values to the first frame of the render quantum and
+          # with it the pinned render hashes. The committed lock names the engine.
+          cp .github/node-web-audio-api.Cargo.lock node_modules/node-web-audio-api/Cargo.lock
+          cd node_modules/node-web-audio-api
+          cargo build --release --locked
+          node ./.scripts/move-artifact.mjs --release
 
       - if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6

@@ -170,4 +170,17 @@ node/browser; alternating browser timing rounds (>=3 each).
   into the control (sha256 identical: c00462b0..., b32c428c...). Master has every
   API they import. package-lock.json and node_modules/.package-lock.json are
   byte-identical between candidate and control.
-- Control Node run started: control-node.json.gz, log control-node.log.
+- Control Node run (9edcc6de): exit 0, 12m45s wall. Median ms (ordinary / tooling):
+  qlatt-english 5996.1 / 32034.0; qlatt-beauty 4949.7 / 23966.3;
+  dectalk-english 12040.5 / 36744.5. Track hashes: qlatt-english 9f27ac4b...,
+  qlatt-beauty 8579d597..., dectalk-english 584e400c... (same for both modes).
+- Candidate Node run (merge head) against control-node.json.gz: exit 0, 18m17s
+  wall. Exact comparison passed: every track hash equals the control's for all
+  three frontends and both modes. Median ms (ordinary / tooling) and ratio to
+  control: qlatt-english 8445.0 (1.41x) / 46264.8 (1.44x); qlatt-beauty 9688.1
+  (1.96x) / 38111.8 (1.59x); dectalk-english 31252.8 (2.60x) / 42519.5 (1.16x).
+  Node runs were sequential, not alternated, while other agents loaded the
+  machine (32 logical CPUs); Node timing is not the acceptance measure.
+- Browser rounds: control rN then candidate rN (candidate compares control rN),
+  N = 1..3, driven by a scratch loop script; outputs control-browser-rN.json.gz,
+  candidate-browser-rN.json.gz with matching .log files.

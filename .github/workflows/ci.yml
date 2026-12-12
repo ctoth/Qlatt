@@ -26,6 +26,7 @@ jobs:
 
       - name: Test the workspace with only the host target installed
         run: |
+          rustup toolchain install
           installed_targets=$(rustup target list --installed)
           if [[ "$installed_targets" == *wasm32-unknown-unknown* ]]; then
             rustup target remove wasm32-unknown-unknown
@@ -44,6 +45,7 @@ jobs:
       - name: Key the node-web-audio-api build
         id: key
         run: |
+          rustup toolchain install
           source=$(node -p "require('./package-lock.json').packages['node_modules/node-web-audio-api'].resolved.split('/').pop()")
           rust=$(rustc --version | cut -d' ' -f2)
           echo "key=node-web-audio-api-${{ runner.os }}-${{ runner.arch }}-rust-$rust-$source" >> "$GITHUB_OUTPUT"
@@ -103,7 +105,7 @@ jobs:
           key: ${{ needs.node-web-audio-api.outputs.key }}
           fail-on-cache-miss: true
 
-      - run: rustup target add wasm32-unknown-unknown
+      - run: rustup toolchain install && rustup target add wasm32-unknown-unknown
 
       - run: bash build.sh
 
@@ -130,7 +132,7 @@ jobs:
       # The first half of `npm test`; the test job runs the Vitest half.
       - run: npm run check:registry-bindings
 
-      - run: rustup target add wasm32-unknown-unknown
+      - run: rustup toolchain install && rustup target add wasm32-unknown-unknown
 
       # The production build ships public/worklets/*.wasm, which this rebuilds.
       - run: bash build.sh

@@ -1,0 +1,7 @@
+# Render-hash tests (test/voice-quality-port.test.ts and others) pin the audio
+# that the WASM worklets produce, so the compiler that builds them is part of
+# the expected output. CI passed on rustc 1.99.1 and every run on 1.100.0 or
+# 1.100.1 failed those hashes with no source change. Change this version only
+# together with regenerated, reviewed hashes.
+[toolchain]
+channel = "1.99.1"

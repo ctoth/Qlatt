@@ -11,6 +11,7 @@
     "/packages/qlatt-english.json",
     "/packages/steinecke95.json",
     "/packages/stevens91.json",
+    "/rules/frontends/qlatt-beauty/../../frame-schema.yaml",
     "/rules/frontends/qlatt-beauty/frontend.yaml",
     "/rules/frontends/qlatt-beauty/inventory.yaml",
     "/rules/frontends/qlatt-beauty/phases/prosody.yaml",

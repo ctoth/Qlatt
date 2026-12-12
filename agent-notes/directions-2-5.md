@@ -14,6 +14,8 @@ Not included: push, PRs, merge/close #256, dependabot merges, any post.
 - 5: agent `housekeeping` (sonnet), worktree C:/Users/Q/code/Qlatt-housekeeping.
 - 4: Q chose "#238 Rust CEL semantics" (question tool, 2026-12-11). Agent `rust-cel-semantics`, worktree C:/Users/Q/code/Qlatt-issue-238. The #85 spike (686556bf) and validation fix (b0a8e04a) were never pushed and are not on master; the agent cherry-picks them.
 
+- 17:34 check: 256 merged master (17 commits), typecheck 0, 22 touched test files pass; control Node run done (ordinary medians ms: english 5996, beauty 4950, dectalk 12041), candidate Node running. Housekeeping: worktrees 93 -> 31, 9 commits; two salvages blocked by the pre-commit lint hook on scratch scripts (campaign-164-trace, dectalk-phrase-profile), not bypassed. 316: 3 commits. 238: 4 commits.
+
 ## Decisions and why
 - #316 compatibility: compile an expression when every AST node is supported; otherwise that expression keeps the interpreter, chosen at rulepack compile time, recorded and counted; a test requires every bundled frame expression to compile. Why: the earlier attempt stopped because cel-js exposes no evaluator API and full CEL coverage is out of scope; #316 itself says "A host that ports the engine may keep interpreting."
 - Timing runs alternate control/candidate rounds because agents share the machine.

@@ -1,0 +1,18 @@
+version: v1
+citations:
+  - "Engineering estimate: synthetic policy exercising configurable LTS input handling"
+input_policy:
+  case: preserve
+  boundary: '|'
+  categories:
+    - { characters: '123', category: digits }
+  fallback_category: other
+  prosodic_markers: [DROP]
+context_symbols: {}
+rules_by_letter:
+  é:
+    - { left: '|', letters: é, right: '', phonemes: [EY, DROP] }
+  digits:
+    - { left: '', letters: '1', right: '', phonemes: [W, AH, N] }
+  other:
+    - { left: '', letters: '|', right: '', phonemes: [] }

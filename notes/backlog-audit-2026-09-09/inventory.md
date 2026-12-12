@@ -1,0 +1,101 @@
+# Backlog source audit inventory
+
+Checkout: ad9c73d5968e3491e98e9cccf7979703900e2e4e
+
+- #41 DECtalk dictionary build encodes phoneme merges and mapping tables in TypeScript literals; closed references: none; absent cited paths (triage only): public/rules/frontends/dectalk-english/dictionary-phoneme-map.yaml
+- #46 Tracking: residual uncited literals and frozen vocabulary in the frontend pipeline; closed references: #38, #149, #202, #206; absent cited paths (triage only): none
+- #48 Delete src/klatt-synth.ts, the dead parallel synthesizer; closed references: none; absent cited paths (triage only): test/golden/ling-N-klatt-syn.json
+- #60 Quantal and perceptual validation diagnostics (Chistovich 3.5 Bark, Iseli bandwidth estimator, Stevens thresholds); closed references: none; absent cited paths (triage only): none
+- #62 van Santen sums-of-products duration model as a selectable alternative to the Klatt rules; closed references: none; absent cited paths (triage only): none
+- #63 Syllable-level and progressive phrase-final lengthening (Campbell and Isard 1991, Byrd 2003, Beckman 1990, Turk 2000); closed references: none; absent cited paths (triage only): none
+- #65 Part-of-speech tagging and homograph disambiguation stage; closed references: #37, #38, #47, #67, #77, #93, #98, #142, #143, #161; absent cited paths (triage only): none
+- #66 Tilt (Taylor 2000) and Fujisaki command-response F0 generators as selectable contour models; closed references: none; absent cited paths (triage only): none
+- #68 Rate-dependent and casual-speech reduction beyond duration scaling (Gay 1978, van Son 1997); closed references: none; absent cited paths (triage only): none
+- #69 Sonorant, liquid, and locus targets from measurement (Dalston 1975, Delattre 1955); closed references: none; absent cited paths (triage only): none
+- #71 Expressive voice-quality profiles from the emotion literature (Scherer 1986, Banse 1996, Mozziconacci 2002); closed references: none; absent cited paths (triage only): none
+- #72 Amplitude contouring and stress cue weighting (Fry 1958; notes-sound-quality.md issue 4); closed references: none; absent cited paths (triage only): none
+- #73 Paper library and crate hygiene: loose PDFs, misnamed crate, missing module citations, stale rule notes; closed references: none; absent cited paths (triage only): scripts/paper-coverage.ts
+- #74 Umbrella: split each synthesizer into its own installable package; closed references: #40, #44, #75, #77, #80, #88, #139, #140; absent cited paths (triage only): docs/packaging.md
+- #76 Resolve frontends from manifest.json instead of a hardcoded map; closed references: #139; absent cited paths (triage only): none
+- #78 Replace CWD probing with explicit package-relative asset resolution; closed references: none; absent cited paths (triage only): none
+- #79 Move render backends from scripts/ into src/rendering/; closed references: none; absent cited paths (triage only): src/rendering/select-backend.ts
+- #81 tsconfig.audio.json omits three shipped worklet processors; closed references: none; absent cited paths (triage only): none
+- #82 Declare the package layout and adopt workspaces; closed references: #140; absent cited paths (triage only): docs/packaging.md
+- #83 Umbrella: native (non-browser) build of each synthesizer; closed references: #34, #36, #47, #84, #87, #88; absent cited paths (triage only): none
+- #85 Audit CEL dialect parity between cel-js and a native CEL implementation; closed references: #38, #142, #143; absent cited paths (triage only): scripts/audit-cel-constructs.ts, scripts/audit-cel-constructs.ts
+- #86 Extract a frontend-independent track-in / audio-out conformance fixture set; closed references: none; absent cited paths (triage only): test/golden/ling-N-track.json
+- #89 Prototype a Rust native host for one experiment; closed references: #84, #87, #88; absent cited paths (triage only): crates/qlatt-host
+- #90 740 semantics and registry artifacts carry no structured citations; the DSP equations are invisible to provenance; closed references: none; absent cited paths (triage only): scripts/audit-citations.ts
+- #91 Four of seven provenance stages emit nothing; frame lowering onward is dark; closed references: #38, #143, #149, #161, #162, #163; absent cited paths (triage only): src/g2p/text-normalize.ts
+- #92 Umbrella: make clamps, fallbacks, and degraded audio execution observable; closed references: #36, #87, #161, #162, #163; absent cited paths (triage only): none
+- #94 Rule coverage report, rulepack linter, and a full-corpus citation gate in CI; closed references: #38, #149; absent cited paths (triage only): scripts/rule-coverage.ts, scripts/lint-rules.ts
+- #95 Explain tool: answer questions about parameters and time, render the DAG, link citations to notes, show CEL source, diff runs; closed references: none; absent cited paths (triage only): none
+- #96 Auto-generate "the grammar of this voice": a cited spec document from each rulepack; closed references: none; absent cited paths (triage only): none
+- #97 In-browser provenance explorer in the dev harness; closed references: none; absent cited paths (triage only): none
+- #99 Stale explainability docs: nonexistent module, undocumented flags, phantom tts-dsl subcommands, PowerShell `--` footgun; closed references: none; absent cited paths (triage only): src/tts-frontend-provenance.ts
+- #118 Epic: improve GUI tooling with logical components and effective controls; closed references: none; absent cited paths (triage only): none
+- #119 GUI: organize the harness into accessible components and disclosures; closed references: none; absent cited paths (triage only): test/harness/controls.js::renderControls
+- #120 GUI: bind parameter controls to effective backend configuration; closed references: none; absent cited paths (triage only): test/harness/controls.js::bindControls
+- #121 GUI: expose supported voice, speaker, and direction controls; closed references: none; absent cited paths (triage only): src/tts-frontend.ts::TextToKlattTrackOptions, test/harness/runtime.js::speak
+- #122 GUI: make configuration loading and audio lifecycle explicit and reliable; closed references: none; absent cited paths (triage only): none
+- #123 GUI: add reproducible settings, reset, and explicit configuration sharing; closed references: none; absent cited paths (triage only): test/harness/controls.js::applyUrlParams
+- #124 GUI: make diagnostics and spectrogram useful, accessible, and run-aware; closed references: none; absent cited paths (triage only): test/harness/diagnostics.js::updateDiagnostics
+- #132 Replace DECtalk duration's repeated lookahead predicate with CEL exists; closed references: #47; absent cited paths (triage only): none
+- #134 Adopt CEL get for equivalent optional defaults and burst field templates; closed references: #47; absent cited paths (triage only): none
+- #141 Move synthesizer-owned data out of core paths and drop import-time loads; closed references: #40, #77; absent cited paths (triage only): scripts/check-import-time-loads.ts
+- #153 Score: line boundaries and caesurae as prosodic units; closed references: #49, #67; absent cited paths (triage only): none
+- #154 Lexicon: Early Modern English addenda and grave-accent -èd expansion; closed references: #77; absent cited paths (triage only): public/lexicon/early-modern-english.json
+- #155 Voice selection from the Direction Track through the frontend registry; closed references: #45; absent cited paths (triage only): none
+- #156 Play-script format with scansion lines and a meter lint; closed references: #152; absent cited paths (triage only): src/input/script.ts, test/fixtures/verse/
+- #157 Umbrella: verse and dramatic-script rendering; closed references: #152; absent cited paths (triage only): none
+- #160 Frontend: rate_reference normalization contract and continuation-rise policy values; closed references: none; absent cited paths (triage only): none
+- #164 HRG lowering: explain transition truncation and time projection; closed references: none; absent cited paths (triage only): none
+- #165 Rendering: report pre-encoding clipping and fail audio lint on clipping; closed references: none; absent cited paths (triage only): none
+- #167 Varieties: selection contract and bundle layout (regional accent as a policy layer); closed references: #45; absent cited paths (triage only): none
+- #168 Varieties: Wells lexical-set overlay for the distinctions General American neutralizes; closed references: #77; absent cited paths (triage only): public/lexicon/lexical-sets.yaml
+- #169 Varieties: split postlexical rules into shared and per-variety files (SSB, GAm, Scottish); closed references: #42; absent cited paths (triage only): none
+- #170 Varieties: per-variety vowel inventory overlays from measured formant tables; closed references: #64; absent cited paths (triage only): none
+- #171 Varieties: per-variety nuclear tune weights, fall shape, and vowel-reduction scale; closed references: #67; absent cited paths (triage only): none
+- #172 Umbrella: regional varieties as a policy layer (SSB, GAm, Scottish); closed references: none; absent cited paths (triage only): none
+- #173 Prosody: select accent priority from contextual POS analysis; closed references: #67, #152; absent cited paths (triage only): none
+- #174 Prosody: derive phrase boundaries from explicit syntactic analysis; closed references: #67, #131; absent cited paths (triage only): none
+- #203 Design audit: classify the single-formant-bank compiler constraint; closed references: none; absent cited paths (triage only): none
+- #204 Frontend: declare residual rate defaults, transition overrides and parameter exclusions; closed references: #70; absent cited paths (triage only): none
+- #205 Frontend: require syllabification tables and remove the nucleus-counting fallback; closed references: none; absent cited paths (triage only): none
+- #207 HRG lowering: declare profile roles and pause eligibility; closed references: none; absent cited paths (triage only): none
+- #208 Inline input: declare marker syntax, emphasis mapping and affect precedence; closed references: none; absent cited paths (triage only): none
+- #209 LTS: declare input categories, case, boundaries and prosodic markers; closed references: none; absent cited paths (triage only): none
+- #210 Track analysis: share declared voicing, silence and warning policy; closed references: none; absent cited paths (triage only): none
+- #211 Transcription: declare compound recovery and dictionary adapter conventions; closed references: #149; absent cited paths (triage only): none
+- #212 Design audit: reconcile Direction Track rate, vocabulary and composition policy; closed references: none; absent cited paths (triage only): none
+- #213 Input provenance: source attribution from owning policy resources; closed references: none; absent cited paths (triage only): none
+- #214 G2P: declare pronunciation layer priority; closed references: none; absent cited paths (triage only): none
+- #224 Document spans: position-preserving YAML load carried through compile into validator errors and explain output; closed references: none; absent cited paths (triage only): none
+- #225 Round max and min effects on millisecond scalars like every other op; closed references: #206, #218; absent cited paths (triage only): none
+- #226 Umbrella: the attribute model for the frontend rule engine and lowering; closed references: #206; absent cited paths (triage only): none
+- #227 Checked rulepack compile with write-order and cycle checks; closed references: none; absent cited paths (triage only): scripts/compile-rulepack.ts
+- #228 Frame items and a frame phase: lowering sub-steps as rules; closed references: none; absent cited paths (triage only): none
+- #229 Declare folds and ordered composition per scalar field; closed references: #218; absent cited paths (triage only): none
+- #230 Generic accumulator in the evaluator; remove hand-placed provenance; closed references: none; absent cited paths (triage only): none
+- #231 Transitions as items (Hertz 1991, 1992); closed references: #219; absent cited paths (triage only): none
+- #236 speak-server: cut the ~0.8 s fixed cost per utterance by keeping assets and config warm; closed references: none; absent cited paths (triage only): scripts/measure-speak-latency.ts
+- #237 NVDA driver: one render per utterance with index markers, character mode, breaks, slider curves; closed references: none; absent cited paths (triage only): none
+- #238 Rust CEL: implement semantics evaluation with differential frame tests; closed references: none; absent cited paths (triage only): none
+- #239 Rust CEL: match Qlatt string, collection and ECMAScript regex builtins; closed references: #142; absent cited paths (triage only): none
+- #240 Rust frontend: implement transaction-aware HRG CEL bindings; closed references: none; absent cited paths (triage only): none
+- #241 Rust frontend: execute checked rulepacks and prove frame/provenance parity; closed references: none; absent cited paths (triage only): none
+- #242 Native Rust: benchmark validated semantics and frontend execution before host adoption; closed references: none; absent cited paths (triage only): none
+- #243 Frame foundation: preserve the event timeline and stamp Frame values; closed references: none; absent cited paths (triage only): none
+- #244 Frame rules: enforce finalized-clock isolation and migrate parameter copying; closed references: none; absent cited paths (triage only): none
+- #245 Frame rules: migrate transitions and control windows with explicit precedence; closed references: none; absent cited paths (triage only): none
+- #246 Frame F0: move sampling and DECtalk controller policy into rules; closed references: none; absent cited paths (triage only): none
+- #247 Frame affect: migrate projections, preserve diagnostics, and complete lowering deletion; closed references: none; absent cited paths (triage only): none
+- #248 Package/host contract: define portable resources and checked-artifact compatibility; closed references: none; absent cited paths (triage only): none
+- #249 Design disposition: reconcile frontend document, overlay and language-package proposals; closed references: none; absent cited paths (triage only): none
+- #250 Native transcription: define the text-to-typed-graph handoff and delivery slices; closed references: none; absent cited paths (triage only): none
+- #251 Synthesizer resolution: share one loader and support multi-generation inheritance; closed references: none; absent cited paths (triage only): none
+- #252 Synthesizer validation: check expanded graphs and reject unresolved bindings before audio; closed references: none; absent cited paths (triage only): none
+- #253 Spike: prove owned synthesizer components with checked replacement across three generations; closed references: none; absent cited paths (triage only): none
+- #254 Audit synthesizer identities and capabilities against primary sources before package extraction; closed references: none; absent cited paths (triage only): none
+
+Open issues: 95; ungrouped: []

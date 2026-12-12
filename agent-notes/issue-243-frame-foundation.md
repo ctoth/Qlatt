@@ -214,3 +214,12 @@ node/browser; alternating browser timing rounds (>=3 each).
   traced.
 - Verdict against the stated criterion (exact output, ordinary browser <= 2x):
   MERGE. Nothing merged, pushed or posted by this measurement.
+- WASM build outputs: build.ps1 (rustc 1.98.1) rewrote all 24 tracked
+  public/worklets/*.wasm in both worktrees. `git diff 9edcc6de HEAD -- crates
+  public/worklets build.ps1 Cargo.toml Cargo.lock` is empty, so the branch's
+  committed bytes are master's; the control (a plain master checkout) showed the
+  same 24 modified files, and candidate and control rebuilt bytes were
+  byte-identical. The difference from the committed bytes therefore comes only
+  from the local build. The measured frontend tracks do not run WASM. After the
+  measurements I ran `git restore -- public/worklets` in both worktrees to return
+  them to the committed bytes; nothing from the rebuild was committed.

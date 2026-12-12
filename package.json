@@ -70,22 +70,22 @@
     "cmu-pronouncing-dictionary": "^3.0.0",
     "fft.js": "^4.0.4",
     "jmespath": "^0.16.0",
-    "js-yaml": "^5.4.3",
+    "js-yaml": "^5.5.0",
     "node-web-audio-api": "https://codeload.github.com/ctoth/node-web-audio-api/tar.gz/ce3ed1d487a9c2ad4d3090119c208f386a3123f0",
     "toposort": "^2.0.2",
     "yaml": "2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.3",
     "@types/js-yaml": "^4.0.9",
     "husky": "9.1.7",
     "lint-staged": "17.6.0",
-    "playwright-core": "^1.63.0",
+    "playwright-core": "^1.64.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.3"
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
   },
   "overrides": {
     "rollup": "^4.59.0"

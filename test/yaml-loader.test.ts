@@ -1,9 +1,13 @@
 import fs, { readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { load as loadYaml } from "js-yaml";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readBinaryFromFsSync, readFileFromFsSync } from "../src/path-utils";
 import {
   loadYamlDocument,
+  loadYamlDocumentOrNull,
   loadYamlDocumentSync,
   loadYamlSource,
   loadYamlSourceSync,
@@ -13,6 +17,83 @@ import {
 
 it("parses a YAML mapping through the shared loader", () => {
   expect(parseYamlString<{ value: number }>("value: 43\n")).toEqual({ value: 43 });
+});
+
+it("anchors logical resources to the package and retains absolute native files", () => {
+  const source = readFileSync("public/rules/frontends/qlatt-english/frontend.yaml", "utf8");
+  const dir = fs.mkdtempSync(path.join(tmpdir(), "qlatt-root-"));
+  const custom = path.join(dir, "custom.yaml");
+  fs.writeFileSync(custom, "selected: custom\n");
+  const cwd = vi.spyOn(process, "cwd").mockReturnValue(dir);
+  try {
+    expect(loadYamlSourceSync("/rules/frontends/qlatt-english/frontend.yaml")).toBe(source);
+    expect(loadYamlSourceSync("public/rules/frontends/qlatt-english/frontend.yaml")).toBe(source);
+    expect(loadYamlDocumentSync(custom)).toEqual({ selected: "custom" });
+    expect(() => loadYamlSourceSync("custom.yaml")).toThrow("E_YAML_PATH_UNKNOWN");
+  } finally {
+    cwd.mockRestore();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it("reads file URLs through native paths and keeps missing files out of fetch", async () => {
+  const dir = fs.mkdtempSync(path.join(tmpdir(), "qlatt file url "));
+  const file = path.join(dir, "custom #1.yaml");
+  fs.writeFileSync(file, "selected: file\n");
+  const uri = pathToFileURL(file).href;
+  const missing = pathToFileURL(path.join(file, "missing.yaml")).href;
+  const fetch = vi.spyOn(globalThis, "fetch");
+  try {
+    expect(loadYamlDocumentSync(uri)).toEqual({ selected: "file" });
+    expect(await loadYamlDocument(uri)).toEqual({ selected: "file" });
+    expect(Buffer.from(readBinaryFromFsSync(uri)!)).toEqual(readFileSync(file));
+    expect(await loadYamlDocumentOrNull(missing)).toBeNull();
+    expect(
+      await loadYamlDocumentOrNull(pathToFileURL(path.join(dir, "absent.yaml")).href),
+    ).toBeNull();
+    expect(() => loadYamlSourceSync(missing)).toThrow("E_YAML_PATH_UNKNOWN:");
+    expect(fetch).not.toHaveBeenCalled();
+    const stat = vi.spyOn(fs, "statSync");
+    expect(readFileFromFsSync("https://assets.example.test/file.yaml")).toBeNull();
+    expect(stat).not.toHaveBeenCalled();
+    stat.mockRestore();
+  } finally {
+    fetch.mockRestore();
+    vi.restoreAllMocks();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it("preserves file URL conversion and native resource probe errors", async () => {
+  const native = path.resolve("public/rules/frontends/qlatt-english/frontend.yaml");
+  const uri = pathToFileURL(native).href;
+  const paths = [uri, native, "/rules/frontends/qlatt-english/frontend.yaml"];
+  await expect(loadYamlSource(`${uri}%2Fchild`)).rejects.toMatchObject({
+    cause: { code: "ERR_INVALID_FILE_URL_PATH" },
+  });
+  const cause = Object.assign(new Error("permission denied"), { code: "EACCES" });
+  const stat = vi.spyOn(fs, "statSync").mockImplementation(() => {
+    throw cause;
+  });
+  try {
+    for (const resource of paths) {
+      expect(() => readFileFromFsSync(resource)).toThrow(cause);
+      expect(() => readBinaryFromFsSync(resource)).toThrow(cause);
+      await expect(loadYamlDocumentOrNull(resource)).rejects.toMatchObject({ cause });
+      expect(() => loadYamlSourceSync(resource)).toThrow("E_YAML_READ:");
+    }
+    for (const code of ["ENOENT", "ENOTDIR"]) {
+      stat.mockImplementation(() => {
+        throw Object.assign(new Error("absent resource"), { code });
+      });
+      for (const resource of paths) {
+        expect(readFileFromFsSync(resource)).toBeNull();
+        await expect(loadYamlDocumentOrNull(resource)).resolves.toBeNull();
+      }
+    }
+  } finally {
+    stat.mockRestore();
+  }
 });
 
 it("preserves filesystem read causes in synchronous and asynchronous YAML errors", async () => {
@@ -143,7 +224,7 @@ function yamlFiles(directory: string): string[] {
 }
 
 describe("bundled YAML parser parity", () => {
-  const files = ["public/rules", "public/experiments"].flatMap(yamlFiles);
+  const files = ["public/rules", "public/experiments", "public/diagnostics"].flatMap(yamlFiles);
   it.each(files)("preserves parsed values and types for %s", (filename) => {
     const source = readFileSync(filename, "utf8");
     expect(parseYamlString(source, filename)).toStrictEqual(loadYaml(source));
@@ -232,6 +313,24 @@ describe("loadYamlDocumentOrNull", () => {
     const { loadYamlDocumentOrNull, requested } = await browserLoader({});
     expect(await loadYamlDocumentOrNull("/experiments/child/graph.yaml")).toBeNull();
     expect(requested).toEqual(["/experiments/child/graph.yaml"]);
+  });
+
+  it.each(["http", "https"])("preserves %s URLs on both YAML load paths", async (scheme) => {
+    const remote = `${scheme}://assets.example.test/a%20b.yaml?source=x%2Fy`;
+    const sync = `${remote}&mode=sync`;
+    const missing = `${remote}&mode=missing`;
+    const failed = `${remote}&mode=failed`;
+    const loader = await browserLoader({
+      [remote]: { status: 200, contentType: "text/yaml", body: "value: 43\n" },
+      [sync]: { status: 200, contentType: "text/yaml", body: "value: 44\n" },
+      [failed]: new Error("transport failed"),
+    });
+    expect(await loader.loadYamlDocumentOrNull(remote)).toEqual({ value: 43 });
+    expect(loader.loadYamlDocumentSync(sync)).toEqual({ value: 44 });
+    expect(await loader.loadYamlDocumentOrNull(missing)).toBeNull();
+    await expect(loader.loadYamlDocumentOrNull(failed)).rejects.toThrow("E_YAML_FETCH:");
+    expect(loader.requested).toEqual([remote, missing, failed]);
+    expect(loader.requestedSync).toEqual([sync]);
   });
 
   it("is null when the server answers 200 with an HTML page (the Vite dev server's fallback)", async () => {

@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import readline from "node:readline";
 import { describe, expect, it } from "vitest";
-import { speakRenderRequest, wordMarkers } from "../scripts/speak-server";
+import { indexMarkers, speakRenderRequest, wordMarkers } from "../scripts/speak-server";
 
 // Protocol pin for scripts/speak-server.ts, the stdio surface that
 // hosts/nvda and other external hosts drive.
@@ -51,8 +51,21 @@ async function withServer<T>(body: (send: (message: object) => Promise<Event[]>)
 }
 
 describe("speak-server request mapping", () => {
-  it("requests no pitch when the request names none", () => {
-    const render = speakRenderRequest({ op: "speak", text: "Hello." });
+  it("preserves padding defaults and forwards explicit zero padding", async () => {
+    expect(await speakRenderRequest({ op: "speak", text: "Hello." })).toMatchObject({
+      leadTime: 0.02,
+      tailTime: 0.05,
+    });
+    expect(
+      await speakRenderRequest({ op: "speak", text: "Hello.", leadTime: 0, tailTime: 0 }),
+    ).toMatchObject({ leadTime: 0, tailTime: 0 });
+    expect(
+      await speakRenderRequest({ op: "speak", text: "Hello.", leadTime: 0.01, tailTime: 0.03 }),
+    ).toMatchObject({ leadTime: 0.01, tailTime: 0.03 });
+  });
+
+  it("requests no pitch when the request names none", async () => {
+    const render = await speakRenderRequest({ op: "speak", text: "Hello." });
     expect(render.baseF0).toBeUndefined();
     expect(render).not.toHaveProperty("transitionMs");
     expect(render).not.toHaveProperty("pitchScale");
@@ -60,8 +73,8 @@ describe("speak-server request mapping", () => {
     expect(render).toMatchObject({ phrase: "Hello.", frontendId: "qlatt-english" });
   });
 
-  it("passes pitchScale as the relative pitch request, with no base pitch", () => {
-    const render = speakRenderRequest({
+  it("passes pitchScale as the relative pitch request, with no base pitch", async () => {
+    const render = await speakRenderRequest({
       op: "speak",
       text: "Hello.",
       frontendId: "qlatt-beauty",
@@ -72,27 +85,71 @@ describe("speak-server request mapping", () => {
     expect(render.frontendId).toBe("qlatt-beauty");
   });
 
-  it("still accepts baseF0, alone or with pitchScale", () => {
-    expect(speakRenderRequest({ op: "speak", text: "Hello.", baseF0: 160 })).toMatchObject({
+  it("still accepts baseF0, alone or with pitchScale", async () => {
+    expect(await speakRenderRequest({ op: "speak", text: "Hello.", baseF0: 160 })).toMatchObject({
       baseF0: 160,
     });
     expect(
-      speakRenderRequest({ op: "speak", text: "Hello.", baseF0: 160, pitchScale: 0.5 }),
+      await speakRenderRequest({ op: "speak", text: "Hello.", baseF0: 160, pitchScale: 0.5 }),
     ).toMatchObject({ baseF0: 160, pitchScale: 0.5 });
+  });
+
+  it("uses declared defaults while preserving an explicit backend", async () => {
+    const automatic = await speakRenderRequest({
+      op: "speak",
+      text: "Hi",
+      frontendId: "dectalk-english",
+    });
+    expect(automatic.experimentId).toBe("dectalk-vtm");
+    const explicit = await speakRenderRequest({
+      op: "speak",
+      text: "Hi",
+      frontendId: "dectalk-english",
+      experimentId: "dectalk-english",
+    });
+    expect(explicit.experimentId).toBe("dectalk-english");
+    await expect(
+      speakRenderRequest({ op: "speak", text: "Hi", frontendId: "missing" }),
+    ).rejects.toThrow(/E_FRONTEND_DEFAULT_EXPERIMENT/);
   });
 });
 
 describe("speak-server protocol", () => {
-  it("derives one marker per word at the first frame of the word", () => {
-    const track = [
-      { time: 0, word: "hello", params: {} },
-      { time: 0.1, word: "hello", params: {} },
-      { time: 0.2, word: "world", params: {} },
-      { time: 0.3, word: ".", params: {} },
-      { time: 0.4, params: {} },
+  it("maps UTF-16 offsets to the next owned frame and trailing indexes to PCM end", () => {
+    // The parser fixture preserves Hello's raw3–8 span after an astral character.
+    const spans = [
+      { segmentId: "first", time: 0.1, start: 3, end: 8 },
+      { segmentId: "second", time: 0.2, start: 3, end: 8 },
+      { segmentId: "next", time: 0.4, start: 9, end: 14 },
     ];
-    expect(wordMarkers(track, 0.02, 1000)).toEqual([
+    const indexes = [
+      { index: 4, offset: 0 },
+      { index: 7, offset: 3 },
+      { index: 8, offset: 8 },
+      { index: 9, offset: 9 },
+      { index: 10, offset: 15 },
+    ];
+    expect(indexMarkers(indexes, spans, 0.02, 1000, 600)).toEqual([
+      { kind: "index", index: 4, sample: 120 },
+      { kind: "index", index: 7, sample: 120 },
+      { kind: "index", index: 8, sample: 420 },
+      { kind: "index", index: 9, sample: 420 },
+      { kind: "index", index: 10, sample: 600 },
+    ]);
+    expect(
+      indexMarkers(indexes, [], 0.02, 1000, 600).every((marker) => marker.sample === 600),
+    ).toBe(true);
+  });
+
+  it("maps each occurrence to samples without deduplicating its spelling", () => {
+    const occurrences = [
+      { time: 0, wordId: "first", word: "hello" },
+      { time: 0.2, wordId: "second", word: "hello" },
+      { time: 0.2, wordId: "third", word: "world" },
+    ];
+    expect(wordMarkers(occurrences, 0.02, 1000)).toEqual([
       { kind: "word", word: "hello", sample: 20 },
+      { kind: "word", word: "hello", sample: 220 },
       { kind: "word", word: "world", sample: 220 },
     ]);
   });
@@ -102,6 +159,11 @@ describe("speak-server protocol", () => {
       const [hello] = await send({ id: 1, op: "hello" });
       expect(hello.event).toBe("hello");
       expect(hello.frontends).toEqual(expect.arrayContaining(["qlatt-english", "dectalk-english"]));
+      expect(hello.experiments).toEqual({
+        "qlatt-english": "klatt80-baseline",
+        "dectalk-english": "dectalk-vtm",
+        "qlatt-beauty": "qlatt-beauty",
+      });
 
       const events = await send({ id: 2, op: "speak", text: "Hello world." });
       expect(events.map((event) => event.event)).toEqual(["audio", "done"]);
@@ -117,6 +179,43 @@ describe("speak-server protocol", () => {
       expect(markers.map((marker) => marker.word)).toEqual(["hello", "world"]);
       expect(markers[0].sample).toBeLessThan(markers[1].sample);
       expect(markers[1].sample).toBeLessThan(Number(audio.samples));
+      const [repeated] = await send({ id: 8, op: "speak", text: "Very very." });
+      const repeatedMarkers = repeated.markers as Array<{ word: string; sample: number }>;
+      expect(repeatedMarkers.map((marker) => marker.word)).toEqual(["very", "very"]);
+      expect(repeatedMarkers[0].sample).toBeLessThan(repeatedMarkers[1].sample);
+      expect(repeatedMarkers[1].sample).toBeLessThan(Number(repeated.samples));
+      const [indexed] = await send({
+        id: 9,
+        op: "speak",
+        frontendId: "dectalk-english",
+        text: "Dr. Smith Smith.",
+        indexes: [
+          { index: 1, offset: 0 },
+          { index: 2, offset: 4 },
+          { index: 3, offset: 4 },
+          { index: 4, offset: 10 },
+          { index: 5, offset: 16 },
+        ],
+      });
+      const indexedMarkers = indexed.markers as Array<{
+        kind: string;
+        index?: number;
+        word?: string;
+        sample: number;
+      }>;
+      const reached = indexedMarkers.filter((marker) => marker.kind === "index");
+      expect(reached.map((marker) => marker.index)).toEqual([1, 2, 3, 4, 5]);
+      expect(reached[1].sample).toBe(reached[2].sample);
+      expect(reached[4].sample).toBe(indexed.samples);
+      expect(reached.map((marker) => marker.sample)).toEqual(
+        reached.map((marker) => marker.sample).sort((left, right) => left - right),
+      );
+      const smiths = indexedMarkers.filter(
+        (marker) => marker.kind === "word" && marker.word === "smith",
+      );
+      expect(smiths).toHaveLength(2);
+      expect(reached[1].sample).toBe(smiths[0].sample);
+      expect(reached[3].sample).toBe(smiths[1].sample);
       let peak = 0;
       for (let i = 0; i < pcm.length; i += 2) peak = Math.max(peak, Math.abs(pcm.readInt16LE(i)));
       expect(peak).toBeGreaterThan(1000);

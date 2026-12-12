@@ -6,6 +6,45 @@ describe("harness runtime replacement", () => {
     vi.resetModules();
   });
 
+  it("follows frontend defaults until an actual backend choice", async () => {
+    vi.stubGlobal("AudioContext", class MockAudioContext {});
+    vi.stubGlobal("window", {});
+    const frontend = { value: "qlatt-english" };
+    const experiment = { value: "", selectedIndex: 0, innerHTML: "", appendChild: vi.fn() };
+    const status = { textContent: "" };
+    vi.stubGlobal("document", {
+      createElement: () => ({}),
+      getElementById: (id: string) =>
+        id === "frontendSelect"
+          ? frontend
+          : id === "experimentSelect"
+            ? experiment
+            : id === "status"
+              ? status
+              : null,
+    });
+    const {
+      applyFrontendDefault,
+      onExperimentChange,
+      loadExperimentManifest,
+      loadFrontendManifest,
+    } = await import("./harness/experiment.js");
+    await loadExperimentManifest();
+    await loadFrontendManifest();
+    expect(experiment.selectedIndex).toBe(-1);
+    applyFrontendDefault();
+    expect(experiment.value).toBe("klatt80-baseline");
+    frontend.value = "dectalk-english";
+    applyFrontendDefault();
+    expect(experiment.value).toBe("dectalk-vtm");
+    experiment.value = "dectalk-english";
+    onExperimentChange();
+    frontend.value = "qlatt-english";
+    expect(() => applyFrontendDefault()).toThrow(/E_SYNTH_PAIRING.*qlatt-english.*dectalk-english/);
+    expect(experiment.value).toBe("dectalk-english");
+    expect(status.textContent).toContain("E_SYNTH_PAIRING");
+  });
+
   it("destroys diagnostics before releasing an experiment runtime", async () => {
     vi.stubGlobal("AudioContext", class MockAudioContext {});
     vi.stubGlobal("window", {});
@@ -73,7 +112,9 @@ describe("harness runtime replacement", () => {
     await loadNewRuntimeConfig();
     const graph = state.newRuntimeConfig?.graph;
     frontend.value = "dectalk-english";
-    await expect(loadNewRuntimeConfig()).rejects.toThrow(/E_FRONTEND_VOCABULARY.*breathiness/);
+    await expect(loadNewRuntimeConfig()).rejects.toThrow(
+      /E_SYNTH_PAIRING.*dectalk-english.*klatt80-baseline/,
+    );
     frontend.value = "qlatt-english";
     await expect(loadNewRuntimeConfig()).resolves.toBeUndefined();
     expect(state.newRuntimeConfig?.graph).toBe(graph);

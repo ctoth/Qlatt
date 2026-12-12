@@ -11,6 +11,7 @@ import {
   voiceRuleRegistry,
   withVoiceRulePolicy,
 } from "../dectalk-voice";
+import type { FrontendManifestEntry } from "../experiments/frontend-pairing";
 import { parseLtsRulesData } from "../g2p/lts-engine";
 import type { MorphologyContext, MorphologyData } from "../g2p/morphology";
 import { parseStressPolicy, type StressContext } from "../g2p/stress-policy";
@@ -25,6 +26,12 @@ import {
 import { parseInlineMarkers } from "../input/inline";
 import { type RdPolicy, readRdPolicy } from "../input/rd-policy";
 import { parseVoiceQualityChannels, type VoiceQualityChannel } from "../input/vq-channels";
+import {
+  findPackageEntry,
+  loadBundledPackages,
+  type PackageDiscovery,
+  preloadBundledPackages,
+} from "../package-discovery";
 import { parseSourceContourDocument, type SourceContourSpec } from "../source-contour";
 import { parseSpeakerProfileDocument, type SpeakerProfileSpec } from "../speaker-profile";
 import { parseTextParserConfig, type TextParserConfig } from "../text-parser/frontend";
@@ -71,11 +78,8 @@ import {
 
 type PlainObject = Record<string, unknown>;
 
-type MapOrigins = Record<string, Record<string, string>>;
-const MAP_ORIGINS = new WeakMap<object, MapOrigins>();
 /** Rule name -> resource path of the file whose `rules:` block declares it (#219). */
 type RuleOrigins = Readonly<Record<string, string>>;
-const RULE_ORIGINS = new WeakMap<object, RuleOrigins>();
 const PARAMETER_ORIGINS = new WeakMap<object, readonly YamlNodeSpans[]>();
 const RULE_DOCUMENT_SPANS = new WeakMap<object, readonly DiagnosticDocumentSpans[]>();
 const FUNCTION_BODY_SPANS = new WeakMap<object, readonly YamlNodeSpans[]>();
@@ -128,20 +132,45 @@ function mergeParameterOrigins(
 
 /** Loader-derived rule origins: which rulepack file declared each rule. */
 export function rulepackRuleOrigins(spec: CompiledRulepack): RuleOrigins {
-  return RULE_ORIGINS.get(spec) ?? {};
+  return Object.freeze(
+    Object.fromEntries(
+      rulepackRuleDocumentSpans(spec).flatMap((entry) => {
+        const path = sourceLookupPath(entry);
+        return path.length === 2 && path[0] === "rules" && typeof path[1] === "string"
+          ? [[path[1], entry.value.resource]]
+          : [];
+      }),
+    ),
+  );
 }
 
 /** Loader-derived resource identity, never authored vocabulary evidence. */
 export function rulepackMapOrigins(
   spec: CompiledRulepack,
 ): Readonly<Record<string, Readonly<Record<string, string>>>> {
-  return MAP_ORIGINS.get(spec) ?? {};
+  const tables = new Map<string, Map<string, string>>();
+  for (const entry of rulepackRuleDocumentSpans(spec)) {
+    const path = sourceLookupPath(entry);
+    if (path[0] !== "maps" || typeof path[1] !== "string") continue;
+    if (path.length !== 2 && path.length !== 3) continue;
+    const table = tables.get(path[1]) ?? new Map<string, string>();
+    tables.set(path[1], table);
+    if (path.length === 3 && typeof path[2] === "string") {
+      table.set(path[2], entry.value.resource);
+    }
+  }
+  return Object.freeze(
+    Object.fromEntries(
+      [...tables].map(([name, entries]) => [name, Object.freeze(Object.fromEntries(entries))]),
+    ),
+  );
 }
 
 /** Parse authored YAML and normalize resource aliases before document composition. */
 function parseRulepackDocument(source: string, label: string): PlainObject {
+  const resource = label.replace(/^(included|base) rulepack /, "");
   const authored = parseYamlString(source, label, {
-    resource: label.replace(/^(included|base) rulepack /, ""),
+    resource,
     role: "rulepack",
   });
   if (!isPlainObject(authored)) {
@@ -149,6 +178,32 @@ function parseRulepackDocument(source: string, label: string): PlainObject {
   }
   const aliases: ValidationDiagnostic[] = [];
   const document = normalizeResourceAliases(authored, aliases);
+  // Bind each declaration before merging: inherited resources keep their owner.
+  // Includes deliberately remain relative for child-first shadow/fallback.
+  if (isPlainObject(document.resources)) {
+    document.resources = Object.fromEntries(
+      Object.entries(document.resources).map(([role, value]) => [
+        role,
+        resolveResourceReference(resource, value),
+      ]),
+    );
+  }
+  if (Object.hasOwn(document, "accent_policy_path")) {
+    document.accent_policy_path = resolveResourceReference(resource, document.accent_policy_path);
+  }
+  for (const [section, keys] of [
+    ["speakers", ["dir", "definition_path"]],
+    ["text_parser", ["table_path"]],
+  ] as const) {
+    const value = document[section];
+    if (!isPlainObject(value)) continue;
+    document[section] = { ...value };
+    for (const key of keys) {
+      if (Object.hasOwn(value, key)) {
+        (document[section] as PlainObject)[key] = resolveResourceReference(resource, value[key]);
+      }
+    }
+  }
   const authoredSpans = yamlDocumentSpans(authored);
   const defineAliases = authoredSpans.flatMap((alias) => {
     const path = alias.value.path;
@@ -213,30 +268,6 @@ function parseRulepackDocument(source: string, label: string): PlainObject {
       ),
     ),
   );
-  MAP_ORIGINS.set(
-    document,
-    Object.fromEntries(
-      Object.entries(isPlainObject(document.maps) ? document.maps : {}).map(([name, entries]) => [
-        name,
-        Object.fromEntries(
-          Object.keys(isPlainObject(entries) ? entries : {}).map((key) => [
-            key,
-            label.replace(/^(included|base) rulepack /, ""),
-          ]),
-        ),
-      ]),
-    ),
-  );
-  const origin = label.replace(/^(included|base) rulepack /, "");
-  RULE_ORIGINS.set(
-    document,
-    Object.fromEntries(
-      Object.keys(isPlainObject(document.rules) ? document.rules : {}).map((name) => [
-        name,
-        origin,
-      ]),
-    ),
-  );
   return document;
 }
 
@@ -275,13 +306,6 @@ function hasNonEmptyValue(value: unknown): boolean {
 }
 
 export const DEFAULT_FRONTEND_ID = "qlatt-english";
-export const BUNDLED_FRONTEND_RULEPACK_PATHS = Object.freeze({
-  [DEFAULT_FRONTEND_ID]: "/rules/frontends/qlatt-english/frontend.yaml",
-  "dectalk-english": "/rules/frontends/dectalk-english/frontend.yaml",
-  "qlatt-beauty": "/rules/frontends/qlatt-beauty/frontend.yaml",
-} as const);
-
-export type BundledFrontendId = keyof typeof BUNDLED_FRONTEND_RULEPACK_PATHS;
 
 // ---------------------------------------------------------------------------
 // Include resolution: load child specs and merge them into the root spec
@@ -321,8 +345,6 @@ function mergeChildIntoRoot(root: PlainObject, child: PlainObject, childPath: st
       ...(RULE_DOCUMENT_SPANS.get(child) ?? []).filter((entry) => entry.value.path[0] !== "phases"),
     ]),
   );
-  MAP_ORIGINS.set(merged, { ...MAP_ORIGINS.get(root), ...MAP_ORIGINS.get(child) });
-  RULE_ORIGINS.set(merged, { ...RULE_ORIGINS.get(root), ...RULE_ORIGINS.get(child) });
   INHERITABLE_SHADOWED_RULES.set(merged, {
     ...INHERITABLE_SHADOWED_RULES.get(root),
     ...INHERITABLE_SHADOWED_RULES.get(child),
@@ -477,7 +499,7 @@ function dirOfPath(path: string): string {
 const INHERITED_SHADOWED_FILE_KEYS = ["predicates", "maps", "tags", "relations"] as const;
 
 /** A base file's rule that a shadowing child file left undefined. */
-type InheritableRule = Readonly<{ rule: unknown; origin: string; spans: readonly YamlNodeSpans[] }>;
+type InheritableRule = Readonly<{ rule: unknown; spans: readonly YamlNodeSpans[] }>;
 /** Rule name -> the shadowed base file's rule, until the phases settle it. */
 const INHERITABLE_SHADOWED_RULES = new WeakMap<object, Readonly<Record<string, InheritableRule>>>();
 
@@ -509,10 +531,6 @@ function inheritPhasedShadowedRules(resolved: PlainObject): void {
     ...defined,
     ...Object.fromEntries(inherited.map(([name, candidate]) => [name, candidate.rule])),
   };
-  RULE_ORIGINS.set(resolved, {
-    ...RULE_ORIGINS.get(resolved),
-    ...Object.fromEntries(inherited.map(([name, candidate]) => [name, candidate.origin])),
-  });
 }
 
 /**
@@ -532,8 +550,6 @@ function inheritShadowedFileSections(baseFile: PlainObject, childFile: PlainObje
       ...(isPlainObject(childDict) ? childDict : {}),
     };
   }
-  MAP_ORIGINS.set(merged, { ...MAP_ORIGINS.get(baseFile), ...MAP_ORIGINS.get(childFile) });
-  RULE_ORIGINS.set(merged, RULE_ORIGINS.get(childFile) ?? {});
   RULE_DOCUMENT_SPANS.set(
     merged,
     Object.freeze([
@@ -553,7 +569,6 @@ function inheritShadowedFileSections(baseFile: PlainObject, childFile: PlainObje
     ]),
   );
   FUNCTION_BODY_SPANS.set(merged, FUNCTION_BODY_SPANS.get(childFile) ?? NO_PARAMETER_ORIGINS);
-  const baseOrigins = RULE_ORIGINS.get(baseFile) ?? {};
   INHERITABLE_SHADOWED_RULES.set(
     merged,
     Object.fromEntries(
@@ -561,7 +576,6 @@ function inheritShadowedFileSections(baseFile: PlainObject, childFile: PlainObje
         name,
         {
           rule: cloneValue(rule),
-          origin: baseOrigins[name] as string,
           spans: (RULE_DOCUMENT_SPANS.get(baseFile) ?? []).filter(
             (entry) =>
               sourceLookupPath(entry)[0] === "rules" && sourceLookupPath(entry)[1] === name,
@@ -716,14 +730,6 @@ function resolveExtendsSync(
   PARAMETER_ORIGINS.set(merged, mergeParameterOrigins(baseDoc, rootDoc));
   RULE_DOCUMENT_SPANS.set(merged, mergeParameterOrigins(baseDoc, rootDoc, RULE_DOCUMENT_SPANS));
   FUNCTION_BODY_SPANS.set(merged, mergeParameterOrigins(baseDoc, rootDoc, FUNCTION_BODY_SPANS));
-  MAP_ORIGINS.set(
-    merged,
-    deepMergeChildWins(
-      MAP_ORIGINS.get(baseDoc) ?? {},
-      MAP_ORIGINS.get(rootDoc) ?? {},
-    ) as MapOrigins,
-  );
-  RULE_ORIGINS.set(merged, { ...RULE_ORIGINS.get(baseDoc), ...RULE_ORIGINS.get(rootDoc) });
   delete merged.extends;
   return {
     doc: merged,
@@ -740,7 +746,7 @@ async function resolveExtendsAsync(
   if (typeof baseId !== "string" || baseId.length === 0) {
     return { doc: rootDoc, fallback: undefined };
   }
-  const basePath = resolveBundledRulepackPath(baseId);
+  const basePath = await preloadBundledRulepackPath(baseId);
   const baseSource = await loadYamlSource(basePath);
   const baseDoc = parseRulepackDocument(baseSource, `base rulepack ${basePath}`);
   const merged = deepMergeChildWins(baseDoc, rootDoc) as PlainObject;
@@ -751,14 +757,6 @@ async function resolveExtendsAsync(
   PARAMETER_ORIGINS.set(merged, mergeParameterOrigins(baseDoc, rootDoc));
   RULE_DOCUMENT_SPANS.set(merged, mergeParameterOrigins(baseDoc, rootDoc, RULE_DOCUMENT_SPANS));
   FUNCTION_BODY_SPANS.set(merged, mergeParameterOrigins(baseDoc, rootDoc, FUNCTION_BODY_SPANS));
-  MAP_ORIGINS.set(
-    merged,
-    deepMergeChildWins(
-      MAP_ORIGINS.get(baseDoc) ?? {},
-      MAP_ORIGINS.get(rootDoc) ?? {},
-    ) as MapOrigins,
-  );
-  RULE_ORIGINS.set(merged, { ...RULE_ORIGINS.get(baseDoc), ...RULE_ORIGINS.get(rootDoc) });
   delete merged.extends;
   return {
     doc: merged,
@@ -924,7 +922,7 @@ function parseComposedRulepack(
     const macros = calls.get(path);
     if (
       !macros ||
-      sourceLookupPath(entry).some((part) => typeof part === "string" && /[.\[\]]/.test(part)) ||
+      sourceLookupPath(entry).some((part) => typeof part === "string" && /[.[\]]/.test(part)) ||
       spans.filter((candidate) => pathOf(candidate) === path).length !== 1
     ) {
       return entry;
@@ -993,27 +991,83 @@ export function compileRuleEngineSpec(source: unknown): CompiledRulepack {
   return spec;
 }
 
-export function listBundledFrontendIds(): string[] {
-  return Object.keys(BUNDLED_FRONTEND_RULEPACK_PATHS).sort();
+/** String-ID view of the selected package endpoints for existing callers. */
+type BundledFrontendManifest = { frontends: (FrontendManifestEntry & { entryPoint: string })[] };
+
+function frontendCatalogue(discovery: PackageDiscovery): BundledFrontendManifest {
+  return {
+    frontends: discovery.frontends.map((entry) => {
+      findPackageEntry(discovery.frontends, entry.id, "frontend");
+      const backend = findPackageEntry(discovery.backends, entry.defaultBackend, "backend");
+      findPackageEntry(discovery.backends, backend.id, "backend");
+      const supportedExperiments = discovery.packages
+        .flatMap((pkg) => pkg.supportedPairs)
+        .filter(
+          (pair) =>
+            pair.frontend.package === entry.endpoint.package && pair.frontend.id === entry.id,
+        )
+        .map((pair) => {
+          const supported = findPackageEntry(discovery.backends, pair.backend, "backend");
+          findPackageEntry(discovery.backends, supported.id, "backend");
+          return supported.id;
+        });
+      return {
+        id: entry.id,
+        name: entry.name,
+        description: entry.description,
+        entryPoint: entry.source,
+        defaultExperiment: backend.id,
+        supportedExperiments,
+      };
+    }),
+  };
 }
 
-export function resolveBundledRulepackPath(frontendId: string = DEFAULT_FRONTEND_ID): string {
-  const specPath =
-    BUNDLED_FRONTEND_RULEPACK_PATHS[frontendId as keyof typeof BUNDLED_FRONTEND_RULEPACK_PATHS];
-  if (typeof specPath === "string" && specPath.length > 0) {
-    return specPath;
+export function loadBundledFrontendManifest(): BundledFrontendManifest {
+  return frontendCatalogue(loadBundledPackages());
+}
+
+export async function preloadBundledFrontendManifest(): Promise<BundledFrontendManifest> {
+  return frontendCatalogue(await preloadBundledPackages());
+}
+
+function cataloguePaths(manifest: BundledFrontendManifest): Map<string, string> {
+  const paths = new Map<string, string>();
+  for (const entry of manifest.frontends) {
+    paths.set(entry.id, entry.entryPoint);
   }
-  const known = listBundledFrontendIds();
+  return paths;
+}
+
+function catalogueRulepackPath(paths: ReadonlyMap<string, string>, frontendId: string): string {
+  const specPath = paths.get(frontendId);
+  if (specPath !== undefined) return specPath;
+  const known = [...paths.keys()].sort();
   throw new Error(
     `E_FRONTEND_ID_UNKNOWN: '${frontendId}' is not a bundled frontend` +
       (known.length > 0 ? ` (known: ${known.join(", ")})` : ""),
   );
 }
 
+export function listBundledFrontendIds(): string[] {
+  return [...cataloguePaths(loadBundledFrontendManifest()).keys()].sort();
+}
+
+export function resolveBundledRulepackPath(frontendId: string = DEFAULT_FRONTEND_ID): string {
+  return catalogueRulepackPath(cataloguePaths(loadBundledFrontendManifest()), frontendId);
+}
+
+/** Discover without blocking and retain source for subsequent synchronous TTS. */
+export async function preloadBundledRulepackPath(
+  frontendId: string = DEFAULT_FRONTEND_ID,
+): Promise<string> {
+  return catalogueRulepackPath(cataloguePaths(await preloadBundledFrontendManifest()), frontendId);
+}
+
 export function listBundledRulepackPaths(): string[] {
   const known = new Set<string>([
     ...BUNDLED_RULEPACK_CACHE.keys(),
-    ...Object.values(BUNDLED_FRONTEND_RULEPACK_PATHS),
+    ...cataloguePaths(loadBundledFrontendManifest()).values(),
   ]);
   return [...known].sort();
 }
@@ -1063,9 +1117,6 @@ export function loadRulepackSpecFromPath(specPath: string): CompiledRulepack {
   }
   const spec = parseComposedRulepack(merged, loadVoiceRuleDocuments(merged));
   PARAMETER_ORIGINS.set(spec, PARAMETER_ORIGINS.get(merged) ?? NO_PARAMETER_ORIGINS);
-  MAP_ORIGINS.set(spec, MAP_ORIGINS.get(merged) ?? {});
-  freezeRecursively(MAP_ORIGINS.get(spec));
-  RULE_ORIGINS.set(spec, Object.freeze({ ...RULE_ORIGINS.get(merged) }));
   const inventory =
     typeof spec.resources.inventory === "string"
       ? loadInventorySpecFromPath(spec.resources.inventory)
@@ -1152,9 +1203,6 @@ export async function preloadRulepackSpecFromPath(specPath: string): Promise<Com
   }
   const spec = parseComposedRulepack(merged, await preloadVoiceRuleDocuments(merged));
   PARAMETER_ORIGINS.set(spec, PARAMETER_ORIGINS.get(merged) ?? NO_PARAMETER_ORIGINS);
-  MAP_ORIGINS.set(spec, MAP_ORIGINS.get(merged) ?? {});
-  freezeRecursively(MAP_ORIGINS.get(spec));
-  RULE_ORIGINS.set(spec, Object.freeze({ ...RULE_ORIGINS.get(merged) }));
   const inventory =
     typeof spec.resources.inventory === "string"
       ? await preloadInventorySpecFromPath(spec.resources.inventory)
@@ -1279,7 +1327,7 @@ export function assertBundledRulesPhased(): void {
 export async function preloadBundledRulepackSpec(
   frontendId: string = DEFAULT_FRONTEND_ID,
 ): Promise<CompiledRulepack> {
-  return preloadRulepackSpecFromPath(resolveBundledRulepackPath(frontendId));
+  return preloadRulepackSpecFromPath(await preloadBundledRulepackPath(frontendId));
 }
 
 const BUNDLED_INVENTORY_CACHE = new Map<string, InventorySpec>();
@@ -1293,10 +1341,14 @@ function phonologyUnreadable(path: string, cause: unknown): Error {
   return new Error(`E_INVENTORY_PHONOLOGY_PATH: '${path}' could not be loaded`, { cause });
 }
 
-/**
- * The error for an inventory that could not be loaded: "path unknown" when the
- * file does not exist, and the loader's own error for anything else.
- */
+/** Leave malformed declarations intact for the existing owner's validation. */
+function resolveResourceReference(parentPath: string, reference: unknown): unknown {
+  return typeof reference === "string" && reference.trim()
+    ? resolveIncludePath(parentPath, reference)
+    : reference;
+}
+
+/** Preserve the loader error unless the inventory file does not exist. */
 function inventoryPathUnknown(specPath: string, cause: unknown): unknown {
   if (!isYamlNotFoundError(cause)) return cause;
   const known = listBundledInventoryPaths();
@@ -1318,7 +1370,9 @@ export function loadInventorySpecFromPath(specPath: string): InventorySpec {
     throw inventoryPathUnknown(specPath, cause);
   }
 
-  const phonologyPath = inventoryPhonologyReference(source);
+  const reference = inventoryPhonologyReference(source);
+  const phonologyPath =
+    reference === undefined ? undefined : resolveIncludePath(specPath, reference);
   let phonologySource: string | undefined;
   if (phonologyPath !== undefined) {
     try {
@@ -1345,7 +1399,9 @@ export async function preloadInventorySpecFromPath(specPath: string): Promise<In
 
   // The phonology document is fetched here, so that nothing is read
   // synchronously on this path.
-  const phonologyPath = inventoryPhonologyReference(source);
+  const reference = inventoryPhonologyReference(source);
+  const phonologyPath =
+    reference === undefined ? undefined : resolveIncludePath(specPath, reference);
   let phonologySource: string | undefined;
   if (phonologyPath !== undefined) {
     try {
@@ -1363,13 +1419,22 @@ export async function preloadInventorySpecFromPath(specPath: string): Promise<In
 // FrontendResources loader
 // ---------------------------------------------------------------------------
 
+function voiceDocumentPath(directory: string, name: string): string {
+  if (/^(https?:\/\/|file:)/i.test(directory)) {
+    const base = new URL(directory);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    return new URL(`${name}.yaml`, base).href;
+  }
+  return `${directory}/${name}.yaml`;
+}
+
 /** Acquire the actual requested voice, including names in an open registry. */
 export function loadFrontendVoiceDocument(
   registry: VoiceRegistry,
   voiceName: string,
 ): VoiceDocument {
   const name = voiceNameInRegistry(registry, voiceName);
-  const path = `${registry.dir}/${name}.yaml`;
+  const path = voiceDocumentPath(registry.dir, name);
   if (!FRONTEND_ASSET_CACHE.has(path)) {
     FRONTEND_ASSET_CACHE.set(path, freezeRecursively(loadYamlDocumentSync(path)));
   }
@@ -1382,7 +1447,7 @@ export async function preloadFrontendVoiceDocument(
   voiceName: string,
 ): Promise<VoiceDocument> {
   const name = voiceNameInRegistry(registry, voiceName);
-  const path = `${registry.dir}/${name}.yaml`;
+  const path = voiceDocumentPath(registry.dir, name);
   if (!FRONTEND_ASSET_CACHE.has(path)) {
     FRONTEND_ASSET_CACHE.set(path, freezeRecursively(await loadYamlDocument(path)));
   }
@@ -1395,7 +1460,7 @@ export function loadVoiceRuleDocuments(source: unknown): ReadonlyMap<string, Voi
   const documents = new Map<string, VoiceDocument>();
   if (!registry) return documents;
   for (const name of new Set([registry.default, ...registry.voices])) {
-    const path = `${registry.dir}/${name}.yaml`;
+    const path = voiceDocumentPath(registry.dir, name);
     if (!FRONTEND_ASSET_CACHE.has(path)) {
       FRONTEND_ASSET_CACHE.set(path, freezeRecursively(loadYamlDocumentSync(path)));
     }
@@ -1412,7 +1477,7 @@ export async function preloadVoiceRuleDocuments(
   const documents = new Map<string, VoiceDocument>();
   if (!registry) return documents;
   for (const name of new Set([registry.default, ...registry.voices])) {
-    const path = `${registry.dir}/${name}.yaml`;
+    const path = voiceDocumentPath(registry.dir, name);
     if (!FRONTEND_ASSET_CACHE.has(path)) {
       FRONTEND_ASSET_CACHE.set(path, freezeRecursively(await loadYamlDocument(path)));
     }
@@ -1496,7 +1561,7 @@ export function loadFrontendResources(spec: unknown): FrontendResources {
     const path = requireAsset(declaredResources.morphology, "morphology");
     const data = FRONTEND_ASSET_CACHE.get(path);
     const phonotacticsPath = requireAsset(
-      isPlainObject(data) ? data.phonotactics_path : undefined,
+      resolveResourceReference(path, isPlainObject(data) ? data.phonotactics_path : undefined),
       "morphology.phonotactics_path",
     );
     morphology = {
@@ -1510,12 +1575,13 @@ export function loadFrontendResources(spec: unknown): FrontendResources {
     const path = requireAsset(declaredResources.stress_policy, "stress_policy", (path) => {
       const raw = loadYamlDocumentSync(path);
       const phonotacticsPath = requireAsset(
-        isPlainObject(raw) ? raw.phonotactics_path : undefined,
+        resolveResourceReference(path, isPlainObject(raw) ? raw.phonotactics_path : undefined),
         "stress_policy.phonotactics_path",
       );
       const phonotactics = FRONTEND_ASSET_CACHE.get(phonotacticsPath) as PhonotacticsData;
       try {
-        return { path, policy: parseStressPolicy(raw, phonotactics), phonotactics };
+        const policy = { ...parseStressPolicy(raw, phonotactics), phonotacticsPath };
+        return { path, policy, phonotactics };
       } catch (cause) {
         throw new Error(`E_STRESS_POLICY: ${path}: ${String(cause)}`, { cause });
       }
@@ -1625,7 +1691,7 @@ export async function preloadFrontendResources(spec: unknown): Promise<FrontendR
     const path = await requireAsset(declaredResources.morphology, "morphology");
     const data = FRONTEND_ASSET_CACHE.get(path);
     const phonotacticsPath = await requireAsset(
-      isPlainObject(data) ? data.phonotactics_path : undefined,
+      resolveResourceReference(path, isPlainObject(data) ? data.phonotactics_path : undefined),
       "morphology.phonotactics_path",
     );
     morphology = {
@@ -1642,12 +1708,13 @@ export async function preloadFrontendResources(spec: unknown): Promise<FrontendR
       async (path) => {
         const raw = await loadYamlDocument(path);
         const phonotacticsPath = await requireAsset(
-          isPlainObject(raw) ? raw.phonotactics_path : undefined,
+          resolveResourceReference(path, isPlainObject(raw) ? raw.phonotactics_path : undefined),
           "stress_policy.phonotactics_path",
         );
         const phonotactics = FRONTEND_ASSET_CACHE.get(phonotacticsPath) as PhonotacticsData;
         try {
-          return { path, policy: parseStressPolicy(raw, phonotactics), phonotactics };
+          const policy = { ...parseStressPolicy(raw, phonotactics), phonotacticsPath };
+          return { path, policy, phonotactics };
         } catch (cause) {
           throw new Error(`E_STRESS_POLICY: ${path}: ${String(cause)}`, { cause });
         }
@@ -1761,7 +1828,11 @@ function assembleFrontendResources(
     vqChannelsPath?: string;
   },
 ): FrontendResources {
-  const phonologyPath = inventoryPhonologyPath(inventory);
+  const phonologyReference = inventoryPhonologyPath(inventory);
+  const phonologyPath =
+    phonologyReference === undefined
+      ? undefined
+      : resolveIncludePath(inventoryPath, phonologyReference);
   const vqChannels =
     vqChannelsPath === undefined
       ? undefined

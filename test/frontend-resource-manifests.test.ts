@@ -13,7 +13,10 @@
  */
 
 import fs from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { dump, load } from "js-yaml";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   frontendIds,
@@ -21,12 +24,22 @@ import {
   recordFrontendResources,
 } from "../scripts/build-frontend-resource-manifests";
 import {
+  listBundledFrontendIds,
   loadBundledRulepackSpec,
+  preloadBundledRulepackPath,
+  preloadBundledRulepackSpec,
   preloadFrontend,
   preloadFrontendResources,
   preloadFrontendSourceContour,
+  resolveBundledRulepackPath,
   resolveFrontend,
+  rulepackRuleOrigins,
 } from "../src/declarative-frontend/rule-pack";
+import {
+  findPackageEntry,
+  loadBundledPackages,
+  preloadBundledPackages,
+} from "../src/package-discovery";
 import * as paths from "../src/path-utils";
 import {
   clearPrimedSyncResources,
@@ -114,6 +127,357 @@ describe("primed resources", () => {
     });
     return { blocking, parallel };
   }
+
+  it.each(["sync", "async"])(
+    "%s: discovers an added catalogue entryPoint",
+    async (mode) => {
+      const manifestPath = "/packages/manifest.json";
+      const id = `catalogue-fixture-${mode}`;
+      const entry = `/rules/frontends/${id}/selected.yaml`;
+      const files: Record<string, string> = {};
+      for (const resource of readManifest("qlatt-english")) {
+        files[resource] = fs.readFileSync(path.join("public", resource), "utf8");
+      }
+      const manifest = JSON.parse(files[manifestPath]);
+      manifest.packages.push({
+        id,
+        version: "0.1.0",
+        baseUrl: "./",
+        manifest: `packages/${id}.json`,
+      });
+      files[manifestPath] = JSON.stringify(manifest);
+      files[`/packages/${id}.json`] = JSON.stringify({
+        id,
+        version: "0.1.0",
+        dependsOn: [{ id: "qlatt-english", version: "0.1.0" }],
+        frontends: [
+          {
+            id,
+            entryPoint: `../rules/frontends/${id}/selected.yaml`,
+            defaultBackend: { package: id, id },
+          },
+        ],
+        backends: [{ id, extends: { package: "qlatt-english", id: "klatt80-baseline" } }],
+        supportedPairs: [{ frontend: { package: id, id }, backend: { package: id, id } }],
+      });
+      files[entry] = "extends: qlatt-english\n";
+      const { blocking, parallel } = stubBrowser(files);
+      vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+      const spec =
+        mode === "async" ? await preloadBundledRulepackSpec(id) : loadBundledRulepackSpec(id);
+      expect(spec.rules.speech_rate_scaling).toBeDefined();
+      expect(listBundledFrontendIds()).toContain(id);
+      expect(resolveBundledRulepackPath(id)).toBe(entry);
+      expect(resolveBundledRulepackPath()).toBe("/rules/frontends/qlatt-english/frontend.yaml");
+      expect(() => resolveBundledRulepackPath("unknown-catalogue-id")).toThrow(
+        /E_FRONTEND_ID_UNKNOWN.*unknown-catalogue-id/,
+      );
+      if (mode === "async") {
+        const prepared = await preloadFrontend(await preloadBundledRulepackPath(id));
+        const fetched = [...parallel];
+        expect(resolveFrontend(resolveBundledRulepackPath(id))).toEqual(prepared);
+        expect(parallel).toEqual(fetched);
+        expect(parallel.filter((resource) => resource === manifestPath)).toHaveLength(1);
+        expect(blocking).toEqual([]);
+      } else {
+        expect(blocking).toContain(entry);
+        expect(parallel).toEqual([]);
+      }
+    },
+    120000,
+  );
+
+  it.each([
+    {},
+    { packages: [{ id: "missing-entry" }] },
+    { packages: [{ id: " ", manifest: "package.json", version: "0.1.0" }] },
+    { packages: [{ id: "blank-entry", manifest: " ", version: "0.1.0" }] },
+    {
+      packages: [
+        { id: "duplicate", manifest: "a.json", version: "0.1.0" },
+        { id: "duplicate", manifest: "b.json", version: "0.1.0" },
+      ],
+    },
+  ])("rejects invalid catalogue declarations %j", async (document) => {
+    stubBrowser({ "/packages/manifest.json": JSON.stringify(document) });
+    vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+    expect(() => listBundledFrontendIds()).toThrow(/E_PACKAGE_MANIFEST/);
+    await expect(preloadBundledRulepackPath()).rejects.toThrow(/E_PACKAGE_MANIFEST/);
+  });
+
+  it.each([
+    { change: { version: "other" }, error: /does not match selected/ },
+    {
+      change: { dependsOn: [{ id: "missing", version: "0.1.0" }] },
+      error: /missing selected dependency/,
+    },
+    {
+      change: { dependsOn: [{ id: "dependency", version: "other" }] },
+      error: /requires 'other', selected '0.1.0'/,
+    },
+    {
+      change: {
+        backends: [{ id: "backend", extends: { package: "dependency", id: "unknown" } }],
+      },
+      error: /unknown backends endpoint/,
+    },
+    {
+      change: {
+        backends: [{ id: "backend", graph: { package: "undeclared", path: "graph.yaml" } }],
+      },
+      error: /not a declared dependency/,
+    },
+    {
+      change: {
+        supportedPairs: [
+          {
+            frontend: { package: "dependency", id: "frontend" },
+            backend: { package: "dependency", id: "backend" },
+          },
+        ],
+      },
+      error: /must name an owned backend/,
+    },
+    {
+      change: {
+        frontends: [
+          {
+            id: "frontend",
+            entryPoint: "frontend.yaml",
+            defaultBackend: { package: "owner", id: "backend" },
+          },
+        ],
+      },
+      error: /E_SYNTH_PAIRING/,
+    },
+  ])("rejects invalid selected ownership $change", async ({ change, error }) => {
+    stubBrowser({
+      "/packages/manifest.json": JSON.stringify({
+        packages: [
+          { id: "owner", version: "0.1.0", baseUrl: "./", manifest: "packages/owner.json" },
+          {
+            id: "dependency",
+            version: "0.1.0",
+            baseUrl: "./",
+            manifest: "packages/dependency.json",
+          },
+        ],
+      }),
+      "/packages/owner.json": JSON.stringify({
+        id: "owner",
+        version: "0.1.0",
+        dependsOn: [{ id: "dependency", version: "0.1.0" }],
+        backends: [{ id: "backend" }],
+        ...change,
+      }),
+      "/packages/dependency.json": JSON.stringify({ id: "dependency", version: "0.1.0" }),
+    });
+    vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+    expect(() => loadBundledPackages()).toThrow(error);
+    await expect(preloadBundledPackages()).rejects.toThrow(error);
+  });
+
+  it("resolves declared package-relative documents and rejects ambiguous string aliases", async () => {
+    stubBrowser({
+      "/packages/manifest.json": JSON.stringify({
+        packages: [
+          { id: "owner", version: "0.1.0", baseUrl: "./", manifest: "packages/owner.json" },
+          {
+            id: "dependency",
+            version: "0.1.0",
+            baseUrl: "./",
+            manifest: "packages/dependency.json",
+          },
+        ],
+      }),
+      "/packages/owner.json": JSON.stringify({
+        id: "owner",
+        version: "0.1.0",
+        dependsOn: [{ id: "dependency", version: "0.1.0" }],
+        backends: [
+          { id: "shared", graph: { package: "dependency", path: "models/a%20b/graph.yaml" } },
+        ],
+      }),
+      "/packages/dependency.json": JSON.stringify({
+        id: "dependency",
+        version: "0.1.0",
+        backends: [{ id: "shared" }],
+      }),
+    });
+    vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+    const discovery = await preloadBundledPackages();
+    expect(
+      findPackageEntry(discovery.backends, { package: "owner", id: "shared" }, "backend").documents
+        .graph,
+    ).toBe("/models/a b/graph.yaml");
+    expect(() => findPackageEntry(discovery.backends, "shared", "backend")).toThrow(
+      /E_PACKAGE_ENDPOINT.*shared.*ambiguous/,
+    );
+  });
+
+  /** Relocate the real bundled documents, changing only known reference slots. */
+  function relativeDocument(resource: string, source: string): string {
+    if (!resource.endsWith(".yaml")) return source;
+    const document = load(source) as Record<string, unknown>;
+    const relative = (value: unknown) =>
+      typeof value === "string" && value.startsWith("/rules/")
+        ? path.posix.relative(path.posix.dirname(resource), value)
+        : value;
+    const resources = document.resources as Record<string, unknown> | undefined;
+    if (resources) {
+      document.resources = Object.fromEntries(
+        Object.entries(resources).map(([role, value]) => [role, relative(value)]),
+      );
+    }
+    for (const key of ["accent_policy_path", "phonology_path", "phonotactics_path"]) {
+      if (Object.hasOwn(document, key)) document[key] = relative(document[key]);
+    }
+    for (const [section, keys] of [
+      ["speakers", ["dir", "definition_path"]],
+      ["text_parser", ["table_path"]],
+    ] as const) {
+      const nested = document[section] as Record<string, unknown> | undefined;
+      for (const key of keys) {
+        if (nested && Object.hasOwn(nested, key)) nested[key] = relative(nested[key]);
+      }
+    }
+    if (Array.isArray(document.include)) document.include = document.include.map(relative);
+    return dump(document);
+  }
+
+  it.each(["http-sync", "http-async", "file-sync", "file-async"])(
+    "%s: acquires relative frontend resources and nested dependencies from their documents",
+    async (mode) => {
+      const dir = fs.mkdtempSync(path.join(tmpdir(), "qlatt-relative # "));
+      const base = mode.startsWith("file")
+        ? pathToFileURL(dir + path.sep).href
+        : `https://resources.example/${mode}/`;
+      const url = (resource: string) => new URL(resource.slice(1), base).href;
+      const files: Record<string, string> = {};
+      try {
+        for (const resource of readManifest("qlatt-english")) {
+          const source = relativeDocument(
+            resource,
+            fs.readFileSync(path.join("public", resource), "utf8"),
+          );
+          files[url(resource)] = source;
+          if (mode.startsWith("file")) {
+            const target = path.join(dir, resource);
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            fs.writeFileSync(target, source);
+          }
+        }
+        const requests = mode.startsWith("http") ? stubBrowser(files) : undefined;
+        if (requests) vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+        const entry = url("/rules/frontends/qlatt-english/frontend.yaml");
+        const result = mode.endsWith("async")
+          ? await preloadFrontend(entry)
+          : resolveFrontend(entry);
+        const acquired = result.resources;
+        expect(acquired.inventoryPath).toBe(url("/rules/frontends/qlatt-english/inventory.yaml"));
+        expect(acquired.inventoryDocuments).toEqual([
+          acquired.inventoryPath,
+          url("/rules/languages/english/phonology.yaml"),
+        ]);
+        expect(acquired.lts.path).toBe(url("/rules/languages/english/lts-rules.yaml"));
+        expect(acquired.lexicon?.dictionary.hello).toBeDefined();
+        expect(acquired.morphology?.phonotactics).toBe(acquired.stress?.phonotactics);
+        expect(acquired.stress?.path).toBe(url("/rules/languages/english/stress-policy.yaml"));
+        expect(acquired.stress?.policy.phonotacticsPath).toBe(
+          url("/rules/languages/english/phonotactics.yaml"),
+        );
+        expect(acquired.sourceContour?.path).toBe(
+          url("/rules/frontends/qlatt-english/policy/source-contour.yaml"),
+        );
+        if (requests) {
+          const requested = mode.endsWith("async") ? requests.parallel : requests.blocking;
+          expect(requested).toContain(url("/rules/languages/english/phonotactics.yaml"));
+          expect(requested.every((resource) => resource.startsWith(base))).toBe(true);
+          if (mode.endsWith("async")) expect(requests.blocking).toEqual([]);
+        }
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    },
+    120000,
+  );
+
+  it.each(["sync", "async"])(
+    "%s: keeps inherited resource owners and child-first include shadow/fallback",
+    async (mode) => {
+      const base = `https://resources.example/inherited-${mode}/`;
+      const url = (resource: string) => new URL(resource.slice(1), base).href;
+      const files: Record<string, string> = {};
+      for (const resource of readManifest("qlatt-beauty")) {
+        const source = fs.readFileSync(path.join("public", resource), "utf8");
+        files[resource] = source;
+        if (resource === "/rules/frontends/qlatt-english/frontend.yaml") {
+          const ancestor = load(source) as { resources: Record<string, string> };
+          ancestor.resources.speaker_profile = "policy/speaker-profile.yaml";
+          files[resource] = dump(ancestor);
+        }
+        files[url(resource)] = relativeDocument(resource, source);
+      }
+      const requests = stubBrowser(files);
+      vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+      const entry = url("/rules/frontends/qlatt-beauty/frontend.yaml");
+      const result = mode === "async" ? await preloadFrontend(entry) : resolveFrontend(entry);
+      expect(result.resources.inventoryPath).toBe(
+        url("/rules/frontends/qlatt-beauty/inventory.yaml"),
+      );
+      expect(result.resources.lts.path).toBe("/rules/languages/english/lts-rules.yaml");
+      expect(result.resources.speakerProfile?.path).toBe(
+        "/rules/frontends/qlatt-english/policy/speaker-profile.yaml",
+      );
+      expect(result.resources.inventoryDocuments).toContain(
+        url("/rules/languages/english/phonology.yaml"),
+      );
+      expect(result.voices.beauty.path).toBe(
+        url("/rules/frontends/qlatt-beauty/speakers/beauty.yaml"),
+      );
+      const origins = rulepackRuleOrigins(result.spec);
+      expect(origins.tobi_accent).toBe(url("/rules/frontends/qlatt-beauty/phases/prosody.yaml"));
+      expect(origins.speech_rate_scaling).toBe(
+        "/rules/frontends/qlatt-english/phases/duration.yaml",
+      );
+      const requested = mode === "async" ? requests.parallel : requests.blocking;
+      expect(requested).toContain(url("/rules/frontends/qlatt-beauty/phases/duration.yaml"));
+      if (mode === "async") expect(requests.blocking).toEqual([]);
+    },
+    120000,
+  );
+
+  it("resolves DECtalk's parser, speaker definition and voice directory beside its frontend", async () => {
+    const base = "https://resources.example/dectalk-relative/";
+    const url = (resource: string) => new URL(resource.slice(1), base).href;
+    const files: Record<string, string> = {};
+    for (const resource of readManifest("dectalk-english")) {
+      files[url(resource)] = relativeDocument(
+        resource,
+        fs.readFileSync(path.join("public", resource), "utf8"),
+      );
+    }
+    const entry = url("/rules/frontends/dectalk-english/frontend.yaml");
+    const frontend = load(files[entry]) as { speakers: { dir: string } };
+    frontend.speakers.dir += "/?revision=1#directory";
+    files[entry] = dump(frontend);
+    const { blocking, parallel } = stubBrowser(files);
+    vi.spyOn(paths, "isNodeRuntime").mockReturnValue(false);
+    const result = await preloadFrontend(entry);
+    expect(result.resources.textParser?.config.tablePath).toBe(
+      url("/rules/frontends/dectalk-english/text-parser-table.json"),
+    );
+    expect(result.resources.speakerDefinition?.path).toBe(
+      url("/rules/frontends/dectalk-english/speaker-definition.json"),
+    );
+    expect(Object.values(result.voices).length).toBeGreaterThan(0);
+    for (const [name, voice] of Object.entries(result.voices)) {
+      expect(voice.path).toBe(url(`/rules/frontends/dectalk-english/speakers/${name}.yaml`));
+      expect(parallel).toContain(voice.path);
+    }
+    expect(parallel.every((resource) => resource.startsWith(base))).toBe(true);
+    expect(blocking).toEqual([]);
+  });
 
   it.each(frontendIds())("%s: prepares resources without synchronous requests", async (id) => {
     const prefix = `/async-owner-${id}/rules/`;

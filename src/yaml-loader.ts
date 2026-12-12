@@ -1,6 +1,10 @@
 import { isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument } from "yaml";
-import { isNodeRuntime, normalizePath, readFileFromFsSync } from "./path-utils";
-import { isAbsentResourceAnswer, requestFailureDetail, requestTextSync } from "./resource-answer";
+import { isNodeRuntime, normalizePath, readFileFromFsSync } from "./path-utils.ts";
+import {
+  isAbsentResourceAnswer,
+  requestFailureDetail,
+  requestTextSync,
+} from "./resource-answer.ts";
 import {
   isAbsentSyncResource,
   keepSyncResource,
@@ -8,7 +12,7 @@ import {
   noteSynchronousFetch,
   noteSyncResourceRequest,
   primedSyncResource,
-} from "./sync-resource-cache";
+} from "./sync-resource-cache.ts";
 
 type PlainObject = Record<string, unknown>;
 
@@ -254,9 +258,10 @@ export async function loadYamlSource(specPath: string): Promise<string> {
 
   if (typeof fetch === "function") {
     for (const attempt of attempts) {
-      // Under Node a path that is not a URL has no base to resolve against:
-      // the filesystem probe above was the whole answer.
-      if (isNodeRuntime() && !ABSOLUTE_URL.test(attempt)) continue;
+      // Node paths without a URL base and explicit file URLs were answered by
+      // the filesystem above, including absence.
+      if (isNodeRuntime() && (!ABSOLUTE_URL.test(attempt) || /^file:/i.test(attempt.trim())))
+        continue;
       // The server already said there is no such resource: no second request.
       if (isAbsentSyncResource(attempt)) continue;
       let response: Response;
@@ -327,13 +332,18 @@ export function parseYamlString<T = unknown>(
 
 /**
  * Resolve a relative include path against the directory of the parent YAML file.
- * Absolute paths (starting with "/") are returned as-is.
- * Relative paths are resolved against the parent file's directory.
+ * Explicit URL parents use standard URL resolution. Otherwise absolute paths
+ * are retained and relative paths use the parent file's directory.
  *
  * @example resolveIncludePath("/rules/frontends/qlatt-english/frontend.yaml", "phases/duration.yaml") → "/rules/frontends/qlatt-english/phases/duration.yaml"
  * @example resolveIncludePath("/rules/frontends/qlatt-english/frontend.yaml", "/shared/common.yaml") → "/shared/common.yaml"
  */
 export function resolveIncludePath(parentPath: string, includePath: string): string {
+  if (/^(https?:\/\/|file:)/i.test(includePath)) return includePath;
+  if (/^[A-Za-z]:[\\/]/.test(includePath)) return includePath;
+  if (/^(https?:\/\/|file:)/i.test(parentPath)) {
+    return new URL(includePath, parentPath).href;
+  }
   if (includePath.startsWith("/")) return includePath;
   const parentDir = parentPath.substring(0, parentPath.lastIndexOf("/"));
   return parentDir + "/" + includePath;

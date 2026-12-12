@@ -138,4 +138,13 @@ typecheck, check, touched tests; control worktree; control node/browser, candida
 node/browser; alternating browser timing rounds (>=3 each).
 
 ### Progress
-- Started 2026-12-11.
+- Started 2026-12-11. Committed pending note and scripts/frame-first-difference.mjs.
+- Merging origin/master 9edcc6de (120 commits past dd5878cb; merge base 447d28f5).
+  Conflicts only in the three generated resources.json manifests: master added
+  /packages/*.json entries, the PR added the frame-schema.yaml include. Resolved as
+  the union in sorted order; to be checked with
+  scripts/build-frontend-resource-manifests.ts --check.
+- npm ci failed: git dependency @bacon/core preparation runs a nested
+  `npm install`, which rejects the user-level `allow-scripts` setting with
+  EALLOWSCRIPTS ("--allow-scripts is not allowed in project-scoped installs").
+  npm 11.19.1, Node 22.18.0. Investigating the supported fix.

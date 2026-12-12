@@ -4,7 +4,7 @@
 Remove stale worktrees without losing work, move loose root files of the main checkout into this worktree's branch (housekeeping/root-notes), report Dependabot PRs. No GitHub writes.
 
 ## State
-Part A in progress. Scripts: scripts/worktree-candidates.py (classify), scripts/salvage-worktree.py (commit one worktree).
+Parts A, B, C done (see below). Part A in detail: Scripts: scripts/worktree-candidates.py (classify), scripts/salvage-worktree.py (commit one worktree).
 Salvage commits made (hook ran normally): Qlatt-frame-clock(2), Qlatt-frontend-model-validation(13), Qlatt-issue-67(2), Qlatt-issue-67-base(3, salvage/ branch), Qlatt-issue-93(3), Qlatt-page-vtm(15), Qlatt-vtm(3).
 Salvage BLOCKED by husky pre-commit (lint-staged biome errors on scratch scripts; not bypassed): Qlatt-campaign-164-trace (4 files, now on branch salvage/Qlatt-campaign-164-trace, files staged), Qlatt-dectalk-phrase-profile (12 files, branch lazy-rule-definitions). These stay unremoved.
 
@@ -113,3 +113,14 @@ A: worktree list and open issue/PR check.
 
 Part A notes: removal left 6 empty dirs holding only junctions (node_modules/target pointing at other worktrees); deleted the junctions with Directory.Delete (targets untouched), then the empty dirs. Salvage commits sit on each branch (no branches deleted); detached Qlatt-issue-67-base got salvage/Qlatt-issue-67-base. Not touched: ~/code/Qlatt/.claude/worktrees/agent-a8ef43ee0b157865f and agent-aabdab090d412791d (dirs, not registered worktrees); new worktree Qlatt-issue-238 appeared during the run (other session).
 Final: 16 worktrees listed after run. Removed 70 (77 targeted incl. 6 junction leftovers; 2 blocked by hook).
+
+## Part B result
+Moved (copied, committed in 6 groups, then originals deleted only after byte-compare): 345 files. Manifest: scripts/root-move-manifest.json. Script: scripts/root-move.py.
+Left in main checkout for Q: .config/ (auth0 CLI config.json, tenant audiom, scopes list, install_id; credential material, not copied), bash.exe.stackdump (crash dump), hosts/nvda/addon/synthDrivers/__pycache__/, pyghidra_mcp_projects/ (chromadb sqlite), knowledge/ (nested git repo with sidecar/propstore.sqlite), investigations/pos-tagger-comparison/node_modules (104 MB; includes 15 MB wordnet data.noun; non-node_modules files moved), scripts/measure/.venv (ignored, 33 MB pyd; rest moved). Mangled "C<U+F03A>Users..." files renamed to agent-notes/claude-plan-validated-growing-lecun-agent-a0984d6064523d26f.md and agent-notes/claude-exploration-notes.md. Root notes landed in agent-notes/. Fresh git status of main: only the six paths above untracked, nothing tracked changed.
+
+## Part C result (Dependabot, report only)
+- #3 form-data 4.0.2->4.0.4: lockfile only, CONFLICTING, no CI. master lock has no form-data: superseded; close.
+- #8 basic-ftp 5.1.0->5.2.0: lockfile only, CONFLICTING, no CI. master lock has no basic-ftp: superseded; close.
+- #10 picomatch 4.0.3->4.0.4: CONFLICTING, no CI, and the PR carries 9 unrelated source/test files (prosodic-annotator etc). master has picomatch 4.0.7: superseded; close.
+- #477 six dev deps (biome 2.6.3->2.6.8, lint-staged 17.6.0->17.6.1, playwright-core 1.64.1->1.65.1, typescript 5.9.3->6.0.3, vite 8.3.5->8.3.8, vitest 5.0.5->5.1.0): master still at the old versions, so not superseded. MERGEABLE but UNSTABLE; CI (run from 2026-11-19) failed test (2) and (4) shards (voice-quality-port render hash mismatches). Major TypeScript 6 bump needs its own typecheck. Needs rebase plus green CI; consider splitting typescript out.
+- #478 js-yaml 5.5.0->5.5.1: master at 5.5.0, not superseded. MERGEABLE, UNSTABLE; CI 2026-12-10 failed test (2) and (4): same voice-quality-port hash mismatches plus two-mass-render assertion. Master CI is green at 9edcc6de, so the failures on this branch are unexplained here; needs a rerun/diagnosis before merge.

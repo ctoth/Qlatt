@@ -147,4 +147,27 @@ node/browser; alternating browser timing rounds (>=3 each).
 - npm ci failed: git dependency @bacon/core preparation runs a nested
   `npm install`, which rejects the user-level `allow-scripts` setting with
   EALLOWSCRIPTS ("--allow-scripts is not allowed in project-scoped installs").
-  npm 11.19.1, Node 22.18.0. Investigating the supported fix.
+  npm 11.19.1, Node 22.18.0. Known npm defect (persistent allow-scripts exported
+  as npm_config_allow_scripts into git-dep preparation; npm/cli#9783, #9937).
+  Fix used for this install only: `npm ci --userconfig=<copy of ~/.npmrc without
+  the allow-scripts line>`. The lockfile fixes versions; npm ci succeeded in both
+  candidate and control with the same lockfile (package-lock.json is identical:
+  the merge took master's unchanged). ~/.npmrc was not modified.
+- Merge committed (5121dcd8 message "Merge commit '9edcc6de...'").
+  build-frontend-resource-manifests.ts --check: "resource manifests are current".
+- Control worktree C:/Users/Q/code/Qlatt-issue-243-control-dec detached at 9edcc6de;
+  npm ci and build.ps1 exit 0 in both.
+- typecheck: exit 0. `npm run check` in the candidate fails only on config
+  discovery: biome finds the untracked nested old control worktree
+  .worktrees/frame-control-447d28f5/biome.json ("nested root configuration").
+  The same biome check over the configured include paths (src scripts test and
+  root config files): 769 files, 1 warning (scripts/frication-spectrum.ts
+  noApproximativeNumericConstant), the same single warning master gives in the
+  control worktree (761 files, 1 warning). No candidate-specific lint findings.
+- vitest, 22 files (every PR-touched test file plus resource-manifest and
+  rulepack single-parse): 22 passed, 243 tests passed, 138.8s.
+- Harness scripts/frame-baseline.mjs and frame-baseline-run.ts copied untracked
+  into the control (sha256 identical: c00462b0..., b32c428c...). Master has every
+  API they import. package-lock.json and node_modules/.package-lock.json are
+  byte-identical between candidate and control.
+- Control Node run started: control-node.json.gz, log control-node.log.

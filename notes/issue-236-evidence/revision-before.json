@@ -1,0 +1,329 @@
+{
+  "rounds": 5,
+  "processes": 3,
+  "startup": {
+    "count": 3,
+    "minMs": 2945.9951999999976,
+    "maxMs": 3261.8207,
+    "meanMs": 3053.7908666666663,
+    "p50Ms": 2953.556700000001,
+    "p95Ms": 3230.9943000000003
+  },
+  "coldOK": {
+    "count": 3,
+    "minMs": 1236.2749000000003,
+    "maxMs": 1731.5374999999995,
+    "meanMs": 1401.802533333332,
+    "p50Ms": 1237.595199999996,
+    "p95Ms": 1682.1432699999991
+  },
+  "warm": [
+    {
+      "phrase": "OK.",
+      "audioSeconds": 1.02,
+      "elapsed": {
+        "count": 15,
+        "minMs": 717.9338999999964,
+        "maxMs": 805.1240999999973,
+        "meanMs": 751.8353599999997,
+        "p50Ms": 742.8221000000012,
+        "p95Ms": 802.5489399999994
+      },
+      "stages": {}
+    },
+    {
+      "phrase": "Hello world.",
+      "audioSeconds": 1.246031746031746,
+      "elapsed": {
+        "count": 15,
+        "minMs": 782.372000000003,
+        "maxMs": 1042.1483000000007,
+        "meanMs": 851.79146,
+        "p50Ms": 838.937800000007,
+        "p95Ms": 938.3482400000008
+      },
+      "stages": {}
+    },
+    {
+      "phrase": "The quick brown fox jumps over the lazy dog.",
+      "audioSeconds": 3.9550113378684806,
+      "elapsed": {
+        "count": 15,
+        "minMs": 1656.2854999999981,
+        "maxMs": 1987.5118999999977,
+        "meanMs": 1791.8775333333333,
+        "p50Ms": 1776.7389999999996,
+        "p95Ms": 1966.3051199999995
+      },
+      "stages": {}
+    }
+  ],
+  "fittedEstimate": {
+    "fixedMs": 403.4006084972949,
+    "perAudioSecondMs": 351.2759031515005,
+    "note": "Descriptive fit across phrases, not a causal DSP/fixed-cost decomposition. runtime.* stages are included in runtimeTotal. Worklet registration includes worker startup."
+  },
+  "trials": [
+    {
+      "startupMs": 3261.8207,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1731.5374999999995,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 801.4453000000003,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 868.4042,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1776.7389999999996,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 756.8562999999995,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 893.8625000000011,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1957.2165000000005,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 761.305699999999,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 856.1749,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1821.4367999999995,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 740.5300000000007,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 796.8099999999977,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1656.2854999999981,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 726.005000000001,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 850.9972999999991,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1799.4652999999998,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {},
+      "warmStages": []
+    },
+    {
+      "startupMs": 2953.556700000001,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1236.2749000000003,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 805.1240999999973,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 884.765800000001,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1946.464899999999,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 742.8221000000012,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 817.7031999999999,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1717.8031000000046,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 717.9338999999964,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 827.4460000000036,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1720.5122999999949,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 725.1103000000003,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 782.372000000003,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1695.3528000000006,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 737.015800000001,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 838.937800000007,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1751.6232000000018,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {},
+      "warmStages": []
+    },
+    {
+      "startupMs": 2945.9951999999976,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1237.595199999996,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 783.0356000000029,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 1042.1483000000007,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1794.6178,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 740.9956999999995,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 796.4876000000004,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1669.5339999999997,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 719.3868000000002,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 819.4928999999975,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1987.5118999999977,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 763.9542999999976,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 808.3431999999957,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1719.9462000000058,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 756.0095000000001,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 892.9261999999944,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1863.6537000000026,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {},
+      "warmStages": []
+    }
+  ]
+}

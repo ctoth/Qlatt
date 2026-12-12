@@ -184,3 +184,33 @@ node/browser; alternating browser timing rounds (>=3 each).
 - Browser rounds: control rN then candidate rN (candidate compares control rN),
   N = 1..3, driven by a scratch loop script; outputs control-browser-rN.json.gz,
   candidate-browser-rN.json.gz with matching .log files.
+- Browser round 1: control exit 0 (17:41:58-17:49:52), candidate exit 0
+  (17:49:52-17:58:20). Exact comparison passed against control-browser-r1: track
+  hashes equal the Node hashes above for all three frontends, both modes.
+  Candidate/control ordinary ratios r1: qlatt-english 1.28x, qlatt-beauty 0.85x,
+  dectalk-english 1.58x.
+- Browser rounds 2 and 3 both exit 0 (r2 17:58:20-18:13:43, r3 18:13:43-18:28:09),
+  Chrome 158.0.8127.108 headless, candidate commit 422b6bce (merge plus note only).
+  Exact comparison passed in every round, every frontend, both modes.
+  Ordinary-browser medians ms, control -> candidate (ratio):
+  | frontend | r1 | r2 | r3 |
+  |---|---|---|---|
+  | qlatt-english | 1825.9 -> 2329.6 (1.276) | 2099.9 -> 2386.5 (1.136) | 2043.7 -> 2376.2 (1.163) |
+  | qlatt-beauty | 2413.0 -> 2050.7 (0.850) | 1704.5 -> 2202.1 (1.292) | 1857.9 -> 2015.2 (1.085) |
+  | dectalk-english | 4471.7 -> 7068.9 (1.581) | 4496.8 -> 7861.5 (1.748) | 4401.9 -> 6528.5 (1.483) |
+  Median of round medians: qlatt-english 1.163x, qlatt-beauty 1.104x,
+  dectalk-english 1.581x. Worst single round 1.748x (dectalk r2). Tooling-mode
+  browser ratios 0.84-1.19x. Full per-pass numbers:
+  C:/temp/qlatt-frame-revision-202612/browser-rounds-summary.txt.
+  Machine-load caveat: other agents ran concurrently (a 12-job corpus hash among
+  them); alternation spreads that load across both sides but does not remove it.
+- Counts per pass (identical across browser/Node and modes), control -> candidate:
+  decisions qlatt-english 120825 -> 289419, qlatt-beauty 103308 -> 202617,
+  dectalk-english 120561 -> 874327; journal entries 11479 -> 18895,
+  9129 -> 14009, 11617 -> 55245; CEL evaluations 108616 -> 113998,
+  107651 -> 111131, 1854607 -> 1887085. Browser usedJSHeapSize after run
+  108.7 MB -> 158.0 MB (r1). Not collected: CPU profiles, evidence byte size
+  (harness reports neither). Which journal entries the candidate adds was not
+  traced.
+- Verdict against the stated criterion (exact output, ordinary browser <= 2x):
+  MERGE. Nothing merged, pushed or posted by this measurement.

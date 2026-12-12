@@ -8,7 +8,7 @@
  * as test/dectalk-frame-gate*.test.ts speaks it (the corpus's voice and
  * transition, the entry's rate), once each after one warm-up pass over the
  * first ten phrases. Prints one JSON line: phrases, total, mean and median
- * milliseconds per phrase.
+ * milliseconds per phrase, and process CPU milliseconds per phrase.
  *
  * Usage:
  *   node --no-warnings --loader ts-node/esm/transpile-only \
@@ -53,11 +53,16 @@ for (const fileName of DECTALK_FRAME_CORPUS_FILES) {
 for (const phrase of phrases.slice(0, 10)) phrase();
 
 const times: number[] = [];
+// Process CPU time as well: it is less moved than wall-clock time by other
+// work on the machine.
+const cpuStart = process.cpuUsage();
 for (const phrase of phrases) {
   const start = performance.now();
   phrase();
   times.push(performance.now() - start);
 }
+const cpu = process.cpuUsage(cpuStart);
+const cpuMs = (cpu.user + cpu.system) / 1000;
 const total = times.reduce((sum, time) => sum + time, 0);
 const sorted = [...times].sort((a, b) => a - b);
 const median =
@@ -71,5 +76,6 @@ console.log(
     total_ms: Math.round(total),
     mean_ms: Number((total / times.length).toFixed(1)),
     median_ms: Number(median.toFixed(1)),
+    cpu_ms_per_phrase: Number((cpuMs / times.length).toFixed(1)),
   }),
 );

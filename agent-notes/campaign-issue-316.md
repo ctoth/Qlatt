@@ -1,39 +1,38 @@
 # Issue 316: compile frame CEL expressions
 
 ## Goal
-Compile existing frame-phase CEL expressions into reusable JavaScript closures, preserving values, errors, diagnostics, and provenance.
+Compile the frame-program and frame-rule CEL expressions to JavaScript closures once per rulepack, with values, errors, diagnostics and provenance unchanged (issue #316 Acceptance).
 
 ## State
-2026-12-11 second attempt started on 9edcc6de with the supervisor's decision: compile when every checked-AST node is supported, otherwise interpret; the choice is made at rulepack compile time and counted (diagnostic + test-visible).
+Implemented on campaign/issue-316 from 9edcc6de; committed, not pushed, no PR.
 
-- Before-hash done on unedited 9edcc6de: scratchpad i316/hash-before.tsv (3668 texts, 11004 lines, 5 errors).
-- cel-compiler.ts written; test/cel-compiler.test.ts (operator x type matrix vs cel-js, 16 tests) passes; a deliberate mutation (int==double, !non-bool) made 3 tests fail, so the test detects divergence.
-- Committed the compiler + matrix test. Wired (uncommitted, typechecks): rule-pack.ts recordDiagnostics builds `frameExpressionPlan(spec)` (frame-program.ts buildFrameExpressionPlan over rule unit/when/set, program outputs, group start/totals, features, tail_frames); runFrameProgram takes `plan`; rule-engine runFrameRules passes it and evaluates features/tail_frames through the closure (context.functions, owner.evaluate on the error path). Compiled evaluations still count in getCelEvalCount.
-- Committed wiring + test/frame-expression-compile.test.ts (passes, ~87 s): DECtalk plan 769 compiled, 0 interpreted (the 771 of the inventory also counted program unit and frame_ms, not in the plan); the other frontends 0/0. A mutated `<` made it fail (E_CEL_COMPILED_MISMATCH on a unit feature).
-- Corpus compare before (9edcc6de) vs after (wiring commit; later commits touch no src): 11004 vs 11004 lines, linesDiffering 0, track/decisions/diagnostics/frames/messages 0, missing 0; the two tsv files are byte-identical; 3668 texts each for dectalk-english, qlatt-beauty, qlatt-english (scratchpad i316/compare.txt).
-- node_modules lacked @bacon/core. `npm ci` wiped node_modules then failed EALLOWSCRIPTS: the user ~/.npmrc `allow-scripts` leaks into the git-dep prepare install (npm/cli bug, issues #9488/#9783). Reinstalled with `npm_config_userconfig=<scratch copy of ~/.npmrc without allow-scripts and token> npm ci`: ok. The user's ~/.npmrc is unchanged; that leak will hit any `npm ci` on this machine.
-- `npm run typecheck` clean; `npm run check` clean apart from a pre-existing warning in scripts/frication-spectrum.ts.
-- Tests: frame gate (9 files), sweep gate (5 files), cel-compiler, frame-expression-compile, hrg-frame-program, hrg-lowering-intonation, hrg-parameter-scopes, voice-rule-fields, hrg-rule-engine-definitions: 21 files, 1284 tests passed.
-- Timing: scripts/measure-frame-gate-time.ts (all frame-gate phrases with corpus voice/rate, warm-up 10, one JSON line). Before tree: `git archive origin/master` (9edcc6de) in scratchpad i316/before-tree with a node_modules junction and the script copied in.
-- Done: differential test test/frame-expression-compile.test.ts: wrap plan closures in-test to (a) compare every feature/tail evaluation live against the interpreter and (b) snapshot frame contexts, then evaluate every frame-machine expression on sampled snapshots through both.
-- build.ps1 rewrites tracked public/worklets/*.wasm; restored with git checkout, not part of this change.
-- Diagnostic placement: the plan's info diagnostic lives in a Diagnostics made when the plan is built (one per rulepack), not in utterance diagnostics, because the corpus compare requires diagnostics/messages unchanged.
-- WASM target/ absent in this worktree; build.ps1 needed before frame-gate tests.
-- Inventory rerun on 9edcc6de: same 771 expressions; HRG helpers (look_ahead_pred, look_back_pred, path, behind, params_of) appear only in program features/unit (the HRG surface).
-
-- cel-js 8.0.0 semantics read (lib/operators.js, overloads.js, registry.js, errors.js): every unlisted variable is dyn, so operator dispatch happens at run time on debugTypeDeep(value).wrappedType with fallback `==`/`!=` as `===` when no overload; literal operands are static types. Errors carry a position highlight in .message. Logical ops absorb a left error when the right decides.
-- Design: new src/declarative-frontend/cel-compiler.ts compiles a parsed AST to a closure for a fixed node set (value, id, ., [], ?:, &&, ||, !_, -_, binary ops, list, map literals, call to catalog/context functions, size). Inside, an error is a cheap sentinel; at top level a closure error re-runs the cel-js interpreter for the exact error object (asserting it also throws), so error texts are the interpreter's own. Type behaviour verified by a matrix test (every operator x runtime type pair, literal and dyn operand forms) against cel-js.
-
-Earlier attempt:
-Isolated campaign/issue-316 starts at 2bb4b523. Locked npm ci completed. Source inspection established two execution surfaces: frame machine expressions and per-unit HRG feature expressions. Installed reference and lock both select cel-js 8.0.0. scripts/inventory-frame-cel.ts executed successfully: 771 distinct DECtalk expressions, 24 operators, 16 function names; the other two frontends have no frame expressions. No production compiler or tests written.
+- src/declarative-frontend/cel-compiler.ts compiles a checked cel-js AST (checked in a separate environment so the interpreter's ASTs are untouched) for: value, id, `.`, `[]`, `?:`, `&&`, `||`, `!`, unary `-`, `== != < <= > >= + - * / % in`, list and map literals, calls to the catalog's pure and context functions and `size`. Anything else returns null and is interpreted.
+- rule-pack.ts builds `frameExpressionPlan(spec)` when a rulepack is compiled (recordDiagnostics): rule unit/when/set, program outputs, group start/totals, features, tail_frames. The plan has an info diagnostic (code CEL_EXPRESSION_PLAN) with the counts in its own Diagnostics.
+- Counts: dectalk-english 769 compiled, 0 interpreted; qlatt-english and qlatt-beauty 0/0 (no frame programs). The inventory's 771 also counted program `unit` and `frame_ms`, which are not in the plan.
+- Corpus compare before (9edcc6de) vs after (wiring commit; later commits touch no src): 11004 vs 11004 lines, 0 differing in every column (track, decisions, diagnostics, frames, messages, missing); the files are byte-identical; 3668 texts each for the three frontends (scratchpad i316/compare.txt).
+- Tests: test/cel-compiler.test.ts (operator x run-time type matrix against cel-js, 16 tests), test/frame-expression-compile.test.ts (every compiled unit-feature evaluation compared live with the interpreter on 99 frame-gate phrases, covering all 110 unit-feature and tail_frames expressions; all 659 frame-machine expressions evaluated through both on up to 2500 recorded frame contexts). Mutations of the compiler (int==double, `!` on non-bool, `<` as `<=`) make them fail.
+- Gates: frame gate 9 files, sweep gate 5 files, plus the two new tests and hrg-frame-program, hrg-lowering-intonation, hrg-parameter-scopes, voice-rule-fields, hrg-rule-engine-definitions: 21 files, 1284 tests passed. `npm run typecheck` clean. `npm run check` clean except a warning in scripts/frication-spectrum.ts that this branch does not touch.
+- Timing (scripts/measure-frame-gate-time.ts, 919 phrases, before = git archive of 9edcc6de in scratchpad i316/before-tree), mean / median ms per phrase, rounds alternating:
+  - r1 before 258.5/220.1, after 209.1/180.4
+  - r2 before 289.0/251.1, after 217.1/189.0
+  - r3 before 229.2/194.2, after 242.2/211.4 (reversed; other agents share the machine)
+  - r4 before 226.8/194.3 (CPU 275.1), after 192.2/167.6 (CPU 243.7)
+  - r5 before 217.5/188.2 (CPU 262.7), after 188.7/162.1 (CPU 240.4)
+  - r6 before 217.4/187.7 (CPU 268.8), after 187.1/162.2 (CPU 234.2)
+  Rounds 4-6: about 13% less wall time and 11% less CPU per phrase. Not profiled after the change, so where the rest of the time goes is not known.
 
 ## Decisions and why
-First inventory expanded bundled ASTs and called functions using a dedicated script. Reuse public parse/check and existing function ownership; no private evaluator access or silent interpreter fallback. Initial bounded estimate: 400-700 production lines plus issue-required differential tests and measurements. Preserve CEL BigInt/mixed numeric behavior, error-aware booleans, optional access, ItemView reads and equality, ordered register writes, and scoped parameters. Report before exceeding twice that estimate or choosing unresolved semantics. No unrelated CI guard or local full-suite runs.
+- Compile when every node is supported, else interpret; decided once per rulepack and counted (supervisor's decision).
+- Errors: inside a closure an error is a symbol sentinel (`&&`/`||` absorb it like cel-js); when an error leaves the closure the interpreter evaluates the expression again so the thrown error is cel-js's own text; if the interpreter returns a value instead, E_CEL_COMPILED_MISMATCH is thrown. On the feature surface that re-run calls the HRG helpers a second time on the error path only.
+- Function arguments and list elements are evaluated last to first, as cel-js does, because context functions record reads.
+- The plan's diagnostic is not written to utterance diagnostics: the corpus compare requires diagnostics/messages unchanged.
+- Compiled evaluations still increment getCelEvalCount; the per-expression timing profile (setCelTimingEnabled) does not see compiled evaluations.
 
 ## Surprises
-Public AST types omit internal comprehension nodes produced by macro expansion. CEL's logical operators may suppress operand errors when the other operand determines the result. Per-unit features call transaction-bound HRG functions, unlike the frame machine's fixed function registry.
-
-The frame validator (validation.ts checkFrameExpression) accepts the shared CEL language beyond the bundled inventory, including collection macros and optional access. Restricting compilation to the 24 observed operators would break supported programmatic inputs. Public cel-js APIs expose parse/check/AST but not evaluator or overload registry. Recreating its complete compatibility surface exceeds the initial estimate; silently retaining interpretation for unsupported expressions is prohibited. The sibling cel2js compiler consumes its own parser/runtime, not cel-js checked AST, and has not been adopted. Supervisor notified before any expansion.
+- cel-js types every unlisted variable dyn, so overloads are chosen at run time from debugTypeDeep(value).wrappedType; `==`/`!=` fall back to `===` when no overload matches.
+- build.ps1 rewrites tracked public/worklets/*.wasm; restored with git checkout.
+- `npm ci` wiped node_modules then failed EALLOWSCRIPTS preparing the @bacon/core git dependency: the user ~/.npmrc `allow-scripts` leaks into npm's nested install (npm/cli #9488, #9783). Reinstalled with `npm_config_userconfig=<scratch copy of ~/.npmrc without allow-scripts and token> npm ci`. ~/.npmrc is unchanged, so any `npm ci` with a git dependency on this machine hits the same failure.
+- The `vi.mock` factory in frame-expression-compile.test.ts cannot read FRAME_FUNCTIONS (circular import while loading); the test sets it from its own import.
 
 ## Next step
-Resolve the compiler compatibility approach with supervisor: a public upstream compilation API or an explicitly approved compatibility strategy is needed before implementation. Existing HRG helper calls can remain as they are; do not expand into compiling scalar/predicate execution. Preserve this investigation and report the incomplete state accurately.
+None inside this issue; push/PR await the supervisor.

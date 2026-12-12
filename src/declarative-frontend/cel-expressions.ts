@@ -26,6 +26,11 @@ let _celEvalTimeMs = 0;
 let _celTimingEnabled = false;
 const _celExpressionProfile = new Map<string, { count: number; ms: number }>();
 
+/** Count one evaluation made by a compiled closure (cel-compiler.ts). */
+export function countCelEvaluation(): void {
+  _celEvalCount++;
+}
+
 /** Total number of CEL evaluations since last reset. */
 export function getCelEvalCount(): number {
   return _celEvalCount;

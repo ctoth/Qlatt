@@ -37,6 +37,7 @@ import {
   CEL_FUNCTION_CATALOG,
   checkExpressionForCompilation,
   coerceCelResult,
+  countCelEvaluation,
   ItemViewType,
   PURE_CEL_FUNCTIONS,
 } from "./cel-expressions";
@@ -693,6 +694,7 @@ export function runCelClosure(
   functions: CelFunctionTable,
   interpret: () => unknown,
 ): unknown {
+  countCelEvaluation();
   let result: unknown;
   try {
     result = closure(values, functions);

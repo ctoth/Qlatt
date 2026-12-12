@@ -27,6 +27,7 @@ members = [
   "crates/reconstruction-filter",
   "crates/f0-filters",
   "crates/dectalk-vtm",
+  "crates/qlatt-semantics",
 ]
 resolver = "2"
 

@@ -8,6 +8,12 @@ Compile existing frame-phase CEL expressions into reusable JavaScript closures, 
 
 - Before-hash done on unedited 9edcc6de: scratchpad i316/hash-before.tsv (3668 texts, 11004 lines, 5 errors).
 - cel-compiler.ts written; test/cel-compiler.test.ts (operator x type matrix vs cel-js, 16 tests) passes; a deliberate mutation (int==double, !non-bool) made 3 tests fail, so the test detects divergence.
+- Committed the compiler + matrix test. Wired (uncommitted, typechecks): rule-pack.ts recordDiagnostics builds `frameExpressionPlan(spec)` (frame-program.ts buildFrameExpressionPlan over rule unit/when/set, program outputs, group start/totals, features, tail_frames); runFrameProgram takes `plan`; rule-engine runFrameRules passes it and evaluates features/tail_frames through the closure (context.functions, owner.evaluate on the error path). Compiled evaluations still count in getCelEvalCount.
+- Committed wiring + test/frame-expression-compile.test.ts (passes, ~87 s): DECtalk plan 769 compiled, 0 interpreted (the 771 of the inventory also counted program unit and frame_ms, not in the plan); the other frontends 0/0. A mutated `<` made it fail (E_CEL_COMPILED_MISMATCH on a unit feature).
+- After-hash running at the wiring commit: scratchpad i316/hash-after.tsv. No src edits until it ends.
+- node_modules lacks @bacon/core (in package-lock); tsc's only errors are those 4 imports in src/experiments/prepare-experiment-config.ts. npm ci after the hash, then `npm run typecheck`.
+- Timing: scripts/measure-frame-gate-time.ts (all frame-gate phrases with corpus voice/rate, warm-up 10, one JSON line). Before tree: `git archive origin/master` (9edcc6de) in scratchpad i316/before-tree with a node_modules junction and the script copied in.
+- Done: differential test test/frame-expression-compile.test.ts: wrap plan closures in-test to (a) compare every feature/tail evaluation live against the interpreter and (b) snapshot frame contexts, then evaluate every frame-machine expression on sampled snapshots through both.
 - build.ps1 rewrites tracked public/worklets/*.wasm; restored with git checkout, not part of this change.
 - Diagnostic placement: the plan's info diagnostic lives in a Diagnostics made when the plan is built (one per rulepack), not in utterance diagnostics, because the corpus compare requires diagnostics/messages unchanged.
 - WASM target/ absent in this worktree; build.ps1 needed before frame-gate tests.

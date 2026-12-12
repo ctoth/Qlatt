@@ -100,6 +100,7 @@ describe("CEL source audit", () => {
     const names: string[] = CEL_FUNCTION_CATALOG.map((entry) => entry.name);
     registerNumericBuiltins({
       evaluate: () => 0,
+      references: () => [],
       registerFunction: (name) => {
         names.push(name);
       },

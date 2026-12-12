@@ -565,7 +565,9 @@ export function validateExpressionSyntax(
   // CEL's macro and operator contracts. Keep the specialized checks above first.
   try {
     const env =
-      options.variables === undefined ? dynamicCheckEnvironment() : checkEnvironment(options.variables);
+      options.variables === undefined
+        ? dynamicCheckEnvironment()
+        : checkEnvironment(options.variables);
     const checked = env.check(expression);
     if (!checked.valid) {
       return checked.error instanceof Error

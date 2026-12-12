@@ -366,6 +366,7 @@ function main(): void {
   const numericNames: string[] = [];
   registerNumericBuiltins({
     evaluate: () => 0,
+    references: () => [],
     registerFunction: (name) => {
       numericNames.push(name);
     },

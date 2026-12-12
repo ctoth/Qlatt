@@ -18,7 +18,11 @@ pub(crate) fn evaluation_order(
     // buildEdges: [dependency, dependent] pairs in rule then dep order.
     let edges: Vec<(&str, &str)> = realize
         .iter()
-        .flat_map(|(name, rule)| rule.deps.iter().map(move |dep| (dep.as_str(), name.as_str())))
+        .flat_map(|(name, rule)| {
+            rule.deps
+                .iter()
+                .map(move |dep| (dep.as_str(), name.as_str()))
+        })
         .collect();
 
     // uniqueNodes, makeOutgoingEdges, makeNodesHash.

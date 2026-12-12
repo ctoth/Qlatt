@@ -4,6 +4,9 @@
 //! (`createConfiguredEvaluator`, src/semantics/evaluator-factory.ts) for the same
 //! expression and context; the corpus-wide comparison is tests/differential.rs.
 
+// Literals are the reference's printed results, some of which equal std constants.
+#![allow(clippy::approx_constant)]
+
 use qlatt_semantics::{ErrorKind, LoadError, SemanticsDocument, SemanticsEvaluator, Value};
 use serde_json::{json, Value as Json};
 use std::sync::Arc;
@@ -56,7 +59,9 @@ fn evaluator(document: &Json) -> Result<SemanticsEvaluator, LoadError> {
 /// Evaluate one expression as rule `r` with the given frame inputs.
 fn eval(expr: &str, frame: &[(&str, f64)]) -> Result<Value, (ErrorKind, String)> {
     let doc = document(json!({ "r": expr }), json!({}));
-    let evaluation = evaluator(&doc).expect("document loads").evaluate(frame.iter().copied());
+    let evaluation = evaluator(&doc)
+        .expect("document loads")
+        .evaluate(frame.iter().copied());
     if let Some(error) = evaluation.errors.first() {
         return Err((error.kind, error.message.clone()));
     }
@@ -113,8 +118,14 @@ fn integer_literals_keep_integer_division_but_context_numbers_do_not() {
     assert_eq!(number("7", &[]), 7.0);
     assert_eq!(error_kind("5 / 0", &[]), ErrorKind::DivisionByZero);
     assert_eq!(error_kind("5 % 0", &[]), ErrorKind::ModuloByZero);
-    assert_eq!(error_kind("9223372036854775807 + 1", &[]), ErrorKind::IntegerOverflow);
-    assert_eq!(error_kind("9223372036854775807 * 2", &[]), ErrorKind::IntegerOverflow);
+    assert_eq!(
+        error_kind("9223372036854775807 + 1", &[]),
+        ErrorKind::IntegerOverflow
+    );
+    assert_eq!(
+        error_kind("9223372036854775807 * 2", &[]),
+        ErrorKind::IntegerOverflow
+    );
 }
 
 #[test]
@@ -179,7 +190,10 @@ fn builtins_reject_invalid_inputs_with_the_reference_messages() {
         builtin_error("max(x)", &[("x", f64::NAN)]),
         "max expected finite numeric argument at index 0"
     );
-    assert_eq!(error_kind("pow(1, 2, 3)", &[]), ErrorKind::NoMatchingOverload);
+    assert_eq!(
+        error_kind("pow(1, 2, 3)", &[]),
+        ErrorKind::NoMatchingOverload
+    );
     assert_eq!(error_kind("nosuch(1)", &[]), ErrorKind::NoMatchingOverload);
     // Variadic registration accepts a second argument the unary function ignores.
     assert_eq!(number("dbToLinear(0, 'ignored')", &[]), 1.0);
@@ -229,7 +243,10 @@ fn amplitude_domain_must_be_complete_and_consistent() {
     assert_eq!(error.code, "E_SEMANTICS_AMPLITUDE_DOMAIN");
 
     let mut doc = document(json!({"r": "1"}), json!({}));
-    doc["constants"].as_object_mut().unwrap().remove("klsynAmpScale");
+    doc["constants"]
+        .as_object_mut()
+        .unwrap()
+        .remove("klsynAmpScale");
     let error = evaluator(&doc).err().expect("partial domain rejected");
     assert_eq!(error.code, "E_SEMANTICS_AMPLITUDE_DOMAIN");
 
@@ -262,19 +279,46 @@ fn dead_branches_and_logical_operands() {
     // cel-js absorbs a left error when the right operand decides the result.
     assert_eq!(eval("undefinedVar || true", &[]), Ok(Value::Bool(true)));
     assert_eq!(eval("undefinedVar && false", &[]), Ok(Value::Bool(false)));
-    assert_eq!(error_kind("undefinedVar || false", &[]), ErrorKind::UnknownVariable);
-    assert_eq!(error_kind("undefinedVar && true", &[]), ErrorKind::UnknownVariable);
-    assert_eq!(error_kind("x || undefinedVar", &[]), ErrorKind::UnknownVariable);
+    assert_eq!(
+        error_kind("undefinedVar || false", &[]),
+        ErrorKind::UnknownVariable
+    );
+    assert_eq!(
+        error_kind("undefinedVar && true", &[]),
+        ErrorKind::UnknownVariable
+    );
+    assert_eq!(
+        error_kind("x || undefinedVar", &[]),
+        ErrorKind::UnknownVariable
+    );
     // A non-bool operand: absorbed on the left, rejected on the right.
     assert_eq!(eval("x || true", &[("x", 5.5)]), Ok(Value::Bool(true)));
-    assert_eq!(error_kind("true && x", &[("x", 5.5)]), ErrorKind::NoSuchOverload);
-    assert_eq!(error_kind("false || x", &[("x", 5.5)]), ErrorKind::NoSuchOverload);
-    assert_eq!(error_kind("x ? 1 : 2", &[("x", 1.0)]), ErrorKind::NoSuchOverload);
+    assert_eq!(
+        error_kind("true && x", &[("x", 5.5)]),
+        ErrorKind::NoSuchOverload
+    );
+    assert_eq!(
+        error_kind("false || x", &[("x", 5.5)]),
+        ErrorKind::NoSuchOverload
+    );
+    assert_eq!(
+        error_kind("x ? 1 : 2", &[("x", 1.0)]),
+        ErrorKind::NoSuchOverload
+    );
     // A failed left operand with a non-bool right operand reports the right
     // operand's type (cel-js lib/operators.js `_logicalOp`), not the left error.
-    assert_eq!(error_kind("undefinedVar || x", &[("x", 5.5)]), ErrorKind::NoSuchOverload);
-    assert_eq!(error_kind("undefinedVar && x", &[("x", 5.5)]), ErrorKind::NoSuchOverload);
-    assert_eq!(error_kind("m.missing || x", &[("x", 5.5)]), ErrorKind::NoSuchOverload);
+    assert_eq!(
+        error_kind("undefinedVar || x", &[("x", 5.5)]),
+        ErrorKind::NoSuchOverload
+    );
+    assert_eq!(
+        error_kind("undefinedVar && x", &[("x", 5.5)]),
+        ErrorKind::NoSuchOverload
+    );
+    assert_eq!(
+        error_kind("m.missing || x", &[("x", 5.5)]),
+        ErrorKind::NoSuchOverload
+    );
 }
 
 #[test]
@@ -336,7 +380,9 @@ fn constants_shadow_inputs_and_failed_rules_keep_their_prior_value() {
         "constants": {"k": 10},
         "realize": {"a": {"expr": "k + x", "citations": ["c"]}, "x": {"expr": "nosuch"}}
     });
-    let evaluation = evaluator(&doc).expect("loads").evaluate([("x", 3.0), ("k", 4.0)]);
+    let evaluation = evaluator(&doc)
+        .expect("loads")
+        .evaluate([("x", 3.0), ("k", 4.0)]);
     assert_eq!(evaluation.values["a"], Value::Float(13.0));
     assert_eq!(evaluation.values["k"], Value::Float(4.0));
     assert_eq!(evaluation.values["x"], Value::Float(3.0));
@@ -376,12 +422,14 @@ fn declared_ranges_are_diagnosed_not_clamped() {
     assert_eq!(evaluation.diagnostics.len(), 1);
     assert_eq!(evaluation.diagnostics[0].code, "W_SEMANTICS_PARAM_RANGE");
     assert_eq!(evaluation.diagnostics[0].name, "AV");
-    assert!(evaluator(&doc)
-        .unwrap()
-        .evaluate([("AV", f64::NAN)])
-        .diagnostics
-        .len()
-        == 1);
+    assert!(
+        evaluator(&doc)
+            .unwrap()
+            .evaluate([("AV", f64::NAN)])
+            .diagnostics
+            .len()
+            == 1
+    );
 }
 
 #[test]

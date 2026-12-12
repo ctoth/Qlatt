@@ -110,7 +110,10 @@ fn source_ref(value: &Json) -> Option<SourceRef> {
 
 /// The owner of a member path: the longest recorded prefix, as
 /// `prepareExperimentConfig`'s `owner` lookup resolves it.
-pub(crate) fn owner(sources: Option<&serde_json::Map<String, Json>>, path: &str) -> Option<SourceRef> {
+pub(crate) fn owner(
+    sources: Option<&serde_json::Map<String, Json>>,
+    path: &str,
+) -> Option<SourceRef> {
     let sources = sources?;
     let mut prefix = path;
     loop {

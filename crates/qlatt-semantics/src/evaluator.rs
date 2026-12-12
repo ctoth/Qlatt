@@ -150,10 +150,12 @@ impl SemanticsEvaluator {
         let range_checks = document
             .params
             .iter()
-            .filter_map(|(name, definition)| match (definition.diagnose_range, definition.range) {
-                (true, Some(range)) => Some((name.clone(), range)),
-                _ => None,
-            })
+            .filter_map(
+                |(name, definition)| match (definition.diagnose_range, definition.range) {
+                    (true, Some(range)) => Some((name.clone(), range)),
+                    _ => None,
+                },
+            )
             .collect();
 
         Ok(SemanticsEvaluator {

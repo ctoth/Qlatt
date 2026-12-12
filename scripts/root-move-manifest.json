@@ -1,0 +1,82 @@
+[
+ {
+  "src": "agent-notes/issue-73-local-housekeeping-review.md",
+  "dst": "agent-notes/issue-73-local-housekeeping-review.md"
+ },
+ {
+  "src": "agent-notes/issue-73-local-housekeeping.md",
+  "dst": "agent-notes/issue-73-local-housekeeping.md"
+ },
+ {
+  "src": "agent-notes/issue-campaign.md",
+  "dst": "agent-notes/issue-campaign.md"
+ },
+ {
+  "src": "drafts-verse-issues.md",
+  "dst": "agent-notes/drafts-verse-issues.md"
+ },
+ {
+  "src": "goal.md",
+  "dst": "agent-notes/goal.md"
+ },
+ {
+  "src": "ordering.md",
+  "dst": "agent-notes/ordering.md"
+ },
+ {
+  "src": "notes-224-explain-rules-checkpoint.md",
+  "dst": "agent-notes/notes-224-explain-rules-checkpoint.md"
+ },
+ {
+  "src": "notes-252-checkpoint.md",
+  "dst": "agent-notes/notes-252-checkpoint.md"
+ },
+ {
+  "src": "notes-backlog-newer-checkpoint.md",
+  "dst": "agent-notes/notes-backlog-newer-checkpoint.md"
+ },
+ {
+  "src": "notes-backlog-older-checkpoint.md",
+  "dst": "agent-notes/notes-backlog-older-checkpoint.md"
+ },
+ {
+  "src": "notes-issue-134-checkpoint.md",
+  "dst": "agent-notes/notes-issue-134-checkpoint.md"
+ },
+ {
+  "src": "notes-issue-46-children.json",
+  "dst": "agent-notes/notes-issue-46-children.json"
+ },
+ {
+  "src": "notes-issue-46-complete.py",
+  "dst": "agent-notes/notes-issue-46-complete.py"
+ },
+ {
+  "src": "notes-issue-46-lts-policy.yaml",
+  "dst": "agent-notes/notes-issue-46-lts-policy.yaml"
+ },
+ {
+  "src": "notes-issue-46-lts-regression.patch",
+  "dst": "agent-notes/notes-issue-46-lts-regression.patch"
+ },
+ {
+  "src": "notes-issue-46-split.py",
+  "dst": "agent-notes/notes-issue-46-split.py"
+ },
+ {
+  "src": "notes-issue-campaign-checkpoint.md",
+  "dst": "agent-notes/notes-issue-campaign-checkpoint.md"
+ },
+ {
+  "src": "notes-lts-acquisition-checkpoint.md",
+  "dst": "agent-notes/notes-lts-acquisition-checkpoint.md"
+ },
+ {
+  "src": "C\uf03aUsersQ.claudeplansvalidated-growing-lecun-agent-a0984d6064523d26f.md",
+  "dst": "agent-notes/claude-plan-validated-growing-lecun-agent-a0984d6064523d26f.md"
+ },
+ {
+  "src": "C\uf03aUsersQcodeQlatt.claudeexploration_notes.md",
+  "dst": "agent-notes/claude-exploration-notes.md"
+ }
+]

@@ -91,10 +91,22 @@ Done = crate + differential script + automated test, committed on branch
   document exists for it; the report names it with that reason.
 - klsyn88 is standalone, calls dbToLinear/dbToLinearKlsyn, and carries none of the
   amplitude-domain constants that host-contract §4 says must come from the owning
-  document (TS hardcodes them in builtin-functions.ts). Plan: add them to
-  klsyn88/semantics.yaml so the native host can load it.
+  document (TS hardcodes them in builtin-functions.ts). Added them (klatt80-baseline
+  values, cited) to klsyn88/semantics.yaml; test/builtin-functions-constants.test.ts
+  now checks klatt80-baseline, klsyn88 and qlatt-beauty against the builtins.
+- Ordering operators `< <= > >=` lowered to helpers with ECMAScript relational
+  semantics (cel-js lib/overloads.js binds them to `a < b`): NaN false, exact
+  int/double, UTF-16 string order. Found by the corpus differential: every
+  experiment's NaN-input frame failed under cel-rust's native comparison.
+- Tolerances: exact for everything except rules calling pow/exp/log/dbToLinear/
+  resonatorMagnitudeDb or reading such a rule: 1e-12 abs + 1e-12 rel. Measured max
+  relative difference 3.8e-15 (Windows, rustc 1.98.1, Node 22.18.0). Justification
+  in crates/qlatt-semantics/tests/fixtures/differential/README.md.
 
 ## Surprises
+
+- Cherry-picked spike stubs (scripts/audit-cel-constructs.ts, its test) lacked
+  `references`, which master added to CelEvaluator: typecheck failed; fixed.
 
 - TS `registerFunction` registers variadic builtins (dbToLinear, min, max, pow, sqrt,
   exp, abs, log, proximity, dbToLinearKlsyn) at arities 1 and 2 only; `pow(x)` with one
@@ -103,4 +115,6 @@ Done = crate + differential script + automated test, committed on branch
 
 ## Next step
 
-- Read #238, #83, #89; cherry-pick spike 686556bf; check fix b0a8e04a against master.
+- Differential harness done: all 8 preparable experiments plus dialect probes match
+  with 0 mismatches; stevens91 listed as rejected by preparation; invalid-document
+  cases pass. Remaining: crate-level doc comment in lib.rs, commit, final report.

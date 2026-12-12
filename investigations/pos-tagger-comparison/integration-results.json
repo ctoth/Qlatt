@@ -1,0 +1,3080 @@
+{
+  "observerOutputParity": {
+    "unchanged": 72,
+    "total": 72
+  },
+  "note": "setTag hook misses fastTag initial assignments and direct mutations; this is not complete provenance. JSON input avoids string retokenization but contraction processing can create new terms without owner.",
+  "probes": [
+    {
+      "text": "I don't know.",
+      "canonical": [
+        {
+          "text": "I",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "text": "don't",
+          "start": 2,
+          "end": 7
+        },
+        {
+          "text": "know",
+          "start": 8,
+          "end": 12
+        },
+        {
+          "text": ".",
+          "start": 12,
+          "end": 13
+        }
+      ],
+      "output": [
+        {
+          "text": "I don't know .",
+          "terms": [
+            {
+              "text": "I",
+              "normal": "i",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "don't",
+              "pre": "",
+              "post": "",
+              "tags": [
+                "Verb",
+                "Auxiliary"
+              ],
+              "normal": "don't",
+              "chunk": "Verb",
+              "dirty": true,
+              "index": [
+                0,
+                1
+              ],
+              "id": "do|0IX00000D",
+              "implicit": "do",
+              "machine": "do"
+            },
+            {
+              "text": "",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Negative"
+              ],
+              "normal": "",
+              "dirty": true,
+              "index": [
+                0,
+                2
+              ],
+              "id": "not|0IY00000C",
+              "implicit": "not",
+              "machine": "not"
+            },
+            {
+              "text": "know",
+              "normal": "know",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "do",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "not",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Negative",
+          "before": [],
+          "after": [
+            "Negative"
+          ]
+        },
+        {
+          "text": "I",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "know",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "don't",
+          "owner": null,
+          "id": "do|0IX00000D",
+          "reason": "[post] 'have-had'",
+          "requested": "Auxiliary",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Verb",
+            "Auxiliary"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "She's read it.",
+      "canonical": [
+        {
+          "text": "She's",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "text": "read",
+          "start": 6,
+          "end": 10
+        },
+        {
+          "text": "it",
+          "start": 11,
+          "end": 13
+        },
+        {
+          "text": ".",
+          "start": 13,
+          "end": 14
+        }
+      ],
+      "output": [
+        {
+          "text": "She's read it .",
+          "terms": [
+            {
+              "text": "She's",
+              "pre": "",
+              "post": "",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "normal": "she's",
+              "chunk": "Noun",
+              "dirty": true,
+              "index": [
+                0,
+                0
+              ],
+              "id": "she|0IZ00000U",
+              "implicit": "she",
+              "machine": "she"
+            },
+            {
+              "text": "",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Copula",
+                "PresentTense"
+              ],
+              "normal": "",
+              "chunk": "Verb",
+              "dirty": true,
+              "index": [
+                0,
+                1
+              ],
+              "id": "is|0J000000J",
+              "implicit": "is",
+              "machine": "is"
+            },
+            {
+              "text": "read",
+              "normal": "read",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "it",
+              "normal": "it",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.2,
+              "chunk": "Verb",
+              "dirty": true
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "She's",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "read",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "it",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": ".",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "2-verb-type''",
+          "requested": "Infinitive",
+          "before": [
+            "Verb"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "she",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "is",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": [
+            "Copula",
+            "PresentTense"
+          ],
+          "before": [],
+          "after": [
+            "Verb",
+            "Copula",
+            "PresentTense"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "They'll record it.",
+      "canonical": [
+        {
+          "text": "They'll",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "text": "record",
+          "start": 8,
+          "end": 14
+        },
+        {
+          "text": "it",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": ".",
+          "start": 17,
+          "end": 18
+        }
+      ],
+      "output": [
+        {
+          "text": "They'll record it .",
+          "terms": [
+            {
+              "text": "They'll",
+              "pre": "",
+              "post": "",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "normal": "they'll",
+              "chunk": "Noun",
+              "dirty": true,
+              "index": [
+                0,
+                0
+              ],
+              "id": "they|0J1000006",
+              "implicit": "they",
+              "machine": "they"
+            },
+            {
+              "text": "",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Modal",
+                "Auxiliary"
+              ],
+              "normal": "",
+              "chunk": "Verb",
+              "dirty": true,
+              "index": [
+                0,
+                1
+              ],
+              "id": "will|0J200000U",
+              "implicit": "will",
+              "machine": "will"
+            },
+            {
+              "text": "record",
+              "normal": "record",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Verb",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": "it",
+              "normal": "it",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.2,
+              "chunk": "Verb",
+              "dirty": true
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "they",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "will",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Modal",
+          "before": [],
+          "after": [
+            "Verb",
+            "Modal"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "it",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Infinitive",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": ".",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "2-verb-type''",
+          "requested": "Infinitive",
+          "before": [
+            "Verb"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "",
+          "owner": null,
+          "id": "will|0J200000U",
+          "reason": "[post] 'will-verb'",
+          "requested": "Modal",
+          "before": [
+            "Verb",
+            "Modal"
+          ],
+          "after": [
+            "Verb",
+            "Modal"
+          ]
+        },
+        {
+          "text": "",
+          "owner": null,
+          "id": "will|0J200000U",
+          "reason": "[post] 'have-had'",
+          "requested": "Auxiliary",
+          "before": [
+            "Verb",
+            "Modal"
+          ],
+          "after": [
+            "Verb",
+            "Modal",
+            "Auxiliary"
+          ]
+        },
+        {
+          "text": "",
+          "owner": null,
+          "id": "will|0J200000U",
+          "reason": "[post] 'modal-verb'",
+          "requested": "Auxiliary",
+          "before": [
+            "Verb",
+            "Modal",
+            "Auxiliary"
+          ],
+          "after": [
+            "Verb",
+            "Modal",
+            "Auxiliary"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "John's record is impressive.",
+      "canonical": [
+        {
+          "text": "John's",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "text": "record",
+          "start": 7,
+          "end": 13
+        },
+        {
+          "text": "is",
+          "start": 14,
+          "end": 16
+        },
+        {
+          "text": "impressive",
+          "start": 17,
+          "end": 27
+        },
+        {
+          "text": ".",
+          "start": 27,
+          "end": 28
+        }
+      ],
+      "output": [
+        {
+          "text": "John's record is impressive .",
+          "terms": [
+            {
+              "text": "John's",
+              "normal": "john's",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular",
+                "Person",
+                "FirstName",
+                "ProperNoun",
+                "MaleName",
+                "Possessive"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "machine": "john",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "record",
+              "normal": "record",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "chunk": "Noun",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": "is",
+              "normal": "is",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Copula",
+                "PresentTense"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "impressive",
+              "normal": "impressive",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Adjective"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "dirty": true,
+              "confidence": 0.6
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.2
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "John's",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "MaleName",
+          "before": [],
+          "after": [
+            "Noun",
+            "Singular",
+            "Person",
+            "FirstName",
+            "ProperNoun",
+            "MaleName"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "is",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": [
+            "Copula",
+            "PresentTense"
+          ],
+          "before": [],
+          "after": [
+            "Verb",
+            "Copula",
+            "PresentTense"
+          ]
+        },
+        {
+          "text": "impressive",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "2-regex-'festive'",
+          "requested": "Adjective",
+          "before": [],
+          "after": [
+            "Adjective"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Singular",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Noun",
+            "Singular"
+          ]
+        },
+        {
+          "text": "John's",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "2-contraction",
+          "requested": "Possessive",
+          "before": [
+            "Noun",
+            "Singular",
+            "Person",
+            "FirstName",
+            "ProperNoun",
+            "MaleName"
+          ],
+          "after": [
+            "Noun",
+            "Singular",
+            "Person",
+            "FirstName",
+            "ProperNoun",
+            "MaleName",
+            "Possessive"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "The ship's bow is damaged.",
+      "canonical": [
+        {
+          "text": "The",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "text": "ship's",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "text": "bow",
+          "start": 11,
+          "end": 14
+        },
+        {
+          "text": "is",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": "damaged",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": ".",
+          "start": 25,
+          "end": 26
+        }
+      ],
+      "output": [
+        {
+          "text": "The ship's bow is damaged .",
+          "terms": [
+            {
+              "text": "The",
+              "normal": "the",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Determiner"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "dirty": true
+            },
+            {
+              "text": "ship's",
+              "normal": "ship's",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Possessive"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "machine": "ship",
+              "index": [
+                0,
+                1
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "bow",
+              "normal": "bow",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "confidence": 0.2
+            },
+            {
+              "text": "is",
+              "normal": "is",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Copula",
+                "PresentTense"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "damaged",
+              "normal": "damaged",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Adjective"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "dirty": true,
+              "switch": "Adj|Past"
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_5",
+              "id": "token_5",
+              "index": [
+                0,
+                5
+              ],
+              "confidence": 0.2
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "The",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Determiner",
+          "before": [],
+          "after": [
+            "Determiner"
+          ]
+        },
+        {
+          "text": "ship's",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "is",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "1-lexicon",
+          "requested": [
+            "Copula",
+            "PresentTense"
+          ],
+          "before": [],
+          "after": [
+            "Verb",
+            "Copula",
+            "PresentTense"
+          ]
+        },
+        {
+          "text": "damaged",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "1-lexicon",
+          "requested": "Adjective",
+          "before": [],
+          "after": [
+            "Adjective"
+          ]
+        },
+        {
+          "text": "damaged",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "3-[switch] (Adj|Past)",
+          "requested": "Adjective",
+          "before": [
+            "Adjective"
+          ],
+          "after": [
+            "Adjective"
+          ]
+        },
+        {
+          "text": "ship's",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "2-contraction",
+          "requested": "Possessive",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Noun",
+            "Possessive"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "They record the record.",
+      "canonical": [
+        {
+          "text": "They",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "record",
+          "start": 5,
+          "end": 11
+        },
+        {
+          "text": "the",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "text": "record",
+          "start": 16,
+          "end": 22
+        },
+        {
+          "text": ".",
+          "start": 22,
+          "end": 23
+        }
+      ],
+      "output": [
+        {
+          "text": "They record the record .",
+          "terms": [
+            {
+              "text": "They",
+              "normal": "they",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "record",
+              "normal": "record",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "chunk": "Verb",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": "the",
+              "normal": "the",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Determiner"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "dirty": true
+            },
+            {
+              "text": "record",
+              "normal": "record",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Noun",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "They",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "the",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Determiner",
+          "before": [],
+          "after": [
+            "Determiner"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Infinitive",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Singular",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Noun",
+            "Singular"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "They can can fish.",
+      "canonical": [
+        {
+          "text": "They",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "can",
+          "start": 5,
+          "end": 8
+        },
+        {
+          "text": "can",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "text": "fish",
+          "start": 13,
+          "end": 17
+        },
+        {
+          "text": ".",
+          "start": 17,
+          "end": 18
+        }
+      ],
+      "output": [
+        {
+          "text": "They can can fish .",
+          "terms": [
+            {
+              "text": "They",
+              "normal": "they",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "can",
+              "normal": "can",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Modal",
+                "Auxiliary"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "can",
+              "normal": "can",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Modal",
+                "Auxiliary"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "fish",
+              "normal": "fish",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Verb",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "They",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "can",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "Modal",
+          "before": [],
+          "after": [
+            "Verb",
+            "Modal"
+          ]
+        },
+        {
+          "text": "can",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Modal",
+          "before": [],
+          "after": [
+            "Verb",
+            "Modal"
+          ]
+        },
+        {
+          "text": "fish",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "1-lexicon",
+          "requested": "Singular",
+          "before": [],
+          "after": [
+            "Noun",
+            "Singular"
+          ]
+        },
+        {
+          "text": "fish",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Infinitive",
+          "before": [
+            "Noun",
+            "Singular"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "can",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "[post] 'modal-verb'",
+          "requested": "Auxiliary",
+          "before": [
+            "Verb",
+            "Modal"
+          ],
+          "after": [
+            "Verb",
+            "Modal",
+            "Auxiliary"
+          ]
+        },
+        {
+          "text": "can",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "[post] 'modal-verb'",
+          "requested": "Auxiliary",
+          "before": [
+            "Verb",
+            "Modal"
+          ],
+          "after": [
+            "Verb",
+            "Modal",
+            "Auxiliary"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Twenty three people arrived.",
+      "canonical": [
+        {
+          "text": "Twenty",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "text": "three",
+          "start": 7,
+          "end": 12
+        },
+        {
+          "text": "people",
+          "start": 13,
+          "end": 19
+        },
+        {
+          "text": "arrived",
+          "start": 20,
+          "end": 27
+        },
+        {
+          "text": ".",
+          "start": 27,
+          "end": 28
+        }
+      ],
+      "output": [
+        {
+          "text": "Twenty three people arrived .",
+          "terms": [
+            {
+              "text": "Twenty",
+              "normal": "twenty",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Value",
+                "TextValue",
+                "Cardinal"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "dirty": true
+            },
+            {
+              "text": "three",
+              "normal": "three",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Value",
+                "TextValue",
+                "Cardinal"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "dirty": true
+            },
+            {
+              "text": "people",
+              "normal": "people",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Plural",
+                "Actor"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "arrived",
+              "normal": "arrived",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PastTense"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "Twenty",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": [
+            "TextValue",
+            "Cardinal"
+          ],
+          "before": [],
+          "after": [
+            "Value",
+            "TextValue",
+            "Cardinal"
+          ]
+        },
+        {
+          "text": "three",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": [
+            "TextValue",
+            "Cardinal"
+          ],
+          "before": [],
+          "after": [
+            "Value",
+            "TextValue",
+            "Cardinal"
+          ]
+        },
+        {
+          "text": "people",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": [
+            "Plural",
+            "Actor"
+          ],
+          "before": [],
+          "after": [
+            "Noun",
+            "Plural",
+            "Actor"
+          ]
+        },
+        {
+          "text": "arrived",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "1-lexicon",
+          "requested": "PastTense",
+          "before": [],
+          "after": [
+            "Verb",
+            "PastTense"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "At twelve thirty p m we leave.",
+      "canonical": [
+        {
+          "text": "At",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "twelve",
+          "start": 3,
+          "end": 9
+        },
+        {
+          "text": "thirty",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "text": "p",
+          "start": 17,
+          "end": 18
+        },
+        {
+          "text": "m",
+          "start": 19,
+          "end": 20
+        },
+        {
+          "text": "we",
+          "start": 21,
+          "end": 23
+        },
+        {
+          "text": "leave",
+          "start": 24,
+          "end": 29
+        },
+        {
+          "text": ".",
+          "start": 29,
+          "end": 30
+        }
+      ],
+      "output": [
+        {
+          "text": "At twelve thirty p m we leave .",
+          "terms": [
+            {
+              "text": "At",
+              "normal": "at",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Preposition"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "dirty": true
+            },
+            {
+              "text": "twelve",
+              "normal": "twelve",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Value",
+                "TextValue",
+                "Cardinal"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "dirty": true
+            },
+            {
+              "text": "thirty",
+              "normal": "thirty",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Value",
+                "TextValue",
+                "Cardinal"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "dirty": true
+            },
+            {
+              "text": "p",
+              "normal": "p",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "confidence": 0.2
+            },
+            {
+              "text": "m",
+              "normal": "m",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "dirty": true,
+              "chunk": "Noun",
+              "switch": "Unit|Noun"
+            },
+            {
+              "text": "we",
+              "normal": "we",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_5",
+              "id": "token_5",
+              "index": [
+                0,
+                5
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "leave",
+              "normal": "leave",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_6",
+              "id": "token_6",
+              "index": [
+                0,
+                6
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_7",
+              "id": "token_7",
+              "index": [
+                0,
+                7
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "At",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Preposition",
+          "before": [],
+          "after": [
+            "Preposition"
+          ]
+        },
+        {
+          "text": "twelve",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": [
+            "TextValue",
+            "Cardinal"
+          ],
+          "before": [],
+          "after": [
+            "Value",
+            "TextValue",
+            "Cardinal"
+          ]
+        },
+        {
+          "text": "thirty",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": [
+            "TextValue",
+            "Cardinal"
+          ],
+          "before": [],
+          "after": [
+            "Value",
+            "TextValue",
+            "Cardinal"
+          ]
+        },
+        {
+          "text": "m",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "1-lexicon",
+          "requested": "Noun",
+          "before": [],
+          "after": [
+            "Noun"
+          ]
+        },
+        {
+          "text": "we",
+          "owner": "token_5",
+          "id": "token_5",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "leave",
+          "owner": "token_6",
+          "id": "token_6",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "A mother-in-law arrived.",
+      "canonical": [
+        {
+          "text": "A",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "text": "mother-in-law",
+          "start": 2,
+          "end": 15
+        },
+        {
+          "text": "arrived",
+          "start": 16,
+          "end": 23
+        },
+        {
+          "text": ".",
+          "start": 23,
+          "end": 24
+        }
+      ],
+      "output": [
+        {
+          "text": "A mother-in-law arrived .",
+          "terms": [
+            {
+              "text": "A",
+              "normal": "a",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Determiner"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "dirty": true
+            },
+            {
+              "text": "mother-in-law",
+              "normal": "mother-in-law",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "confidence": 0.2
+            },
+            {
+              "text": "arrived",
+              "normal": "arrived",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PastTense"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "A",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Determiner",
+          "before": [],
+          "after": [
+            "Determiner"
+          ]
+        },
+        {
+          "text": "arrived",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "PastTense",
+          "before": [],
+          "after": [
+            "Verb",
+            "PastTense"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "He said, \"record it!\"",
+      "canonical": [
+        {
+          "text": "He",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "said",
+          "start": 3,
+          "end": 7
+        },
+        {
+          "text": ",",
+          "start": 7,
+          "end": 8
+        },
+        {
+          "text": "\"",
+          "start": 9,
+          "end": 10
+        },
+        {
+          "text": "record",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "text": "it",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "text": "!",
+          "start": 19,
+          "end": 20
+        },
+        {
+          "text": "\"",
+          "start": 20,
+          "end": 21
+        }
+      ],
+      "output": [
+        {
+          "text": "He said , \" record it ! \"",
+          "terms": [
+            {
+              "text": "He",
+              "normal": "he",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "said",
+              "normal": "said",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PastTense"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ",",
+              "normal": ",",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": "\"",
+              "normal": "\"",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": "record",
+              "normal": "record",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                4
+              ],
+              "chunk": "Verb",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": "it",
+              "normal": "it",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_5",
+              "id": "token_5",
+              "index": [
+                0,
+                5
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "!",
+              "normal": "!",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_6",
+              "id": "token_6",
+              "index": [
+                0,
+                6
+              ],
+              "confidence": 0.2,
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": "\"",
+              "normal": "\"",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_7",
+              "id": "token_7",
+              "index": [
+                0,
+                7
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "He",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "said",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "1-lexicon",
+          "requested": "PastTense",
+          "before": [],
+          "after": [
+            "Verb",
+            "PastTense"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "it",
+          "owner": "token_5",
+          "id": "token_5",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "record",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Infinitive",
+          "before": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "!",
+          "owner": "token_6",
+          "id": "token_6",
+          "reason": "2-verb-type''",
+          "requested": "Infinitive",
+          "before": [
+            "Verb"
+          ],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Café 😀 café.",
+      "canonical": [
+        {
+          "text": "Café",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "😀",
+          "start": 5,
+          "end": 7
+        },
+        {
+          "text": "café",
+          "start": 8,
+          "end": 12
+        },
+        {
+          "text": ".",
+          "start": 12,
+          "end": 13
+        }
+      ],
+      "output": [
+        {
+          "text": "Café 😀 café .",
+          "terms": [
+            {
+              "text": "Café",
+              "normal": "café",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": "😀",
+              "normal": "😀",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Emoji"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "dirty": true,
+              "confidence": 0.6
+            },
+            {
+              "text": "café",
+              "normal": "café",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                3
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "😀",
+          "owner": "token_1",
+          "id": "token_1",
+          "reason": "2-regex-'emoji-class'",
+          "requested": "Emoji",
+          "before": [],
+          "after": [
+            "Emoji"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "'tis the time to go.",
+      "canonical": [
+        {
+          "text": "'",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "text": "tis",
+          "start": 1,
+          "end": 4
+        },
+        {
+          "text": "the",
+          "start": 5,
+          "end": 8
+        },
+        {
+          "text": "time",
+          "start": 9,
+          "end": 13
+        },
+        {
+          "text": "to",
+          "start": 14,
+          "end": 16
+        },
+        {
+          "text": "go",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "text": ".",
+          "start": 19,
+          "end": 20
+        }
+      ],
+      "output": [
+        {
+          "text": "' tis the time to go .",
+          "terms": [
+            {
+              "text": "'",
+              "normal": "'",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": "tis",
+              "pre": "",
+              "post": "",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "normal": "tis",
+              "chunk": "Noun",
+              "dirty": true,
+              "index": [
+                0,
+                1
+              ],
+              "id": "it|0J300000V",
+              "implicit": "it",
+              "machine": "it"
+            },
+            {
+              "text": "",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "Copula",
+                "PresentTense"
+              ],
+              "normal": "",
+              "chunk": "Verb",
+              "dirty": true,
+              "index": [
+                0,
+                2
+              ],
+              "id": "is|0J400000M",
+              "implicit": "is",
+              "machine": "is"
+            },
+            {
+              "text": "the",
+              "normal": "the",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Determiner"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                3
+              ],
+              "dirty": true
+            },
+            {
+              "text": "time",
+              "normal": "time",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                4
+              ],
+              "chunk": "Noun",
+              "dirty": true,
+              "switch": "Noun|Verb"
+            },
+            {
+              "text": "to",
+              "normal": "to",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Conjunction"
+              ],
+              "owner": "token_4",
+              "id": "token_4",
+              "index": [
+                0,
+                5
+              ],
+              "dirty": true
+            },
+            {
+              "text": "go",
+              "normal": "go",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Verb",
+                "PresentTense",
+                "Infinitive"
+              ],
+              "owner": "token_5",
+              "id": "token_5",
+              "index": [
+                0,
+                6
+              ],
+              "chunk": "Verb",
+              "dirty": true
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_6",
+              "id": "token_6",
+              "index": [
+                0,
+                7
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "it",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "is",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": [
+            "Copula",
+            "PresentTense"
+          ],
+          "before": [],
+          "after": [
+            "Verb",
+            "Copula",
+            "PresentTense"
+          ]
+        },
+        {
+          "text": "the",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Determiner",
+          "before": [],
+          "after": [
+            "Determiner"
+          ]
+        },
+        {
+          "text": "time",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "1-lexicon",
+          "requested": "Singular",
+          "before": [],
+          "after": [
+            "Noun",
+            "Singular"
+          ]
+        },
+        {
+          "text": "to",
+          "owner": "token_4",
+          "id": "token_4",
+          "reason": "1-lexicon",
+          "requested": "Conjunction",
+          "before": [],
+          "after": [
+            "Conjunction"
+          ]
+        },
+        {
+          "text": "go",
+          "owner": "token_5",
+          "id": "token_5",
+          "reason": "1-lexicon",
+          "requested": "Infinitive",
+          "before": [],
+          "after": [
+            "Verb",
+            "PresentTense",
+            "Infinitive"
+          ]
+        },
+        {
+          "text": "time",
+          "owner": "token_3",
+          "id": "token_3",
+          "reason": "3-[switch] (Noun|Verb)",
+          "requested": "Singular",
+          "before": [
+            "Noun",
+            "Singular"
+          ],
+          "after": [
+            "Noun",
+            "Singular"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "We can't've finished.",
+      "canonical": [
+        {
+          "text": "We",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "can't've",
+          "start": 3,
+          "end": 11
+        },
+        {
+          "text": "finished",
+          "start": 12,
+          "end": 20
+        },
+        {
+          "text": ".",
+          "start": 20,
+          "end": 21
+        }
+      ],
+      "output": [
+        {
+          "text": "We can't've finished .",
+          "terms": [
+            {
+              "text": "We",
+              "normal": "we",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Pronoun"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "chunk": "Noun",
+              "dirty": true
+            },
+            {
+              "text": "can't've",
+              "pre": "",
+              "post": "",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "normal": "can't've",
+              "index": [
+                0,
+                1
+              ],
+              "confidence": 0.1,
+              "id": "ca've|0J500000G",
+              "implicit": "ca've",
+              "machine": "ca've"
+            },
+            {
+              "text": "",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Negative"
+              ],
+              "normal": "",
+              "dirty": true,
+              "index": [
+                0,
+                2
+              ],
+              "id": "not|0J6000005",
+              "implicit": "not",
+              "machine": "not"
+            },
+            {
+              "text": "finished",
+              "normal": "finished",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Adjective"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                3
+              ],
+              "dirty": true,
+              "switch": "Adj|Past"
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_3",
+              "id": "token_3",
+              "index": [
+                0,
+                4
+              ],
+              "confidence": 0.2
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "not",
+          "owner": null,
+          "reason": "1-lexicon",
+          "requested": "Negative",
+          "before": [],
+          "after": [
+            "Negative"
+          ]
+        },
+        {
+          "text": "We",
+          "owner": "token_0",
+          "id": "token_0",
+          "reason": "1-lexicon",
+          "requested": "Pronoun",
+          "before": [],
+          "after": [
+            "Noun",
+            "Pronoun"
+          ]
+        },
+        {
+          "text": "finished",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "1-lexicon",
+          "requested": "Adjective",
+          "before": [],
+          "after": [
+            "Adjective"
+          ]
+        },
+        {
+          "text": "finished",
+          "owner": "token_2",
+          "id": "token_2",
+          "reason": "3-[switch] (Adj|Past)",
+          "requested": "Adjective",
+          "before": [
+            "Adjective"
+          ],
+          "after": [
+            "Adjective"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "",
+      "canonical": [],
+      "output": [
+        {
+          "text": "",
+          "terms": []
+        }
+      ],
+      "events": []
+    },
+    {
+      "text": "...",
+      "canonical": [
+        {
+          "text": ".",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "text": ".",
+          "start": 1,
+          "end": 2
+        },
+        {
+          "text": ".",
+          "start": 2,
+          "end": 3
+        }
+      ],
+      "output": [
+        {
+          "text": ". . .",
+          "terms": [
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_0",
+              "id": "token_0",
+              "index": [
+                0,
+                0
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_1",
+              "id": "token_1",
+              "index": [
+                0,
+                1
+              ],
+              "confidence": 0.1
+            },
+            {
+              "text": ".",
+              "normal": ".",
+              "pre": "",
+              "post": " ",
+              "tags": [
+                "Noun",
+                "Singular"
+              ],
+              "owner": "token_2",
+              "id": "token_2",
+              "index": [
+                0,
+                2
+              ],
+              "confidence": 0.1
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -18,10 +18,10 @@ Not included: push, PRs, merge/close #256, dependabot merges, any post.
 
 - 5 DONE (verified by me 17:4x): worktrees 93 -> 16; main checkout untracked now only .config/ (auth0 CLI credentials), bash.exe.stackdump, __pycache__, investigations/pos-tagger-comparison (node_modules 104 MB), knowledge/ (nested git repo), pyghidra_mcp_projects/; 345 root files moved onto branch housekeeping/root-notes (11 commits, worktree Qlatt-housekeeping). Agent stopped.
   Dependabot (agent report): #3, #8, #10 superseded by master (close); #477 (incl. TypeScript 6) and #478 not superseded, CI red on voice-quality-port render hashes, need rebase + diagnosis.
-  Two worktrees left: Qlatt-campaign-164-trace, Qlatt-dectalk-phrase-profile: their scratch scripts fail the pre-commit lint hook; never bypassed; files staged, nothing lost.
+  The two worktrees whose scratch scripts failed the pre-commit lint hook: I fixed the lint errors (biome formatting, explicit `any` replaced by declared types, one assignment-in-expression, one unsafe optional chain), committed with the hook passing (lazy-rule-definitions "Preserve the DECtalk phrase profile probes...", salvage/Qlatt-campaign-164-trace), and removed both worktrees. 14 worktrees remain.
 
 ## Decisions and why
-- No hook-bypassing salvage commits for the two blocked worktrees: hooks are never skipped; their files are throwaway probes (tmp-* marked "never commit").
+- The two blocked salvages: hooks are never skipped; the stop hook requires everything committed; so the lint errors were fixed in the scripts instead.
 - #316 compatibility: compile an expression when every AST node is supported; otherwise that expression keeps the interpreter, chosen at rulepack compile time, recorded and counted; a test requires every bundled frame expression to compile. Why: the earlier attempt stopped because cel-js exposes no evaluator API and full CEL coverage is out of scope; #316 itself says "A host that ports the engine may keep interpreting."
 - Timing runs alternate control/candidate rounds because agents share the machine.
 

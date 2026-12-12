@@ -332,6 +332,29 @@ fn mixed_comparisons() {
 }
 
 #[test]
+fn ordering_comparisons_follow_ecmascript_relational_semantics() {
+    // cel-js binds `<` etc. to JavaScript `a < b` (lib/overloads.js): NaN
+    // compares false, int/double compares exactly, strings by UTF-16 units.
+    let nan = [("x", f64::NAN)];
+    assert_eq!(eval("x < 6", &nan), Ok(Value::Bool(false)));
+    assert_eq!(eval("6 >= x", &nan), Ok(Value::Bool(false)));
+    assert_eq!(eval("x > 0.5 && true", &nan), Ok(Value::Bool(false)));
+    assert_eq!(eval("x != x", &nan), Ok(Value::Bool(true)));
+    assert_eq!(
+        eval("9007199254740993 > x", &[("x", 9007199254740992.0)]),
+        Ok(Value::Bool(true))
+    );
+    assert_eq!(eval("x <= 3", &[("x", 3.0)]), Ok(Value::Bool(true)));
+    assert_eq!(eval("'a' < 'b'", &[]), Ok(Value::Bool(true)));
+    assert_eq!(eval("'\u{1F600}' < '\u{FFFF}'", &[]), Ok(Value::Bool(true)));
+    assert_eq!(eval("true > false", &[]), Ok(Value::Bool(true)));
+    assert_eq!(
+        error_kind("x < 'a'", &[("x", 1.0)]),
+        ErrorKind::NoSuchOverload
+    );
+}
+
+#[test]
 fn dependency_cycles_are_rejected_with_the_reference_message() {
     let doc = document(
         json!({"a": {"expr": "b", "deps": ["b"]}, "b": {"expr": "a", "deps": ["a"]}}),

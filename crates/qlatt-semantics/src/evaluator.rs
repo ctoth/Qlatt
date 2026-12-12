@@ -86,16 +86,11 @@ impl SemanticsEvaluator {
     pub fn new(document: &SemanticsDocument, sample_rate: f64) -> Result<Self, LoadError> {
         let domain = AmplitudeDomain::from_constants(&document.constants_json)?.map(Arc::new);
 
-        let order = evaluation_order(&document.realize).map_err(|message| LoadError {
-            code: "E_SEMANTICS_DEPENDENCY",
-            path: "/realize".to_string(),
-            message,
-            source: None,
-        })?;
-
-        let mut rules = Vec::with_capacity(order.len());
-        for name in &order {
-            let rule = &document.realize[name];
+        // Like prepareExperimentConfig: every expression in authored order
+        // first (E_SEMANTICS_EXPRESSION), then the dependency order
+        // (E_SEMANTICS_DEPENDENCY).
+        let mut compiled: IndexMap<&str, CompiledRule> = IndexMap::new();
+        for (name, rule) in &document.realize {
             let parsed = Parser::new()
                 .enable_optional_syntax(true)
                 .parse(&rule.expr)
@@ -106,15 +101,29 @@ impl SemanticsEvaluator {
                     source: rule.source.clone(),
                 })?;
             let (program, called_functions) = dialect::lower(parsed);
-            rules.push(CompiledRule {
-                name: name.clone(),
-                expr: rule.expr.clone(),
-                citations: rule.citations.clone(),
-                source: rule.source.clone(),
-                program,
-                called_functions,
-            });
+            compiled.insert(
+                name,
+                CompiledRule {
+                    name: name.clone(),
+                    expr: rule.expr.clone(),
+                    citations: rule.citations.clone(),
+                    source: rule.source.clone(),
+                    program,
+                    called_functions,
+                },
+            );
         }
+
+        let order = evaluation_order(&document.realize).map_err(|message| LoadError {
+            code: "E_SEMANTICS_DEPENDENCY",
+            path: "/realize".to_string(),
+            message,
+            source: None,
+        })?;
+        let rules: Vec<CompiledRule> = order
+            .iter()
+            .map(|name| compiled.shift_remove(name.as_str()).expect("ordered rule"))
+            .collect();
 
         // The reference's values start as the parameter defaults, then take the
         // static frame context: constants, defaults again, then sampleRate.

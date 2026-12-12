@@ -10,7 +10,11 @@
 //!
 //! cel-rust resolves arithmetic operators inside its interpreter and never
 //! consults registered overloads for them, so each parsed `_+_`, `_-_`, `_*_`,
-//! `_/_` and `_%_` call is renamed to a registered `@qlatt_*` helper. Both
+//! `_/_` and `_%_` call is renamed to a registered `@qlatt_*` helper. The
+//! ordering operators `<`, `<=`, `>`, `>=` are renamed too: cel-js binds them to
+//! ECMAScript `a < b` (lib/overloads.js), so NaN compares false, an int and a
+//! double compare exactly, and strings compare by UTF-16 code units, where
+//! cel-rust rejects NaN and compares UTF-8 bytes. Both
 //! operands are still resolved left to right before the helper runs, as the
 //! operator would resolve them, so evaluation and error order are unchanged.
 //! Short-circuit operators and the conditional keep cel-rust's lazy
@@ -24,6 +28,7 @@ use crate::error::{qlatt_error, ErrorKind};
 use cel::common::ast::{operators, CallExpr, EntryExpr, Expr, IdedExpr};
 use cel::extractors::Arguments;
 use cel::{Context, ExecutionError, Value};
+use std::cmp::Ordering;
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -33,6 +38,10 @@ const MULTIPLY: &str = "@qlatt_multiply";
 const DIVIDE: &str = "@qlatt_divide";
 const REMAINDER: &str = "@qlatt_remainder";
 const LOGICAL_OPERAND: &str = "@qlatt_logical_operand";
+const LESS: &str = "@qlatt_less";
+const LESS_EQUALS: &str = "@qlatt_less_equals";
+const GREATER: &str = "@qlatt_greater";
+const GREATER_EQUALS: &str = "@qlatt_greater_equals";
 
 /// Adapt a parsed expression and collect the names it calls as global
 /// functions (an undeclared one is reported as an unmatched overload, as
@@ -61,6 +70,10 @@ fn lower_node(mut node: IdedExpr, called: &mut HashSet<String>) -> IdedExpr {
                     operators::MULTIPLY => Some(MULTIPLY),
                     operators::DIVIDE => Some(DIVIDE),
                     operators::MODULO => Some(REMAINDER),
+                    operators::LESS => Some(LESS),
+                    operators::LESS_EQUALS => Some(LESS_EQUALS),
+                    operators::GREATER => Some(GREATER),
+                    operators::GREATER_EQUALS => Some(GREATER_EQUALS),
                     _ => None,
                 };
                 if let Some(renamed) = renamed {
@@ -295,7 +308,61 @@ fn logical_operand(args: Arguments) -> Result<Value, ExecutionError> {
     }
 }
 
+/// ECMAScript relational comparison of two CEL values; `Ok(None)` when the
+/// operands are unordered (a NaN is involved), which every operator reads as
+/// false.
+fn compare(op: &str, a: &Value, b: &Value) -> Result<Option<Ordering>, ExecutionError> {
+    Ok(match (a, b) {
+        (Value::Float(x), Value::Float(y)) => x.partial_cmp(y),
+        (Value::Int(x), Value::Int(y)) => Some(x.cmp(y)),
+        (Value::UInt(x), Value::UInt(y)) => Some(x.cmp(y)),
+        (Value::Int(x), Value::UInt(y)) => Some((*x as i128).cmp(&(*y as i128))),
+        (Value::UInt(x), Value::Int(y)) => Some((*x as i128).cmp(&(*y as i128))),
+        (Value::Int(x), Value::Float(y)) => integer_double(*x as i128, *y),
+        (Value::UInt(x), Value::Float(y)) => integer_double(*x as i128, *y),
+        (Value::Float(x), Value::Int(y)) => integer_double(*y as i128, *x).map(Ordering::reverse),
+        (Value::Float(x), Value::UInt(y)) => integer_double(*y as i128, *x).map(Ordering::reverse),
+        (Value::String(x), Value::String(y)) => Some(x.encode_utf16().cmp(y.encode_utf16())),
+        (Value::Bool(x), Value::Bool(y)) => Some(x.cmp(y)),
+        _ => return Err(no_overload(op, a, b)),
+    })
+}
+
+/// Exact order of an integer and a double (ECMAScript BigInt/Number
+/// comparison), without rounding the integer to binary64.
+fn integer_double(integer: i128, double: f64) -> Option<Ordering> {
+    if double.is_nan() {
+        return None;
+    }
+    // Every int64/uint64 lies strictly inside +-2^127.
+    if double >= 2f64.powi(127) {
+        return Some(Ordering::Less);
+    }
+    if double < -(2f64.powi(127)) {
+        return Some(Ordering::Greater);
+    }
+    let whole = double.trunc();
+    Some(match integer.cmp(&(whole as i128)) {
+        Ordering::Equal => 0.0.partial_cmp(&(double - whole)).expect("finite"),
+        unequal => unequal,
+    })
+}
+
+fn relational(
+    op: &'static str,
+    holds: fn(Ordering) -> bool,
+) -> impl Fn(Arguments) -> Result<Value, ExecutionError> {
+    move |args: Arguments| {
+        let (a, b) = pair(&args);
+        Ok(Value::Bool(compare(op, &a, &b)?.is_some_and(holds)))
+    }
+}
+
 pub(crate) fn register(context: &mut Context<'static>) {
+    context.add_function(LESS, relational("<", |o| o == Ordering::Less));
+    context.add_function(LESS_EQUALS, relational("<=", |o| o != Ordering::Greater));
+    context.add_function(GREATER, relational(">", |o| o == Ordering::Greater));
+    context.add_function(GREATER_EQUALS, relational(">=", |o| o != Ordering::Less));
     context.add_function(ADD, add);
     context.add_function(SUBTRACT, subtract);
     context.add_function(MULTIPLY, multiply);

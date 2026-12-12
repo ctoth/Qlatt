@@ -16,7 +16,12 @@ Not included: push, PRs, merge/close #256, dependabot merges, any post.
 
 - 17:34 check: 256 merged master (17 commits), typecheck 0, 22 touched test files pass; control Node run done (ordinary medians ms: english 5996, beauty 4950, dectalk 12041), candidate Node running. Housekeeping: worktrees 93 -> 31, 9 commits; two salvages blocked by the pre-commit lint hook on scratch scripts (campaign-164-trace, dectalk-phrase-profile), not bypassed. 316: 3 commits. 238: 4 commits.
 
+- 5 DONE (verified by me 17:4x): worktrees 93 -> 16; main checkout untracked now only .config/ (auth0 CLI credentials), bash.exe.stackdump, __pycache__, investigations/pos-tagger-comparison (node_modules 104 MB), knowledge/ (nested git repo), pyghidra_mcp_projects/; 345 root files moved onto branch housekeeping/root-notes (11 commits, worktree Qlatt-housekeeping). Agent stopped.
+  Dependabot (agent report): #3, #8, #10 superseded by master (close); #477 (incl. TypeScript 6) and #478 not superseded, CI red on voice-quality-port render hashes, need rebase + diagnosis.
+  Two worktrees left: Qlatt-campaign-164-trace, Qlatt-dectalk-phrase-profile: their scratch scripts fail the pre-commit lint hook; never bypassed; files staged, nothing lost.
+
 ## Decisions and why
+- No hook-bypassing salvage commits for the two blocked worktrees: hooks are never skipped; their files are throwaway probes (tmp-* marked "never commit").
 - #316 compatibility: compile an expression when every AST node is supported; otherwise that expression keeps the interpreter, chosen at rulepack compile time, recorded and counted; a test requires every bundled frame expression to compile. Why: the earlier attempt stopped because cel-js exposes no evaluator API and full CEL coverage is out of scope; #316 itself says "A host that ports the engine may keep interpreting."
 - Timing runs alternate control/candidate rounds because agents share the machine.
 

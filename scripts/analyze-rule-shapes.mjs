@@ -3,7 +3,7 @@
 //   node scripts/analyze-rule-shapes.mjs [section ...]
 // Sections: phases effects where defines idioms skeletons policy shared
 //           pipeline semantics (default: all)
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as yaml from "js-yaml";
 
@@ -18,7 +18,10 @@ const norm = (value) =>
   (typeof value === "string" ? value : JSON.stringify(value)).replace(/\s+/g, " ").trim();
 const bump = (map, key, by = 1) => map.set(key, (map.get(key) ?? 0) + by);
 const top = (map, n = 25, min = 1) =>
-  [...map.entries()].filter(([, c]) => c >= min).sort((a, b) => b[1] - a[1]).slice(0, n);
+  [...map.entries()]
+    .filter(([, c]) => c >= min)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n);
 const heading = (text) => console.log(`\n=== ${text} ===`);
 
 // ---------------------------------------------------------------- load rules
@@ -45,8 +48,14 @@ for (const frontend of frontends) {
 /** Every string anywhere inside a value (CEL lives in strings). */
 function strings(value, out = []) {
   if (typeof value === "string") out.push(value);
-  else if (Array.isArray(value)) value.forEach((v) => strings(v, out));
-  else if (value && typeof value === "object") Object.values(value).forEach((v) => strings(v, out));
+  else if (Array.isArray(value))
+    value.forEach((v) => {
+      strings(v, out);
+    });
+  else if (value && typeof value === "object")
+    Object.values(value).forEach((v) => {
+      strings(v, out);
+    });
   return out;
 }
 
@@ -62,7 +71,9 @@ if (want("phases")) {
   for (const file of phaseFiles) {
     const mine = rules.filter((r) => r.frontend === file.frontend && r.phase === file.phase);
     const kinds = new Map();
-    mine.forEach((r) => bump(kinds, r.rule.kind ?? "(none)"));
+    mine.forEach((r) => {
+      bump(kinds, r.rule.kind ?? "(none)");
+    });
     console.log(
       `${file.frontend}/${file.phase}: ${file.lines} lines, ${file.count} rules, ` +
         `${(file.lines / Math.max(1, file.count)).toFixed(1)} lines/rule  ` +
@@ -70,12 +81,20 @@ if (want("phases")) {
     );
   }
   const shapes = new Map();
-  rules.forEach((r) => bump(shapes, Object.keys(r.rule).sort().join(",")));
+  rules.forEach((r) => {
+    bump(shapes, Object.keys(r.rule).sort().join(","));
+  });
   console.log("\nRule key shapes (all frontends):");
-  top(shapes, 30).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k}`));
-  const noCite = rules.filter((r) => !Array.isArray(r.rule.citations) || r.rule.citations.length === 0);
+  top(shapes, 30).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k}`);
+  });
+  const noCite = rules.filter(
+    (r) => !Array.isArray(r.rule.citations) || r.rule.citations.length === 0,
+  );
   console.log(`\nRules without citations: ${noCite.length}`);
-  noCite.slice(0, 20).forEach((r) => console.log(`  ${r.frontend}/${r.phase}/${r.name}`));
+  noCite.slice(0, 20).forEach((r) => {
+    console.log(`  ${r.frontend}/${r.phase}/${r.name}`);
+  });
 }
 
 // ------------------------------------------------------------------ effects
@@ -90,7 +109,7 @@ if (want("effects")) {
       if (!effect || typeof effect !== "object") continue;
       total++;
       bump(effectKeys, Object.keys(effect).sort().join(","));
-      const field = effect.for_each_field ? "(for_each_field)" : effect.field ?? "(none)";
+      const field = effect.for_each_field ? "(for_each_field)" : (effect.field ?? "(none)");
       bump(fieldOp, `${frontend}: ${field} ${effect.op ?? "-"}`);
       let form;
       if (effect.dispatch) {
@@ -116,11 +135,17 @@ if (want("effects")) {
   }
   console.log(`Total effects: ${total}`);
   console.log("\nEffect key shapes:");
-  top(effectKeys, 20).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k}`));
+  top(effectKeys, 20).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k}`);
+  });
   console.log("\nValue forms:");
-  top(valueForm, 30).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k}`));
+  top(valueForm, 30).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k}`);
+  });
   console.log("\nField x op (top 45):");
-  top(fieldOp, 45).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k}`));
+  top(fieldOp, 45).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k}`);
+  });
 }
 
 // -------------------------------------------------------------------- where
@@ -133,9 +158,13 @@ if (want("where")) {
     bump(relation, `${frontend}: ${select.relation ?? "(no select.relation)"}`);
     if (select.where !== undefined) bump(where, `${frontend}: ${norm(select.where)}`);
   }
-  top(relation, 30).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k}`));
+  top(relation, 30).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k}`);
+  });
   console.log("\nWhere clauses used by >= 2 rules:");
-  top(where, 40, 2).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k.slice(0, 200)}`));
+  top(where, 40, 2).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k.slice(0, 200)}`);
+  });
 }
 
 // ------------------------------------------------------------------ defines
@@ -155,21 +184,26 @@ if (want("defines")) {
   }
   console.log(`Total define entries: ${total}`);
   console.log("\nIdentical define bodies used >= 3 times:");
-  top(body, 40, 3).forEach(([k, c]) => console.log(`  ${String(c).padStart(4)}  ${k.slice(0, 220)}`));
+  top(body, 40, 3).forEach(([k, c]) => {
+    console.log(`  ${String(c).padStart(4)}  ${k.slice(0, 220)}`);
+  });
   console.log("\nDefine names appearing in >= 4 rules (uses / distinct bodies):");
   [...nameBodies.entries()]
     .map(([k, m]) => [k, [...m.values()].reduce((a, b) => a + b, 0), m.size])
     .filter(([, uses]) => uses >= 4)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 40)
-    .forEach(([k, uses, distinct]) => console.log(`  ${String(uses).padStart(4)} / ${distinct}  ${k}`));
+    .forEach(([k, uses, distinct]) => {
+      console.log(`  ${String(uses).padStart(4)} / ${distinct}  ${k}`);
+    });
 }
 
 // ------------------------------------------------------------------- idioms
 if (want("idioms")) {
   heading("CEL idioms (regex counts over every string in phase rules + pipeline predicates)");
   const idioms = {
-    "has(x.f) && x.f == true (longhand optional bool)": /has\((\w+(?:\.\w+)*)\)\s*&&\s*\1\s*==\s*true/g,
+    "has(x.f) && x.f == true (longhand optional bool)":
+      /has\((\w+(?:\.\w+)*)\)\s*&&\s*\1\s*==\s*true/g,
     "has(x.f) && x.f (truthy guard)": /has\((\w+(?:\.\w+)*)\)\s*&&\s*\1(?!\s*[=!<>.\w])/g,
     "has(x.f) ? x.f : default": /has\((\w+(?:\.\w+)*)\)\s*\?\s*\1\s*:/g,
     "x != null ? ... : false": /\w+\s*!=\s*null\s*\?[^:?]+:\s*false/g,
@@ -189,7 +223,9 @@ if (want("idioms")) {
   for (const frontend of frontends) {
     const texts = rules.filter((r) => r.frontend === frontend).flatMap((r) => strings(r.rule));
     const pipelinePath = join(FRONTENDS_DIR, frontend, "pipeline.yaml");
-    const predicates = existsSync(pipelinePath) ? Object.values(load(pipelinePath).predicates ?? {}) : [];
+    const predicates = existsSync(pipelinePath)
+      ? Object.values(load(pipelinePath).predicates ?? {})
+      : [];
     const all = [...texts, ...predicates.map(norm)];
     console.log(`\n${frontend} (${all.length} strings):`);
     for (const [label, pattern] of Object.entries(idioms)) {
@@ -201,9 +237,18 @@ if (want("idioms")) {
     const typeLists = new Map();
     for (const text of all)
       for (const m of norm(text).matchAll(/\.type\s+in\s+\[([^\]]*)\]/g))
-        bump(typeLists, m[1].replace(/["'\s]/g, "").split(",").sort().join(","));
+        bump(
+          typeLists,
+          m[1]
+            .replace(/["'\s]/g, "")
+            .split(",")
+            .sort()
+            .join(","),
+        );
     console.log(`  distinct type-in lists: ${typeLists.size}; repeated:`);
-    top(typeLists, 12, 2).forEach(([k, c]) => console.log(`    ${String(c).padStart(3)}  [${k}]`));
+    top(typeLists, 12, 2).forEach(([k, c]) => {
+      console.log(`    ${String(c).padStart(3)}  [${k}]`);
+    });
   }
 }
 
@@ -234,11 +279,17 @@ if (want("skeletons")) {
     if (!clusters.has(key)) clusters.set(key, []);
     clusters.get(key).push(`${r.phase}/${r.name}`);
   }
-  const grouped = [...clusters.entries()].filter(([, v]) => v.length >= 2).sort((a, b) => b[1].length - a[1].length);
+  const grouped = [...clusters.entries()]
+    .filter(([, v]) => v.length >= 2)
+    .sort((a, b) => b[1].length - a[1].length);
   const covered = grouped.reduce((a, [, v]) => a + v.length, 0);
-  console.log(`Clusters of size >= 2: ${grouped.length}, covering ${covered} of ${rules.length} rules`);
+  console.log(
+    `Clusters of size >= 2: ${grouped.length}, covering ${covered} of ${rules.length} rules`,
+  );
   for (const [key, names] of grouped.slice(0, 30)) {
-    console.log(`\n  [${names.length}] ${key.split("|")[0]}: ${names.slice(0, 8).join(", ")}${names.length > 8 ? ", ..." : ""}`);
+    console.log(
+      `\n  [${names.length}] ${key.split("|")[0]}: ${names.slice(0, 8).join(", ")}${names.length > 8 ? ", ..." : ""}`,
+    );
     console.log(`      ${key.slice(key.indexOf("|") + 1, key.indexOf("|") + 260)}`);
   }
 }
@@ -258,7 +309,10 @@ if (want("policy")) {
       } else leaves.push(prefix);
     };
     walk(policy, "");
-    const text = rules.filter((r) => r.frontend === frontend).flatMap((r) => strings(r.rule)).join("\n");
+    const text = rules
+      .filter((r) => r.frontend === frontend)
+      .flatMap((r) => strings(r.rule))
+      .join("\n");
     const perGroup = new Map();
     const readsPerGroup = new Map();
     let single = 0;
@@ -271,7 +325,9 @@ if (want("policy")) {
       if (reads === 0) unread++;
       bump(readsPerGroup, group, reads);
     }
-    console.log(`\n${frontend}: ${leaves.length} policy leaves; read exactly once by phase rules: ${single}; never read verbatim by this frontend's own phase rules: ${unread}`);
+    console.log(
+      `\n${frontend}: ${leaves.length} policy leaves; read exactly once by phase rules: ${single}; never read verbatim by this frontend's own phase rules: ${unread}`,
+    );
     for (const [group, count] of perGroup)
       console.log(`  ${group}: ${count} leaves, ${readsPerGroup.get(group)} verbatim reads`);
   }
@@ -280,15 +336,25 @@ if (want("policy")) {
 // ------------------------------------------------------------------- shared
 if (want("shared")) {
   heading("Cross-frontend overlap");
-  const byFrontend = (frontend) => new Map(rules.filter((r) => r.frontend === frontend).map((r) => [r.name, r]));
+  const byFrontend = (frontend) =>
+    new Map(rules.filter((r) => r.frontend === frontend).map((r) => [r.name, r]));
   for (let i = 0; i < frontends.length; i++)
     for (let j = i + 1; j < frontends.length; j++) {
       const a = byFrontend(frontends[i]);
       const b = byFrontend(frontends[j]);
       const sharedNames = [...a.keys()].filter((n) => b.has(n));
-      const identical = sharedNames.filter((n) => JSON.stringify(a.get(n).rule) === JSON.stringify(b.get(n).rule));
-      console.log(`${frontends[i]} vs ${frontends[j]}: ${sharedNames.length} shared rule names, ${identical.length} identical bodies`);
-      sharedNames.filter((n) => !identical.includes(n)).slice(0, 30).forEach((n) => console.log(`    differs: ${n}`));
+      const identical = sharedNames.filter(
+        (n) => JSON.stringify(a.get(n).rule) === JSON.stringify(b.get(n).rule),
+      );
+      console.log(
+        `${frontends[i]} vs ${frontends[j]}: ${sharedNames.length} shared rule names, ${identical.length} identical bodies`,
+      );
+      sharedNames
+        .filter((n) => !identical.includes(n))
+        .slice(0, 30)
+        .forEach((n) => {
+          console.log(`    differs: ${n}`);
+        });
     }
 }
 
@@ -306,16 +372,27 @@ if (want("pipeline")) {
     console.log(`\n${frontend}:`);
     for (const [section, value] of Object.entries(doc)) {
       if (!value || typeof value !== "object") continue;
-      const keys = Array.isArray(value) ? value.map((v, i) => v?.name ?? v?.id ?? String(i)) : Object.keys(value);
+      const keys = Array.isArray(value)
+        ? value.map((v, i) => v?.name ?? v?.id ?? String(i))
+        : Object.keys(value);
       let overlap = "";
-      if (frontend !== "qlatt-english" && base[section] && !Array.isArray(value) && !Array.isArray(base[section])) {
-        const same = keys.filter((k) => JSON.stringify(value[k]) === JSON.stringify(base[section][k])).length;
+      if (
+        frontend !== "qlatt-english" &&
+        base[section] &&
+        !Array.isArray(value) &&
+        !Array.isArray(base[section])
+      ) {
+        const same = keys.filter(
+          (k) => JSON.stringify(value[k]) === JSON.stringify(base[section][k]),
+        ).length;
         const sameName = keys.filter((k) => k in base[section]).length;
         overlap = `  (vs qlatt-english: ${sameName} same name, ${same} identical)`;
       }
       console.log(`  ${section}: ${keys.length} entries${overlap}`);
     }
-    const order = (doc.phases ?? []).map?.((p) => `${p.name ?? p.id ?? "?"}(${(p.rules ?? []).length})`);
+    const order = (doc.phases ?? []).map?.(
+      (p) => `${p.name ?? p.id ?? "?"}(${(p.rules ?? []).length})`,
+    );
     if (order) console.log(`  phase order: ${order.join(" > ")}`);
   }
 }
@@ -326,9 +403,10 @@ if (want("semantics")) {
   const docs = {};
   for (const entry of readdirSync(EXPERIMENTS_DIR, { withFileTypes: true })) {
     const path = join(EXPERIMENTS_DIR, entry.name, "semantics.yaml");
-    if (entry.isDirectory() && existsSync(path)) docs[entry.name] = { doc: load(path) ?? {}, lines: lineCount(path) };
+    if (entry.isDirectory() && existsSync(path))
+      docs[entry.name] = { doc: load(path) ?? {}, lines: lineCount(path) };
   }
-  const exprOf = (rule) => norm(typeof rule === "object" && rule ? rule.expr ?? rule : rule);
+  const exprOf = (rule) => norm(typeof rule === "object" && rule ? (rule.expr ?? rule) : rule);
   for (const [name, { doc, lines }] of Object.entries(docs)) {
     console.log(
       `${name}: ${lines} lines; params=${Object.keys(doc.params ?? {}).length} ` +
@@ -345,10 +423,13 @@ if (want("semantics")) {
       const parts = ["params", "constants", "realize"].map((section) => {
         const ak = Object.keys(a[section] ?? {});
         const sameName = ak.filter((k) => k in (b[section] ?? {}));
-        const same = sameName.filter((k) => JSON.stringify(a[section][k]) === JSON.stringify(b[section][k]));
+        const same = sameName.filter(
+          (k) => JSON.stringify(a[section][k]) === JSON.stringify(b[section][k]),
+        );
         return `${section} ${sameName.length}/${same.length}`;
       });
-      if (parts.some((p) => !/ 0\/0$/.test(p))) console.log(`  ${names[i]} vs ${names[j]}: ${parts.join(", ")}`);
+      if (parts.some((p) => !/ 0\/0$/.test(p)))
+        console.log(`  ${names[i]} vs ${names[j]}: ${parts.join(", ")}`);
     }
   for (const [name, { doc }] of Object.entries(docs)) {
     const skeletons = new Map();
@@ -360,10 +441,14 @@ if (want("semantics")) {
       if (!skeletons.has(skeleton)) skeletons.set(skeleton, []);
       skeletons.get(skeleton).push(key);
     }
-    const repeated = [...skeletons.entries()].filter(([, keys]) => keys.length >= 3).sort((a, b) => b[1].length - a[1].length);
+    const repeated = [...skeletons.entries()]
+      .filter(([, keys]) => keys.length >= 3)
+      .sort((a, b) => b[1].length - a[1].length);
     if (repeated.length === 0) continue;
     console.log(`\n${name}: realize skeletons shared by >= 3 outputs`);
     for (const [skeleton, keys] of repeated.slice(0, 15))
-      console.log(`  [${keys.length}] ${skeleton.slice(0, 150)}\n       ${keys.slice(0, 12).join(", ")}${keys.length > 12 ? ", ..." : ""}`);
+      console.log(
+        `  [${keys.length}] ${skeleton.slice(0, 150)}\n       ${keys.slice(0, 12).join(", ")}${keys.length > 12 ? ", ..." : ""}`,
+      );
   }
 }

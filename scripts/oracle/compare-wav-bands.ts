@@ -209,7 +209,10 @@ function main(): void {
     frameLevel: {
       frameMs,
       activeFrames: frameErrors.length,
-      correlation: correlation(Float64Array.from(referenceActive), Float64Array.from(candidateActive)),
+      correlation: correlation(
+        Float64Array.from(referenceActive),
+        Float64Array.from(candidateActive),
+      ),
       meanAbsErrorDb: meanAbsFrameError,
       worstFrames,
     },
@@ -221,7 +224,13 @@ function main(): void {
       deltaDb: candidateBands[index] - referenceDb,
     })),
   };
-  console.log(JSON.stringify(report, (_key, value) => (typeof value === "number" ? Number(value.toFixed(3)) : value), 2));
+  console.log(
+    JSON.stringify(
+      report,
+      (_key, value) => (typeof value === "number" ? Number(value.toFixed(3)) : value),
+      2,
+    ),
+  );
 }
 
 main();

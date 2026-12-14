@@ -60,6 +60,7 @@
  * result back through transactions.
  */
 
+import { buildCelExpressionPlan, type CelExpressionPlan, runCelClosure } from "../cel-compiler";
 import { evaluateExpression } from "../cel-expressions";
 import type { FeatureSchema } from "./types";
 
@@ -165,6 +166,12 @@ export interface FrameProgramRun {
     start: string | null;
     totals: Readonly<Record<string, string>>;
   };
+  /**
+   * The rulepack's expression plan (`frameExpressionPlan`): an expression it
+   * compiled runs as its closure, any other is interpreted. Without a plan
+   * every expression is interpreted.
+   */
+  plan?: CelExpressionPlan;
 }
 
 function numbers(args: unknown[]): number[] {
@@ -188,17 +195,84 @@ export const FRAME_FUNCTIONS: Readonly<Record<string, (...args: unknown[]) => un
     pow: (value: unknown, exponent: unknown) => Number(value) ** Number(exponent),
   });
 
-function evaluateFrame(expression: string, context: unknown, where: string): unknown {
-  try {
-    return evaluateExpression(
-      expression,
-      context,
-      FRAME_FUNCTIONS as Record<string, (...args: unknown[]) => unknown>,
-    );
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`E_FRAME_EXPRESSION: ${where}: '${expression}': ${message}`);
+type FrameEvaluator = (context: Record<string, unknown>) => unknown;
+
+/** The evaluator of one frame expression: its closure when the plan compiled it. */
+function frameEvaluator(
+  expression: string,
+  where: string,
+  plan: CelExpressionPlan | undefined,
+): FrameEvaluator {
+  const functions = FRAME_FUNCTIONS as Record<string, (...args: unknown[]) => unknown>;
+  const interpret = (context: Record<string, unknown>): unknown =>
+    evaluateExpression(expression, context, functions);
+  const closure = plan?.compiled.get(expression);
+  const run: FrameEvaluator = closure
+    ? (context) => runCelClosure(closure, expression, context, functions, () => interpret(context))
+    : interpret;
+  return (context) => {
+    try {
+      return run(context);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`E_FRAME_EXPRESSION: ${where}: '${expression}': ${message}`);
+    }
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Every expression of a rulepack's frame programs and frame rules: those the
+ * frame machine evaluates every frame or unit (rule `unit`, `when` and `set`
+ * values, program `outputs` and `group`), and those the rule engine evaluates
+ * once per unit over Items (program `features` and `tail_frames`).
+ */
+export function frameProgramExpressions(spec: {
+  rules: Readonly<Record<string, unknown>>;
+  frame_programs?: unknown;
+}): string[] {
+  const expressions: string[] = [];
+  const add = (value: unknown): void => {
+    if (typeof value === "string") expressions.push(value);
+  };
+  for (const rule of Object.values(spec.rules)) {
+    if (!isRecord(rule) || rule.kind !== "frame") continue;
+    add(rule.unit);
+    add(rule.when);
+    if (Array.isArray(rule.set)) {
+      for (const assignment of rule.set) if (isRecord(assignment)) add(assignment.value);
+    }
   }
+  for (const program of Object.values(isRecord(spec.frame_programs) ? spec.frame_programs : {})) {
+    if (!isRecord(program)) continue;
+    add(program.tail_frames);
+    for (const declaration of Object.values(isRecord(program.features) ? program.features : {})) {
+      if (isRecord(declaration)) add(declaration.value);
+    }
+    for (const expression of Object.values(isRecord(program.outputs) ? program.outputs : {})) {
+      add(expression);
+    }
+    if (isRecord(program.group)) {
+      add(program.group.start);
+      for (const expression of Object.values(
+        isRecord(program.group.totals) ? program.group.totals : {},
+      )) {
+        add(expression);
+      }
+    }
+  }
+  return expressions;
+}
+
+/** Compile a rulepack's frame expressions (see frameProgramExpressions). */
+export function buildFrameExpressionPlan(spec: {
+  rules: Readonly<Record<string, unknown>>;
+  frame_programs?: unknown;
+}): CelExpressionPlan {
+  return buildCelExpressionPlan(frameProgramExpressions(spec), "frame expressions");
 }
 
 function truthy(value: unknown, where: string, expression: string): boolean {
@@ -242,7 +316,27 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
     f: counters,
     params: run.params,
   };
-  const outputs = Object.entries(run.outputs);
+  const plan = run.plan;
+  const outputs = Object.entries(run.outputs).map(
+    ([column, expression]) =>
+      [column, expression, frameEvaluator(expression, `output '${column}'`, plan)] as const,
+  );
+  const groupStart =
+    run.group?.start != null ? frameEvaluator(run.group.start, "group start", plan) : null;
+  const rules = run.rules.map((rule) => ({
+    rule,
+    unit: rule.unit === null ? null : frameEvaluator(rule.unit, `rule '${rule.name}' unit`, plan),
+    when: rule.when === null ? null : frameEvaluator(rule.when, `rule '${rule.name}' when`, plan),
+    set: rule.set.map((assignment) => ({
+      assignment,
+      where: `rule '${rule.name}' register '${assignment.register}'`,
+      evaluate: frameEvaluator(
+        assignment.value,
+        `rule '${rule.name}' register '${assignment.register}'`,
+        plan,
+      ),
+    })),
+  }));
   const results: FrameUnitResult[] = [];
   const enterUnit = (unitIndex: number): FrameUnit => {
     const unit = run.units[unitIndex] as FrameUnit;
@@ -269,7 +363,10 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
   };
 
   // Groups, before any frame runs: where each starts, and its totals.
-  const totalSpecs = Object.entries(run.group?.totals ?? {});
+  const totalSpecs = Object.entries(run.group?.totals ?? {}).map(
+    ([name, expression]) =>
+      [name, expression, frameEvaluator(expression, `group total '${name}'`, plan)] as const,
+  );
   const groups: Record<string, number>[] = [];
   const groupOfUnit: Record<string, number>[] = [];
   for (let unitIndex = 0; unitIndex < run.units.length; unitIndex += 1) {
@@ -277,7 +374,7 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
     const start = run.group?.start;
     if (
       unitIndex === 0 ||
-      (start != null && truthy(evaluateFrame(start, context, "group start"), "group start", start))
+      (start != null && groupStart !== null && truthy(groupStart(context), "group start", start))
     ) {
       groups.push({
         frame: 0,
@@ -291,9 +388,9 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
     // A total may read what its group has summed so far: `g` here is the
     // group up to, not including, this unit, plus this unit's earlier totals.
     context.g = group;
-    for (const [name, expression] of totalSpecs) {
+    for (const [name, expression, evaluateTotal] of totalSpecs) {
       const where = `group total '${name}'`;
-      const value = evaluateFrame(expression, context, where);
+      const value = evaluateTotal(context);
       if (typeof value !== "number" || !Number.isFinite(value)) {
         throw new Error(
           `E_FRAME_TOTAL_TYPE: ${where}: '${expression}' is ${String(value)}, not a number`,
@@ -312,17 +409,15 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
     if (group !== groupOfUnit[unitIndex - 1]) group.unit = 0;
     context.g = group;
 
-    const active: FrameRule[] = [];
-    for (const rule of run.rules) {
+    const active: (typeof rules)[number][] = [];
+    for (const entry of rules) {
+      const { rule } = entry;
       if (
         rule.unit === null ||
-        truthy(
-          evaluateFrame(rule.unit, context, `rule '${rule.name}' unit`),
-          `rule '${rule.name}' unit`,
-          rule.unit,
-        )
+        entry.unit === null ||
+        truthy(entry.unit(context), `rule '${rule.name}' unit`, rule.unit)
       ) {
-        active.push(rule);
+        active.push(entry);
       }
     }
     const firings = new Map<string, FrameRuleFiring>();
@@ -331,21 +426,18 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
 
     for (let index = 0; index < unit.frames; index += 1) {
       counters.index = index;
-      for (const rule of active) {
+      for (const entry of active) {
+        const { rule } = entry;
         if (rule.start && index !== 0) continue;
         if (
           rule.when !== null &&
-          !truthy(
-            evaluateFrame(rule.when, context, `rule '${rule.name}' when`),
-            `rule '${rule.name}' when`,
-            rule.when,
-          )
+          entry.when !== null &&
+          !truthy(entry.when(context), `rule '${rule.name}' when`, rule.when)
         ) {
           continue;
         }
-        for (const assignment of rule.set) {
-          const where = `rule '${rule.name}' register '${assignment.register}'`;
-          const value = evaluateFrame(assignment.value, context, where);
+        for (const { assignment, where, evaluate } of entry.set) {
+          const value = evaluate(context);
           const declared = run.registers[assignment.register];
           if (
             typeof value !== typeof declared ||
@@ -365,9 +457,9 @@ export function runFrameProgram(run: FrameProgramRun): FrameUnitResult[] {
           firings.set(rule.name, { rule: rule.name, first: index, last: index, count: 1 });
         }
       }
-      for (const [column, expression] of outputs) {
+      for (const [column, expression, evaluateOutput] of outputs) {
         const where = `output '${column}'`;
-        const value = evaluateFrame(expression, context, where);
+        const value = evaluateOutput(context);
         if (typeof value !== "number" || !Number.isFinite(value)) {
           throw new Error(
             `E_FRAME_OUTPUT_TYPE: ${where}: '${expression}' is ${String(value)}, not a number`,

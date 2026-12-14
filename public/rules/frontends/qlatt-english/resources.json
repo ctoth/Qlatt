@@ -11,6 +11,7 @@
     "/packages/qlatt-english.json",
     "/packages/steinecke95.json",
     "/packages/stevens91.json",
+    "/rules/frontends/qlatt-english/../../frame-schema.yaml",
     "/rules/frontends/qlatt-english/frontend.yaml",
     "/rules/frontends/qlatt-english/inventory.yaml",
     "/rules/frontends/qlatt-english/normalization-policy.yaml",

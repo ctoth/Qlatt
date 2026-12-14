@@ -11,6 +11,7 @@
     "/packages/qlatt-english.json",
     "/packages/steinecke95.json",
     "/packages/stevens91.json",
+    "/rules/frontends/dectalk-english/../../frame-schema.yaml",
     "/rules/frontends/dectalk-english/dectalk-dictionary.json",
     "/rules/frontends/dectalk-english/dictionary-abbreviations.yaml",
     "/rules/frontends/dectalk-english/frontend.yaml",

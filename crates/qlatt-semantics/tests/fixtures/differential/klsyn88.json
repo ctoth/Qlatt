@@ -1,0 +1,4082 @@
+{
+ "contract": 1,
+ "id": "klsyn88",
+ "kind": "experiment",
+ "sampleRate": 44100,
+ "document": {
+  "bacon": "0.1",
+  "name": "klsyn88",
+  "analysis": {
+   "source_modes": {
+    "params": [
+     "ss"
+    ],
+    "citations": [
+     "engineering convention: summarize held numeric track source controls using their declared defaults; not evidence of audible source activity"
+    ]
+   },
+   "metrics": {
+    "voicing_params": [
+     "AV",
+     "AVS"
+    ],
+    "silence_phoneme": "SIL",
+    "citations": [
+     "engineering convention: classify authored track metadata by finite positive AV/AVS, with unvoiced SIL as silence; not measured acoustic voicing"
+    ]
+   },
+   "maxVoicingIssues": {
+    "value": 6,
+    "basis": "engineering estimate: retained diagnostic display cap"
+   },
+   "lowParallelScale": {
+    "value": 0.05,
+    "basis": "engineering estimate: retained low parallel-scale warning threshold"
+   },
+   "lowParallelGain": {
+    "value": 0.001,
+    "basis": "engineering estimate: retained low parallel-gain warning threshold"
+   }
+  },
+  "plstep": {
+   "triggers": [
+    "AF"
+   ],
+   "initialValue": 0,
+   "missingValue": 0,
+   "comparison": "gte",
+   "citations": [
+    "Klatt 1980 PARCOE.FOR"
+   ]
+  },
+  "params": {
+   "jitter": {
+    "description": "LF F0 coefficient of variation; 0 = none",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     10
+    ],
+    "unit": "%"
+   },
+   "shimmer": {
+    "description": "LF amplitude coefficient of variation; engineering range",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     10
+    ],
+    "unit": "%"
+   },
+   "F0": {
+    "type": "float",
+    "range": [
+     0,
+     500
+    ],
+    "default": 0,
+    "unit": "Hz"
+   },
+   "F1": {
+    "type": "float",
+    "range": [
+     180,
+     1300
+    ],
+    "default": 500,
+    "unit": "Hz"
+   },
+   "F2": {
+    "type": "float",
+    "range": [
+     550,
+     3000
+    ],
+    "default": 1500,
+    "unit": "Hz"
+   },
+   "F3": {
+    "type": "float",
+    "range": [
+     1200,
+     4800
+    ],
+    "default": 2500,
+    "unit": "Hz"
+   },
+   "F4": {
+    "type": "float",
+    "range": [
+     2400,
+     4990
+    ],
+    "default": 3250,
+    "unit": "Hz"
+   },
+   "F5": {
+    "type": "float",
+    "range": [
+     3000,
+     4990
+    ],
+    "default": 3700,
+    "unit": "Hz"
+   },
+   "F6": {
+    "type": "float",
+    "range": [
+     1200,
+     4990
+    ],
+    "default": 4990,
+    "unit": "Hz"
+   },
+   "B1": {
+    "type": "float",
+    "range": [
+     30,
+     1000
+    ],
+    "default": 60,
+    "unit": "Hz"
+   },
+   "B2": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "B3": {
+    "type": "float",
+    "range": [
+     60,
+     1000
+    ],
+    "default": 150,
+    "unit": "Hz"
+   },
+   "B4": {
+    "type": "float",
+    "range": [
+     100,
+     1000
+    ],
+    "default": 200,
+    "unit": "Hz"
+   },
+   "B5": {
+    "type": "float",
+    "range": [
+     100,
+     1500
+    ],
+    "default": 200,
+    "unit": "Hz"
+   },
+   "B6": {
+    "type": "float",
+    "range": [
+     100,
+     4000
+    ],
+    "default": 500,
+    "unit": "Hz"
+   },
+   "B1p": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 80,
+    "unit": "Hz"
+   },
+   "B2p": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 200,
+    "unit": "Hz"
+   },
+   "B3p": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 350,
+    "unit": "Hz"
+   },
+   "B4p": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 500,
+    "unit": "Hz"
+   },
+   "B5p": {
+    "type": "float",
+    "range": [
+     100,
+     1500
+    ],
+    "default": 600,
+    "unit": "Hz"
+   },
+   "B6p": {
+    "type": "float",
+    "range": [
+     100,
+     4000
+    ],
+    "default": 800,
+    "unit": "Hz"
+   },
+   "FNZ": {
+    "type": "float",
+    "range": [
+     180,
+     800
+    ],
+    "default": 280,
+    "unit": "Hz"
+   },
+   "BNZ": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "FNP": {
+    "type": "float",
+    "range": [
+     180,
+     500
+    ],
+    "default": 280,
+    "unit": "Hz"
+   },
+   "BNP": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "FTP": {
+    "type": "float",
+    "range": [
+     300,
+     3000
+    ],
+    "default": 2150,
+    "unit": "Hz"
+   },
+   "BTP": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 180,
+    "unit": "Hz"
+   },
+   "FTZ": {
+    "type": "float",
+    "range": [
+     300,
+     3000
+    ],
+    "default": 2150,
+    "unit": "Hz"
+   },
+   "BTZ": {
+    "type": "float",
+    "range": [
+     40,
+     2000
+    ],
+    "default": 180,
+    "unit": "Hz"
+   },
+   "GO": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 60,
+    "unit": "dB",
+    "description": "Overall gain (Gain0); effective Gain0 = GO - 3 (parwv.c)"
+   },
+   "AV": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AVS": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AH": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AF": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "GV": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 60,
+    "unit": "dB",
+    "description": "Master gain for voicing AV (Klatt & Klatt 1990 Table XI). Applied as (GV-60) dB offset on the cascade voicing gain; default 60 = no-op."
+   },
+   "GH": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 60,
+    "unit": "dB",
+    "description": "Master gain for aspiration AH (Klatt & Klatt 1990 Table XI). Applied as (GH-60) dB offset on the aspiration gain; default 60 = no-op."
+   },
+   "GF": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 60,
+    "unit": "dB",
+    "description": "Master gain for frication AF (Klatt & Klatt 1990 Table XI). Applied as (GF-60) dB offset on the frication gain; default 60 = no-op."
+   },
+   "Rd": {
+    "type": "float",
+    "range": [
+     0.3,
+     2.7
+    ],
+    "default": 0.7,
+    "description": "Fant 1997 voice-source shape proxy for klsyn88 backend"
+   },
+   "RdRef": {
+    "type": "float",
+    "range": [
+     0.3,
+     2.7
+    ],
+    "default": 0.7,
+    "description": "Reference Rd for Fant 1997 proxy covariation"
+   },
+   "RdPhraseOffset": {
+    "type": "float",
+    "range": [
+     -0.5,
+     0.5
+    ],
+    "default": 0,
+    "description": "Connected-speech Rd offset proxy for phrase-final source softening"
+   },
+   "EePhraseDb": {
+    "type": "float",
+    "range": [
+     -12,
+     6
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Connected-speech Ee contour offset in dB"
+   },
+   "OQ": {
+    "type": "float",
+    "range": [
+     0,
+     99
+    ],
+    "default": 0,
+    "description": "Klatt 1990 open quotient override in percent. 0 = derive proxy from Rd"
+   },
+   "TL": {
+    "type": "float",
+    "range": [
+     0,
+     34
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Canonical Klatt 1990 spectral tilt (Table XII TL), dB at 3 kHz. 0 = derive proxy from Rd. Supersedes the TLTdb alias."
+   },
+   "A1": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "A2": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "A3": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "A4": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "A5": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "A6": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AN": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AB": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "dF1hz": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 0,
+    "unit": "Hz"
+   },
+   "dB1hz": {
+    "type": "float",
+    "range": [
+     0,
+     400
+    ],
+    "default": 0,
+    "unit": "Hz"
+   },
+   "ss": {
+    "type": "int",
+    "range": [
+     1,
+     4
+    ],
+    "default": 2,
+    "description": "Source select: 1=impulsive, 2=natural (KLGLOTT88, default), 3=LF (modified LF model, Fant 1985), 4=square. Klatt & Klatt 1990 Table XI."
+   },
+   "SQ": {
+    "type": "float",
+    "range": [
+     100,
+     500
+    ],
+    "default": 200,
+    "unit": "%",
+    "description": "Speed quotient percent (LF source SS=3 only). Klatt & Klatt 1990 Table XII."
+   },
+   "Kopen": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 50,
+    "description": "Open quotient percent"
+   },
+   "Kskew": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 0,
+    "description": "Skewness (manual Table I sk, 25 us units)"
+   },
+   "as": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 50,
+    "description": "Triangular asymmetry percent"
+   },
+   "Aturb": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "TLTdb": {
+    "type": "float",
+    "range": [
+     0,
+     34
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "DEPRECATED alias for TL (Klatt 1988 manual tl, 0-34 dB). Use TL."
+   },
+   "NFCASC": {
+    "type": "int",
+    "range": [
+     1,
+     8
+    ],
+    "default": 5,
+    "description": "Number of cascade formants. Klatt&Klatt 1990 Table XI, Klatt 1988 manual Table I (nf), and parwv.c all default to 5 (~17 cm tract at 10 kHz)."
+   },
+   "seed": {
+    "type": "int",
+    "range": [
+     1,
+     8191
+    ],
+    "default": 1,
+    "description": "Random seed. Range 1-8191 per Klatt & Klatt 1990 Table XI (RS). Default kept at 1 (shipped parwv.c ranseed) to preserve the no-op baseline; the paper's nominal default is 8."
+   },
+   "FL": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 0,
+    "unit": "%",
+    "description": "F0 flutter percent (Klatt & Klatt 1990 eq. 1)"
+   },
+   "DI": {
+    "type": "float",
+    "range": [
+     0,
+     100
+    ],
+    "default": 0,
+    "unit": "%",
+    "description": "Diplophonia percent (Klatt & Klatt 1990 §3)"
+   }
+  },
+  "constants": {
+   "F7": 6500,
+   "B7": 500,
+   "F8": 7500,
+   "B8": 600,
+   "plstepThreshold": 49,
+   "plstepBurstOffsetDb": 75,
+   "dbFloorDb": -72,
+   "dbCeilingDb": 96,
+   "dbPerDoubling": 6,
+   "ndbCorBinHz": 50,
+   "ndbCorMinHz": 50,
+   "ndbCorMaxHz": 550,
+   "ndbCor": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "klsynAmpScale": 0.001,
+   "klsynAmpTable": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28,
+    32,
+    35,
+    40,
+    45,
+    51,
+    57,
+    64,
+    71,
+    80,
+    90,
+    101,
+    114,
+    128,
+    142,
+    159,
+    179,
+    202,
+    227,
+    256,
+    284,
+    318,
+    359,
+    405,
+    455,
+    512,
+    568,
+    638,
+    719,
+    811,
+    911,
+    1024,
+    1137,
+    1276,
+    1438,
+    1622,
+    1823,
+    2048,
+    2273,
+    2552,
+    2875,
+    3244,
+    3645,
+    4096,
+    4547,
+    5104,
+    5751,
+    6488,
+    7291,
+    8192,
+    9093,
+    10207,
+    11502,
+    12976,
+    14582,
+    16384,
+    18350,
+    20644,
+    23429,
+    26214,
+    29491,
+    32767
+   ]
+  },
+  "realize": {
+   "effectiveRd": {
+    "expr": "min(2.7, max(0.3, Rd + RdPhraseOffset))",
+    "deps": [
+     "Rd",
+     "RdPhraseOffset"
+    ]
+   },
+   "eeCovaryDb": {
+    "expr": "40.0 * log(max(RdRef, 0.3) / effectiveRd) / log(10.0)",
+    "deps": [
+     "RdRef",
+     "effectiveRd"
+    ]
+   },
+   "eeGainDb": {
+    "expr": "eeCovaryDb + EePhraseDb",
+    "deps": [
+     "eeCovaryDb",
+     "EePhraseDb"
+    ]
+   },
+   "rdDerivedOpenQuotientPct": {
+    "expr": "effectiveRd <= 0.5\n  ? 35.0 + (effectiveRd - 0.3) * 60.0\n  : (effectiveRd <= 0.7\n      ? 47.0 + (effectiveRd - 0.5) * 42.5\n      : (effectiveRd <= 1.0\n          ? 55.5 + (effectiveRd - 0.7) * 31.6666666667\n          : (effectiveRd <= 1.4\n              ? 65.0 + (effectiveRd - 1.0) * 20.0\n              : (effectiveRd <= 2.0\n                  ? 73.0 + (effectiveRd - 1.4) * 8.3333333333\n                  : 78.0 + (effectiveRd - 2.0) * 1.4285714286))))",
+    "deps": [
+     "effectiveRd"
+    ]
+   },
+   "effectiveKopen": {
+    "expr": "min(99.0, max(5.0, OQ > 0 ? OQ : rdDerivedOpenQuotientPct))",
+    "deps": [
+     "OQ",
+     "rdDerivedOpenQuotientPct"
+    ]
+   },
+   "rdDerivedTiltDb": {
+    "expr": "min(34.0, max(0.0, (rdDerivedOpenQuotientPct - 50.0) * 0.6))",
+    "deps": [
+     "rdDerivedOpenQuotientPct"
+    ]
+   },
+   "effectiveTiltDb": {
+    "expr": "min(34.0, max(0.0, TL > 0 ? TL : (TLTdb > 0 ? TLTdb : rdDerivedTiltDb)))",
+    "deps": [
+     "TL",
+     "TLTdb",
+     "rdDerivedTiltDb"
+    ]
+   },
+   "lfRd": {
+    "expr": "min(2.7, max(0.3, (10000.0 / SQ - 22.4) / 11.8))",
+    "deps": [
+     "SQ"
+    ]
+   },
+   "lfSelect": {
+    "expr": "ss == 3 ? 1.0 : 0.0",
+    "deps": [
+     "ss"
+    ]
+   },
+   "lfModeVal": {
+    "expr": "1.0",
+    "deps": []
+   },
+   "lfMakeupGain": {
+    "expr": "9600.0",
+    "deps": []
+   },
+   "psmSource": {
+    "expr": "ss == 3 ? 2 : ss",
+    "deps": [
+     "ss"
+    ]
+   },
+   "trachealCoincident": {
+    "expr": "(FTP == FTZ && BTP == BTZ) ? 1.0 : 0.0",
+    "deps": [
+     "FTP",
+     "FTZ",
+     "BTP",
+     "BTZ"
+    ]
+   },
+   "trachealZeroFreq": {
+    "expr": "trachealCoincident > 0.5 ? 0.0 : FTZ",
+    "deps": [
+     "trachealCoincident",
+     "FTZ"
+    ]
+   },
+   "trachealPoleFreq": {
+    "expr": "trachealCoincident > 0.5 ? 0.0 : FTP",
+    "deps": [
+     "trachealCoincident",
+     "FTP"
+    ]
+   },
+   "Ra": {
+    "expr": "max(-1.0 + 4.8 * effectiveRd, 0.0)",
+    "deps": [
+     "effectiveRd"
+    ]
+   },
+   "RaRef": {
+    "expr": "max(-1.0 + 4.8 * RdRef, 0.0)",
+    "deps": [
+     "RdRef"
+    ]
+   },
+   "deltaB1": {
+    "expr": "250.0 * pow(F1 / 500.0, 2.0) * (Ra - RaRef) / 12.0",
+    "deps": [
+     "F1",
+     "Ra",
+     "RaRef"
+    ]
+   },
+   "deltaB2": {
+    "expr": "deltaB1 * F1 / (2.0 * F2)",
+    "deps": [
+     "deltaB1",
+     "F1",
+     "F2"
+    ]
+   },
+   "effectiveB1": {
+    "expr": "max(B1 + deltaB1, 40.0)",
+    "deps": [
+     "B1",
+     "deltaB1"
+    ]
+   },
+   "effectiveB1p": {
+    "expr": "max(B1p + deltaB1, 40.0)",
+    "deps": [
+     "B1p",
+     "deltaB1"
+    ]
+   },
+   "effectiveB2": {
+    "expr": "max(B2 + deltaB2, 40.0)",
+    "deps": [
+     "B2",
+     "deltaB2"
+    ]
+   },
+   "effectiveB2p": {
+    "expr": "max(B2p + deltaB2, 40.0)",
+    "deps": [
+     "B2p",
+     "deltaB2"
+    ]
+   },
+   "avDb": {
+    "expr": "max(AV - 7, 0)",
+    "deps": [
+     "AV"
+    ]
+   },
+   "voiceGain": {
+    "expr": "dbToLinearKlsyn(max(avDb + eeGainDb + (GV - 60.0), 0))",
+    "deps": [
+     "avDb",
+     "eeGainDb",
+     "GV"
+    ]
+   },
+   "parVoiceGain": {
+    "expr": "dbToLinearKlsyn(max(AVS + eeGainDb, 0))",
+    "deps": [
+     "AVS",
+     "eeGainDb"
+    ]
+   },
+   "aspGain": {
+    "expr": "dbToLinearKlsyn(AH + (GH - 60.0)) * 0.05",
+    "deps": [
+     "AH",
+     "GH"
+    ]
+   },
+   "fricGain": {
+    "expr": "dbToLinearKlsyn(AF + (GF - 60.0)) * 0.25",
+    "deps": [
+     "AF",
+     "GF"
+    ]
+   },
+   "a1Gain": {
+    "expr": "dbToLinearKlsyn(A1) * 0.4",
+    "deps": [
+     "A1"
+    ]
+   },
+   "a2Gain": {
+    "expr": "-dbToLinearKlsyn(A2) * 0.15",
+    "deps": [
+     "A2"
+    ]
+   },
+   "a3Gain": {
+    "expr": "dbToLinearKlsyn(A3) * 0.06",
+    "deps": [
+     "A3"
+    ]
+   },
+   "a4Gain": {
+    "expr": "-dbToLinearKlsyn(A4) * 0.04",
+    "deps": [
+     "A4"
+    ]
+   },
+   "a5Gain": {
+    "expr": "dbToLinearKlsyn(A5) * 0.022",
+    "deps": [
+     "A5"
+    ]
+   },
+   "a6Gain": {
+    "expr": "-dbToLinearKlsyn(A6) * 0.03",
+    "deps": [
+     "A6"
+    ]
+   },
+   "anpGain": {
+    "expr": "dbToLinearKlsyn(AN) * 0.6",
+    "deps": [
+     "AN"
+    ]
+   },
+   "abGain": {
+    "expr": "dbToLinearKlsyn(AB) * 0.05",
+    "deps": [
+     "AB"
+    ]
+   },
+   "gain0Db": {
+    "expr": "(GO - 3) <= 0 ? 57 : (GO - 3)",
+    "deps": [
+     "GO"
+    ]
+   },
+   "gain0Linear": {
+    "expr": "dbToLinearKlsyn(gain0Db) * 0.000030517578125",
+    "deps": [
+     "gain0Db"
+    ]
+   },
+   "cascadePolarity": {
+    "expr": "NFCASC % 2 == 0 ? -1 : 1",
+    "deps": [
+     "NFCASC"
+    ]
+   },
+   "cascadeF2Bw": {
+    "expr": "NFCASC >= 2 ? effectiveB2 : 0",
+    "deps": [
+     "NFCASC",
+     "effectiveB2"
+    ]
+   },
+   "plstepAmplitudeDb": {
+    "expr": "GO - plstepBurstOffsetDb",
+    "deps": [
+     "GO",
+     "plstepBurstOffsetDb"
+    ]
+   },
+   "plstepAmplitude": {
+    "expr": "dbToLinear(plstepAmplitudeDb)",
+    "deps": [
+     "plstepAmplitudeDb"
+    ]
+   },
+   "plstepThreshold": {
+    "expr": "plstepThreshold",
+    "deps": []
+   },
+   "plstepBurstOffsetDb": {
+    "expr": "plstepBurstOffsetDb",
+    "deps": []
+   },
+   "cascadeF2Freq": {
+    "expr": "NFCASC >= 2 ? F2 : 0",
+    "deps": [
+     "NFCASC",
+     "F2"
+    ]
+   },
+   "cascadeF3Freq": {
+    "expr": "NFCASC >= 3 ? F3 : 0",
+    "deps": [
+     "NFCASC",
+     "F3"
+    ]
+   },
+   "cascadeF4Freq": {
+    "expr": "NFCASC >= 4 ? F4 : 0",
+    "deps": [
+     "NFCASC",
+     "F4"
+    ]
+   },
+   "cascadeF5Freq": {
+    "expr": "NFCASC >= 5 ? F5 : 0",
+    "deps": [
+     "NFCASC",
+     "F5"
+    ]
+   },
+   "cascadeF6Freq": {
+    "expr": "NFCASC >= 6 ? F6 : 0",
+    "deps": [
+     "NFCASC",
+     "F6"
+    ]
+   },
+   "cascadeF7Freq": {
+    "expr": "NFCASC >= 7 ? F7 : 0",
+    "deps": [
+     "NFCASC",
+     "F7"
+    ]
+   },
+   "cascadeF8Freq": {
+    "expr": "NFCASC >= 8 ? F8 : 0",
+    "deps": [
+     "NFCASC",
+     "F8"
+    ]
+   },
+   "cascadeF3Bw": {
+    "expr": "NFCASC >= 3 ? B3 : 0",
+    "deps": [
+     "NFCASC",
+     "B3"
+    ]
+   },
+   "cascadeF4Bw": {
+    "expr": "NFCASC >= 4 ? B4 : 0",
+    "deps": [
+     "NFCASC",
+     "B4"
+    ]
+   },
+   "cascadeF5Bw": {
+    "expr": "NFCASC >= 5 ? B5 : 0",
+    "deps": [
+     "NFCASC",
+     "B5"
+    ]
+   },
+   "cascadeF6Bw": {
+    "expr": "NFCASC >= 6 ? B6 : 0",
+    "deps": [
+     "NFCASC",
+     "B6"
+    ]
+   },
+   "cascadeF7Bw": {
+    "expr": "NFCASC >= 7 ? B7 : 0",
+    "deps": [
+     "NFCASC",
+     "B7"
+    ]
+   },
+   "cascadeF8Bw": {
+    "expr": "NFCASC >= 8 ? B8 : 0",
+    "deps": [
+     "NFCASC",
+     "B8"
+    ]
+   }
+  }
+ },
+ "sources": {
+  "": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 4,
+   "column": 1
+  },
+  "/realize/effectiveRd": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 507,
+   "column": 5
+  },
+  "/realize/eeCovaryDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 515,
+   "column": 5
+  },
+  "/realize/eeGainDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 519,
+   "column": 5
+  },
+  "/realize/rdDerivedOpenQuotientPct": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 526,
+   "column": 5
+  },
+  "/realize/effectiveKopen": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 541,
+   "column": 5
+  },
+  "/realize/rdDerivedTiltDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 547,
+   "column": 5
+  },
+  "/realize/effectiveTiltDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 557,
+   "column": 5
+  },
+  "/realize/lfRd": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 582,
+   "column": 5
+  },
+  "/realize/lfSelect": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 589,
+   "column": 5
+  },
+  "/realize/lfModeVal": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 595,
+   "column": 5
+  },
+  "/realize/lfMakeupGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 604,
+   "column": 5
+  },
+  "/realize/psmSource": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 612,
+   "column": 5
+  },
+  "/realize/trachealCoincident": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 627,
+   "column": 5
+  },
+  "/realize/trachealZeroFreq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 630,
+   "column": 5
+  },
+  "/realize/trachealPoleFreq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 633,
+   "column": 5
+  },
+  "/realize/Ra": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 637,
+   "column": 5
+  },
+  "/realize/RaRef": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 641,
+   "column": 5
+  },
+  "/realize/deltaB1": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 645,
+   "column": 5
+  },
+  "/realize/deltaB2": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 649,
+   "column": 5
+  },
+  "/realize/effectiveB1": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 653,
+   "column": 5
+  },
+  "/realize/effectiveB1p": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 657,
+   "column": 5
+  },
+  "/realize/effectiveB2": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 661,
+   "column": 5
+  },
+  "/realize/effectiveB2p": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 665,
+   "column": 5
+  },
+  "/realize/avDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 669,
+   "column": 5
+  },
+  "/realize/voiceGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 675,
+   "column": 5
+  },
+  "/realize/parVoiceGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 682,
+   "column": 5
+  },
+  "/realize/aspGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 689,
+   "column": 5
+  },
+  "/realize/fricGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 695,
+   "column": 5
+  },
+  "/realize/a1Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 699,
+   "column": 5
+  },
+  "/realize/a2Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 703,
+   "column": 5
+  },
+  "/realize/a3Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 707,
+   "column": 5
+  },
+  "/realize/a4Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 711,
+   "column": 5
+  },
+  "/realize/a5Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 715,
+   "column": 5
+  },
+  "/realize/a6Gain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 719,
+   "column": 5
+  },
+  "/realize/anpGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 723,
+   "column": 5
+  },
+  "/realize/abGain": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 727,
+   "column": 5
+  },
+  "/realize/gain0Db": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 731,
+   "column": 5
+  },
+  "/realize/gain0Linear": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 742,
+   "column": 5
+  },
+  "/realize/cascadePolarity": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 746,
+   "column": 5
+  },
+  "/realize/cascadeF2Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 752,
+   "column": 5
+  },
+  "/realize/plstepAmplitudeDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 758,
+   "column": 5
+  },
+  "/realize/plstepAmplitude": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 763,
+   "column": 5
+  },
+  "/realize/plstepThreshold": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 770,
+   "column": 5
+  },
+  "/realize/plstepBurstOffsetDb": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 774,
+   "column": 5
+  },
+  "/realize/cascadeF2Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF3Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF4Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF5Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF6Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF7Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF8Freq": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 786,
+   "column": 9
+  },
+  "/realize/cascadeF3Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  },
+  "/realize/cascadeF4Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  },
+  "/realize/cascadeF5Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  },
+  "/realize/cascadeF6Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  },
+  "/realize/cascadeF7Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  },
+  "/realize/cascadeF8Bw": {
+   "resource": "/experiments/klsyn88/semantics.yaml",
+   "line": 792,
+   "column": 9
+  }
+ },
+ "order": [
+  "plstepThreshold",
+  "lfMakeupGain",
+  "lfModeVal",
+  "effectiveRd",
+  "eeCovaryDb",
+  "eeGainDb",
+  "rdDerivedOpenQuotientPct",
+  "effectiveKopen",
+  "rdDerivedTiltDb",
+  "effectiveTiltDb",
+  "lfRd",
+  "lfSelect",
+  "psmSource",
+  "trachealCoincident",
+  "trachealZeroFreq",
+  "trachealPoleFreq",
+  "Ra",
+  "RaRef",
+  "deltaB1",
+  "deltaB2",
+  "effectiveB1",
+  "effectiveB1p",
+  "effectiveB2",
+  "effectiveB2p",
+  "avDb",
+  "voiceGain",
+  "parVoiceGain",
+  "aspGain",
+  "fricGain",
+  "a1Gain",
+  "a2Gain",
+  "a3Gain",
+  "a4Gain",
+  "a5Gain",
+  "a6Gain",
+  "anpGain",
+  "abGain",
+  "gain0Db",
+  "gain0Linear",
+  "cascadePolarity",
+  "cascadeF2Bw",
+  "plstepBurstOffsetDb",
+  "plstepAmplitudeDb",
+  "plstepAmplitude",
+  "cascadeF2Freq",
+  "cascadeF3Freq",
+  "cascadeF4Freq",
+  "cascadeF5Freq",
+  "cascadeF6Freq",
+  "cascadeF7Freq",
+  "cascadeF8Freq",
+  "cascadeF3Bw",
+  "cascadeF4Bw",
+  "cascadeF5Bw",
+  "cascadeF6Bw",
+  "cascadeF7Bw",
+  "cascadeF8Bw"
+ ],
+ "tolerance": {
+  "effectiveRd": "exact",
+  "eeCovaryDb": "transcendental",
+  "eeGainDb": "transcendental",
+  "rdDerivedOpenQuotientPct": "exact",
+  "effectiveKopen": "exact",
+  "rdDerivedTiltDb": "exact",
+  "effectiveTiltDb": "exact",
+  "lfRd": "exact",
+  "lfSelect": "exact",
+  "lfModeVal": "exact",
+  "lfMakeupGain": "exact",
+  "psmSource": "exact",
+  "trachealCoincident": "exact",
+  "trachealZeroFreq": "exact",
+  "trachealPoleFreq": "exact",
+  "Ra": "exact",
+  "RaRef": "exact",
+  "deltaB1": "transcendental",
+  "deltaB2": "transcendental",
+  "effectiveB1": "transcendental",
+  "effectiveB1p": "transcendental",
+  "effectiveB2": "transcendental",
+  "effectiveB2p": "transcendental",
+  "avDb": "exact",
+  "voiceGain": "transcendental",
+  "parVoiceGain": "transcendental",
+  "aspGain": "exact",
+  "fricGain": "exact",
+  "a1Gain": "exact",
+  "a2Gain": "exact",
+  "a3Gain": "exact",
+  "a4Gain": "exact",
+  "a5Gain": "exact",
+  "a6Gain": "exact",
+  "anpGain": "exact",
+  "abGain": "exact",
+  "gain0Db": "exact",
+  "gain0Linear": "exact",
+  "cascadePolarity": "exact",
+  "cascadeF2Bw": "transcendental",
+  "plstepAmplitudeDb": "exact",
+  "plstepAmplitude": "transcendental",
+  "plstepThreshold": "exact",
+  "plstepBurstOffsetDb": "exact",
+  "cascadeF2Freq": "exact",
+  "cascadeF3Freq": "exact",
+  "cascadeF4Freq": "exact",
+  "cascadeF5Freq": "exact",
+  "cascadeF6Freq": "exact",
+  "cascadeF7Freq": "exact",
+  "cascadeF8Freq": "exact",
+  "cascadeF3Bw": "exact",
+  "cascadeF4Bw": "exact",
+  "cascadeF5Bw": "exact",
+  "cascadeF6Bw": "exact",
+  "cascadeF7Bw": "exact",
+  "cascadeF8Bw": "exact"
+ },
+ "frames": [
+  {
+   "id": "defaults",
+   "why": "parameter defaults only",
+   "params": {}
+  },
+  {
+   "id": "range-min",
+   "why": "every ranged input at its min",
+   "params": {
+    "jitter": 0,
+    "shimmer": 0,
+    "F0": 0,
+    "F1": 180,
+    "F2": 550,
+    "F3": 1200,
+    "F4": 2400,
+    "F5": 3000,
+    "F6": 1200,
+    "B1": 30,
+    "B2": 40,
+    "B3": 60,
+    "B4": 100,
+    "B5": 100,
+    "B6": 100,
+    "B1p": 40,
+    "B2p": 40,
+    "B3p": 40,
+    "B4p": 40,
+    "B5p": 100,
+    "B6p": 100,
+    "FNZ": 180,
+    "BNZ": 40,
+    "FNP": 180,
+    "BNP": 40,
+    "FTP": 300,
+    "BTP": 40,
+    "FTZ": 300,
+    "BTZ": 40,
+    "GO": 0,
+    "AV": 0,
+    "AVS": 0,
+    "AH": 0,
+    "AF": 0,
+    "GV": 0,
+    "GH": 0,
+    "GF": 0,
+    "Rd": 0.3,
+    "RdRef": 0.3,
+    "RdPhraseOffset": -0.5,
+    "EePhraseDb": -12,
+    "OQ": 0,
+    "TL": 0,
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0,
+    "AN": 0,
+    "AB": 0,
+    "dF1hz": 0,
+    "dB1hz": 0,
+    "ss": 1,
+    "SQ": 100,
+    "Kopen": 0,
+    "Kskew": 0,
+    "as": 0,
+    "Aturb": 0,
+    "TLTdb": 0,
+    "NFCASC": 1,
+    "seed": 1,
+    "FL": 0,
+    "DI": 0
+   }
+  },
+  {
+   "id": "range-mid",
+   "why": "every ranged input at its mid",
+   "params": {
+    "jitter": 5,
+    "shimmer": 5,
+    "F0": 250,
+    "F1": 740,
+    "F2": 1775,
+    "F3": 3000,
+    "F4": 3695,
+    "F5": 3995,
+    "F6": 3095,
+    "B1": 515,
+    "B2": 520,
+    "B3": 530,
+    "B4": 550,
+    "B5": 800,
+    "B6": 2050,
+    "B1p": 520,
+    "B2p": 520,
+    "B3p": 520,
+    "B4p": 520,
+    "B5p": 800,
+    "B6p": 2050,
+    "FNZ": 490,
+    "BNZ": 520,
+    "FNP": 340,
+    "BNP": 520,
+    "FTP": 1650,
+    "BTP": 520,
+    "FTZ": 1650,
+    "BTZ": 1020,
+    "GO": 40,
+    "AV": 40,
+    "AVS": 40,
+    "AH": 40,
+    "AF": 40,
+    "GV": 40,
+    "GH": 40,
+    "GF": 40,
+    "Rd": 1.5,
+    "RdRef": 1.5,
+    "RdPhraseOffset": 0,
+    "EePhraseDb": -3,
+    "OQ": 49.5,
+    "TL": 17,
+    "A1": 40,
+    "A2": 40,
+    "A3": 40,
+    "A4": 40,
+    "A5": 40,
+    "A6": 40,
+    "AN": 40,
+    "AB": 40,
+    "dF1hz": 50,
+    "dB1hz": 200,
+    "ss": 2.5,
+    "SQ": 300,
+    "Kopen": 50,
+    "Kskew": 50,
+    "as": 50,
+    "Aturb": 40,
+    "TLTdb": 17,
+    "NFCASC": 4.5,
+    "seed": 4096,
+    "FL": 50,
+    "DI": 50
+   }
+  },
+  {
+   "id": "range-max",
+   "why": "every ranged input at its max",
+   "params": {
+    "jitter": 10,
+    "shimmer": 10,
+    "F0": 500,
+    "F1": 1300,
+    "F2": 3000,
+    "F3": 4800,
+    "F4": 4990,
+    "F5": 4990,
+    "F6": 4990,
+    "B1": 1000,
+    "B2": 1000,
+    "B3": 1000,
+    "B4": 1000,
+    "B5": 1500,
+    "B6": 4000,
+    "B1p": 1000,
+    "B2p": 1000,
+    "B3p": 1000,
+    "B4p": 1000,
+    "B5p": 1500,
+    "B6p": 4000,
+    "FNZ": 800,
+    "BNZ": 1000,
+    "FNP": 500,
+    "BNP": 1000,
+    "FTP": 3000,
+    "BTP": 1000,
+    "FTZ": 3000,
+    "BTZ": 2000,
+    "GO": 80,
+    "AV": 80,
+    "AVS": 80,
+    "AH": 80,
+    "AF": 80,
+    "GV": 80,
+    "GH": 80,
+    "GF": 80,
+    "Rd": 2.7,
+    "RdRef": 2.7,
+    "RdPhraseOffset": 0.5,
+    "EePhraseDb": 6,
+    "OQ": 99,
+    "TL": 34,
+    "A1": 80,
+    "A2": 80,
+    "A3": 80,
+    "A4": 80,
+    "A5": 80,
+    "A6": 80,
+    "AN": 80,
+    "AB": 80,
+    "dF1hz": 100,
+    "dB1hz": 400,
+    "ss": 4,
+    "SQ": 500,
+    "Kopen": 100,
+    "Kskew": 100,
+    "as": 100,
+    "Aturb": 80,
+    "TLTdb": 34,
+    "NFCASC": 8,
+    "seed": 8191,
+    "FL": 100,
+    "DI": 100
+   }
+  },
+  {
+   "id": "nan-inputs",
+   "why": "every ranged input NaN (invalid builtin inputs, range diagnostics)",
+   "params": {
+    "jitter": {
+     "$f64": "NaN"
+    },
+    "shimmer": {
+     "$f64": "NaN"
+    },
+    "F0": {
+     "$f64": "NaN"
+    },
+    "F1": {
+     "$f64": "NaN"
+    },
+    "F2": {
+     "$f64": "NaN"
+    },
+    "F3": {
+     "$f64": "NaN"
+    },
+    "F4": {
+     "$f64": "NaN"
+    },
+    "F5": {
+     "$f64": "NaN"
+    },
+    "F6": {
+     "$f64": "NaN"
+    },
+    "B1": {
+     "$f64": "NaN"
+    },
+    "B2": {
+     "$f64": "NaN"
+    },
+    "B3": {
+     "$f64": "NaN"
+    },
+    "B4": {
+     "$f64": "NaN"
+    },
+    "B5": {
+     "$f64": "NaN"
+    },
+    "B6": {
+     "$f64": "NaN"
+    },
+    "B1p": {
+     "$f64": "NaN"
+    },
+    "B2p": {
+     "$f64": "NaN"
+    },
+    "B3p": {
+     "$f64": "NaN"
+    },
+    "B4p": {
+     "$f64": "NaN"
+    },
+    "B5p": {
+     "$f64": "NaN"
+    },
+    "B6p": {
+     "$f64": "NaN"
+    },
+    "FNZ": {
+     "$f64": "NaN"
+    },
+    "BNZ": {
+     "$f64": "NaN"
+    },
+    "FNP": {
+     "$f64": "NaN"
+    },
+    "BNP": {
+     "$f64": "NaN"
+    },
+    "FTP": {
+     "$f64": "NaN"
+    },
+    "BTP": {
+     "$f64": "NaN"
+    },
+    "FTZ": {
+     "$f64": "NaN"
+    },
+    "BTZ": {
+     "$f64": "NaN"
+    },
+    "GO": {
+     "$f64": "NaN"
+    },
+    "AV": {
+     "$f64": "NaN"
+    },
+    "AVS": {
+     "$f64": "NaN"
+    },
+    "AH": {
+     "$f64": "NaN"
+    },
+    "AF": {
+     "$f64": "NaN"
+    },
+    "GV": {
+     "$f64": "NaN"
+    },
+    "GH": {
+     "$f64": "NaN"
+    },
+    "GF": {
+     "$f64": "NaN"
+    },
+    "Rd": {
+     "$f64": "NaN"
+    },
+    "RdRef": {
+     "$f64": "NaN"
+    },
+    "RdPhraseOffset": {
+     "$f64": "NaN"
+    },
+    "EePhraseDb": {
+     "$f64": "NaN"
+    },
+    "OQ": {
+     "$f64": "NaN"
+    },
+    "TL": {
+     "$f64": "NaN"
+    },
+    "A1": {
+     "$f64": "NaN"
+    },
+    "A2": {
+     "$f64": "NaN"
+    },
+    "A3": {
+     "$f64": "NaN"
+    },
+    "A4": {
+     "$f64": "NaN"
+    },
+    "A5": {
+     "$f64": "NaN"
+    },
+    "A6": {
+     "$f64": "NaN"
+    },
+    "AN": {
+     "$f64": "NaN"
+    },
+    "AB": {
+     "$f64": "NaN"
+    },
+    "dF1hz": {
+     "$f64": "NaN"
+    },
+    "dB1hz": {
+     "$f64": "NaN"
+    },
+    "ss": {
+     "$f64": "NaN"
+    },
+    "SQ": {
+     "$f64": "NaN"
+    },
+    "Kopen": {
+     "$f64": "NaN"
+    },
+    "Kskew": {
+     "$f64": "NaN"
+    },
+    "as": {
+     "$f64": "NaN"
+    },
+    "Aturb": {
+     "$f64": "NaN"
+    },
+    "TLTdb": {
+     "$f64": "NaN"
+    },
+    "NFCASC": {
+     "$f64": "NaN"
+    },
+    "seed": {
+     "$f64": "NaN"
+    },
+    "FL": {
+     "$f64": "NaN"
+    },
+    "DI": {
+     "$f64": "NaN"
+    }
+   }
+  },
+  {
+   "id": "infinite-inputs",
+   "why": "every ranged input +Infinity",
+   "params": {
+    "jitter": {
+     "$f64": "Infinity"
+    },
+    "shimmer": {
+     "$f64": "Infinity"
+    },
+    "F0": {
+     "$f64": "Infinity"
+    },
+    "F1": {
+     "$f64": "Infinity"
+    },
+    "F2": {
+     "$f64": "Infinity"
+    },
+    "F3": {
+     "$f64": "Infinity"
+    },
+    "F4": {
+     "$f64": "Infinity"
+    },
+    "F5": {
+     "$f64": "Infinity"
+    },
+    "F6": {
+     "$f64": "Infinity"
+    },
+    "B1": {
+     "$f64": "Infinity"
+    },
+    "B2": {
+     "$f64": "Infinity"
+    },
+    "B3": {
+     "$f64": "Infinity"
+    },
+    "B4": {
+     "$f64": "Infinity"
+    },
+    "B5": {
+     "$f64": "Infinity"
+    },
+    "B6": {
+     "$f64": "Infinity"
+    },
+    "B1p": {
+     "$f64": "Infinity"
+    },
+    "B2p": {
+     "$f64": "Infinity"
+    },
+    "B3p": {
+     "$f64": "Infinity"
+    },
+    "B4p": {
+     "$f64": "Infinity"
+    },
+    "B5p": {
+     "$f64": "Infinity"
+    },
+    "B6p": {
+     "$f64": "Infinity"
+    },
+    "FNZ": {
+     "$f64": "Infinity"
+    },
+    "BNZ": {
+     "$f64": "Infinity"
+    },
+    "FNP": {
+     "$f64": "Infinity"
+    },
+    "BNP": {
+     "$f64": "Infinity"
+    },
+    "FTP": {
+     "$f64": "Infinity"
+    },
+    "BTP": {
+     "$f64": "Infinity"
+    },
+    "FTZ": {
+     "$f64": "Infinity"
+    },
+    "BTZ": {
+     "$f64": "Infinity"
+    },
+    "GO": {
+     "$f64": "Infinity"
+    },
+    "AV": {
+     "$f64": "Infinity"
+    },
+    "AVS": {
+     "$f64": "Infinity"
+    },
+    "AH": {
+     "$f64": "Infinity"
+    },
+    "AF": {
+     "$f64": "Infinity"
+    },
+    "GV": {
+     "$f64": "Infinity"
+    },
+    "GH": {
+     "$f64": "Infinity"
+    },
+    "GF": {
+     "$f64": "Infinity"
+    },
+    "Rd": {
+     "$f64": "Infinity"
+    },
+    "RdRef": {
+     "$f64": "Infinity"
+    },
+    "RdPhraseOffset": {
+     "$f64": "Infinity"
+    },
+    "EePhraseDb": {
+     "$f64": "Infinity"
+    },
+    "OQ": {
+     "$f64": "Infinity"
+    },
+    "TL": {
+     "$f64": "Infinity"
+    },
+    "A1": {
+     "$f64": "Infinity"
+    },
+    "A2": {
+     "$f64": "Infinity"
+    },
+    "A3": {
+     "$f64": "Infinity"
+    },
+    "A4": {
+     "$f64": "Infinity"
+    },
+    "A5": {
+     "$f64": "Infinity"
+    },
+    "A6": {
+     "$f64": "Infinity"
+    },
+    "AN": {
+     "$f64": "Infinity"
+    },
+    "AB": {
+     "$f64": "Infinity"
+    },
+    "dF1hz": {
+     "$f64": "Infinity"
+    },
+    "dB1hz": {
+     "$f64": "Infinity"
+    },
+    "ss": {
+     "$f64": "Infinity"
+    },
+    "SQ": {
+     "$f64": "Infinity"
+    },
+    "Kopen": {
+     "$f64": "Infinity"
+    },
+    "Kskew": {
+     "$f64": "Infinity"
+    },
+    "as": {
+     "$f64": "Infinity"
+    },
+    "Aturb": {
+     "$f64": "Infinity"
+    },
+    "TLTdb": {
+     "$f64": "Infinity"
+    },
+    "NFCASC": {
+     "$f64": "Infinity"
+    },
+    "seed": {
+     "$f64": "Infinity"
+    },
+    "FL": {
+     "$f64": "Infinity"
+    },
+    "DI": {
+     "$f64": "Infinity"
+    }
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:2",
+   "why": "NFCASC below the compared value 2",
+   "params": {
+    "NFCASC": 1.9999999999999998
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:2",
+   "why": "NFCASC at the compared value 2",
+   "params": {
+    "NFCASC": 2
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:2",
+   "why": "NFCASC above the compared value 2",
+   "params": {
+    "NFCASC": 2.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:3",
+   "why": "NFCASC below the compared value 3",
+   "params": {
+    "NFCASC": 2.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:3",
+   "why": "NFCASC at the compared value 3",
+   "params": {
+    "NFCASC": 3
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:3",
+   "why": "NFCASC above the compared value 3",
+   "params": {
+    "NFCASC": 3.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:4",
+   "why": "NFCASC below the compared value 4",
+   "params": {
+    "NFCASC": 3.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:4",
+   "why": "NFCASC at the compared value 4",
+   "params": {
+    "NFCASC": 4
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:4",
+   "why": "NFCASC above the compared value 4",
+   "params": {
+    "NFCASC": 4.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:5",
+   "why": "NFCASC below the compared value 5",
+   "params": {
+    "NFCASC": 4.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:5",
+   "why": "NFCASC at the compared value 5",
+   "params": {
+    "NFCASC": 5
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:5",
+   "why": "NFCASC above the compared value 5",
+   "params": {
+    "NFCASC": 5.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:6",
+   "why": "NFCASC below the compared value 6",
+   "params": {
+    "NFCASC": 5.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:6",
+   "why": "NFCASC at the compared value 6",
+   "params": {
+    "NFCASC": 6
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:6",
+   "why": "NFCASC above the compared value 6",
+   "params": {
+    "NFCASC": 6.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:7",
+   "why": "NFCASC below the compared value 7",
+   "params": {
+    "NFCASC": 6.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:7",
+   "why": "NFCASC at the compared value 7",
+   "params": {
+    "NFCASC": 7
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:7",
+   "why": "NFCASC above the compared value 7",
+   "params": {
+    "NFCASC": 7.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFCASC:below:8",
+   "why": "NFCASC below the compared value 8",
+   "params": {
+    "NFCASC": 7.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFCASC:at:8",
+   "why": "NFCASC at the compared value 8",
+   "params": {
+    "NFCASC": 8
+   }
+  },
+  {
+   "id": "boundary:NFCASC:above:8",
+   "why": "NFCASC above the compared value 8",
+   "params": {
+    "NFCASC": 8.000000000000002
+   }
+  },
+  {
+   "id": "boundary:OQ:below:0",
+   "why": "OQ below the compared value 0",
+   "params": {
+    "OQ": -5e-324
+   }
+  },
+  {
+   "id": "boundary:OQ:at:0",
+   "why": "OQ at the compared value 0",
+   "params": {
+    "OQ": 0
+   }
+  },
+  {
+   "id": "boundary:OQ:above:0",
+   "why": "OQ above the compared value 0",
+   "params": {
+    "OQ": 5e-324
+   }
+  },
+  {
+   "id": "boundary:TL:below:0",
+   "why": "TL below the compared value 0",
+   "params": {
+    "TL": -5e-324
+   }
+  },
+  {
+   "id": "boundary:TL:at:0",
+   "why": "TL at the compared value 0",
+   "params": {
+    "TL": 0
+   }
+  },
+  {
+   "id": "boundary:TL:above:0",
+   "why": "TL above the compared value 0",
+   "params": {
+    "TL": 5e-324
+   }
+  },
+  {
+   "id": "boundary:TLTdb:below:0",
+   "why": "TLTdb below the compared value 0",
+   "params": {
+    "TLTdb": -5e-324
+   }
+  },
+  {
+   "id": "boundary:TLTdb:at:0",
+   "why": "TLTdb at the compared value 0",
+   "params": {
+    "TLTdb": 0
+   }
+  },
+  {
+   "id": "boundary:TLTdb:above:0",
+   "why": "TLTdb above the compared value 0",
+   "params": {
+    "TLTdb": 5e-324
+   }
+  },
+  {
+   "id": "boundary:ss:below:3",
+   "why": "ss below the compared value 3",
+   "params": {
+    "ss": 2.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:ss:at:3",
+   "why": "ss at the compared value 3",
+   "params": {
+    "ss": 3
+   }
+  },
+  {
+   "id": "boundary:ss:above:3",
+   "why": "ss above the compared value 3",
+   "params": {
+    "ss": 3.0000000000000004
+   }
+  }
+ ],
+ "reference": [
+  {
+   "frame": "defaults",
+   "values": {
+    "jitter": 0,
+    "shimmer": 0,
+    "F0": 0,
+    "F1": 500,
+    "F2": 1500,
+    "F3": 2500,
+    "F4": 3250,
+    "F5": 3700,
+    "F6": 4990,
+    "B1": 60,
+    "B2": 90,
+    "B3": 150,
+    "B4": 200,
+    "B5": 200,
+    "B6": 500,
+    "B1p": 80,
+    "B2p": 200,
+    "B3p": 350,
+    "B4p": 500,
+    "B5p": 600,
+    "B6p": 800,
+    "FNZ": 280,
+    "BNZ": 90,
+    "FNP": 280,
+    "BNP": 90,
+    "FTP": 2150,
+    "BTP": 180,
+    "FTZ": 2150,
+    "BTZ": 180,
+    "GO": 60,
+    "AV": 0,
+    "AVS": 0,
+    "AH": 0,
+    "AF": 0,
+    "GV": 60,
+    "GH": 60,
+    "GF": 60,
+    "Rd": 0.7,
+    "RdRef": 0.7,
+    "RdPhraseOffset": 0,
+    "EePhraseDb": 0,
+    "OQ": 0,
+    "TL": 0,
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0,
+    "AN": 0,
+    "AB": 0,
+    "dF1hz": 0,
+    "dB1hz": 0,
+    "ss": 2,
+    "SQ": 200,
+    "Kopen": 50,
+    "Kskew": 0,
+    "as": 50,
+    "Aturb": 0,
+    "TLTdb": 0,
+    "NFCASC": 5,
+    "seed": 1,
+    "FL": 0,
+    "DI": 0,
+    "effectiveRd": 0.7,
+    "eeCovaryDb": 0,
+    "eeGainDb": 0,
+    "rdDerivedOpenQuotientPct": 55.5,
+    "effectiveKopen": 55.5,
+    "rdDerivedTiltDb": 3.3,
+    "effectiveTiltDb": 3.3,
+    "lfRd": 2.3389830508474576,
+    "lfSelect": 0,
+    "lfModeVal": 1,
+    "lfMakeupGain": 9600,
+    "psmSource": 2,
+    "trachealCoincident": 1,
+    "trachealZeroFreq": 0,
+    "trachealPoleFreq": 0,
+    "Ra": 2.36,
+    "RaRef": 2.36,
+    "deltaB1": 0,
+    "deltaB2": 0,
+    "effectiveB1": 60,
+    "effectiveB1p": 80,
+    "effectiveB2": 90,
+    "effectiveB2p": 200,
+    "avDb": 0,
+    "voiceGain": 0,
+    "parVoiceGain": 0,
+    "aspGain": 0,
+    "fricGain": 0,
+    "a1Gain": 0,
+    "a2Gain": {
+     "$f64": "-0"
+    },
+    "a3Gain": 0,
+    "a4Gain": {
+     "$f64": "-0"
+    },
+    "a5Gain": 0,
+    "a6Gain": {
+     "$f64": "-0"
+    },
+    "anpGain": 0,
+    "abGain": 0,
+    "gain0Db": 57,
+    "gain0Linear": 0.00003125,
+    "cascadePolarity": 1,
+    "cascadeF2Bw": 90,
+    "plstepAmplitudeDb": -15,
+    "plstepAmplitude": 0.17677669529663687,
+    "plstepThreshold": 49,
+    "plstepBurstOffsetDb": 75,
+    "cascadeF2Freq": 1500,
+    "cascadeF3Freq": 2500,
+    "cascadeF4Freq": 3250,
+    "cascadeF5Freq": 3700,
+    "cascadeF6Freq": 0,
+    "cascadeF7Freq": 0,
+    "cascadeF8Freq": 0,
+    "cascadeF3Bw": 150,
+    "cascadeF4Bw": 200,
+    "cascadeF5Bw": 200,
+    "cascadeF6Bw": 0,
+    "cascadeF7Bw": 0,
+    "cascadeF8Bw": 0,
+    "sampleRate": 44100
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-min",
+   "values": {
+    "F1": 180,
+    "F2": 550,
+    "F3": 1200,
+    "F4": 2400,
+    "F5": 3000,
+    "F6": 1200,
+    "B1": 30,
+    "B2": 40,
+    "B3": 60,
+    "B4": 100,
+    "B5": 100,
+    "B6": 100,
+    "B1p": 40,
+    "B2p": 40,
+    "B3p": 40,
+    "B4p": 40,
+    "B5p": 100,
+    "B6p": 100,
+    "FNZ": 180,
+    "BNZ": 40,
+    "FNP": 180,
+    "BNP": 40,
+    "FTP": 300,
+    "BTP": 40,
+    "FTZ": 300,
+    "BTZ": 40,
+    "GO": 0,
+    "GV": 0,
+    "GH": 0,
+    "GF": 0,
+    "Rd": 0.3,
+    "RdRef": 0.3,
+    "RdPhraseOffset": -0.5,
+    "EePhraseDb": -12,
+    "ss": 1,
+    "SQ": 100,
+    "Kopen": 0,
+    "as": 0,
+    "NFCASC": 1,
+    "effectiveRd": 0.3,
+    "eeGainDb": -12,
+    "rdDerivedOpenQuotientPct": 35,
+    "effectiveKopen": 35,
+    "rdDerivedTiltDb": 0,
+    "effectiveTiltDb": 0,
+    "lfRd": 2.7,
+    "psmSource": 1,
+    "Ra": 0.43999999999999995,
+    "RaRef": 0.43999999999999995,
+    "effectiveB1": 40,
+    "effectiveB1p": 40,
+    "effectiveB2": 40,
+    "effectiveB2p": 40,
+    "cascadeF2Bw": 0,
+    "plstepAmplitudeDb": -75,
+    "plstepAmplitude": 0,
+    "cascadeF2Freq": 0,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-mid",
+   "values": {
+    "jitter": 5,
+    "shimmer": 5,
+    "F0": 250,
+    "F1": 740,
+    "F2": 1775,
+    "F3": 3000,
+    "F4": 3695,
+    "F5": 3995,
+    "F6": 3095,
+    "B1": 515,
+    "B2": 520,
+    "B3": 530,
+    "B4": 550,
+    "B5": 800,
+    "B6": 2050,
+    "B1p": 520,
+    "B2p": 520,
+    "B3p": 520,
+    "B4p": 520,
+    "B5p": 800,
+    "B6p": 2050,
+    "FNZ": 490,
+    "BNZ": 520,
+    "FNP": 340,
+    "BNP": 520,
+    "FTP": 1650,
+    "BTP": 520,
+    "FTZ": 1650,
+    "BTZ": 1020,
+    "GO": 40,
+    "AV": 40,
+    "AVS": 40,
+    "AH": 40,
+    "AF": 40,
+    "GV": 40,
+    "GH": 40,
+    "GF": 40,
+    "Rd": 1.5,
+    "RdRef": 1.5,
+    "EePhraseDb": -3,
+    "OQ": 49.5,
+    "TL": 17,
+    "A1": 40,
+    "A2": 40,
+    "A3": 40,
+    "A4": 40,
+    "A5": 40,
+    "A6": 40,
+    "AN": 40,
+    "AB": 40,
+    "dF1hz": 50,
+    "dB1hz": 200,
+    "ss": 2.5,
+    "SQ": 300,
+    "Kskew": 50,
+    "Aturb": 40,
+    "TLTdb": 17,
+    "NFCASC": 4.5,
+    "seed": 4096,
+    "FL": 50,
+    "DI": 50,
+    "effectiveRd": 1.5,
+    "eeGainDb": -3,
+    "rdDerivedOpenQuotientPct": 73.83333333333,
+    "effectiveKopen": 49.5,
+    "rdDerivedTiltDb": 14.299999999998002,
+    "effectiveTiltDb": 17,
+    "lfRd": 0.9265536723163844,
+    "psmSource": 2.5,
+    "trachealCoincident": 0,
+    "trachealZeroFreq": 1650,
+    "trachealPoleFreq": 1650,
+    "Ra": 6.199999999999999,
+    "RaRef": 6.199999999999999,
+    "effectiveB1": 515,
+    "effectiveB1p": 520,
+    "effectiveB2": 520,
+    "effectiveB2p": 520,
+    "avDb": 33,
+    "parVoiceGain": 0.101,
+    "aspGain": 0.0007000000000000001,
+    "fricGain": 0.0035,
+    "a1Gain": 0.05680000000000001,
+    "a2Gain": -0.021300000000000003,
+    "a3Gain": 0.00852,
+    "a4Gain": -0.005680000000000001,
+    "a5Gain": 0.003124,
+    "a6Gain": -0.00426,
+    "anpGain": 0.08520000000000001,
+    "abGain": 0.007100000000000001,
+    "gain0Db": 37,
+    "gain0Linear": 0.000003082275390625,
+    "cascadeF2Bw": 520,
+    "plstepAmplitudeDb": -35,
+    "plstepAmplitude": 0.017538469504833957,
+    "cascadeF2Freq": 1775,
+    "cascadeF3Freq": 3000,
+    "cascadeF4Freq": 3695,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 530,
+    "cascadeF4Bw": 550,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-max",
+   "values": {
+    "jitter": 10,
+    "shimmer": 10,
+    "F0": 500,
+    "F1": 1300,
+    "F2": 3000,
+    "F3": 4800,
+    "F4": 4990,
+    "F5": 4990,
+    "B1": 1000,
+    "B2": 1000,
+    "B3": 1000,
+    "B4": 1000,
+    "B5": 1500,
+    "B6": 4000,
+    "B1p": 1000,
+    "B2p": 1000,
+    "B3p": 1000,
+    "B4p": 1000,
+    "B5p": 1500,
+    "B6p": 4000,
+    "FNZ": 800,
+    "BNZ": 1000,
+    "FNP": 500,
+    "BNP": 1000,
+    "FTP": 3000,
+    "BTP": 1000,
+    "FTZ": 3000,
+    "BTZ": 2000,
+    "GO": 80,
+    "AV": 80,
+    "AVS": 80,
+    "AH": 80,
+    "AF": 80,
+    "GV": 80,
+    "GH": 80,
+    "GF": 80,
+    "Rd": 2.7,
+    "RdRef": 2.7,
+    "RdPhraseOffset": 0.5,
+    "EePhraseDb": 6,
+    "OQ": 99,
+    "TL": 34,
+    "A1": 80,
+    "A2": 80,
+    "A3": 80,
+    "A4": 80,
+    "A5": 80,
+    "A6": 80,
+    "AN": 80,
+    "AB": 80,
+    "dF1hz": 100,
+    "dB1hz": 400,
+    "ss": 4,
+    "SQ": 500,
+    "Kopen": 100,
+    "Kskew": 100,
+    "as": 100,
+    "Aturb": 80,
+    "TLTdb": 34,
+    "NFCASC": 8,
+    "seed": 8191,
+    "FL": 100,
+    "DI": 100,
+    "effectiveRd": 2.7,
+    "eeGainDb": 6,
+    "rdDerivedOpenQuotientPct": 79.00000000002,
+    "effectiveKopen": 99,
+    "rdDerivedTiltDb": 17.400000000011996,
+    "effectiveTiltDb": 34,
+    "lfRd": 0.3,
+    "psmSource": 4,
+    "trachealCoincident": 0,
+    "trachealZeroFreq": 3000,
+    "trachealPoleFreq": 3000,
+    "Ra": 11.96,
+    "RaRef": 11.96,
+    "effectiveB1": 1000,
+    "effectiveB1p": 1000,
+    "effectiveB2": 1000,
+    "effectiveB2p": 1000,
+    "avDb": 73,
+    "voiceGain": 32.767,
+    "parVoiceGain": 29.491,
+    "aspGain": 1.6383500000000002,
+    "fricGain": 8.19175,
+    "a1Gain": 5.832800000000001,
+    "a2Gain": -2.1873,
+    "a3Gain": 0.87492,
+    "a4Gain": -0.58328,
+    "a5Gain": 0.320804,
+    "a6Gain": -0.43746,
+    "anpGain": 8.7492,
+    "abGain": 0.7291000000000001,
+    "gain0Db": 77,
+    "gain0Linear": 0.000311492919921875,
+    "cascadePolarity": -1,
+    "cascadeF2Bw": 1000,
+    "plstepAmplitudeDb": 5,
+    "plstepAmplitude": 1.7817974362806788,
+    "cascadeF2Freq": 3000,
+    "cascadeF3Freq": 4800,
+    "cascadeF4Freq": 4990,
+    "cascadeF5Freq": 4990,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF8Freq": 7500,
+    "cascadeF3Bw": 1000,
+    "cascadeF4Bw": 1000,
+    "cascadeF5Bw": 1500,
+    "cascadeF6Bw": 4000,
+    "cascadeF7Bw": 500,
+    "cascadeF8Bw": 600
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "nan-inputs",
+   "values": {
+    "jitter": {
+     "$f64": "NaN"
+    },
+    "shimmer": {
+     "$f64": "NaN"
+    },
+    "F0": {
+     "$f64": "NaN"
+    },
+    "F1": {
+     "$f64": "NaN"
+    },
+    "F2": {
+     "$f64": "NaN"
+    },
+    "F3": {
+     "$f64": "NaN"
+    },
+    "F4": {
+     "$f64": "NaN"
+    },
+    "F5": {
+     "$f64": "NaN"
+    },
+    "F6": {
+     "$f64": "NaN"
+    },
+    "B1": {
+     "$f64": "NaN"
+    },
+    "B2": {
+     "$f64": "NaN"
+    },
+    "B3": {
+     "$f64": "NaN"
+    },
+    "B4": {
+     "$f64": "NaN"
+    },
+    "B5": {
+     "$f64": "NaN"
+    },
+    "B6": {
+     "$f64": "NaN"
+    },
+    "B1p": {
+     "$f64": "NaN"
+    },
+    "B2p": {
+     "$f64": "NaN"
+    },
+    "B3p": {
+     "$f64": "NaN"
+    },
+    "B4p": {
+     "$f64": "NaN"
+    },
+    "B5p": {
+     "$f64": "NaN"
+    },
+    "B6p": {
+     "$f64": "NaN"
+    },
+    "FNZ": {
+     "$f64": "NaN"
+    },
+    "BNZ": {
+     "$f64": "NaN"
+    },
+    "FNP": {
+     "$f64": "NaN"
+    },
+    "BNP": {
+     "$f64": "NaN"
+    },
+    "FTP": {
+     "$f64": "NaN"
+    },
+    "BTP": {
+     "$f64": "NaN"
+    },
+    "FTZ": {
+     "$f64": "NaN"
+    },
+    "BTZ": {
+     "$f64": "NaN"
+    },
+    "GO": {
+     "$f64": "NaN"
+    },
+    "AV": {
+     "$f64": "NaN"
+    },
+    "AVS": {
+     "$f64": "NaN"
+    },
+    "AH": {
+     "$f64": "NaN"
+    },
+    "AF": {
+     "$f64": "NaN"
+    },
+    "GV": {
+     "$f64": "NaN"
+    },
+    "GH": {
+     "$f64": "NaN"
+    },
+    "GF": {
+     "$f64": "NaN"
+    },
+    "Rd": {
+     "$f64": "NaN"
+    },
+    "RdRef": {
+     "$f64": "NaN"
+    },
+    "RdPhraseOffset": {
+     "$f64": "NaN"
+    },
+    "EePhraseDb": {
+     "$f64": "NaN"
+    },
+    "OQ": {
+     "$f64": "NaN"
+    },
+    "TL": {
+     "$f64": "NaN"
+    },
+    "A1": {
+     "$f64": "NaN"
+    },
+    "A2": {
+     "$f64": "NaN"
+    },
+    "A3": {
+     "$f64": "NaN"
+    },
+    "A4": {
+     "$f64": "NaN"
+    },
+    "A5": {
+     "$f64": "NaN"
+    },
+    "A6": {
+     "$f64": "NaN"
+    },
+    "AN": {
+     "$f64": "NaN"
+    },
+    "AB": {
+     "$f64": "NaN"
+    },
+    "dF1hz": {
+     "$f64": "NaN"
+    },
+    "dB1hz": {
+     "$f64": "NaN"
+    },
+    "ss": {
+     "$f64": "NaN"
+    },
+    "SQ": {
+     "$f64": "NaN"
+    },
+    "Kopen": {
+     "$f64": "NaN"
+    },
+    "Kskew": {
+     "$f64": "NaN"
+    },
+    "as": {
+     "$f64": "NaN"
+    },
+    "Aturb": {
+     "$f64": "NaN"
+    },
+    "TLTdb": {
+     "$f64": "NaN"
+    },
+    "NFCASC": {
+     "$f64": "NaN"
+    },
+    "seed": {
+     "$f64": "NaN"
+    },
+    "FL": {
+     "$f64": "NaN"
+    },
+    "DI": {
+     "$f64": "NaN"
+    },
+    "psmSource": {
+     "$f64": "NaN"
+    },
+    "trachealCoincident": 0,
+    "trachealZeroFreq": {
+     "$f64": "NaN"
+    },
+    "trachealPoleFreq": {
+     "$f64": "NaN"
+    },
+    "gain0Db": {
+     "$f64": "NaN"
+    },
+    "cascadeF2Bw": 0,
+    "plstepAmplitudeDb": {
+     "$f64": "NaN"
+    },
+    "cascadeF2Freq": 0,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [
+    "effectiveRd",
+    "eeCovaryDb",
+    "eeGainDb",
+    "rdDerivedOpenQuotientPct",
+    "effectiveKopen",
+    "rdDerivedTiltDb",
+    "effectiveTiltDb",
+    "lfRd",
+    "Ra",
+    "RaRef",
+    "deltaB1",
+    "deltaB2",
+    "effectiveB1",
+    "effectiveB1p",
+    "effectiveB2",
+    "effectiveB2p",
+    "avDb",
+    "voiceGain",
+    "parVoiceGain",
+    "aspGain",
+    "fricGain",
+    "a1Gain",
+    "a2Gain",
+    "a3Gain",
+    "a4Gain",
+    "a5Gain",
+    "a6Gain",
+    "anpGain",
+    "abGain",
+    "gain0Linear",
+    "plstepAmplitude"
+   ],
+   "errors": [
+    {
+     "rule": "effectiveRd",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "eeCovaryDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeGainDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeCovaryDb"
+    },
+    {
+     "rule": "rdDerivedOpenQuotientPct",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "effectiveKopen",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: rdDerivedOpenQuotientPct"
+    },
+    {
+     "rule": "rdDerivedTiltDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: rdDerivedOpenQuotientPct"
+    },
+    {
+     "rule": "effectiveTiltDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: rdDerivedTiltDb"
+    },
+    {
+     "rule": "lfRd",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "Ra",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "RaRef",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "deltaB1",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "deltaB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB1p",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB2"
+    },
+    {
+     "rule": "effectiveB2p",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB2"
+    },
+    {
+     "rule": "avDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "voiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: avDb"
+    },
+    {
+     "rule": "parVoiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "aspGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a1Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a2Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a3Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a4Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a5Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a6Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "anpGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "abGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "gain0Linear",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "plstepAmplitude",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "infinite-inputs",
+   "values": {
+    "jitter": {
+     "$f64": "Infinity"
+    },
+    "shimmer": {
+     "$f64": "Infinity"
+    },
+    "F0": {
+     "$f64": "Infinity"
+    },
+    "F1": {
+     "$f64": "Infinity"
+    },
+    "F2": {
+     "$f64": "Infinity"
+    },
+    "F3": {
+     "$f64": "Infinity"
+    },
+    "F4": {
+     "$f64": "Infinity"
+    },
+    "F5": {
+     "$f64": "Infinity"
+    },
+    "F6": {
+     "$f64": "Infinity"
+    },
+    "B1": {
+     "$f64": "Infinity"
+    },
+    "B2": {
+     "$f64": "Infinity"
+    },
+    "B3": {
+     "$f64": "Infinity"
+    },
+    "B4": {
+     "$f64": "Infinity"
+    },
+    "B5": {
+     "$f64": "Infinity"
+    },
+    "B6": {
+     "$f64": "Infinity"
+    },
+    "B1p": {
+     "$f64": "Infinity"
+    },
+    "B2p": {
+     "$f64": "Infinity"
+    },
+    "B3p": {
+     "$f64": "Infinity"
+    },
+    "B4p": {
+     "$f64": "Infinity"
+    },
+    "B5p": {
+     "$f64": "Infinity"
+    },
+    "B6p": {
+     "$f64": "Infinity"
+    },
+    "FNZ": {
+     "$f64": "Infinity"
+    },
+    "BNZ": {
+     "$f64": "Infinity"
+    },
+    "FNP": {
+     "$f64": "Infinity"
+    },
+    "BNP": {
+     "$f64": "Infinity"
+    },
+    "FTP": {
+     "$f64": "Infinity"
+    },
+    "BTP": {
+     "$f64": "Infinity"
+    },
+    "FTZ": {
+     "$f64": "Infinity"
+    },
+    "BTZ": {
+     "$f64": "Infinity"
+    },
+    "GO": {
+     "$f64": "Infinity"
+    },
+    "AV": {
+     "$f64": "Infinity"
+    },
+    "AVS": {
+     "$f64": "Infinity"
+    },
+    "AH": {
+     "$f64": "Infinity"
+    },
+    "AF": {
+     "$f64": "Infinity"
+    },
+    "GV": {
+     "$f64": "Infinity"
+    },
+    "GH": {
+     "$f64": "Infinity"
+    },
+    "GF": {
+     "$f64": "Infinity"
+    },
+    "Rd": {
+     "$f64": "Infinity"
+    },
+    "RdRef": {
+     "$f64": "Infinity"
+    },
+    "RdPhraseOffset": {
+     "$f64": "Infinity"
+    },
+    "EePhraseDb": {
+     "$f64": "Infinity"
+    },
+    "OQ": {
+     "$f64": "Infinity"
+    },
+    "TL": {
+     "$f64": "Infinity"
+    },
+    "A1": {
+     "$f64": "Infinity"
+    },
+    "A2": {
+     "$f64": "Infinity"
+    },
+    "A3": {
+     "$f64": "Infinity"
+    },
+    "A4": {
+     "$f64": "Infinity"
+    },
+    "A5": {
+     "$f64": "Infinity"
+    },
+    "A6": {
+     "$f64": "Infinity"
+    },
+    "AN": {
+     "$f64": "Infinity"
+    },
+    "AB": {
+     "$f64": "Infinity"
+    },
+    "dF1hz": {
+     "$f64": "Infinity"
+    },
+    "dB1hz": {
+     "$f64": "Infinity"
+    },
+    "ss": {
+     "$f64": "Infinity"
+    },
+    "SQ": {
+     "$f64": "Infinity"
+    },
+    "Kopen": {
+     "$f64": "Infinity"
+    },
+    "Kskew": {
+     "$f64": "Infinity"
+    },
+    "as": {
+     "$f64": "Infinity"
+    },
+    "Aturb": {
+     "$f64": "Infinity"
+    },
+    "TLTdb": {
+     "$f64": "Infinity"
+    },
+    "NFCASC": {
+     "$f64": "Infinity"
+    },
+    "seed": {
+     "$f64": "Infinity"
+    },
+    "FL": {
+     "$f64": "Infinity"
+    },
+    "DI": {
+     "$f64": "Infinity"
+    },
+    "lfRd": 0.3,
+    "psmSource": {
+     "$f64": "Infinity"
+    },
+    "gain0Db": {
+     "$f64": "Infinity"
+    },
+    "plstepAmplitudeDb": {
+     "$f64": "Infinity"
+    },
+    "cascadeF2Freq": {
+     "$f64": "Infinity"
+    },
+    "cascadeF3Freq": {
+     "$f64": "Infinity"
+    },
+    "cascadeF4Freq": {
+     "$f64": "Infinity"
+    },
+    "cascadeF5Freq": {
+     "$f64": "Infinity"
+    },
+    "cascadeF6Freq": {
+     "$f64": "Infinity"
+    },
+    "cascadeF7Freq": 6500,
+    "cascadeF8Freq": 7500,
+    "cascadeF3Bw": {
+     "$f64": "Infinity"
+    },
+    "cascadeF4Bw": {
+     "$f64": "Infinity"
+    },
+    "cascadeF5Bw": {
+     "$f64": "Infinity"
+    },
+    "cascadeF6Bw": {
+     "$f64": "Infinity"
+    },
+    "cascadeF7Bw": 500,
+    "cascadeF8Bw": 600
+   },
+   "absent": [
+    "effectiveRd",
+    "eeCovaryDb",
+    "eeGainDb",
+    "rdDerivedOpenQuotientPct",
+    "effectiveKopen",
+    "rdDerivedTiltDb",
+    "effectiveTiltDb",
+    "Ra",
+    "RaRef",
+    "deltaB1",
+    "deltaB2",
+    "effectiveB1",
+    "effectiveB1p",
+    "effectiveB2",
+    "effectiveB2p",
+    "avDb",
+    "voiceGain",
+    "parVoiceGain",
+    "aspGain",
+    "fricGain",
+    "a1Gain",
+    "a2Gain",
+    "a3Gain",
+    "a4Gain",
+    "a5Gain",
+    "a6Gain",
+    "anpGain",
+    "abGain",
+    "gain0Linear",
+    "cascadeF2Bw",
+    "plstepAmplitude"
+   ],
+   "errors": [
+    {
+     "rule": "effectiveRd",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "eeCovaryDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeGainDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeCovaryDb"
+    },
+    {
+     "rule": "rdDerivedOpenQuotientPct",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "effectiveKopen",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "rdDerivedTiltDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: rdDerivedOpenQuotientPct"
+    },
+    {
+     "rule": "effectiveTiltDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "Ra",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "RaRef",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "deltaB1",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "deltaB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB1p",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB1"
+    },
+    {
+     "rule": "effectiveB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB2"
+    },
+    {
+     "rule": "effectiveB2p",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: deltaB2"
+    },
+    {
+     "rule": "avDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "voiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: avDb"
+    },
+    {
+     "rule": "parVoiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "aspGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a1Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a2Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a3Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a4Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a5Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a6Gain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "anpGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "abGain",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "gain0Linear",
+     "kind": "builtin",
+     "message": "dbToLinearKlsyn expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "cascadeF2Bw",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveB2"
+    },
+    {
+     "rule": "plstepAmplitude",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    }
+   ],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:2",
+   "values": {
+    "NFCASC": 1.9999999999999998,
+    "cascadeF2Bw": 0,
+    "cascadeF2Freq": 0,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:2",
+   "values": {
+    "NFCASC": 2,
+    "cascadePolarity": -1,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:2",
+   "values": {
+    "NFCASC": 2.0000000000000004,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:3",
+   "values": {
+    "NFCASC": 2.9999999999999996,
+    "cascadeF3Freq": 0,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF3Bw": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:3",
+   "values": {
+    "NFCASC": 3,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:3",
+   "values": {
+    "NFCASC": 3.0000000000000004,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:4",
+   "values": {
+    "NFCASC": 3.9999999999999996,
+    "cascadeF4Freq": 0,
+    "cascadeF5Freq": 0,
+    "cascadeF4Bw": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:4",
+   "values": {
+    "NFCASC": 4,
+    "cascadePolarity": -1,
+    "cascadeF5Freq": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:4",
+   "values": {
+    "NFCASC": 4.000000000000001,
+    "cascadeF5Freq": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:5",
+   "values": {
+    "NFCASC": 4.999999999999999,
+    "cascadeF5Freq": 0,
+    "cascadeF5Bw": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:5",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:5",
+   "values": {
+    "NFCASC": 5.000000000000001
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:6",
+   "values": {
+    "NFCASC": 5.999999999999999
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:6",
+   "values": {
+    "NFCASC": 6,
+    "cascadePolarity": -1,
+    "cascadeF6Freq": 4990,
+    "cascadeF6Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:6",
+   "values": {
+    "NFCASC": 6.000000000000001,
+    "cascadeF6Freq": 4990,
+    "cascadeF6Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:7",
+   "values": {
+    "NFCASC": 6.999999999999999,
+    "cascadeF6Freq": 4990,
+    "cascadeF6Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:7",
+   "values": {
+    "NFCASC": 7,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF6Bw": 500,
+    "cascadeF7Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:7",
+   "values": {
+    "NFCASC": 7.000000000000001,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF6Bw": 500,
+    "cascadeF7Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:below:8",
+   "values": {
+    "NFCASC": 7.999999999999999,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF6Bw": 500,
+    "cascadeF7Bw": 500
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:at:8",
+   "values": {
+    "NFCASC": 8,
+    "cascadePolarity": -1,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF8Freq": 7500,
+    "cascadeF6Bw": 500,
+    "cascadeF7Bw": 500,
+    "cascadeF8Bw": 600
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:NFCASC:above:8",
+   "values": {
+    "NFCASC": 8.000000000000002,
+    "cascadeF6Freq": 4990,
+    "cascadeF7Freq": 6500,
+    "cascadeF8Freq": 7500,
+    "cascadeF6Bw": 500,
+    "cascadeF7Bw": 500,
+    "cascadeF8Bw": 600
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:OQ:below:0",
+   "values": {
+    "OQ": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:OQ:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:OQ:above:0",
+   "values": {
+    "OQ": 5e-324,
+    "effectiveKopen": 5
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TL:below:0",
+   "values": {
+    "TL": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TL:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TL:above:0",
+   "values": {
+    "TL": 5e-324,
+    "effectiveTiltDb": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TLTdb:below:0",
+   "values": {
+    "TLTdb": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TLTdb:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:TLTdb:above:0",
+   "values": {
+    "TLTdb": 5e-324,
+    "effectiveTiltDb": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:ss:below:3",
+   "values": {
+    "ss": 2.9999999999999996,
+    "psmSource": 2.9999999999999996
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:ss:at:3",
+   "values": {
+    "ss": 3,
+    "lfSelect": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "boundary:ss:above:3",
+   "values": {
+    "ss": 3.0000000000000004,
+    "psmSource": 3.0000000000000004
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  }
+ ],
+ "baseProvenance": []
+}

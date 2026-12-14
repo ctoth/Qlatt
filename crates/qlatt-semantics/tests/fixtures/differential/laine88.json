@@ -1,0 +1,8254 @@
+{
+ "contract": 1,
+ "id": "laine88",
+ "kind": "experiment",
+ "sampleRate": 44100,
+ "document": {
+  "bacon": "0.1",
+  "name": "laine88",
+  "analysis": {
+   "branch_switch": {
+    "param": "SW",
+    "value": 1,
+    "citations": [
+     "engineering convention: count the SW=1 track control used by cascadeGain and parallelVoiceGain; parallel frication remains independent"
+    ]
+   },
+   "source_modes": {
+    "params": [
+     "sourceMode",
+     "lfMode"
+    ],
+    "citations": [
+     "engineering convention: summarize held numeric track source controls using their declared defaults; not evidence of audible source activity"
+    ]
+   },
+   "metrics": {
+    "voicing_params": [
+     "AV",
+     "AVS"
+    ],
+    "silence_phoneme": "SIL",
+    "citations": [
+     "engineering convention: classify authored track metadata by finite positive AV/AVS, with unvoiced SIL as silence; not measured acoustic voicing"
+    ]
+   },
+   "maxVoicingIssues": {
+    "value": 6,
+    "basis": "engineering estimate: retained diagnostic display cap"
+   },
+   "lowParallelScale": {
+    "value": 0.05,
+    "basis": "engineering estimate: retained low parallel-scale warning threshold"
+   },
+   "lowParallelGain": {
+    "value": 0.001,
+    "basis": "engineering estimate: retained low parallel-gain warning threshold"
+   }
+  },
+  "plstep": {
+   "triggers": [
+    "AF"
+   ],
+   "initialValue": 0,
+   "missingValue": 0,
+   "comparison": "gte",
+   "citations": [
+    "Klatt 1980 PARCOE.FOR"
+   ]
+  },
+  "defaultScheduling": "ramp",
+  "params": {
+   "effort": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     -4.5,
+     6.5
+    ],
+    "diagnoseRange": true,
+    "unit": "dB",
+    "description": "Vocal effort relative to modal; bounded conversational approximation"
+   },
+   "tractLength": {
+    "type": "float",
+    "default": 17.5,
+    "range": [
+     14,
+     21
+    ],
+    "diagnoseRange": true,
+    "unit": "cm",
+    "description": "Effective vocal tract length for Laine's four-formant correction"
+   },
+   "FTP": {
+    "type": "float",
+    "default": 2150,
+    "range": [
+     300,
+     3000
+    ],
+    "unit": "Hz",
+    "description": "Tracheal pole; Klatt & Klatt 1990 Table XII"
+   },
+   "FTZ": {
+    "type": "float",
+    "default": 2150,
+    "range": [
+     300,
+     3000
+    ],
+    "unit": "Hz",
+    "description": "Tracheal zero; Klatt & Klatt 1990 Table XII"
+   },
+   "BTP": {
+    "type": "float",
+    "default": 180,
+    "range": [
+     40,
+     1000
+    ],
+    "unit": "Hz",
+    "description": "Tracheal pole bandwidth; Klatt & Klatt 1990 Table XII"
+   },
+   "BTZ": {
+    "type": "float",
+    "default": 180,
+    "range": [
+     40,
+     2000
+    ],
+    "unit": "Hz",
+    "description": "Tracheal zero bandwidth; Klatt & Klatt 1990 Table XII"
+   },
+   "DF1": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     100
+    ],
+    "unit": "Hz",
+    "description": "Open-phase F1 increment; Klatt & Klatt 1990 Table XII"
+   },
+   "DB1": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     400
+    ],
+    "unit": "Hz",
+    "description": "Open-phase B1 increment; Klatt & Klatt 1990 Table XII"
+   },
+   "NFC": {
+    "type": "int",
+    "range": [
+     1,
+     10
+    ],
+    "default": 5,
+    "description": "Number of active cascade formants; parallel branches remain independent."
+   },
+   "Ac": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     2
+    ],
+    "unit": "cm2"
+   },
+   "Ug": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     2000
+    ],
+    "unit": "cm3/s"
+   },
+   "fricationMode": {
+    "type": "float",
+    "default": 1,
+    "range": [
+     0,
+     1
+    ],
+    "step": true,
+    "description": "0 selects the dB control; 1 uses available aerodynamic targets"
+   },
+   "fricPressureExponent": {
+    "type": "float",
+    "default": 1.3,
+    "range": [
+     0,
+     2
+    ]
+   },
+   "fricAreaExponent": {
+    "type": "float",
+    "default": 0.3,
+    "range": [
+     0,
+     1
+    ]
+   },
+   "fricFrontCavityCm": {
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     12
+    ],
+    "unit": "cm"
+   },
+   "fricCavityQ": {
+    "type": "float",
+    "default": 10,
+    "range": [
+     1,
+     30
+    ]
+   },
+   "fricReferenceDb": {
+    "type": "float",
+    "default": 45,
+    "range": [
+     0,
+     80
+    ]
+   },
+   "fricParallelReferenceDb": {
+    "type": "float",
+    "default": 60,
+    "range": [
+     0,
+     80
+    ]
+   },
+   "F0": {
+    "type": "float",
+    "range": [
+     0,
+     500
+    ],
+    "default": 0,
+    "unit": "Hz"
+   },
+   "GO": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 47,
+    "unit": "dB",
+    "description": "Overall gain (Klatt NNG0; frontend emits GO)"
+   },
+   "G0": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 47,
+    "unit": "dB",
+    "description": "Overall gain (alternate spelling; see GO)"
+   },
+   "AV": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Voicing amplitude"
+   },
+   "AH": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Aspiration amplitude"
+   },
+   "AF": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Frication amplitude"
+   },
+   "AVS": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB",
+    "description": "Parallel voicing amplitude"
+   },
+   "AN": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "AB": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "FN": {
+    "type": "float",
+    "range": [
+     200,
+     500
+    ],
+    "default": 280,
+    "unit": "Hz"
+   },
+   "BN": {
+    "type": "float",
+    "range": [
+     40,
+     500
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "FZ": {
+    "type": "float",
+    "range": [
+     200,
+     800
+    ],
+    "default": 280,
+    "unit": "Hz"
+   },
+   "BZ": {
+    "type": "float",
+    "range": [
+     40,
+     500
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "SW": {
+    "type": "int",
+    "range": [
+     0,
+     1
+    ],
+    "default": 0,
+    "description": "0=cascade, 1=parallel"
+   },
+   "sourceMode": {
+    "description": "Voice source selection (0=impulse, 1=LF, 2=bypass)",
+    "type": "integer",
+    "default": 1,
+    "range": [
+     0,
+     2
+    ]
+   },
+   "parallelScale": {
+    "description": "Scaling factor for parallel branch gains",
+    "type": "float",
+    "default": 1
+   },
+   "sampleRate": {
+    "description": "Audio sample rate in Hz",
+    "type": "integer",
+    "default": 48000
+   },
+   "Rd": {
+    "description": "LF model voice quality parameter (Fant 1997 male connected-speech default)",
+    "type": "float",
+    "default": 0.7,
+    "range": [
+     0.3,
+     2.7
+    ]
+   },
+   "RdRef": {
+    "description": "Reference Rd for Fant 1997 bandwidth and Ee covariation formulas",
+    "type": "float",
+    "default": 0.7,
+    "range": [
+     0.3,
+     2.7
+    ]
+   },
+   "RdPhraseOffset": {
+    "description": "Connected-speech Rd offset (Fant 1997 phrase-final source softening proxy)",
+    "type": "float",
+    "default": 0,
+    "range": [
+     -0.5,
+     0.5
+    ]
+   },
+   "EePhraseDb": {
+    "description": "Connected-speech Ee contour offset in dB (Fant 1997 phrase rise/declination/final fall)",
+    "type": "float",
+    "default": 0,
+    "range": [
+     -12,
+     6
+    ]
+   },
+   "Ra": {
+    "description": "LF return phase ratio in percent (Fant 1997 Eq. A1)",
+    "type": "float",
+    "default": 3.8,
+    "range": [
+     0,
+     12
+    ],
+    "unit": "%"
+   },
+   "lfMode": {
+    "description": "Source shape (0=Legacy, 1=LFLM, 2=LFCALM mapped to LFLM, 3=Veldhuis 1998 R++, 4=Rosenberg 1971 C)",
+    "type": "integer",
+    "default": 0,
+    "range": [
+     0,
+     4
+    ]
+   },
+   "OQ": {
+    "description": "Open quotient override in Klatt 1990 percentage. 0 = derive from Rd in LF crate",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     99
+    ],
+    "unit": "%"
+   },
+   "TL": {
+    "description": "Spectral tilt override in dB at 3 kHz (Klatt 1990). 0 = derive from Rd in LF crate",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     41
+    ],
+    "unit": "dB"
+   },
+   "flutter": {
+    "description": "F0 flutter amount (Klatt & Klatt 1990 Eq. 1 scale). 0 = none",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     100
+    ]
+   },
+   "jitter": {
+    "description": "F0 coefficient of variation (Schoentgen 2001 Model II). 0 = none",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     10
+    ],
+    "unit": "%"
+   },
+   "shimmer": {
+    "description": "Cycle amplitude coefficient of variation. 0 = none",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     10
+    ],
+    "unit": "%"
+   },
+   "DI": {
+    "description": "Diplophonia index (Gobl & Ni Chasaide 2003). 0 = uniform, 100 = odd periods silent",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     100
+    ]
+   },
+   "openPhaseRatio": {
+    "description": "Impulse source open phase ratio",
+    "type": "float",
+    "default": 0.7,
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   "noiseCutoff": {
+    "description": "Noise source lowpass cutoff",
+    "type": "float",
+    "default": 4000,
+    "unit": "Hz"
+   },
+   "fricationCutoff": {
+    "description": "Frication source cutoff",
+    "type": "float",
+    "default": 4000,
+    "unit": "Hz"
+   },
+   "FGP": {
+    "description": "Glottal pole frequency",
+    "type": "float",
+    "default": 0,
+    "unit": "Hz"
+   },
+   "BGP": {
+    "description": "Glottal pole bandwidth",
+    "type": "float",
+    "default": 100,
+    "unit": "Hz"
+   },
+   "FGZ": {
+    "description": "Glottal zero frequency",
+    "type": "float",
+    "default": 1500,
+    "unit": "Hz"
+   },
+   "BGZ": {
+    "description": "Glottal zero bandwidth",
+    "type": "float",
+    "default": 6000,
+    "unit": "Hz"
+   },
+   "BGS": {
+    "description": "Glottal source bandwidth",
+    "type": "float",
+    "default": 200,
+    "unit": "Hz"
+   },
+   "nasalCouplingArea": {
+    "diagnoseRange": true,
+    "description": "Velopharyngeal port area (Maeda 1993)",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     2.5
+    ],
+    "unit": "cm2"
+   },
+   "nasalPlaceIndex": {
+    "description": "Recasens 1983 Table II place selection: 0=none, 1=/m/, 2=/n/, 3=/ng/",
+    "type": "integer",
+    "default": 0,
+    "range": [
+     0,
+     3
+    ]
+   },
+   "nasalMurmurStrength": {
+    "description": "Murmur prominence (Fujimura 1962); engineering normalized control",
+    "type": "float",
+    "default": 0,
+    "range": [
+     0,
+     1
+    ]
+   },
+   "nasalPoleBwHz": {
+    "description": "Klatt 1980 Table I nasal bandwidth; engineering extension to both pairs",
+    "type": "float",
+    "default": 100,
+    "unit": "Hz"
+   },
+   "nasalZeroBwHz": {
+    "description": "Klatt 1980 Table I nasal zero bandwidth",
+    "type": "float",
+    "default": 100,
+    "unit": "Hz"
+   },
+   "nasalPlaceBwHz": {
+    "description": "Klatt 1980 Table I bandwidth; engineering extension to place zero",
+    "type": "float",
+    "default": 100,
+    "unit": "Hz"
+   },
+   "nasalPlaceMFnzHz": {
+    "description": "Fujimura 1962 bilabial antiformant estimate; Recasens Table II has no /m/ NZ",
+    "type": "float",
+    "default": 1000,
+    "unit": "Hz"
+   },
+   "nasalPlaceNFnzHz": {
+    "description": "Recasens 1983 Table II single-speaker alveolar NZ",
+    "type": "float",
+    "default": 1780,
+    "unit": "Hz"
+   },
+   "nasalPlaceNgFnzHz": {
+    "description": "Recasens 1983 Table II single-speaker velar NZ",
+    "type": "float",
+    "default": 3700,
+    "unit": "Hz"
+   },
+   "nasalB1AdditionHz": {
+    "description": "Chen 1997 secondary vowel B1 widening; engineering 107 Hz increment",
+    "type": "float",
+    "default": 107,
+    "unit": "Hz"
+   },
+   "masterGain": {
+    "description": "Master output gain — moderate boost to keep parallel-branch fricatives audible without overdriving the final runtime output; the output DynamicsCompressorNode still tames residual cascade peaks (see graph.yaml outputCompressor)",
+    "type": "float",
+    "default": 4.5
+   },
+   "outputGain": {
+    "description": "Final output gain trim after compression/output shaping",
+    "type": "float",
+    "default": 0.5
+   },
+   "F1": {
+    "type": "float",
+    "range": [
+     200,
+     1000
+    ],
+    "default": 500,
+    "unit": "Hz"
+   },
+   "B1": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 60,
+    "unit": "Hz"
+   },
+   "A1": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F2": {
+    "type": "float",
+    "range": [
+     500,
+     3000
+    ],
+    "default": 1500,
+    "unit": "Hz"
+   },
+   "B2": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 90,
+    "unit": "Hz"
+   },
+   "A2": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F3": {
+    "type": "float",
+    "range": [
+     1500,
+     4000
+    ],
+    "default": 2500,
+    "unit": "Hz"
+   },
+   "B3": {
+    "type": "float",
+    "range": [
+     40,
+     1000
+    ],
+    "default": 150,
+    "unit": "Hz"
+   },
+   "A3": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F4": {
+    "type": "float",
+    "range": [
+     2500,
+     5000
+    ],
+    "default": 3500,
+    "unit": "Hz"
+   },
+   "B4": {
+    "type": "float",
+    "range": [
+     100,
+     1000
+    ],
+    "default": 200,
+    "unit": "Hz"
+   },
+   "A4": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F5": {
+    "type": "float",
+    "range": [
+     3500,
+     6000
+    ],
+    "default": 4500,
+    "unit": "Hz"
+   },
+   "B5": {
+    "type": "float",
+    "range": [
+     100,
+     1000
+    ],
+    "default": 200,
+    "unit": "Hz"
+   },
+   "A5": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F6": {
+    "type": "float",
+    "range": [
+     4000,
+     7000
+    ],
+    "default": 5500,
+    "unit": "Hz"
+   },
+   "B6": {
+    "type": "float",
+    "range": [
+     100,
+     1000
+    ],
+    "default": 500,
+    "unit": "Hz"
+   },
+   "A6": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F7": {
+    "type": "float",
+    "range": [
+     5000,
+     8000
+    ],
+    "default": 6500,
+    "unit": "Hz"
+   },
+   "B7": {
+    "type": "float",
+    "range": [
+     200,
+     2000
+    ],
+    "default": 722,
+    "unit": "Hz"
+   },
+   "A7": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F8": {
+    "type": "float",
+    "range": [
+     6000,
+     9000
+    ],
+    "default": 7500,
+    "unit": "Hz"
+   },
+   "B8": {
+    "type": "float",
+    "range": [
+     400,
+     3000
+    ],
+    "default": 1250,
+    "unit": "Hz"
+   },
+   "A8": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F9": {
+    "type": "float",
+    "range": [
+     7000,
+     10000
+    ],
+    "default": 8500,
+    "unit": "Hz"
+   },
+   "B9": {
+    "type": "float",
+    "range": [
+     500,
+     5000
+    ],
+    "default": 2125,
+    "unit": "Hz"
+   },
+   "A9": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   },
+   "F10": {
+    "type": "float",
+    "range": [
+     8000,
+     12000
+    ],
+    "default": 9500,
+    "unit": "Hz"
+   },
+   "B10": {
+    "type": "float",
+    "range": [
+     1000,
+     8000
+    ],
+    "default": 4750,
+    "unit": "Hz"
+   },
+   "A10": {
+    "type": "float",
+    "range": [
+     0,
+     80
+    ],
+    "default": 0,
+    "unit": "dB"
+   }
+  },
+  "constants": {
+   "higherPoleCorrection": true,
+   "ndbScale": {
+    "AV": -119,
+    "AH": -134,
+    "AF": -119,
+    "AVS": -91,
+    "A1": -58,
+    "A2": -65,
+    "A3": -73,
+    "A4": -78,
+    "A5": -79,
+    "A6": -80,
+    "A7": -81,
+    "A8": -82,
+    "A9": -83,
+    "A10": -84,
+    "AN": -58,
+    "AB": -84
+   },
+   "dbFloorDb": -72,
+   "dbCeilingDb": 96,
+   "dbPerDoubling": 6,
+   "ndbCorBinHz": 50,
+   "ndbCorMinHz": 50,
+   "ndbCorMaxHz": 550,
+   "ndbCor": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "klsynAmpScale": 0.001,
+   "klsynAmpTable": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28,
+    32,
+    35,
+    40,
+    45,
+    51,
+    57,
+    64,
+    71,
+    80,
+    90,
+    101,
+    114,
+    128,
+    142,
+    159,
+    179,
+    202,
+    227,
+    256,
+    284,
+    318,
+    359,
+    405,
+    455,
+    512,
+    568,
+    638,
+    719,
+    811,
+    911,
+    1024,
+    1137,
+    1276,
+    1438,
+    1622,
+    1823,
+    2048,
+    2273,
+    2552,
+    2875,
+    3244,
+    3645,
+    4096,
+    4547,
+    5104,
+    5751,
+    6488,
+    7291,
+    8192,
+    9093,
+    10207,
+    11502,
+    12976,
+    14582,
+    16384,
+    18350,
+    20644,
+    23429,
+    26214,
+    29491,
+    32767
+   ],
+   "parallelSign": [
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "plstepThreshold": 49,
+   "plstepBurstOffsetDb": 75
+  },
+  "realize": {
+   "effortVoiced": {
+    "expr": "F0 > 0 && (AV > 0 || AVS > 0)",
+    "deps": []
+   },
+   "effortDb": {
+    "expr": "effortVoiced ? min(6.5, max(-4.5, effort)) : 0.0",
+    "deps": [
+     "effortVoiced",
+     "effort"
+    ]
+   },
+   "F0": {
+    "expr": "effortDb == 0 ? F0 : max(0.0, F0 + 5.1 * effortDb)",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "F1": {
+    "expr": "F1 > 0 ? F1 + 3.5 * effortDb : F1",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "AV": {
+    "expr": "AV > 0 ? max(0.0, AV + effortDb) : AV",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "AVS": {
+    "expr": "AVS > 0 ? max(0.0, AVS + effortDb) : AVS",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "A1": {
+    "expr": "A1 > 0 ? max(0.0, A1 + (1.10 - 1.0) * effortDb) : A1",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "A2": {
+    "expr": "A2 > 0 ? max(0.0, A2 + (1.24 - 1.0) * effortDb) : A2",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "A3": {
+    "expr": "A3 > 0 ? max(0.0, A3 + (1.30 - 1.0) * effortDb) : A3",
+    "deps": [
+     "effortDb"
+    ]
+   },
+   "OQ": {
+    "expr": "effortDb == 0 ? OQ : min(99.0, max(1.0, (OQ > 0 ? OQ : rdDerivedOpenQuotientPct) - (effortDb < 0 ? 13.0 / 4.5 : 3.0 / 6.5) * effortDb))",
+    "deps": [
+     "effortDb",
+     "rdDerivedOpenQuotientPct"
+    ]
+   },
+   "effortBaseTL": {
+    "expr": "TL > 0 ? TL : 10.0 * log(1.0 + pow(3000.0 * 2.0 * 3.141592653589793 * Ra / (100.0 * max(F0, 1.0)), 2.0)) / log(10.0)",
+    "deps": [
+     "Ra",
+     "F0"
+    ]
+   },
+   "TL": {
+    "expr": "effortDb == 0 ? TL : min(41.0, max(0.01, effortBaseTL - (1.30 - 1.10) * effortDb))",
+    "deps": [
+     "effortDb",
+     "effortBaseTL"
+    ]
+   },
+   "hpcLength": {
+    "expr": "max(14.0, min(21.0, tractLength))",
+    "deps": [
+     "tractLength"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcF1": {
+    "expr": "higherPoleCorrection ? 35000.0 / (4.0 * hpcLength) : 0.0",
+    "deps": [
+     "higherPoleCorrection",
+     "hpcLength"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcF2": {
+    "expr": "3.0 * hpcF1",
+    "deps": [
+     "hpcF1"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcF3": {
+    "expr": "5.0 * hpcF1",
+    "deps": [
+     "hpcF1"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcF4": {
+    "expr": "7.0 * hpcF1",
+    "deps": [
+     "hpcF1"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcB1": {
+    "expr": "1500.0 * 17.5 / hpcLength",
+    "deps": [
+     "hpcLength"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcB2": {
+    "expr": "hpcB1",
+    "deps": [
+     "hpcB1"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcB3": {
+    "expr": "hpcB1",
+    "deps": [
+     "hpcB1"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "hpcB4": {
+    "expr": "2000.0 * 17.5 / hpcLength",
+    "deps": [
+     "hpcLength"
+    ],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "trachealCoincident": {
+    "expr": "(FTP == FTZ && BTP == BTZ) ? 1.0 : 0.0",
+    "deps": [
+     "FTP",
+     "FTZ",
+     "BTP",
+     "BTZ"
+    ]
+   },
+   "trachealZeroFreq": {
+    "expr": "trachealCoincident > 0.5 ? 0.0 : FTZ",
+    "deps": [
+     "trachealCoincident",
+     "FTZ"
+    ]
+   },
+   "trachealPoleFreq": {
+    "expr": "trachealCoincident > 0.5 ? 0.0 : FTP",
+    "deps": [
+     "trachealCoincident",
+     "FTP"
+    ]
+   },
+   "pitchSyncF1Gain": {
+    "expr": "NFC >= 1 && (DF1 > 0 || DB1 > 0) ? 1.0 : 0.0",
+    "deps": [
+     "NFC",
+     "DF1",
+     "DB1"
+    ],
+    "step": true
+   },
+   "standardF1Gain": {
+    "expr": "1.0 - pitchSyncF1Gain",
+    "deps": [
+     "pitchSyncF1Gain"
+    ],
+    "step": true
+   },
+   "pitchSyncOQ": {
+    "expr": "glottalModOQ * 100.0",
+    "deps": [
+     "glottalModOQ"
+    ]
+   },
+   "pitchSyncSource": {
+    "expr": "sourceMode == 1 ? 2 : 1",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "F7": {
+    "expr": "F7 == 6500 ? F6 + 1000 : F7",
+    "deps": [
+     "F6"
+    ],
+    "description": "Derive F7 from F6 + 1000 Hz (Fant neutral spacing)"
+   },
+   "F8": {
+    "expr": "F8 == 7500 ? F7 + 1000 : F8",
+    "deps": [
+     "F7"
+    ],
+    "description": "Derive F8 from F7 + 1000 Hz (Fant neutral spacing)"
+   },
+   "F9": {
+    "expr": "F9 == 8500 ? F8 + 1000 : F9",
+    "deps": [
+     "F8"
+    ],
+    "description": "Derive F9 from F8 + 1000 Hz (Fant neutral spacing)"
+   },
+   "F10": {
+    "expr": "F10 == 9500 ? F9 + 1000 : F10",
+    "deps": [
+     "F9"
+    ],
+    "description": "Derive F10 from F9 + 1000 Hz (Fant neutral spacing)"
+   },
+   "B7": {
+    "expr": "B7 == 722 ? F7 / 9 : B7",
+    "deps": [
+     "F7"
+    ],
+    "description": "Derive B7 from F7/Q where Q=9 (Rabiner 1968)"
+   },
+   "B8": {
+    "expr": "B8 == 1250 ? F8 / 6 : B8",
+    "deps": [
+     "F8"
+    ],
+    "description": "Derive B8 from F8/Q where Q=6 (Rabiner 1968)"
+   },
+   "B9": {
+    "expr": "B9 == 2125 ? F9 / 4 : B9",
+    "deps": [
+     "F9"
+    ],
+    "description": "Derive B9 from F9/Q where Q=4 (Rabiner 1968)"
+   },
+   "B10": {
+    "expr": "B10 == 4750 ? F10 / 2 : B10",
+    "deps": [
+     "F10"
+    ],
+    "description": "Derive B10 from F10/Q where Q=2 (Rabiner 1968)"
+   },
+   "effectiveRd": {
+    "expr": "min(2.7, max(0.3, Rd + RdPhraseOffset))",
+    "deps": [
+     "Rd",
+     "RdPhraseOffset"
+    ],
+    "description": "Connected-speech Rd after applying phrase-level offset."
+   },
+   "rdDerivedOpenQuotientPct": {
+    "expr": "effectiveRd <= 0.5\n  ? 35.0 + (effectiveRd - 0.3) * 60.0\n  : (effectiveRd <= 0.7\n      ? 47.0 + (effectiveRd - 0.5) * 42.5\n      : (effectiveRd <= 1.0\n          ? 55.5 + (effectiveRd - 0.7) * 31.6666666667\n          : (effectiveRd <= 1.4\n              ? 65.0 + (effectiveRd - 1.0) * 20.0\n              : (effectiveRd <= 2.0\n                  ? 73.0 + (effectiveRd - 1.4) * 8.3333333333\n                  : 78.0 + (effectiveRd - 2.0) * 1.4285714286))))",
+    "deps": [
+     "effectiveRd"
+    ],
+    "description": "Open quotient percent interpolated from Fant 1997 Table 1 OQi values."
+   },
+   "glottalModOQ": {
+    "expr": "min(1.0, max(0.1, (OQ > 0 ? OQ : rdDerivedOpenQuotientPct) / 100.0))",
+    "deps": [
+     "OQ",
+     "rdDerivedOpenQuotientPct"
+    ],
+    "description": "Open quotient fraction for glottal aspiration modulation. Rd-derived values use Fant 1997 Table 1 OQi; explicit OQ remains a Klatt 1990 percent override."
+   },
+   "Ra": {
+    "expr": "max(-1.0 + 4.8 * effectiveRd, 0.0)",
+    "deps": [
+     "effectiveRd"
+    ],
+    "description": "LF return phase ratio from effectiveRd (Fant 1997 Eq. A1). Ra is in percent."
+   },
+   "RaRef": {
+    "expr": "max(-1.0 + 4.8 * RdRef, 0.0)",
+    "deps": [
+     "RdRef"
+    ],
+    "description": "Reference LF return phase ratio from RdRef (Fant 1997 Eq. A1)."
+   },
+   "nasalCouplingClamped": {
+    "expr": "min(1.0, max(0.0, nasalCouplingArea / 2.5))",
+    "deps": [
+     "nasalCouplingArea"
+    ],
+    "description": "Area ratio over the Maeda 1993 port sweep."
+   },
+   "nasalCoreFnp": {
+    "expr": "sqrt(pow(35000.0 / (2.0 * 3.141592653589793), 2.0) * 0.6 / (78.0 * 3.0) + pow(200.0, 2.0))",
+    "description": "Wall-corrected low nasal target from Feng & Castelli 1996.",
+    "deps": []
+   },
+   "nasalCoreBnp": {
+    "expr": "nasalPoleBwHz",
+    "deps": [
+     "nasalPoleBwHz"
+    ],
+    "description": "Core nasal pole bandwidth. Klatt 1980 Table I baseline."
+   },
+   "nasalCoreBnz": {
+    "expr": "nasalZeroBwHz",
+    "deps": [
+     "nasalZeroBwHz"
+    ],
+    "description": "Core nasal zero bandwidth. Klatt 1980 Table I baseline."
+   },
+   "nasalCoreFnz": {
+    "expr": "nasalCoreFnp + (368.0 - nasalCoreFnp) * nasalCouplingClamped",
+    "deps": [
+     "nasalCoreFnp",
+     "nasalCouplingClamped"
+    ],
+    "description": "Low zero separates from the low pole as the port opens."
+   },
+   "nasalSecondPoleBound": {
+    "expr": "nasalRuntimeActive > 0 ? 1000.0 : 0.0",
+    "deps": [
+     "nasalRuntimeActive"
+    ],
+    "step": true
+   },
+   "nasalSecondZeroBound": {
+    "expr": "nasalRuntimeActive > 0 ? 1000.0 + (1803.0 - 1000.0) * nasalCouplingClamped : 0.0",
+    "deps": [
+     "nasalRuntimeActive",
+     "nasalCouplingClamped"
+    ],
+    "step": true
+   },
+   "nasalPlaceFnz": {
+    "expr": "nasalPlaceIndex == 1 ? nasalPlaceMFnzHz : (nasalPlaceIndex == 2 ? nasalPlaceNFnzHz : (nasalPlaceIndex == 3 ? nasalPlaceNgFnzHz : 0.0))",
+    "deps": [
+     "nasalPlaceIndex",
+     "nasalPlaceMFnzHz",
+     "nasalPlaceNFnzHz",
+     "nasalPlaceNgFnzHz"
+    ],
+    "description": "Fujimura 1962 place-specific oral-cavity antiformant selection."
+   },
+   "nasalPlaceBnz": {
+    "expr": "nasalPlaceIndex > 0 && nasalMurmurStrength > 0 ? nasalPlaceBwHz : 0.0",
+    "deps": [
+     "nasalPlaceIndex",
+     "nasalMurmurStrength",
+     "nasalPlaceBwHz"
+    ],
+    "description": "Enable the place antiformant only during nasal murmur."
+   },
+   "nasalSecondaryCueScale": {
+    "expr": "nasalMurmurStrength > 0 ? 0.0 : pow(nasalCouplingClamped, 2.0)",
+    "deps": [
+     "nasalCouplingClamped",
+     "nasalMurmurStrength"
+    ],
+    "description": "Secondary vowel nasalization cues track coupling with a conservative nonlinear taper."
+   },
+   "nasalRuntimeActive": {
+    "expr": "nasalCouplingClamped > 0 && nasalMurmurStrength <= 0 ? 1.0 : 0.0",
+    "deps": [
+     "nasalCouplingClamped",
+     "nasalMurmurStrength"
+    ],
+    "step": true,
+    "description": "Vowel side branch; murmur uses the measured cascade targets."
+   },
+   "nasalCoreFnpBound": {
+    "expr": "nasalRuntimeActive > 0 ? nasalCoreFnp : 0.0",
+    "deps": [
+     "nasalRuntimeActive",
+     "nasalCoreFnp"
+    ],
+    "step": true,
+    "description": "Runtime-bound nasal pole frequency. Zero bypasses the core nasal tract in oral speech."
+   },
+   "nasalCoreBnpBound": {
+    "expr": "nasalRuntimeActive > 0 ? nasalCoreBnp : 0.0",
+    "deps": [
+     "nasalRuntimeActive",
+     "nasalCoreBnp"
+    ],
+    "step": true,
+    "description": "Runtime-bound nasal pole bandwidth. Zero bypasses the core nasal tract in oral speech."
+   },
+   "nasalCoreFnzBound": {
+    "expr": "nasalRuntimeActive > 0 ? nasalCoreFnz : 0.0",
+    "deps": [
+     "nasalRuntimeActive",
+     "nasalCoreFnz"
+    ],
+    "step": true,
+    "description": "Runtime-bound nasal zero frequency. Zero bypasses the core nasal tract in oral speech."
+   },
+   "nasalCoreBnzBound": {
+    "expr": "nasalRuntimeActive > 0 ? nasalCoreBnz : 0.0",
+    "deps": [
+     "nasalRuntimeActive",
+     "nasalCoreBnz"
+    ],
+    "step": true,
+    "description": "Runtime-bound nasal zero bandwidth. Zero bypasses the core nasal tract in oral speech."
+   },
+   "B1": {
+    "expr": "max(B1\n  + 250.0 * pow(F1 / 500.0, 2.0) * (Ra - RaRef) / 12.0\n  + nasalB1AdditionHz * nasalSecondaryCueScale\n  + (F0 > 0.0 && F1 > 0.0 ? 200.0 * pow(max(0.0, F0 / F1 - 0.5), 2.0) : 0.0),\n40.0)",
+    "deps": [
+     "F0",
+     "F1",
+     "Ra",
+     "RaRef",
+     "nasalB1AdditionHz",
+     "nasalSecondaryCueScale"
+    ],
+    "description": "B1 adjustment: (1) Fant 1997 glottal leakage delta relative to RdRef, (2) nasal coupling B1 addition (Chen 1997), (3) F0-proximity widening when F0/F1 > 0.5 (Stevens 1998 §3.8-3.9). Floor 40 Hz."
+   },
+   "B2": {
+    "expr": "max(B2 + 250.0 * pow(F1 / 500.0, 2.0) * (Ra - RaRef) / 12.0 * F1 / (2.0 * F2), 40.0)",
+    "deps": [
+     "F1",
+     "F2",
+     "Ra",
+     "RaRef"
+    ],
+    "description": "Adjust B2 for glottal leakage relative to RdRef (Fant 1997). Floor 40 Hz."
+   },
+   "eeCovaryDb": {
+    "expr": "40.0 * log(max(RdRef, 0.3) / effectiveRd) / log(10.0)",
+    "deps": [
+     "RdRef",
+     "effectiveRd"
+    ],
+    "description": "Fant 1997 Ee-to-1/Rd covariation (2:1 dB ratio) using effectiveRd."
+   },
+   "eeGainDb": {
+    "expr": "eeCovaryDb + EePhraseDb",
+    "deps": [
+     "eeCovaryDb",
+     "EePhraseDb"
+    ],
+    "description": "Total Ee adjustment: Fant 1997 Rd covariation plus phrase contour."
+   },
+   "voiceGain": {
+    "expr": "dbToLinear(GO + AV + eeGainDb + ndbScale.AV) * (F0 > 0 ? min(F0, 500) / 228.0 : 0.0)",
+    "deps": [
+     "GO",
+     "AV",
+     "eeGainDb",
+     "F0"
+    ]
+   },
+   "aspGain": {
+    "expr": "dbToLinear(GO + AH + max(0.0, 10.0 * (effectiveRd - 1.0)) + ndbScale.AH)",
+    "deps": [
+     "GO",
+     "AH",
+     "effectiveRd"
+    ]
+   },
+   "fricActive": {
+    "expr": "fricationMode > 0.5 && Ac > 0.0",
+    "deps": [
+     "fricationMode",
+     "Ac"
+    ],
+    "step": true
+   },
+   "fricLegacyMix": {
+    "expr": "fricActive ? 0.0 : 1.0",
+    "deps": [
+     "fricActive"
+    ],
+    "step": true
+   },
+   "fricSourceArea": {
+    "expr": "fricActive ? Ac : 0.0",
+    "deps": [
+     "fricActive",
+     "Ac"
+    ],
+    "step": true
+   },
+   "fricPressureKpa": {
+    "expr": "Ac > 0.0 && Ug > 0.0 ? 0.0000000513 * pow(Ug / Ac, 2.0) : 0.0",
+    "deps": [
+     "Ac",
+     "Ug"
+    ]
+   },
+   "fricDriveGain": {
+    "expr": "fricPressureKpa > 0.0 ? pow(fricPressureKpa / 0.4617, fricPressureExponent) * pow(Ac / 0.1, fricAreaExponent) : 0.0",
+    "deps": [
+     "fricPressureKpa",
+     "fricPressureExponent",
+     "Ac",
+     "fricAreaExponent"
+    ]
+   },
+   "fricDbAdjusted": {
+    "expr": "fricActive ? fricReferenceDb + 20.0 * log(max(fricDriveGain, 0.000000000001)) / log(10.0) : AF",
+    "deps": [
+     "fricActive",
+     "fricReferenceDb",
+     "fricDriveGain",
+     "AF"
+    ]
+   },
+   "fricGain": {
+    "expr": "dbToLinear(GO + (fricActive ? fricReferenceDb : fricDbAdjusted) + ndbScale.AF)",
+    "deps": [
+     "GO",
+     "fricActive",
+     "fricReferenceDb",
+     "fricDbAdjusted"
+    ]
+   },
+   "fricCavityHz": {
+    "expr": "fricFrontCavityCm > 0.0 ? 34300.0 / (4.0 * fricFrontCavityCm) : 1.0",
+    "deps": [
+     "fricFrontCavityCm"
+    ]
+   },
+   "fricBypassDb": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? 0.0 : fricParallelReferenceDb) : AB",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "AB"
+    ]
+   },
+   "avsGain": {
+    "expr": "dbToLinear(GO + AVS + eeGainDb + ndbScale.AVS) * 10",
+    "deps": [
+     "GO",
+     "AVS",
+     "eeGainDb"
+    ]
+   },
+   "nasalMurmurStrengthClamped": {
+    "expr": "min(1.0, max(0.0, nasalMurmurStrength))",
+    "deps": [
+     "nasalMurmurStrength"
+    ]
+   },
+   "nasalParallelDb": {
+    "expr": "nasalMurmurStrengthClamped > 0 ? 60.0 * nasalMurmurStrengthClamped : 0.0",
+    "deps": [
+     "nasalMurmurStrengthClamped"
+    ]
+   },
+   "anLinear": {
+    "expr": "nasalParallelDb > 0 ? dbToLinear(nasalParallelDb + ndbScale.AN) * parallelScale : 0.0",
+    "deps": [
+     "nasalParallelDb",
+     "parallelScale"
+    ]
+   },
+   "abLinear": {
+    "expr": "-dbToLinear(AB + ndbScale.AB) * parallelScale",
+    "deps": [
+     "AB",
+     "parallelScale"
+    ]
+   },
+   "cascadeGain": {
+    "expr": "SW == 1 ? 0 : 1",
+    "deps": [
+     "SW"
+    ],
+    "step": true,
+    "description": "Gates cascade branch (off when SW=1 parallel mode)"
+   },
+   "parallelVoiceGain": {
+    "expr": "SW == 1 ? 1 : 0",
+    "deps": [
+     "SW"
+    ],
+    "step": true,
+    "description": "Controls voicing into parallel (AVS path), frication always flows through"
+   },
+   "lfSourceSwitch": {
+    "expr": "sourceMode == 1 ? 1.0 : 0.0",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "impulseSourceSwitch": {
+    "expr": "sourceMode != 1 ? 1.0 : 0.0",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "sourceBypassSwitch": {
+    "expr": "sourceMode == 2 ? 1.0 : 0.0",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "sourceDirectSwitch": {
+    "expr": "sourceMode == 2 ? 0.0 : (sourceMode == 1 ? 1.0 : 0.0)",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "sourceDiffSwitch": {
+    "expr": "sourceMode == 2 ? 0.0 : (sourceMode == 1 ? 0.0 : 1.0)",
+    "deps": [
+     "sourceMode"
+    ],
+    "step": true
+   },
+   "anGainScaled": {
+    "expr": "nasalParallelDb > 0 ? dbToLinear(nasalParallelDb + ndbScale.AN) * parallelScale : 0.0",
+    "deps": [
+     "nasalParallelDb",
+     "parallelScale"
+    ]
+   },
+   "abGainScaled": {
+    "expr": "-dbToLinear(fricBypassDb + ndbScale.AB) * parallelScale",
+    "deps": [
+     "fricBypassDb",
+     "parallelScale"
+    ]
+   },
+   "fricGainScaled": {
+    "expr": "fricGain * parallelScale",
+    "deps": [
+     "fricGain",
+     "parallelScale"
+    ]
+   },
+   "nyquistFrequency": {
+    "expr": "sampleRate / 2",
+    "deps": [
+     "sampleRate"
+    ]
+   },
+   "plstepThreshold": {
+    "expr": "plstepThreshold",
+    "deps": []
+   },
+   "plstepBurstOffsetDb": {
+    "expr": "plstepBurstOffsetDb",
+    "deps": []
+   },
+   "plstepAmplitudeDb": {
+    "expr": "GO - plstepBurstOffsetDb",
+    "deps": [
+     "GO",
+     "plstepBurstOffsetDb"
+    ],
+    "description": "PLSTEP burst amplitude in dB from Klatt 1980 PARCOE.FOR"
+   },
+   "plstepAmplitude": {
+    "expr": "dbToLinear(plstepAmplitudeDb)",
+    "deps": [
+     "plstepAmplitudeDb"
+    ],
+    "description": "PLSTEP burst amplitude from Klatt 80 PARCOE.FOR"
+   },
+   "fricA2": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F2 / fricCavityHz, 2.0), 2.0) + pow(F2 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A2",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F2",
+     "fricCavityHz",
+     "A2"
+    ]
+   },
+   "fricA3": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F3 / fricCavityHz, 2.0), 2.0) + pow(F3 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A3",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F3",
+     "fricCavityHz",
+     "A3"
+    ]
+   },
+   "fricA4": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F4 / fricCavityHz, 2.0), 2.0) + pow(F4 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A4",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F4",
+     "fricCavityHz",
+     "A4"
+    ]
+   },
+   "fricA5": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F5 / fricCavityHz, 2.0), 2.0) + pow(F5 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A5",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F5",
+     "fricCavityHz",
+     "A5"
+    ]
+   },
+   "fricA6": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F6 / fricCavityHz, 2.0), 2.0) + pow(F6 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A6",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F6",
+     "fricCavityHz",
+     "A6"
+    ]
+   },
+   "fricA7": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F7 / fricCavityHz, 2.0), 2.0) + pow(F7 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A7",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F7",
+     "fricCavityHz",
+     "A7"
+    ]
+   },
+   "fricA8": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F8 / fricCavityHz, 2.0), 2.0) + pow(F8 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A8",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F8",
+     "fricCavityHz",
+     "A8"
+    ]
+   },
+   "fricA9": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F9 / fricCavityHz, 2.0), 2.0) + pow(F9 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A9",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F9",
+     "fricCavityHz",
+     "A9"
+    ]
+   },
+   "fricA10": {
+    "expr": "fricActive ? (fricFrontCavityCm > 0.0 ? max(0.0, fricParallelReferenceDb + 10.0 * log(pow(1.0 / fricCavityQ, 2.0) / (pow(1.0 - pow(F10 / fricCavityHz, 2.0), 2.0) + pow(F10 / (fricCavityHz * fricCavityQ), 2.0))) / log(10.0)) : 0.0) : A10",
+    "deps": [
+     "fricActive",
+     "fricFrontCavityCm",
+     "fricParallelReferenceDb",
+     "fricCavityQ",
+     "F10",
+     "fricCavityHz",
+     "A10"
+    ]
+   },
+   "fricA2Linear": {
+    "expr": "fricActive ? (fricA2 > 0.0 ? dbToLinear(fricA2 - fricParallelReferenceDb - resonatorMagnitudeDb(F2, F2, B2, sampleRate)) * parallelScale : 0.0) : a2Linear",
+    "deps": [
+     "fricActive",
+     "fricA2",
+     "fricParallelReferenceDb",
+     "F2",
+     "B2",
+     "sampleRate",
+     "parallelScale",
+     "a2Linear"
+    ]
+   },
+   "fricA3Linear": {
+    "expr": "fricActive ? (fricA3 > 0.0 ? dbToLinear(fricA3 - fricParallelReferenceDb - resonatorMagnitudeDb(F3, F3, B3, sampleRate)) * parallelScale : 0.0) : a3Linear",
+    "deps": [
+     "fricActive",
+     "fricA3",
+     "fricParallelReferenceDb",
+     "F3",
+     "B3",
+     "sampleRate",
+     "parallelScale",
+     "a3Linear"
+    ]
+   },
+   "fricA4Linear": {
+    "expr": "fricActive ? (fricA4 > 0.0 ? dbToLinear(fricA4 - fricParallelReferenceDb - resonatorMagnitudeDb(F4, F4, B4, sampleRate)) * parallelScale : 0.0) : a4Linear",
+    "deps": [
+     "fricActive",
+     "fricA4",
+     "fricParallelReferenceDb",
+     "F4",
+     "B4",
+     "sampleRate",
+     "parallelScale",
+     "a4Linear"
+    ]
+   },
+   "fricA5Linear": {
+    "expr": "fricActive ? (fricA5 > 0.0 ? dbToLinear(fricA5 - fricParallelReferenceDb - resonatorMagnitudeDb(F5, F5, B5, sampleRate)) * parallelScale : 0.0) : a5Linear",
+    "deps": [
+     "fricActive",
+     "fricA5",
+     "fricParallelReferenceDb",
+     "F5",
+     "B5",
+     "sampleRate",
+     "parallelScale",
+     "a5Linear"
+    ]
+   },
+   "fricA6Linear": {
+    "expr": "fricActive ? (fricA6 > 0.0 ? dbToLinear(fricA6 - fricParallelReferenceDb - resonatorMagnitudeDb(F6, F6, B6, sampleRate)) * parallelScale : 0.0) : a6Linear",
+    "deps": [
+     "fricActive",
+     "fricA6",
+     "fricParallelReferenceDb",
+     "F6",
+     "B6",
+     "sampleRate",
+     "parallelScale",
+     "a6Linear"
+    ]
+   },
+   "fricA7Linear": {
+    "expr": "fricActive ? (fricA7 > 0.0 ? dbToLinear(fricA7 - fricParallelReferenceDb - resonatorMagnitudeDb(F7, F7, B7, sampleRate)) * parallelScale : 0.0) : a7Linear",
+    "deps": [
+     "fricActive",
+     "fricA7",
+     "fricParallelReferenceDb",
+     "F7",
+     "B7",
+     "sampleRate",
+     "parallelScale",
+     "a7Linear"
+    ]
+   },
+   "fricA8Linear": {
+    "expr": "fricActive ? (fricA8 > 0.0 ? dbToLinear(fricA8 - fricParallelReferenceDb - resonatorMagnitudeDb(F8, F8, B8, sampleRate)) * parallelScale : 0.0) : a8Linear",
+    "deps": [
+     "fricActive",
+     "fricA8",
+     "fricParallelReferenceDb",
+     "F8",
+     "B8",
+     "sampleRate",
+     "parallelScale",
+     "a8Linear"
+    ]
+   },
+   "fricA9Linear": {
+    "expr": "fricActive ? (fricA9 > 0.0 ? dbToLinear(fricA9 - fricParallelReferenceDb - resonatorMagnitudeDb(F9, F9, B9, sampleRate)) * parallelScale : 0.0) : a9Linear",
+    "deps": [
+     "fricActive",
+     "fricA9",
+     "fricParallelReferenceDb",
+     "F9",
+     "B9",
+     "sampleRate",
+     "parallelScale",
+     "a9Linear"
+    ]
+   },
+   "fricA10Linear": {
+    "expr": "fricActive ? (fricA10 > 0.0 ? dbToLinear(fricA10 - fricParallelReferenceDb - resonatorMagnitudeDb(F10, F10, B10, sampleRate)) * parallelScale : 0.0) : a10Linear",
+    "deps": [
+     "fricActive",
+     "fricA10",
+     "fricParallelReferenceDb",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale",
+     "a10Linear"
+    ]
+   },
+   "NFC": {
+    "expr": "4",
+    "deps": [],
+    "citations": [
+     "Laine 1988 Fig. 18"
+    ]
+   },
+   "cascadeF1Frequency": {
+    "expr": "NFC >= 1 ? F1 : 0",
+    "deps": [
+     "NFC",
+     "F1"
+    ]
+   },
+   "cascadeF2Frequency": {
+    "expr": "NFC >= 2 ? F2 : 0",
+    "deps": [
+     "NFC",
+     "F2"
+    ]
+   },
+   "cascadeF3Frequency": {
+    "expr": "NFC >= 3 ? F3 : 0",
+    "deps": [
+     "NFC",
+     "F3"
+    ]
+   },
+   "cascadeF4Frequency": {
+    "expr": "NFC >= 4 ? F4 : 0",
+    "deps": [
+     "NFC",
+     "F4"
+    ]
+   },
+   "cascadeF5Frequency": {
+    "expr": "NFC >= 5 ? F5 : 0",
+    "deps": [
+     "NFC",
+     "F5"
+    ]
+   },
+   "cascadeF6Frequency": {
+    "expr": "NFC >= 6 ? F6 : 0",
+    "deps": [
+     "NFC",
+     "F6"
+    ]
+   },
+   "cascadeF7Frequency": {
+    "expr": "NFC >= 7 ? F7 : 0",
+    "deps": [
+     "NFC",
+     "F7"
+    ]
+   },
+   "cascadeF8Frequency": {
+    "expr": "NFC >= 8 ? F8 : 0",
+    "deps": [
+     "NFC",
+     "F8"
+    ]
+   },
+   "cascadeF9Frequency": {
+    "expr": "NFC >= 9 ? F9 : 0",
+    "deps": [
+     "NFC",
+     "F9"
+    ]
+   },
+   "cascadeF10Frequency": {
+    "expr": "NFC >= 10 ? F10 : 0",
+    "deps": [
+     "NFC",
+     "F10"
+    ]
+   },
+   "a1Linear": {
+    "expr": "dbToLinear(A1 + (resonatorMagnitudeDb(F1, F2, B2, sampleRate) + resonatorMagnitudeDb(F1, F3, B3, sampleRate) + resonatorMagnitudeDb(F1, F4, B4, sampleRate) + resonatorMagnitudeDb(F1, F5, B5, sampleRate) + resonatorMagnitudeDb(F1, F6, B6, sampleRate) + resonatorMagnitudeDb(F1, F7, B7, sampleRate) + resonatorMagnitudeDb(F1, F8, B8, sampleRate) + resonatorMagnitudeDb(F1, F9, B9, sampleRate) + resonatorMagnitudeDb(F1, F10, B10, sampleRate)) + (-58)) * parallelScale",
+    "deps": [
+     "A1",
+     "F1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a2Linear": {
+    "expr": "-(dbToLinear(A2 + (resonatorMagnitudeDb(F2, F1, B1, sampleRate) + resonatorMagnitudeDb(F2, F3, B3, sampleRate) + resonatorMagnitudeDb(F2, F4, B4, sampleRate) + resonatorMagnitudeDb(F2, F5, B5, sampleRate) + resonatorMagnitudeDb(F2, F6, B6, sampleRate) + resonatorMagnitudeDb(F2, F7, B7, sampleRate) + resonatorMagnitudeDb(F2, F8, B8, sampleRate) + resonatorMagnitudeDb(F2, F9, B9, sampleRate) + resonatorMagnitudeDb(F2, F10, B10, sampleRate)) + (-65)) * parallelScale)",
+    "deps": [
+     "A2",
+     "F2",
+     "F1",
+     "B1",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a3Linear": {
+    "expr": "dbToLinear(A3 + (resonatorMagnitudeDb(F3, F1, B1, sampleRate) + resonatorMagnitudeDb(F3, F2, B2, sampleRate) + resonatorMagnitudeDb(F3, F4, B4, sampleRate) + resonatorMagnitudeDb(F3, F5, B5, sampleRate) + resonatorMagnitudeDb(F3, F6, B6, sampleRate) + resonatorMagnitudeDb(F3, F7, B7, sampleRate) + resonatorMagnitudeDb(F3, F8, B8, sampleRate) + resonatorMagnitudeDb(F3, F9, B9, sampleRate) + resonatorMagnitudeDb(F3, F10, B10, sampleRate)) + (-73)) * parallelScale",
+    "deps": [
+     "A3",
+     "F3",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a4Linear": {
+    "expr": "-(dbToLinear(A4 + (resonatorMagnitudeDb(F4, F1, B1, sampleRate) + resonatorMagnitudeDb(F4, F2, B2, sampleRate) + resonatorMagnitudeDb(F4, F3, B3, sampleRate) + resonatorMagnitudeDb(F4, F5, B5, sampleRate) + resonatorMagnitudeDb(F4, F6, B6, sampleRate) + resonatorMagnitudeDb(F4, F7, B7, sampleRate) + resonatorMagnitudeDb(F4, F8, B8, sampleRate) + resonatorMagnitudeDb(F4, F9, B9, sampleRate) + resonatorMagnitudeDb(F4, F10, B10, sampleRate)) + (-78)) * parallelScale)",
+    "deps": [
+     "A4",
+     "F4",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a5Linear": {
+    "expr": "dbToLinear(A5 + (resonatorMagnitudeDb(F5, F1, B1, sampleRate) + resonatorMagnitudeDb(F5, F2, B2, sampleRate) + resonatorMagnitudeDb(F5, F3, B3, sampleRate) + resonatorMagnitudeDb(F5, F4, B4, sampleRate) + resonatorMagnitudeDb(F5, F6, B6, sampleRate) + resonatorMagnitudeDb(F5, F7, B7, sampleRate) + resonatorMagnitudeDb(F5, F8, B8, sampleRate) + resonatorMagnitudeDb(F5, F9, B9, sampleRate) + resonatorMagnitudeDb(F5, F10, B10, sampleRate)) + (-79)) * parallelScale",
+    "deps": [
+     "A5",
+     "F5",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a6Linear": {
+    "expr": "-(dbToLinear(A6 + (resonatorMagnitudeDb(F6, F1, B1, sampleRate) + resonatorMagnitudeDb(F6, F2, B2, sampleRate) + resonatorMagnitudeDb(F6, F3, B3, sampleRate) + resonatorMagnitudeDb(F6, F4, B4, sampleRate) + resonatorMagnitudeDb(F6, F5, B5, sampleRate) + resonatorMagnitudeDb(F6, F7, B7, sampleRate) + resonatorMagnitudeDb(F6, F8, B8, sampleRate) + resonatorMagnitudeDb(F6, F9, B9, sampleRate) + resonatorMagnitudeDb(F6, F10, B10, sampleRate)) + (-80)) * parallelScale)",
+    "deps": [
+     "A6",
+     "F6",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a7Linear": {
+    "expr": "dbToLinear(A7 + (resonatorMagnitudeDb(F7, F1, B1, sampleRate) + resonatorMagnitudeDb(F7, F2, B2, sampleRate) + resonatorMagnitudeDb(F7, F3, B3, sampleRate) + resonatorMagnitudeDb(F7, F4, B4, sampleRate) + resonatorMagnitudeDb(F7, F5, B5, sampleRate) + resonatorMagnitudeDb(F7, F6, B6, sampleRate) + resonatorMagnitudeDb(F7, F8, B8, sampleRate) + resonatorMagnitudeDb(F7, F9, B9, sampleRate) + resonatorMagnitudeDb(F7, F10, B10, sampleRate)) + (-81)) * parallelScale",
+    "deps": [
+     "A7",
+     "F7",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a8Linear": {
+    "expr": "-(dbToLinear(A8 + (resonatorMagnitudeDb(F8, F1, B1, sampleRate) + resonatorMagnitudeDb(F8, F2, B2, sampleRate) + resonatorMagnitudeDb(F8, F3, B3, sampleRate) + resonatorMagnitudeDb(F8, F4, B4, sampleRate) + resonatorMagnitudeDb(F8, F5, B5, sampleRate) + resonatorMagnitudeDb(F8, F6, B6, sampleRate) + resonatorMagnitudeDb(F8, F7, B7, sampleRate) + resonatorMagnitudeDb(F8, F9, B9, sampleRate) + resonatorMagnitudeDb(F8, F10, B10, sampleRate)) + (-82)) * parallelScale)",
+    "deps": [
+     "A8",
+     "F8",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F9",
+     "B9",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a9Linear": {
+    "expr": "dbToLinear(A9 + (resonatorMagnitudeDb(F9, F1, B1, sampleRate) + resonatorMagnitudeDb(F9, F2, B2, sampleRate) + resonatorMagnitudeDb(F9, F3, B3, sampleRate) + resonatorMagnitudeDb(F9, F4, B4, sampleRate) + resonatorMagnitudeDb(F9, F5, B5, sampleRate) + resonatorMagnitudeDb(F9, F6, B6, sampleRate) + resonatorMagnitudeDb(F9, F7, B7, sampleRate) + resonatorMagnitudeDb(F9, F8, B8, sampleRate) + resonatorMagnitudeDb(F9, F10, B10, sampleRate)) + (-83)) * parallelScale",
+    "deps": [
+     "A9",
+     "F9",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F10",
+     "B10",
+     "sampleRate",
+     "parallelScale"
+    ]
+   },
+   "a10Linear": {
+    "expr": "-(dbToLinear(A10 + (resonatorMagnitudeDb(F10, F1, B1, sampleRate) + resonatorMagnitudeDb(F10, F2, B2, sampleRate) + resonatorMagnitudeDb(F10, F3, B3, sampleRate) + resonatorMagnitudeDb(F10, F4, B4, sampleRate) + resonatorMagnitudeDb(F10, F5, B5, sampleRate) + resonatorMagnitudeDb(F10, F6, B6, sampleRate) + resonatorMagnitudeDb(F10, F7, B7, sampleRate) + resonatorMagnitudeDb(F10, F8, B8, sampleRate) + resonatorMagnitudeDb(F10, F9, B9, sampleRate)) + (-84)) * parallelScale)",
+    "deps": [
+     "A10",
+     "F10",
+     "F1",
+     "B1",
+     "F2",
+     "B2",
+     "F3",
+     "B3",
+     "F4",
+     "B4",
+     "F5",
+     "B5",
+     "F6",
+     "B6",
+     "F7",
+     "B7",
+     "F8",
+     "B8",
+     "F9",
+     "B9",
+     "sampleRate",
+     "parallelScale"
+    ]
+   }
+  }
+ },
+ "sources": {
+  "": {
+   "resource": "/experiments/laine88/semantics.yaml",
+   "line": 1,
+   "column": 1
+  },
+  "/realize/effortVoiced": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 569,
+   "column": 5
+  },
+  "/realize/effortDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 573,
+   "column": 5
+  },
+  "/realize/F0": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 579,
+   "column": 5
+  },
+  "/realize/F1": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 583,
+   "column": 5
+  },
+  "/realize/AV": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 587,
+   "column": 5
+  },
+  "/realize/AVS": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 590,
+   "column": 5
+  },
+  "/realize/A1": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 596,
+   "column": 5
+  },
+  "/realize/A2": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 599,
+   "column": 5
+  },
+  "/realize/A3": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 602,
+   "column": 5
+  },
+  "/realize/OQ": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 608,
+   "column": 5
+  },
+  "/realize/effortBaseTL": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 613,
+   "column": 5
+  },
+  "/realize/TL": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 620,
+   "column": 5
+  },
+  "/realize/hpcLength": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 626,
+   "column": 5
+  },
+  "/realize/hpcF1": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 630,
+   "column": 5
+  },
+  "/realize/hpcF2": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 634,
+   "column": 5
+  },
+  "/realize/hpcF3": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 638,
+   "column": 5
+  },
+  "/realize/hpcF4": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 642,
+   "column": 5
+  },
+  "/realize/hpcB1": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 646,
+   "column": 5
+  },
+  "/realize/hpcB2": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 650,
+   "column": 5
+  },
+  "/realize/hpcB3": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 654,
+   "column": 5
+  },
+  "/realize/hpcB4": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 658,
+   "column": 5
+  },
+  "/realize/trachealCoincident": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 663,
+   "column": 5
+  },
+  "/realize/trachealZeroFreq": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 666,
+   "column": 5
+  },
+  "/realize/trachealPoleFreq": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 669,
+   "column": 5
+  },
+  "/realize/pitchSyncF1Gain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 673,
+   "column": 5
+  },
+  "/realize/standardF1Gain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 677,
+   "column": 5
+  },
+  "/realize/pitchSyncOQ": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 682,
+   "column": 5
+  },
+  "/realize/pitchSyncSource": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 686,
+   "column": 5
+  },
+  "/realize/F7": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 709,
+   "column": 5
+  },
+  "/realize/F8": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 713,
+   "column": 5
+  },
+  "/realize/F9": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 717,
+   "column": 5
+  },
+  "/realize/F10": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 721,
+   "column": 5
+  },
+  "/realize/B7": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 727,
+   "column": 5
+  },
+  "/realize/B8": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 731,
+   "column": 5
+  },
+  "/realize/B9": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 735,
+   "column": 5
+  },
+  "/realize/B10": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 739,
+   "column": 5
+  },
+  "/realize/effectiveRd": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 771,
+   "column": 5
+  },
+  "/realize/rdDerivedOpenQuotientPct": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 779,
+   "column": 5
+  },
+  "/realize/glottalModOQ": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 795,
+   "column": 5
+  },
+  "/realize/Ra": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 800,
+   "column": 5
+  },
+  "/realize/RaRef": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 805,
+   "column": 5
+  },
+  "/realize/nasalCouplingClamped": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 811,
+   "column": 5
+  },
+  "/realize/nasalCoreFnp": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 819,
+   "column": 5
+  },
+  "/realize/nasalCoreBnp": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 824,
+   "column": 5
+  },
+  "/realize/nasalCoreBnz": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 830,
+   "column": 5
+  },
+  "/realize/nasalCoreFnz": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 837,
+   "column": 5
+  },
+  "/realize/nasalSecondPoleBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 843,
+   "column": 5
+  },
+  "/realize/nasalSecondZeroBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 849,
+   "column": 5
+  },
+  "/realize/nasalPlaceFnz": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 855,
+   "column": 5
+  },
+  "/realize/nasalPlaceBnz": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 861,
+   "column": 5
+  },
+  "/realize/nasalSecondaryCueScale": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 867,
+   "column": 5
+  },
+  "/realize/nasalRuntimeActive": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 874,
+   "column": 5
+  },
+  "/realize/nasalCoreFnpBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 880,
+   "column": 5
+  },
+  "/realize/nasalCoreBnpBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 886,
+   "column": 5
+  },
+  "/realize/nasalCoreFnzBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 892,
+   "column": 5
+  },
+  "/realize/nasalCoreBnzBound": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 898,
+   "column": 5
+  },
+  "/realize/B1": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 904,
+   "column": 5
+  },
+  "/realize/B2": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 918,
+   "column": 5
+  },
+  "/realize/eeCovaryDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 926,
+   "column": 5
+  },
+  "/realize/eeGainDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 931,
+   "column": 5
+  },
+  "/realize/voiceGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 942,
+   "column": 5
+  },
+  "/realize/aspGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 946,
+   "column": 5
+  },
+  "/realize/fricActive": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 956,
+   "column": 5
+  },
+  "/realize/fricLegacyMix": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 960,
+   "column": 5
+  },
+  "/realize/fricSourceArea": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 964,
+   "column": 5
+  },
+  "/realize/fricPressureKpa": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 969,
+   "column": 5
+  },
+  "/realize/fricDriveGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 973,
+   "column": 5
+  },
+  "/realize/fricDbAdjusted": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 977,
+   "column": 5
+  },
+  "/realize/fricGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 983,
+   "column": 5
+  },
+  "/realize/fricCavityHz": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 990,
+   "column": 5
+  },
+  "/realize/fricBypassDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 997,
+   "column": 5
+  },
+  "/realize/avsGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1001,
+   "column": 5
+  },
+  "/realize/nasalMurmurStrengthClamped": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1008,
+   "column": 5
+  },
+  "/realize/nasalParallelDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1012,
+   "column": 5
+  },
+  "/realize/anLinear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1016,
+   "column": 5
+  },
+  "/realize/abLinear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1020,
+   "column": 5
+  },
+  "/realize/cascadeGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1026,
+   "column": 5
+  },
+  "/realize/parallelVoiceGain": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1033,
+   "column": 5
+  },
+  "/realize/lfSourceSwitch": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1040,
+   "column": 5
+  },
+  "/realize/impulseSourceSwitch": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1045,
+   "column": 5
+  },
+  "/realize/sourceBypassSwitch": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1050,
+   "column": 5
+  },
+  "/realize/sourceDirectSwitch": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1055,
+   "column": 5
+  },
+  "/realize/sourceDiffSwitch": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1060,
+   "column": 5
+  },
+  "/realize/anGainScaled": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1065,
+   "column": 5
+  },
+  "/realize/abGainScaled": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1069,
+   "column": 5
+  },
+  "/realize/fricGainScaled": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1073,
+   "column": 5
+  },
+  "/realize/nyquistFrequency": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1078,
+   "column": 5
+  },
+  "/realize/plstepThreshold": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1084,
+   "column": 5
+  },
+  "/realize/plstepBurstOffsetDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1089,
+   "column": 5
+  },
+  "/realize/plstepAmplitudeDb": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1097,
+   "column": 5
+  },
+  "/realize/plstepAmplitude": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1103,
+   "column": 5
+  },
+  "/realize/fricA2": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA3": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA4": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA5": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA6": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA7": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA8": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA9": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA10": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1119,
+   "column": 9
+  },
+  "/realize/fricA2Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA3Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA4Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA5Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA6Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA7Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA8Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA9Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/fricA10Linear": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 1124,
+   "column": 9
+  },
+  "/realize/NFC": {
+   "resource": "/experiments/laine88/semantics.yaml",
+   "line": 9,
+   "column": 5
+  },
+  "/realize/cascadeF1Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF2Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF3Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF4Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF5Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF6Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF7Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF8Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF9Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/cascadeF10Frequency": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a1Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a2Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a3Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a4Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a5Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a6Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a7Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a8Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a9Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  },
+  "/realize/a10Linear": {
+   "resource": "/experiments/klatt80-baseline/graph.yaml",
+   "line": 11,
+   "column": 5
+  }
+ },
+ "order": [
+  "plstepThreshold",
+  "effortVoiced",
+  "effortDb",
+  "F0",
+  "F1",
+  "AV",
+  "AVS",
+  "A1",
+  "A2",
+  "A3",
+  "hpcLength",
+  "hpcF1",
+  "hpcF2",
+  "hpcF3",
+  "hpcF4",
+  "hpcB1",
+  "hpcB2",
+  "hpcB3",
+  "hpcB4",
+  "trachealCoincident",
+  "trachealZeroFreq",
+  "trachealPoleFreq",
+  "NFC",
+  "pitchSyncF1Gain",
+  "standardF1Gain",
+  "pitchSyncSource",
+  "F7",
+  "F8",
+  "F9",
+  "F10",
+  "B7",
+  "B8",
+  "B9",
+  "B10",
+  "effectiveRd",
+  "rdDerivedOpenQuotientPct",
+  "OQ",
+  "glottalModOQ",
+  "pitchSyncOQ",
+  "Ra",
+  "effortBaseTL",
+  "TL",
+  "RaRef",
+  "nasalCouplingClamped",
+  "nasalCoreBnp",
+  "nasalCoreBnz",
+  "nasalCoreFnp",
+  "nasalCoreFnz",
+  "nasalPlaceFnz",
+  "nasalRuntimeActive",
+  "nasalSecondPoleBound",
+  "nasalSecondZeroBound",
+  "nasalPlaceBnz",
+  "nasalSecondaryCueScale",
+  "nasalCoreFnpBound",
+  "nasalCoreBnpBound",
+  "nasalCoreFnzBound",
+  "nasalCoreBnzBound",
+  "B1",
+  "B2",
+  "eeCovaryDb",
+  "eeGainDb",
+  "voiceGain",
+  "aspGain",
+  "fricActive",
+  "fricLegacyMix",
+  "fricSourceArea",
+  "fricPressureKpa",
+  "fricDriveGain",
+  "fricDbAdjusted",
+  "fricGain",
+  "fricCavityHz",
+  "fricBypassDb",
+  "avsGain",
+  "nasalMurmurStrengthClamped",
+  "nasalParallelDb",
+  "anLinear",
+  "abLinear",
+  "cascadeGain",
+  "parallelVoiceGain",
+  "lfSourceSwitch",
+  "impulseSourceSwitch",
+  "sourceBypassSwitch",
+  "sourceDirectSwitch",
+  "sourceDiffSwitch",
+  "anGainScaled",
+  "abGainScaled",
+  "fricGainScaled",
+  "nyquistFrequency",
+  "plstepBurstOffsetDb",
+  "plstepAmplitudeDb",
+  "plstepAmplitude",
+  "fricA2",
+  "fricA3",
+  "fricA4",
+  "fricA5",
+  "fricA6",
+  "fricA7",
+  "fricA8",
+  "fricA9",
+  "fricA10",
+  "a2Linear",
+  "fricA2Linear",
+  "a3Linear",
+  "fricA3Linear",
+  "a4Linear",
+  "fricA4Linear",
+  "a5Linear",
+  "fricA5Linear",
+  "a6Linear",
+  "fricA6Linear",
+  "a7Linear",
+  "fricA7Linear",
+  "a8Linear",
+  "fricA8Linear",
+  "a9Linear",
+  "fricA9Linear",
+  "a10Linear",
+  "fricA10Linear",
+  "cascadeF1Frequency",
+  "cascadeF2Frequency",
+  "cascadeF3Frequency",
+  "cascadeF4Frequency",
+  "cascadeF5Frequency",
+  "cascadeF6Frequency",
+  "cascadeF7Frequency",
+  "cascadeF8Frequency",
+  "cascadeF9Frequency",
+  "cascadeF10Frequency",
+  "a1Linear"
+ ],
+ "tolerance": {
+  "effortVoiced": "exact",
+  "effortDb": "exact",
+  "F0": "exact",
+  "F1": "exact",
+  "AV": "exact",
+  "AVS": "exact",
+  "A1": "exact",
+  "A2": "exact",
+  "A3": "exact",
+  "OQ": "exact",
+  "effortBaseTL": "transcendental",
+  "TL": "transcendental",
+  "hpcLength": "exact",
+  "hpcF1": "exact",
+  "hpcF2": "exact",
+  "hpcF3": "exact",
+  "hpcF4": "exact",
+  "hpcB1": "exact",
+  "hpcB2": "exact",
+  "hpcB3": "exact",
+  "hpcB4": "exact",
+  "trachealCoincident": "exact",
+  "trachealZeroFreq": "exact",
+  "trachealPoleFreq": "exact",
+  "pitchSyncF1Gain": "exact",
+  "standardF1Gain": "exact",
+  "pitchSyncOQ": "exact",
+  "pitchSyncSource": "exact",
+  "F7": "exact",
+  "F8": "exact",
+  "F9": "exact",
+  "F10": "exact",
+  "B7": "exact",
+  "B8": "exact",
+  "B9": "exact",
+  "B10": "exact",
+  "effectiveRd": "exact",
+  "rdDerivedOpenQuotientPct": "exact",
+  "glottalModOQ": "exact",
+  "Ra": "exact",
+  "RaRef": "exact",
+  "nasalCouplingClamped": "exact",
+  "nasalCoreFnp": "transcendental",
+  "nasalCoreBnp": "exact",
+  "nasalCoreBnz": "exact",
+  "nasalCoreFnz": "transcendental",
+  "nasalSecondPoleBound": "exact",
+  "nasalSecondZeroBound": "exact",
+  "nasalPlaceFnz": "exact",
+  "nasalPlaceBnz": "exact",
+  "nasalSecondaryCueScale": "transcendental",
+  "nasalRuntimeActive": "exact",
+  "nasalCoreFnpBound": "transcendental",
+  "nasalCoreBnpBound": "exact",
+  "nasalCoreFnzBound": "transcendental",
+  "nasalCoreBnzBound": "exact",
+  "B1": "transcendental",
+  "B2": "transcendental",
+  "eeCovaryDb": "transcendental",
+  "eeGainDb": "transcendental",
+  "voiceGain": "transcendental",
+  "aspGain": "transcendental",
+  "fricActive": "exact",
+  "fricLegacyMix": "exact",
+  "fricSourceArea": "exact",
+  "fricPressureKpa": "transcendental",
+  "fricDriveGain": "transcendental",
+  "fricDbAdjusted": "transcendental",
+  "fricGain": "transcendental",
+  "fricCavityHz": "exact",
+  "fricBypassDb": "exact",
+  "avsGain": "transcendental",
+  "nasalMurmurStrengthClamped": "exact",
+  "nasalParallelDb": "exact",
+  "anLinear": "transcendental",
+  "abLinear": "transcendental",
+  "cascadeGain": "exact",
+  "parallelVoiceGain": "exact",
+  "lfSourceSwitch": "exact",
+  "impulseSourceSwitch": "exact",
+  "sourceBypassSwitch": "exact",
+  "sourceDirectSwitch": "exact",
+  "sourceDiffSwitch": "exact",
+  "anGainScaled": "transcendental",
+  "abGainScaled": "transcendental",
+  "fricGainScaled": "transcendental",
+  "nyquistFrequency": "exact",
+  "plstepThreshold": "exact",
+  "plstepBurstOffsetDb": "exact",
+  "plstepAmplitudeDb": "exact",
+  "plstepAmplitude": "transcendental",
+  "fricA2": "transcendental",
+  "fricA3": "transcendental",
+  "fricA4": "transcendental",
+  "fricA5": "transcendental",
+  "fricA6": "transcendental",
+  "fricA7": "transcendental",
+  "fricA8": "transcendental",
+  "fricA9": "transcendental",
+  "fricA10": "transcendental",
+  "fricA2Linear": "transcendental",
+  "fricA3Linear": "transcendental",
+  "fricA4Linear": "transcendental",
+  "fricA5Linear": "transcendental",
+  "fricA6Linear": "transcendental",
+  "fricA7Linear": "transcendental",
+  "fricA8Linear": "transcendental",
+  "fricA9Linear": "transcendental",
+  "fricA10Linear": "transcendental",
+  "NFC": "exact",
+  "cascadeF1Frequency": "exact",
+  "cascadeF2Frequency": "exact",
+  "cascadeF3Frequency": "exact",
+  "cascadeF4Frequency": "exact",
+  "cascadeF5Frequency": "exact",
+  "cascadeF6Frequency": "exact",
+  "cascadeF7Frequency": "exact",
+  "cascadeF8Frequency": "exact",
+  "cascadeF9Frequency": "exact",
+  "cascadeF10Frequency": "exact",
+  "a1Linear": "transcendental",
+  "a2Linear": "transcendental",
+  "a3Linear": "transcendental",
+  "a4Linear": "transcendental",
+  "a5Linear": "transcendental",
+  "a6Linear": "transcendental",
+  "a7Linear": "transcendental",
+  "a8Linear": "transcendental",
+  "a9Linear": "transcendental",
+  "a10Linear": "transcendental"
+ },
+ "frames": [
+  {
+   "id": "defaults",
+   "why": "parameter defaults only",
+   "params": {}
+  },
+  {
+   "id": "range-min",
+   "why": "every ranged input at its min",
+   "params": {
+    "effort": -4.5,
+    "tractLength": 14,
+    "FTP": 300,
+    "FTZ": 300,
+    "BTP": 40,
+    "BTZ": 40,
+    "DF1": 0,
+    "DB1": 0,
+    "NFC": 1,
+    "Ac": 0,
+    "Ug": 0,
+    "fricationMode": 0,
+    "fricPressureExponent": 0,
+    "fricAreaExponent": 0,
+    "fricFrontCavityCm": 0,
+    "fricCavityQ": 1,
+    "fricReferenceDb": 0,
+    "fricParallelReferenceDb": 0,
+    "F0": 0,
+    "GO": 0,
+    "G0": 0,
+    "AV": 0,
+    "AH": 0,
+    "AF": 0,
+    "AVS": 0,
+    "AN": 0,
+    "AB": 0,
+    "FN": 200,
+    "BN": 40,
+    "FZ": 200,
+    "BZ": 40,
+    "SW": 0,
+    "sourceMode": 0,
+    "Rd": 0.3,
+    "RdRef": 0.3,
+    "RdPhraseOffset": -0.5,
+    "EePhraseDb": -12,
+    "Ra": 0,
+    "lfMode": 0,
+    "OQ": 0,
+    "TL": 0,
+    "flutter": 0,
+    "jitter": 0,
+    "shimmer": 0,
+    "DI": 0,
+    "openPhaseRatio": 0.3,
+    "nasalCouplingArea": 0,
+    "nasalPlaceIndex": 0,
+    "nasalMurmurStrength": 0,
+    "F1": 200,
+    "B1": 40,
+    "A1": 0,
+    "F2": 500,
+    "B2": 40,
+    "A2": 0,
+    "F3": 1500,
+    "B3": 40,
+    "A3": 0,
+    "F4": 2500,
+    "B4": 100,
+    "A4": 0,
+    "F5": 3500,
+    "B5": 100,
+    "A5": 0,
+    "F6": 4000,
+    "B6": 100,
+    "A6": 0,
+    "F7": 5000,
+    "B7": 200,
+    "A7": 0,
+    "F8": 6000,
+    "B8": 400,
+    "A8": 0,
+    "F9": 7000,
+    "B9": 500,
+    "A9": 0,
+    "F10": 8000,
+    "B10": 1000,
+    "A10": 0
+   }
+  },
+  {
+   "id": "range-mid",
+   "why": "every ranged input at its mid",
+   "params": {
+    "effort": 1,
+    "tractLength": 17.5,
+    "FTP": 1650,
+    "FTZ": 1650,
+    "BTP": 520,
+    "BTZ": 1020,
+    "DF1": 50,
+    "DB1": 200,
+    "NFC": 5.5,
+    "Ac": 1,
+    "Ug": 1000,
+    "fricationMode": 0.5,
+    "fricPressureExponent": 1,
+    "fricAreaExponent": 0.5,
+    "fricFrontCavityCm": 6,
+    "fricCavityQ": 15.5,
+    "fricReferenceDb": 40,
+    "fricParallelReferenceDb": 40,
+    "F0": 250,
+    "GO": 40,
+    "G0": 40,
+    "AV": 40,
+    "AH": 40,
+    "AF": 40,
+    "AVS": 40,
+    "AN": 40,
+    "AB": 40,
+    "FN": 350,
+    "BN": 270,
+    "FZ": 500,
+    "BZ": 270,
+    "SW": 0.5,
+    "sourceMode": 1,
+    "Rd": 1.5,
+    "RdRef": 1.5,
+    "RdPhraseOffset": 0,
+    "EePhraseDb": -3,
+    "Ra": 6,
+    "lfMode": 2,
+    "OQ": 49.5,
+    "TL": 20.5,
+    "flutter": 50,
+    "jitter": 5,
+    "shimmer": 5,
+    "DI": 50,
+    "openPhaseRatio": 0.6,
+    "nasalCouplingArea": 1.25,
+    "nasalPlaceIndex": 1.5,
+    "nasalMurmurStrength": 0.5,
+    "F1": 600,
+    "B1": 520,
+    "A1": 40,
+    "F2": 1750,
+    "B2": 520,
+    "A2": 40,
+    "F3": 2750,
+    "B3": 520,
+    "A3": 40,
+    "F4": 3750,
+    "B4": 550,
+    "A4": 40,
+    "F5": 4750,
+    "B5": 550,
+    "A5": 40,
+    "F6": 5500,
+    "B6": 550,
+    "A6": 40,
+    "F7": 6500,
+    "B7": 1100,
+    "A7": 40,
+    "F8": 7500,
+    "B8": 1700,
+    "A8": 40,
+    "F9": 8500,
+    "B9": 2750,
+    "A9": 40,
+    "F10": 10000,
+    "B10": 4500,
+    "A10": 40
+   }
+  },
+  {
+   "id": "range-max",
+   "why": "every ranged input at its max",
+   "params": {
+    "effort": 6.5,
+    "tractLength": 21,
+    "FTP": 3000,
+    "FTZ": 3000,
+    "BTP": 1000,
+    "BTZ": 2000,
+    "DF1": 100,
+    "DB1": 400,
+    "NFC": 10,
+    "Ac": 2,
+    "Ug": 2000,
+    "fricationMode": 1,
+    "fricPressureExponent": 2,
+    "fricAreaExponent": 1,
+    "fricFrontCavityCm": 12,
+    "fricCavityQ": 30,
+    "fricReferenceDb": 80,
+    "fricParallelReferenceDb": 80,
+    "F0": 500,
+    "GO": 80,
+    "G0": 80,
+    "AV": 80,
+    "AH": 80,
+    "AF": 80,
+    "AVS": 80,
+    "AN": 80,
+    "AB": 80,
+    "FN": 500,
+    "BN": 500,
+    "FZ": 800,
+    "BZ": 500,
+    "SW": 1,
+    "sourceMode": 2,
+    "Rd": 2.7,
+    "RdRef": 2.7,
+    "RdPhraseOffset": 0.5,
+    "EePhraseDb": 6,
+    "Ra": 12,
+    "lfMode": 4,
+    "OQ": 99,
+    "TL": 41,
+    "flutter": 100,
+    "jitter": 10,
+    "shimmer": 10,
+    "DI": 100,
+    "openPhaseRatio": 0.9,
+    "nasalCouplingArea": 2.5,
+    "nasalPlaceIndex": 3,
+    "nasalMurmurStrength": 1,
+    "F1": 1000,
+    "B1": 1000,
+    "A1": 80,
+    "F2": 3000,
+    "B2": 1000,
+    "A2": 80,
+    "F3": 4000,
+    "B3": 1000,
+    "A3": 80,
+    "F4": 5000,
+    "B4": 1000,
+    "A4": 80,
+    "F5": 6000,
+    "B5": 1000,
+    "A5": 80,
+    "F6": 7000,
+    "B6": 1000,
+    "A6": 80,
+    "F7": 8000,
+    "B7": 2000,
+    "A7": 80,
+    "F8": 9000,
+    "B8": 3000,
+    "A8": 80,
+    "F9": 10000,
+    "B9": 5000,
+    "A9": 80,
+    "F10": 12000,
+    "B10": 8000,
+    "A10": 80
+   }
+  },
+  {
+   "id": "nan-inputs",
+   "why": "every ranged input NaN (invalid builtin inputs, range diagnostics)",
+   "params": {
+    "effort": {
+     "$f64": "NaN"
+    },
+    "tractLength": {
+     "$f64": "NaN"
+    },
+    "FTP": {
+     "$f64": "NaN"
+    },
+    "FTZ": {
+     "$f64": "NaN"
+    },
+    "BTP": {
+     "$f64": "NaN"
+    },
+    "BTZ": {
+     "$f64": "NaN"
+    },
+    "DF1": {
+     "$f64": "NaN"
+    },
+    "DB1": {
+     "$f64": "NaN"
+    },
+    "NFC": {
+     "$f64": "NaN"
+    },
+    "Ac": {
+     "$f64": "NaN"
+    },
+    "Ug": {
+     "$f64": "NaN"
+    },
+    "fricationMode": {
+     "$f64": "NaN"
+    },
+    "fricPressureExponent": {
+     "$f64": "NaN"
+    },
+    "fricAreaExponent": {
+     "$f64": "NaN"
+    },
+    "fricFrontCavityCm": {
+     "$f64": "NaN"
+    },
+    "fricCavityQ": {
+     "$f64": "NaN"
+    },
+    "fricReferenceDb": {
+     "$f64": "NaN"
+    },
+    "fricParallelReferenceDb": {
+     "$f64": "NaN"
+    },
+    "F0": {
+     "$f64": "NaN"
+    },
+    "GO": {
+     "$f64": "NaN"
+    },
+    "G0": {
+     "$f64": "NaN"
+    },
+    "AV": {
+     "$f64": "NaN"
+    },
+    "AH": {
+     "$f64": "NaN"
+    },
+    "AF": {
+     "$f64": "NaN"
+    },
+    "AVS": {
+     "$f64": "NaN"
+    },
+    "AN": {
+     "$f64": "NaN"
+    },
+    "AB": {
+     "$f64": "NaN"
+    },
+    "FN": {
+     "$f64": "NaN"
+    },
+    "BN": {
+     "$f64": "NaN"
+    },
+    "FZ": {
+     "$f64": "NaN"
+    },
+    "BZ": {
+     "$f64": "NaN"
+    },
+    "SW": {
+     "$f64": "NaN"
+    },
+    "sourceMode": {
+     "$f64": "NaN"
+    },
+    "Rd": {
+     "$f64": "NaN"
+    },
+    "RdRef": {
+     "$f64": "NaN"
+    },
+    "RdPhraseOffset": {
+     "$f64": "NaN"
+    },
+    "EePhraseDb": {
+     "$f64": "NaN"
+    },
+    "Ra": {
+     "$f64": "NaN"
+    },
+    "lfMode": {
+     "$f64": "NaN"
+    },
+    "OQ": {
+     "$f64": "NaN"
+    },
+    "TL": {
+     "$f64": "NaN"
+    },
+    "flutter": {
+     "$f64": "NaN"
+    },
+    "jitter": {
+     "$f64": "NaN"
+    },
+    "shimmer": {
+     "$f64": "NaN"
+    },
+    "DI": {
+     "$f64": "NaN"
+    },
+    "openPhaseRatio": {
+     "$f64": "NaN"
+    },
+    "nasalCouplingArea": {
+     "$f64": "NaN"
+    },
+    "nasalPlaceIndex": {
+     "$f64": "NaN"
+    },
+    "nasalMurmurStrength": {
+     "$f64": "NaN"
+    },
+    "F1": {
+     "$f64": "NaN"
+    },
+    "B1": {
+     "$f64": "NaN"
+    },
+    "A1": {
+     "$f64": "NaN"
+    },
+    "F2": {
+     "$f64": "NaN"
+    },
+    "B2": {
+     "$f64": "NaN"
+    },
+    "A2": {
+     "$f64": "NaN"
+    },
+    "F3": {
+     "$f64": "NaN"
+    },
+    "B3": {
+     "$f64": "NaN"
+    },
+    "A3": {
+     "$f64": "NaN"
+    },
+    "F4": {
+     "$f64": "NaN"
+    },
+    "B4": {
+     "$f64": "NaN"
+    },
+    "A4": {
+     "$f64": "NaN"
+    },
+    "F5": {
+     "$f64": "NaN"
+    },
+    "B5": {
+     "$f64": "NaN"
+    },
+    "A5": {
+     "$f64": "NaN"
+    },
+    "F6": {
+     "$f64": "NaN"
+    },
+    "B6": {
+     "$f64": "NaN"
+    },
+    "A6": {
+     "$f64": "NaN"
+    },
+    "F7": {
+     "$f64": "NaN"
+    },
+    "B7": {
+     "$f64": "NaN"
+    },
+    "A7": {
+     "$f64": "NaN"
+    },
+    "F8": {
+     "$f64": "NaN"
+    },
+    "B8": {
+     "$f64": "NaN"
+    },
+    "A8": {
+     "$f64": "NaN"
+    },
+    "F9": {
+     "$f64": "NaN"
+    },
+    "B9": {
+     "$f64": "NaN"
+    },
+    "A9": {
+     "$f64": "NaN"
+    },
+    "F10": {
+     "$f64": "NaN"
+    },
+    "B10": {
+     "$f64": "NaN"
+    },
+    "A10": {
+     "$f64": "NaN"
+    }
+   }
+  },
+  {
+   "id": "infinite-inputs",
+   "why": "every ranged input +Infinity",
+   "params": {
+    "effort": {
+     "$f64": "Infinity"
+    },
+    "tractLength": {
+     "$f64": "Infinity"
+    },
+    "FTP": {
+     "$f64": "Infinity"
+    },
+    "FTZ": {
+     "$f64": "Infinity"
+    },
+    "BTP": {
+     "$f64": "Infinity"
+    },
+    "BTZ": {
+     "$f64": "Infinity"
+    },
+    "DF1": {
+     "$f64": "Infinity"
+    },
+    "DB1": {
+     "$f64": "Infinity"
+    },
+    "NFC": {
+     "$f64": "Infinity"
+    },
+    "Ac": {
+     "$f64": "Infinity"
+    },
+    "Ug": {
+     "$f64": "Infinity"
+    },
+    "fricationMode": {
+     "$f64": "Infinity"
+    },
+    "fricPressureExponent": {
+     "$f64": "Infinity"
+    },
+    "fricAreaExponent": {
+     "$f64": "Infinity"
+    },
+    "fricFrontCavityCm": {
+     "$f64": "Infinity"
+    },
+    "fricCavityQ": {
+     "$f64": "Infinity"
+    },
+    "fricReferenceDb": {
+     "$f64": "Infinity"
+    },
+    "fricParallelReferenceDb": {
+     "$f64": "Infinity"
+    },
+    "F0": {
+     "$f64": "Infinity"
+    },
+    "GO": {
+     "$f64": "Infinity"
+    },
+    "G0": {
+     "$f64": "Infinity"
+    },
+    "AV": {
+     "$f64": "Infinity"
+    },
+    "AH": {
+     "$f64": "Infinity"
+    },
+    "AF": {
+     "$f64": "Infinity"
+    },
+    "AVS": {
+     "$f64": "Infinity"
+    },
+    "AN": {
+     "$f64": "Infinity"
+    },
+    "AB": {
+     "$f64": "Infinity"
+    },
+    "FN": {
+     "$f64": "Infinity"
+    },
+    "BN": {
+     "$f64": "Infinity"
+    },
+    "FZ": {
+     "$f64": "Infinity"
+    },
+    "BZ": {
+     "$f64": "Infinity"
+    },
+    "SW": {
+     "$f64": "Infinity"
+    },
+    "sourceMode": {
+     "$f64": "Infinity"
+    },
+    "Rd": {
+     "$f64": "Infinity"
+    },
+    "RdRef": {
+     "$f64": "Infinity"
+    },
+    "RdPhraseOffset": {
+     "$f64": "Infinity"
+    },
+    "EePhraseDb": {
+     "$f64": "Infinity"
+    },
+    "Ra": {
+     "$f64": "Infinity"
+    },
+    "lfMode": {
+     "$f64": "Infinity"
+    },
+    "OQ": {
+     "$f64": "Infinity"
+    },
+    "TL": {
+     "$f64": "Infinity"
+    },
+    "flutter": {
+     "$f64": "Infinity"
+    },
+    "jitter": {
+     "$f64": "Infinity"
+    },
+    "shimmer": {
+     "$f64": "Infinity"
+    },
+    "DI": {
+     "$f64": "Infinity"
+    },
+    "openPhaseRatio": {
+     "$f64": "Infinity"
+    },
+    "nasalCouplingArea": {
+     "$f64": "Infinity"
+    },
+    "nasalPlaceIndex": {
+     "$f64": "Infinity"
+    },
+    "nasalMurmurStrength": {
+     "$f64": "Infinity"
+    },
+    "F1": {
+     "$f64": "Infinity"
+    },
+    "B1": {
+     "$f64": "Infinity"
+    },
+    "A1": {
+     "$f64": "Infinity"
+    },
+    "F2": {
+     "$f64": "Infinity"
+    },
+    "B2": {
+     "$f64": "Infinity"
+    },
+    "A2": {
+     "$f64": "Infinity"
+    },
+    "F3": {
+     "$f64": "Infinity"
+    },
+    "B3": {
+     "$f64": "Infinity"
+    },
+    "A3": {
+     "$f64": "Infinity"
+    },
+    "F4": {
+     "$f64": "Infinity"
+    },
+    "B4": {
+     "$f64": "Infinity"
+    },
+    "A4": {
+     "$f64": "Infinity"
+    },
+    "F5": {
+     "$f64": "Infinity"
+    },
+    "B5": {
+     "$f64": "Infinity"
+    },
+    "A5": {
+     "$f64": "Infinity"
+    },
+    "F6": {
+     "$f64": "Infinity"
+    },
+    "B6": {
+     "$f64": "Infinity"
+    },
+    "A6": {
+     "$f64": "Infinity"
+    },
+    "F7": {
+     "$f64": "Infinity"
+    },
+    "B7": {
+     "$f64": "Infinity"
+    },
+    "A7": {
+     "$f64": "Infinity"
+    },
+    "F8": {
+     "$f64": "Infinity"
+    },
+    "B8": {
+     "$f64": "Infinity"
+    },
+    "A8": {
+     "$f64": "Infinity"
+    },
+    "F9": {
+     "$f64": "Infinity"
+    },
+    "B9": {
+     "$f64": "Infinity"
+    },
+    "A9": {
+     "$f64": "Infinity"
+    },
+    "F10": {
+     "$f64": "Infinity"
+    },
+    "B10": {
+     "$f64": "Infinity"
+    },
+    "A10": {
+     "$f64": "Infinity"
+    }
+   }
+  },
+  {
+   "id": "boundary:A1:below:0",
+   "why": "A1 below the compared value 0",
+   "params": {
+    "A1": -5e-324
+   }
+  },
+  {
+   "id": "boundary:A1:at:0",
+   "why": "A1 at the compared value 0",
+   "params": {
+    "A1": 0
+   }
+  },
+  {
+   "id": "boundary:A1:above:0",
+   "why": "A1 above the compared value 0",
+   "params": {
+    "A1": 5e-324
+   }
+  },
+  {
+   "id": "boundary:A2:below:0",
+   "why": "A2 below the compared value 0",
+   "params": {
+    "A2": -5e-324
+   }
+  },
+  {
+   "id": "boundary:A2:at:0",
+   "why": "A2 at the compared value 0",
+   "params": {
+    "A2": 0
+   }
+  },
+  {
+   "id": "boundary:A2:above:0",
+   "why": "A2 above the compared value 0",
+   "params": {
+    "A2": 5e-324
+   }
+  },
+  {
+   "id": "boundary:A3:below:0",
+   "why": "A3 below the compared value 0",
+   "params": {
+    "A3": -5e-324
+   }
+  },
+  {
+   "id": "boundary:A3:at:0",
+   "why": "A3 at the compared value 0",
+   "params": {
+    "A3": 0
+   }
+  },
+  {
+   "id": "boundary:A3:above:0",
+   "why": "A3 above the compared value 0",
+   "params": {
+    "A3": 5e-324
+   }
+  },
+  {
+   "id": "boundary:AV:below:0",
+   "why": "AV below the compared value 0",
+   "params": {
+    "AV": -5e-324
+   }
+  },
+  {
+   "id": "boundary:AV:at:0",
+   "why": "AV at the compared value 0",
+   "params": {
+    "AV": 0
+   }
+  },
+  {
+   "id": "boundary:AV:above:0",
+   "why": "AV above the compared value 0",
+   "params": {
+    "AV": 5e-324
+   }
+  },
+  {
+   "id": "boundary:AVS:below:0",
+   "why": "AVS below the compared value 0",
+   "params": {
+    "AVS": -5e-324
+   }
+  },
+  {
+   "id": "boundary:AVS:at:0",
+   "why": "AVS at the compared value 0",
+   "params": {
+    "AVS": 0
+   }
+  },
+  {
+   "id": "boundary:AVS:above:0",
+   "why": "AVS above the compared value 0",
+   "params": {
+    "AVS": 5e-324
+   }
+  },
+  {
+   "id": "boundary:Ac:below:0",
+   "why": "Ac below the compared value 0",
+   "params": {
+    "Ac": -5e-324
+   }
+  },
+  {
+   "id": "boundary:Ac:at:0",
+   "why": "Ac at the compared value 0",
+   "params": {
+    "Ac": 0
+   }
+  },
+  {
+   "id": "boundary:Ac:above:0",
+   "why": "Ac above the compared value 0",
+   "params": {
+    "Ac": 5e-324
+   }
+  },
+  {
+   "id": "boundary:B10:below:4750",
+   "why": "B10 below the compared value 4750",
+   "params": {
+    "B10": 4749.999999999999
+   }
+  },
+  {
+   "id": "boundary:B10:at:4750",
+   "why": "B10 at the compared value 4750",
+   "params": {
+    "B10": 4750
+   }
+  },
+  {
+   "id": "boundary:B10:above:4750",
+   "why": "B10 above the compared value 4750",
+   "params": {
+    "B10": 4750.000000000001
+   }
+  },
+  {
+   "id": "boundary:B7:below:722",
+   "why": "B7 below the compared value 722",
+   "params": {
+    "B7": 721.9999999999999
+   }
+  },
+  {
+   "id": "boundary:B7:at:722",
+   "why": "B7 at the compared value 722",
+   "params": {
+    "B7": 722
+   }
+  },
+  {
+   "id": "boundary:B7:above:722",
+   "why": "B7 above the compared value 722",
+   "params": {
+    "B7": 722.0000000000001
+   }
+  },
+  {
+   "id": "boundary:B8:below:1250",
+   "why": "B8 below the compared value 1250",
+   "params": {
+    "B8": 1249.9999999999998
+   }
+  },
+  {
+   "id": "boundary:B8:at:1250",
+   "why": "B8 at the compared value 1250",
+   "params": {
+    "B8": 1250
+   }
+  },
+  {
+   "id": "boundary:B8:above:1250",
+   "why": "B8 above the compared value 1250",
+   "params": {
+    "B8": 1250.0000000000002
+   }
+  },
+  {
+   "id": "boundary:B9:below:2125",
+   "why": "B9 below the compared value 2125",
+   "params": {
+    "B9": 2124.9999999999995
+   }
+  },
+  {
+   "id": "boundary:B9:at:2125",
+   "why": "B9 at the compared value 2125",
+   "params": {
+    "B9": 2125
+   }
+  },
+  {
+   "id": "boundary:B9:above:2125",
+   "why": "B9 above the compared value 2125",
+   "params": {
+    "B9": 2125.0000000000005
+   }
+  },
+  {
+   "id": "boundary:DB1:below:0",
+   "why": "DB1 below the compared value 0",
+   "params": {
+    "DB1": -5e-324
+   }
+  },
+  {
+   "id": "boundary:DB1:at:0",
+   "why": "DB1 at the compared value 0",
+   "params": {
+    "DB1": 0
+   }
+  },
+  {
+   "id": "boundary:DB1:above:0",
+   "why": "DB1 above the compared value 0",
+   "params": {
+    "DB1": 5e-324
+   }
+  },
+  {
+   "id": "boundary:DF1:below:0",
+   "why": "DF1 below the compared value 0",
+   "params": {
+    "DF1": -5e-324
+   }
+  },
+  {
+   "id": "boundary:DF1:at:0",
+   "why": "DF1 at the compared value 0",
+   "params": {
+    "DF1": 0
+   }
+  },
+  {
+   "id": "boundary:DF1:above:0",
+   "why": "DF1 above the compared value 0",
+   "params": {
+    "DF1": 5e-324
+   }
+  },
+  {
+   "id": "boundary:F0:below:0",
+   "why": "F0 below the compared value 0",
+   "params": {
+    "F0": -5e-324
+   }
+  },
+  {
+   "id": "boundary:F0:at:0",
+   "why": "F0 at the compared value 0",
+   "params": {
+    "F0": 0
+   }
+  },
+  {
+   "id": "boundary:F0:above:0",
+   "why": "F0 above the compared value 0",
+   "params": {
+    "F0": 5e-324
+   }
+  },
+  {
+   "id": "boundary:F1:below:0",
+   "why": "F1 below the compared value 0",
+   "params": {
+    "F1": -5e-324
+   }
+  },
+  {
+   "id": "boundary:F1:at:0",
+   "why": "F1 at the compared value 0",
+   "params": {
+    "F1": 0
+   }
+  },
+  {
+   "id": "boundary:F1:above:0",
+   "why": "F1 above the compared value 0",
+   "params": {
+    "F1": 5e-324
+   }
+  },
+  {
+   "id": "boundary:F10:below:9500",
+   "why": "F10 below the compared value 9500",
+   "params": {
+    "F10": 9499.999999999998
+   }
+  },
+  {
+   "id": "boundary:F10:at:9500",
+   "why": "F10 at the compared value 9500",
+   "params": {
+    "F10": 9500
+   }
+  },
+  {
+   "id": "boundary:F10:above:9500",
+   "why": "F10 above the compared value 9500",
+   "params": {
+    "F10": 9500.000000000002
+   }
+  },
+  {
+   "id": "boundary:F7:below:6500",
+   "why": "F7 below the compared value 6500",
+   "params": {
+    "F7": 6499.999999999999
+   }
+  },
+  {
+   "id": "boundary:F7:at:6500",
+   "why": "F7 at the compared value 6500",
+   "params": {
+    "F7": 6500
+   }
+  },
+  {
+   "id": "boundary:F7:above:6500",
+   "why": "F7 above the compared value 6500",
+   "params": {
+    "F7": 6500.000000000001
+   }
+  },
+  {
+   "id": "boundary:F8:below:7500",
+   "why": "F8 below the compared value 7500",
+   "params": {
+    "F8": 7499.999999999999
+   }
+  },
+  {
+   "id": "boundary:F8:at:7500",
+   "why": "F8 at the compared value 7500",
+   "params": {
+    "F8": 7500
+   }
+  },
+  {
+   "id": "boundary:F8:above:7500",
+   "why": "F8 above the compared value 7500",
+   "params": {
+    "F8": 7500.000000000001
+   }
+  },
+  {
+   "id": "boundary:F9:below:8500",
+   "why": "F9 below the compared value 8500",
+   "params": {
+    "F9": 8499.999999999998
+   }
+  },
+  {
+   "id": "boundary:F9:at:8500",
+   "why": "F9 at the compared value 8500",
+   "params": {
+    "F9": 8500
+   }
+  },
+  {
+   "id": "boundary:F9:above:8500",
+   "why": "F9 above the compared value 8500",
+   "params": {
+    "F9": 8500.000000000002
+   }
+  },
+  {
+   "id": "boundary:NFC:below:1",
+   "why": "NFC below the compared value 1",
+   "params": {
+    "NFC": 0.9999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFC:at:1",
+   "why": "NFC at the compared value 1",
+   "params": {
+    "NFC": 1
+   }
+  },
+  {
+   "id": "boundary:NFC:above:1",
+   "why": "NFC above the compared value 1",
+   "params": {
+    "NFC": 1.0000000000000002
+   }
+  },
+  {
+   "id": "boundary:NFC:below:2",
+   "why": "NFC below the compared value 2",
+   "params": {
+    "NFC": 1.9999999999999998
+   }
+  },
+  {
+   "id": "boundary:NFC:at:2",
+   "why": "NFC at the compared value 2",
+   "params": {
+    "NFC": 2
+   }
+  },
+  {
+   "id": "boundary:NFC:above:2",
+   "why": "NFC above the compared value 2",
+   "params": {
+    "NFC": 2.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:NFC:below:3",
+   "why": "NFC below the compared value 3",
+   "params": {
+    "NFC": 2.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:NFC:at:3",
+   "why": "NFC at the compared value 3",
+   "params": {
+    "NFC": 3
+   }
+  },
+  {
+   "id": "boundary:NFC:above:3",
+   "why": "NFC above the compared value 3",
+   "params": {
+    "NFC": 3.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:NFC:below:4",
+   "why": "NFC below the compared value 4",
+   "params": {
+    "NFC": 3.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:NFC:at:4",
+   "why": "NFC at the compared value 4",
+   "params": {
+    "NFC": 4
+   }
+  },
+  {
+   "id": "boundary:NFC:above:4",
+   "why": "NFC above the compared value 4",
+   "params": {
+    "NFC": 4.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFC:below:5",
+   "why": "NFC below the compared value 5",
+   "params": {
+    "NFC": 4.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFC:at:5",
+   "why": "NFC at the compared value 5",
+   "params": {
+    "NFC": 5
+   }
+  },
+  {
+   "id": "boundary:NFC:above:5",
+   "why": "NFC above the compared value 5",
+   "params": {
+    "NFC": 5.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFC:below:6",
+   "why": "NFC below the compared value 6",
+   "params": {
+    "NFC": 5.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFC:at:6",
+   "why": "NFC at the compared value 6",
+   "params": {
+    "NFC": 6
+   }
+  },
+  {
+   "id": "boundary:NFC:above:6",
+   "why": "NFC above the compared value 6",
+   "params": {
+    "NFC": 6.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFC:below:7",
+   "why": "NFC below the compared value 7",
+   "params": {
+    "NFC": 6.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFC:at:7",
+   "why": "NFC at the compared value 7",
+   "params": {
+    "NFC": 7
+   }
+  },
+  {
+   "id": "boundary:NFC:above:7",
+   "why": "NFC above the compared value 7",
+   "params": {
+    "NFC": 7.000000000000001
+   }
+  },
+  {
+   "id": "boundary:NFC:below:8",
+   "why": "NFC below the compared value 8",
+   "params": {
+    "NFC": 7.999999999999999
+   }
+  },
+  {
+   "id": "boundary:NFC:at:8",
+   "why": "NFC at the compared value 8",
+   "params": {
+    "NFC": 8
+   }
+  },
+  {
+   "id": "boundary:NFC:above:8",
+   "why": "NFC above the compared value 8",
+   "params": {
+    "NFC": 8.000000000000002
+   }
+  },
+  {
+   "id": "boundary:NFC:below:9",
+   "why": "NFC below the compared value 9",
+   "params": {
+    "NFC": 8.999999999999998
+   }
+  },
+  {
+   "id": "boundary:NFC:at:9",
+   "why": "NFC at the compared value 9",
+   "params": {
+    "NFC": 9
+   }
+  },
+  {
+   "id": "boundary:NFC:above:9",
+   "why": "NFC above the compared value 9",
+   "params": {
+    "NFC": 9.000000000000002
+   }
+  },
+  {
+   "id": "boundary:NFC:below:10",
+   "why": "NFC below the compared value 10",
+   "params": {
+    "NFC": 9.999999999999998
+   }
+  },
+  {
+   "id": "boundary:NFC:at:10",
+   "why": "NFC at the compared value 10",
+   "params": {
+    "NFC": 10
+   }
+  },
+  {
+   "id": "boundary:NFC:above:10",
+   "why": "NFC above the compared value 10",
+   "params": {
+    "NFC": 10.000000000000002
+   }
+  },
+  {
+   "id": "boundary:OQ:below:0",
+   "why": "OQ below the compared value 0",
+   "params": {
+    "OQ": -5e-324
+   }
+  },
+  {
+   "id": "boundary:OQ:at:0",
+   "why": "OQ at the compared value 0",
+   "params": {
+    "OQ": 0
+   }
+  },
+  {
+   "id": "boundary:OQ:above:0",
+   "why": "OQ above the compared value 0",
+   "params": {
+    "OQ": 5e-324
+   }
+  },
+  {
+   "id": "boundary:SW:below:1",
+   "why": "SW below the compared value 1",
+   "params": {
+    "SW": 0.9999999999999999
+   }
+  },
+  {
+   "id": "boundary:SW:at:1",
+   "why": "SW at the compared value 1",
+   "params": {
+    "SW": 1
+   }
+  },
+  {
+   "id": "boundary:SW:above:1",
+   "why": "SW above the compared value 1",
+   "params": {
+    "SW": 1.0000000000000002
+   }
+  },
+  {
+   "id": "boundary:TL:below:0",
+   "why": "TL below the compared value 0",
+   "params": {
+    "TL": -5e-324
+   }
+  },
+  {
+   "id": "boundary:TL:at:0",
+   "why": "TL at the compared value 0",
+   "params": {
+    "TL": 0
+   }
+  },
+  {
+   "id": "boundary:TL:above:0",
+   "why": "TL above the compared value 0",
+   "params": {
+    "TL": 5e-324
+   }
+  },
+  {
+   "id": "boundary:Ug:below:0",
+   "why": "Ug below the compared value 0",
+   "params": {
+    "Ug": -5e-324
+   }
+  },
+  {
+   "id": "boundary:Ug:at:0",
+   "why": "Ug at the compared value 0",
+   "params": {
+    "Ug": 0
+   }
+  },
+  {
+   "id": "boundary:Ug:above:0",
+   "why": "Ug above the compared value 0",
+   "params": {
+    "Ug": 5e-324
+   }
+  },
+  {
+   "id": "boundary:fricFrontCavityCm:below:0",
+   "why": "fricFrontCavityCm below the compared value 0",
+   "params": {
+    "fricFrontCavityCm": -5e-324
+   }
+  },
+  {
+   "id": "boundary:fricFrontCavityCm:at:0",
+   "why": "fricFrontCavityCm at the compared value 0",
+   "params": {
+    "fricFrontCavityCm": 0
+   }
+  },
+  {
+   "id": "boundary:fricFrontCavityCm:above:0",
+   "why": "fricFrontCavityCm above the compared value 0",
+   "params": {
+    "fricFrontCavityCm": 5e-324
+   }
+  },
+  {
+   "id": "boundary:fricationMode:below:0.5",
+   "why": "fricationMode below the compared value 0.5",
+   "params": {
+    "fricationMode": 0.49999999999999994
+   }
+  },
+  {
+   "id": "boundary:fricationMode:at:0.5",
+   "why": "fricationMode at the compared value 0.5",
+   "params": {
+    "fricationMode": 0.5
+   }
+  },
+  {
+   "id": "boundary:fricationMode:above:0.5",
+   "why": "fricationMode above the compared value 0.5",
+   "params": {
+    "fricationMode": 0.5000000000000001
+   }
+  },
+  {
+   "id": "boundary:nasalMurmurStrength:below:0",
+   "why": "nasalMurmurStrength below the compared value 0",
+   "params": {
+    "nasalMurmurStrength": -5e-324
+   }
+  },
+  {
+   "id": "boundary:nasalMurmurStrength:at:0",
+   "why": "nasalMurmurStrength at the compared value 0",
+   "params": {
+    "nasalMurmurStrength": 0
+   }
+  },
+  {
+   "id": "boundary:nasalMurmurStrength:above:0",
+   "why": "nasalMurmurStrength above the compared value 0",
+   "params": {
+    "nasalMurmurStrength": 5e-324
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:below:0",
+   "why": "nasalPlaceIndex below the compared value 0",
+   "params": {
+    "nasalPlaceIndex": -5e-324
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:at:0",
+   "why": "nasalPlaceIndex at the compared value 0",
+   "params": {
+    "nasalPlaceIndex": 0
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:above:0",
+   "why": "nasalPlaceIndex above the compared value 0",
+   "params": {
+    "nasalPlaceIndex": 5e-324
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:below:1",
+   "why": "nasalPlaceIndex below the compared value 1",
+   "params": {
+    "nasalPlaceIndex": 0.9999999999999999
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:at:1",
+   "why": "nasalPlaceIndex at the compared value 1",
+   "params": {
+    "nasalPlaceIndex": 1
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:above:1",
+   "why": "nasalPlaceIndex above the compared value 1",
+   "params": {
+    "nasalPlaceIndex": 1.0000000000000002
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:below:2",
+   "why": "nasalPlaceIndex below the compared value 2",
+   "params": {
+    "nasalPlaceIndex": 1.9999999999999998
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:at:2",
+   "why": "nasalPlaceIndex at the compared value 2",
+   "params": {
+    "nasalPlaceIndex": 2
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:above:2",
+   "why": "nasalPlaceIndex above the compared value 2",
+   "params": {
+    "nasalPlaceIndex": 2.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:below:3",
+   "why": "nasalPlaceIndex below the compared value 3",
+   "params": {
+    "nasalPlaceIndex": 2.9999999999999996
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:at:3",
+   "why": "nasalPlaceIndex at the compared value 3",
+   "params": {
+    "nasalPlaceIndex": 3
+   }
+  },
+  {
+   "id": "boundary:nasalPlaceIndex:above:3",
+   "why": "nasalPlaceIndex above the compared value 3",
+   "params": {
+    "nasalPlaceIndex": 3.0000000000000004
+   }
+  },
+  {
+   "id": "boundary:sourceMode:below:1",
+   "why": "sourceMode below the compared value 1",
+   "params": {
+    "sourceMode": 0.9999999999999999
+   }
+  },
+  {
+   "id": "boundary:sourceMode:at:1",
+   "why": "sourceMode at the compared value 1",
+   "params": {
+    "sourceMode": 1
+   }
+  },
+  {
+   "id": "boundary:sourceMode:above:1",
+   "why": "sourceMode above the compared value 1",
+   "params": {
+    "sourceMode": 1.0000000000000002
+   }
+  },
+  {
+   "id": "boundary:sourceMode:below:2",
+   "why": "sourceMode below the compared value 2",
+   "params": {
+    "sourceMode": 1.9999999999999998
+   }
+  },
+  {
+   "id": "boundary:sourceMode:at:2",
+   "why": "sourceMode at the compared value 2",
+   "params": {
+    "sourceMode": 2
+   }
+  },
+  {
+   "id": "boundary:sourceMode:above:2",
+   "why": "sourceMode above the compared value 2",
+   "params": {
+    "sourceMode": 2.0000000000000004
+   }
+  }
+ ],
+ "reference": [
+  {
+   "frame": "defaults",
+   "values": {
+    "effort": 0,
+    "tractLength": 17.5,
+    "FTP": 2150,
+    "FTZ": 2150,
+    "BTP": 180,
+    "BTZ": 180,
+    "DF1": 0,
+    "DB1": 0,
+    "NFC": 4,
+    "Ac": 0,
+    "Ug": 0,
+    "fricationMode": 1,
+    "fricPressureExponent": 1.3,
+    "fricAreaExponent": 0.3,
+    "fricFrontCavityCm": 0,
+    "fricCavityQ": 10,
+    "fricReferenceDb": 45,
+    "fricParallelReferenceDb": 60,
+    "F0": 0,
+    "GO": 47,
+    "G0": 47,
+    "AV": 0,
+    "AH": 0,
+    "AF": 0,
+    "AVS": 0,
+    "AN": 0,
+    "AB": 0,
+    "FN": 280,
+    "BN": 90,
+    "FZ": 280,
+    "BZ": 90,
+    "SW": 0,
+    "sourceMode": 1,
+    "parallelScale": 1,
+    "sampleRate": 44100,
+    "Rd": 0.7,
+    "RdRef": 0.7,
+    "RdPhraseOffset": 0,
+    "EePhraseDb": 0,
+    "Ra": 2.36,
+    "lfMode": 0,
+    "OQ": 0,
+    "TL": 0,
+    "flutter": 0,
+    "jitter": 0,
+    "shimmer": 0,
+    "DI": 0,
+    "openPhaseRatio": 0.7,
+    "noiseCutoff": 4000,
+    "fricationCutoff": 4000,
+    "FGP": 0,
+    "BGP": 100,
+    "FGZ": 1500,
+    "BGZ": 6000,
+    "BGS": 200,
+    "nasalCouplingArea": 0,
+    "nasalPlaceIndex": 0,
+    "nasalMurmurStrength": 0,
+    "nasalPoleBwHz": 100,
+    "nasalZeroBwHz": 100,
+    "nasalPlaceBwHz": 100,
+    "nasalPlaceMFnzHz": 1000,
+    "nasalPlaceNFnzHz": 1780,
+    "nasalPlaceNgFnzHz": 3700,
+    "nasalB1AdditionHz": 107,
+    "masterGain": 4.5,
+    "outputGain": 0.5,
+    "F1": 500,
+    "B1": 60,
+    "A1": 0,
+    "F2": 1500,
+    "B2": 90,
+    "A2": 0,
+    "F3": 2500,
+    "B3": 150,
+    "A3": 0,
+    "F4": 3500,
+    "B4": 200,
+    "A4": 0,
+    "F5": 4500,
+    "B5": 200,
+    "A5": 0,
+    "F6": 5500,
+    "B6": 500,
+    "A6": 0,
+    "F7": 6500,
+    "B7": 722.2222222222222,
+    "A7": 0,
+    "F8": 7500,
+    "B8": 1250,
+    "A8": 0,
+    "F9": 8500,
+    "B9": 2125,
+    "A9": 0,
+    "F10": 9500,
+    "B10": 4750,
+    "A10": 0,
+    "effortVoiced": false,
+    "effortDb": 0,
+    "effortBaseTL": 52.96428446703787,
+    "hpcLength": 17.5,
+    "hpcF1": 500,
+    "hpcF2": 1500,
+    "hpcF3": 2500,
+    "hpcF4": 3500,
+    "hpcB1": 1500,
+    "hpcB2": 1500,
+    "hpcB3": 1500,
+    "hpcB4": 2000,
+    "trachealCoincident": 1,
+    "trachealZeroFreq": 0,
+    "trachealPoleFreq": 0,
+    "pitchSyncF1Gain": 0,
+    "standardF1Gain": 1,
+    "pitchSyncOQ": 55.50000000000001,
+    "pitchSyncSource": 2,
+    "effectiveRd": 0.7,
+    "rdDerivedOpenQuotientPct": 55.5,
+    "glottalModOQ": 0.555,
+    "RaRef": 2.36,
+    "nasalCouplingClamped": 0,
+    "nasalCoreFnp": 345.77898858940614,
+    "nasalCoreBnp": 100,
+    "nasalCoreBnz": 100,
+    "nasalCoreFnz": 345.77898858940614,
+    "nasalSecondPoleBound": 0,
+    "nasalSecondZeroBound": 0,
+    "nasalPlaceFnz": 0,
+    "nasalPlaceBnz": 0,
+    "nasalSecondaryCueScale": 0,
+    "nasalRuntimeActive": 0,
+    "nasalCoreFnpBound": 0,
+    "nasalCoreBnpBound": 0,
+    "nasalCoreFnzBound": 0,
+    "nasalCoreBnzBound": 0,
+    "eeCovaryDb": 0,
+    "eeGainDb": 0,
+    "voiceGain": 0,
+    "aspGain": 0,
+    "fricActive": false,
+    "fricLegacyMix": 1,
+    "fricSourceArea": 0,
+    "fricPressureKpa": 0,
+    "fricDriveGain": 0,
+    "fricDbAdjusted": 0,
+    "fricGain": 0,
+    "fricCavityHz": 1,
+    "fricBypassDb": 0,
+    "avsGain": 0.06200785359250781,
+    "nasalMurmurStrengthClamped": 0,
+    "nasalParallelDb": 0,
+    "anLinear": 0,
+    "abLinear": {
+     "$f64": "-0"
+    },
+    "cascadeGain": 1,
+    "parallelVoiceGain": 0,
+    "lfSourceSwitch": 1,
+    "impulseSourceSwitch": 0,
+    "sourceBypassSwitch": 0,
+    "sourceDirectSwitch": 1,
+    "sourceDiffSwitch": 0,
+    "anGainScaled": 0,
+    "abGainScaled": {
+     "$f64": "-0"
+    },
+    "fricGainScaled": 0,
+    "nyquistFrequency": 22050,
+    "plstepThreshold": 49,
+    "plstepBurstOffsetDb": 75,
+    "plstepAmplitudeDb": -28,
+    "plstepAmplitude": 0.03937253280921478,
+    "fricA2": 0,
+    "fricA3": 0,
+    "fricA4": 0,
+    "fricA5": 0,
+    "fricA6": 0,
+    "fricA7": 0,
+    "fricA8": 0,
+    "fricA9": 0,
+    "fricA10": 0,
+    "fricA2Linear": -5.947274006369693,
+    "fricA3Linear": 2.7142651014833996,
+    "fricA4Linear": -1.2039583959234035,
+    "fricA5Linear": 0.6122459267785443,
+    "fricA6Linear": -0.22329514936262976,
+    "fricA7Linear": 0.05382864420069934,
+    "fricA8Linear": -0.008280531799634302,
+    "fricA9Linear": 0.0008559093669327055,
+    "fricA10Linear": {
+     "$f64": "-0"
+    },
+    "cascadeF1Frequency": 500,
+    "cascadeF2Frequency": 1500,
+    "cascadeF3Frequency": 2500,
+    "cascadeF4Frequency": 3500,
+    "cascadeF5Frequency": 0,
+    "cascadeF6Frequency": 0,
+    "cascadeF7Frequency": 0,
+    "cascadeF8Frequency": 0,
+    "cascadeF9Frequency": 0,
+    "cascadeF10Frequency": 0,
+    "a1Linear": 5.330511546010048,
+    "a2Linear": -5.947274006369693,
+    "a3Linear": 2.7142651014833996,
+    "a4Linear": -1.2039583959234035,
+    "a5Linear": 0.6122459267785443,
+    "a6Linear": -0.22329514936262976,
+    "a7Linear": 0.05382864420069934,
+    "a8Linear": -0.008280531799634302,
+    "a9Linear": 0.0008559093669327055,
+    "a10Linear": {
+     "$f64": "-0"
+    }
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "range-min",
+   "values": {
+    "effort": -4.5,
+    "tractLength": 14,
+    "FTP": 300,
+    "FTZ": 300,
+    "BTP": 40,
+    "BTZ": 40,
+    "fricationMode": 0,
+    "fricPressureExponent": 0,
+    "fricAreaExponent": 0,
+    "fricCavityQ": 1,
+    "fricReferenceDb": 0,
+    "fricParallelReferenceDb": 0,
+    "GO": 0,
+    "G0": 0,
+    "FN": 200,
+    "BN": 40,
+    "FZ": 200,
+    "BZ": 40,
+    "sourceMode": 0,
+    "Rd": 0.3,
+    "RdRef": 0.3,
+    "RdPhraseOffset": -0.5,
+    "EePhraseDb": -12,
+    "Ra": 0.43999999999999995,
+    "openPhaseRatio": 0.3,
+    "F1": 200,
+    "B1": 40,
+    "F2": 500,
+    "B2": 40,
+    "F3": 1500,
+    "B3": 40,
+    "F4": 2500,
+    "B4": 100,
+    "F5": 3500,
+    "B5": 100,
+    "F6": 4000,
+    "B6": 100,
+    "F7": 5000,
+    "B7": 200,
+    "F8": 6000,
+    "B8": 400,
+    "F9": 7000,
+    "B9": 500,
+    "F10": 8000,
+    "B10": 1000,
+    "effortBaseTL": 38.37570730488066,
+    "hpcLength": 14,
+    "hpcF1": 625,
+    "hpcF2": 1875,
+    "hpcF3": 3125,
+    "hpcF4": 4375,
+    "hpcB1": 1875,
+    "hpcB2": 1875,
+    "hpcB3": 1875,
+    "hpcB4": 2500,
+    "pitchSyncOQ": 35,
+    "pitchSyncSource": 1,
+    "effectiveRd": 0.3,
+    "rdDerivedOpenQuotientPct": 35,
+    "glottalModOQ": 0.35,
+    "RaRef": 0.43999999999999995,
+    "eeGainDb": -12,
+    "avsGain": 0,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1,
+    "plstepAmplitudeDb": -75,
+    "plstepAmplitude": 0,
+    "fricA2Linear": -1275.46672247337,
+    "fricA3Linear": 125.95611419067279,
+    "fricA4Linear": -33.24011733761786,
+    "fricA5Linear": 20.133913369053953,
+    "fricA6Linear": -9.876474769747679,
+    "fricA7Linear": 1.1200708216283841,
+    "fricA8Linear": -0.14122941072186987,
+    "fricA9Linear": 0.012613067733314831,
+    "fricA10Linear": -0.0006682936130484479,
+    "cascadeF1Frequency": 200,
+    "cascadeF2Frequency": 500,
+    "cascadeF3Frequency": 1500,
+    "cascadeF4Frequency": 2500,
+    "a1Linear": 2367.625066404731,
+    "a2Linear": -1275.46672247337,
+    "a3Linear": 125.95611419067279,
+    "a4Linear": -33.24011733761786,
+    "a5Linear": 20.133913369053953,
+    "a6Linear": -9.876474769747679,
+    "a7Linear": 1.1200708216283841,
+    "a8Linear": -0.14122941072186987,
+    "a9Linear": 0.012613067733314831,
+    "a10Linear": -0.0006682936130484479
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "range-mid",
+   "values": {
+    "effort": 1,
+    "FTP": 1650,
+    "FTZ": 1650,
+    "BTP": 520,
+    "BTZ": 1020,
+    "DF1": 50,
+    "DB1": 200,
+    "Ac": 1,
+    "Ug": 1000,
+    "fricationMode": 0.5,
+    "fricPressureExponent": 1,
+    "fricAreaExponent": 0.5,
+    "fricFrontCavityCm": 6,
+    "fricCavityQ": 15.5,
+    "fricReferenceDb": 40,
+    "fricParallelReferenceDb": 40,
+    "F0": 255.1,
+    "GO": 40,
+    "G0": 40,
+    "AV": 41,
+    "AH": 40,
+    "AF": 40,
+    "AVS": 41,
+    "AN": 40,
+    "AB": 40,
+    "FN": 350,
+    "BN": 270,
+    "FZ": 500,
+    "BZ": 270,
+    "SW": 0.5,
+    "Rd": 1.5,
+    "RdRef": 1.5,
+    "EePhraseDb": -3,
+    "Ra": 6.199999999999999,
+    "lfMode": 2,
+    "OQ": 49.03846153846154,
+    "TL": 20.3,
+    "flutter": 50,
+    "jitter": 5,
+    "shimmer": 5,
+    "DI": 50,
+    "openPhaseRatio": 0.6,
+    "nasalCouplingArea": 1.25,
+    "nasalPlaceIndex": 1.5,
+    "nasalMurmurStrength": 0.5,
+    "F1": 603.5,
+    "B1": 520,
+    "A1": 40.1,
+    "F2": 1750,
+    "B2": 520,
+    "A2": 40.24,
+    "F3": 2750,
+    "B3": 520,
+    "A3": 40.3,
+    "F4": 3750,
+    "B4": 550,
+    "A4": 40,
+    "F5": 4750,
+    "B5": 550,
+    "A5": 40,
+    "B6": 550,
+    "A6": 40,
+    "B7": 1100,
+    "A7": 40,
+    "B8": 1700,
+    "A8": 40,
+    "B9": 2750,
+    "A9": 40,
+    "F10": 10000,
+    "B10": 4500,
+    "A10": 40,
+    "effortVoiced": true,
+    "effortDb": 1,
+    "effortBaseTL": 20.5,
+    "trachealCoincident": 0,
+    "trachealZeroFreq": 1650,
+    "trachealPoleFreq": 1650,
+    "pitchSyncF1Gain": 1,
+    "standardF1Gain": 0,
+    "pitchSyncOQ": 49.03846153846154,
+    "effectiveRd": 1.5,
+    "rdDerivedOpenQuotientPct": 73.83333333333,
+    "glottalModOQ": 0.4903846153846154,
+    "RaRef": 6.199999999999999,
+    "nasalCouplingClamped": 0.5,
+    "nasalCoreFnz": 356.88949429470307,
+    "nasalPlaceBnz": 100,
+    "eeGainDb": -3,
+    "voiceGain": 0.009811542918164785,
+    "aspGain": 0.003480073117735702,
+    "fricPressureKpa": 0.051300000000000005,
+    "fricDriveGain": 0.3513641844631533,
+    "fricDbAdjusted": 40,
+    "fricGain": 0.011048543456039804,
+    "fricCavityHz": 1429.1666666666667,
+    "fricBypassDb": 40,
+    "avsGain": 2.2272467953508484,
+    "nasalMurmurStrengthClamped": 0.5,
+    "nasalParallelDb": 30,
+    "anLinear": 0.03937253280921478,
+    "abLinear": -0.0062007853592507805,
+    "anGainScaled": 0.03937253280921478,
+    "abGainScaled": -0.0062007853592507805,
+    "fricGainScaled": 0.011048543456039804,
+    "plstepAmplitudeDb": -35,
+    "plstepAmplitude": 0.017538469504833957,
+    "fricA2": 40.24,
+    "fricA3": 40.3,
+    "fricA4": 40,
+    "fricA5": 40,
+    "fricA6": 40,
+    "fricA7": 40,
+    "fricA8": 40,
+    "fricA9": 40,
+    "fricA10": 40,
+    "fricA2Linear": -388.96061526104074,
+    "fricA3Linear": 219.28151612462358,
+    "fricA4Linear": -112.62579956282036,
+    "fricA5Linear": 74.95832260792088,
+    "fricA6Linear": -33.04925820505593,
+    "fricA7Linear": 6.314455012145241,
+    "fricA8Linear": -0.8678182375128262,
+    "fricA9Linear": 0.0973587276337777,
+    "fricA10Linear": -0.003471464451061999,
+    "cascadeF1Frequency": 603.5,
+    "cascadeF2Frequency": 1750,
+    "cascadeF3Frequency": 2750,
+    "cascadeF4Frequency": 3750,
+    "a1Linear": 287.3681664352776,
+    "a2Linear": -388.96061526104074,
+    "a3Linear": 219.28151612462358,
+    "a4Linear": -112.62579956282036,
+    "a5Linear": 74.95832260792088,
+    "a6Linear": -33.04925820505593,
+    "a7Linear": 6.314455012145241,
+    "a8Linear": -0.8678182375128262,
+    "a9Linear": 0.0973587276337777,
+    "a10Linear": -0.003471464451061999
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "range-max",
+   "values": {
+    "effort": 6.5,
+    "tractLength": 21,
+    "FTP": 3000,
+    "FTZ": 3000,
+    "BTP": 1000,
+    "BTZ": 2000,
+    "DF1": 100,
+    "DB1": 400,
+    "Ac": 2,
+    "Ug": 2000,
+    "fricPressureExponent": 2,
+    "fricAreaExponent": 1,
+    "fricFrontCavityCm": 12,
+    "fricCavityQ": 30,
+    "fricReferenceDb": 80,
+    "fricParallelReferenceDb": 80,
+    "F0": 533.15,
+    "GO": 80,
+    "G0": 80,
+    "AV": 86.5,
+    "AH": 80,
+    "AF": 80,
+    "AVS": 86.5,
+    "AN": 80,
+    "AB": 80,
+    "FN": 500,
+    "BN": 500,
+    "FZ": 800,
+    "BZ": 500,
+    "SW": 1,
+    "sourceMode": 2,
+    "Rd": 2.7,
+    "RdRef": 2.7,
+    "RdPhraseOffset": 0.5,
+    "EePhraseDb": 6,
+    "Ra": 11.96,
+    "lfMode": 4,
+    "OQ": 96,
+    "TL": 39.7,
+    "flutter": 100,
+    "jitter": 10,
+    "shimmer": 10,
+    "DI": 100,
+    "openPhaseRatio": 0.9,
+    "nasalCouplingArea": 2.5,
+    "nasalPlaceIndex": 3,
+    "nasalMurmurStrength": 1,
+    "F1": 1022.75,
+    "B1": 1000.0906582531687,
+    "A1": 80.65,
+    "F2": 3000,
+    "B2": 1000,
+    "A2": 81.56,
+    "F3": 4000,
+    "B3": 1000,
+    "A3": 81.95,
+    "F4": 5000,
+    "B4": 1000,
+    "A4": 80,
+    "F5": 6000,
+    "B5": 1000,
+    "A5": 80,
+    "F6": 7000,
+    "B6": 1000,
+    "A6": 80,
+    "F7": 8000,
+    "B7": 2000,
+    "A7": 80,
+    "F8": 9000,
+    "B8": 3000,
+    "A8": 80,
+    "F9": 10000,
+    "B9": 5000,
+    "A9": 80,
+    "F10": 12000,
+    "B10": 8000,
+    "A10": 80,
+    "effortVoiced": true,
+    "effortDb": 6.5,
+    "effortBaseTL": 41,
+    "hpcLength": 21,
+    "hpcF1": 416.6666666666667,
+    "hpcF2": 1250,
+    "hpcF3": 2083.3333333333335,
+    "hpcF4": 2916.666666666667,
+    "hpcB1": 1250,
+    "hpcB2": 1250,
+    "hpcB3": 1250,
+    "hpcB4": 1666.6666666666667,
+    "trachealCoincident": 0,
+    "trachealZeroFreq": 3000,
+    "trachealPoleFreq": 3000,
+    "pitchSyncF1Gain": 1,
+    "standardF1Gain": 0,
+    "pitchSyncOQ": 96,
+    "pitchSyncSource": 1,
+    "effectiveRd": 2.7,
+    "rdDerivedOpenQuotientPct": 79.00000000002,
+    "glottalModOQ": 0.96,
+    "RaRef": 11.96,
+    "nasalCouplingClamped": 1,
+    "nasalCoreFnz": 368,
+    "nasalPlaceFnz": 3700,
+    "nasalPlaceBnz": 100,
+    "eeGainDb": 6,
+    "voiceGain": 1059.7887019583923,
+    "aspGain": 143.67514218359977,
+    "fricActive": true,
+    "fricLegacyMix": 0,
+    "fricSourceArea": 2,
+    "fricPressureKpa": 0.051300000000000005,
+    "fricDriveGain": 0.2469135802469136,
+    "fricDbAdjusted": 67.85089953570663,
+    "fricGain": 114.03503592196341,
+    "fricCavityHz": 714.5833333333334,
+    "avsGain": 122741.31573773778,
+    "nasalMurmurStrengthClamped": 1,
+    "nasalParallelDb": 60,
+    "anLinear": 1.2599210498948732,
+    "abLinear": -0.6299605249474366,
+    "cascadeGain": 0,
+    "parallelVoiceGain": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceBypassSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "anGainScaled": 1.2599210498948732,
+    "fricGainScaled": 114.03503592196341,
+    "plstepAmplitudeDb": 5,
+    "plstepAmplitude": 1.7817974362806788,
+    "fricA2": 26.041872595006147,
+    "fricA3": 20.81885044112944,
+    "fricA4": 16.840035007912235,
+    "fricA5": 13.617653823891132,
+    "fricA6": 10.906707911937815,
+    "fricA7": 8.565630647295592,
+    "fricA8": 6.504888771183687,
+    "fricA9": 4.664131645271411,
+    "fricA10": 1.4832783630905624,
+    "fricA2Linear": 0,
+    "fricA3Linear": 0,
+    "fricA4Linear": 0,
+    "fricA5Linear": 0,
+    "fricA6Linear": 0,
+    "fricA7Linear": 0,
+    "fricA8Linear": 0,
+    "fricA9Linear": 0,
+    "fricA10Linear": 0,
+    "cascadeF1Frequency": 1022.75,
+    "cascadeF2Frequency": 3000,
+    "cascadeF3Frequency": 4000,
+    "cascadeF4Frequency": 5000,
+    "a1Linear": 633.9740661701965,
+    "a2Linear": -2155.0037958119296,
+    "a3Linear": 1936.7437519942964,
+    "a4Linear": -1043.7397719272624,
+    "a5Linear": 691.5030417711665,
+    "a6Linear": -255.15531867570638,
+    "a7Linear": 65.49660571980596,
+    "a8Linear": -10.864998936219237,
+    "a9Linear": 1.7880489200701712,
+    "a10Linear": -0.05218907326394188
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "nan-inputs",
+   "values": {
+    "effort": {
+     "$f64": "NaN"
+    },
+    "tractLength": {
+     "$f64": "NaN"
+    },
+    "FTP": {
+     "$f64": "NaN"
+    },
+    "FTZ": {
+     "$f64": "NaN"
+    },
+    "BTP": {
+     "$f64": "NaN"
+    },
+    "BTZ": {
+     "$f64": "NaN"
+    },
+    "DF1": {
+     "$f64": "NaN"
+    },
+    "DB1": {
+     "$f64": "NaN"
+    },
+    "Ac": {
+     "$f64": "NaN"
+    },
+    "Ug": {
+     "$f64": "NaN"
+    },
+    "fricationMode": {
+     "$f64": "NaN"
+    },
+    "fricPressureExponent": {
+     "$f64": "NaN"
+    },
+    "fricAreaExponent": {
+     "$f64": "NaN"
+    },
+    "fricFrontCavityCm": {
+     "$f64": "NaN"
+    },
+    "fricCavityQ": {
+     "$f64": "NaN"
+    },
+    "fricReferenceDb": {
+     "$f64": "NaN"
+    },
+    "fricParallelReferenceDb": {
+     "$f64": "NaN"
+    },
+    "F0": {
+     "$f64": "NaN"
+    },
+    "GO": {
+     "$f64": "NaN"
+    },
+    "G0": {
+     "$f64": "NaN"
+    },
+    "AV": {
+     "$f64": "NaN"
+    },
+    "AH": {
+     "$f64": "NaN"
+    },
+    "AF": {
+     "$f64": "NaN"
+    },
+    "AVS": {
+     "$f64": "NaN"
+    },
+    "AN": {
+     "$f64": "NaN"
+    },
+    "AB": {
+     "$f64": "NaN"
+    },
+    "FN": {
+     "$f64": "NaN"
+    },
+    "BN": {
+     "$f64": "NaN"
+    },
+    "FZ": {
+     "$f64": "NaN"
+    },
+    "BZ": {
+     "$f64": "NaN"
+    },
+    "SW": {
+     "$f64": "NaN"
+    },
+    "sourceMode": {
+     "$f64": "NaN"
+    },
+    "Rd": {
+     "$f64": "NaN"
+    },
+    "RdRef": {
+     "$f64": "NaN"
+    },
+    "RdPhraseOffset": {
+     "$f64": "NaN"
+    },
+    "EePhraseDb": {
+     "$f64": "NaN"
+    },
+    "Ra": {
+     "$f64": "NaN"
+    },
+    "lfMode": {
+     "$f64": "NaN"
+    },
+    "OQ": {
+     "$f64": "NaN"
+    },
+    "TL": {
+     "$f64": "NaN"
+    },
+    "flutter": {
+     "$f64": "NaN"
+    },
+    "jitter": {
+     "$f64": "NaN"
+    },
+    "shimmer": {
+     "$f64": "NaN"
+    },
+    "DI": {
+     "$f64": "NaN"
+    },
+    "openPhaseRatio": {
+     "$f64": "NaN"
+    },
+    "nasalCouplingArea": {
+     "$f64": "NaN"
+    },
+    "nasalPlaceIndex": {
+     "$f64": "NaN"
+    },
+    "nasalMurmurStrength": {
+     "$f64": "NaN"
+    },
+    "F1": {
+     "$f64": "NaN"
+    },
+    "B1": {
+     "$f64": "NaN"
+    },
+    "A1": {
+     "$f64": "NaN"
+    },
+    "F2": {
+     "$f64": "NaN"
+    },
+    "B2": {
+     "$f64": "NaN"
+    },
+    "A2": {
+     "$f64": "NaN"
+    },
+    "F3": {
+     "$f64": "NaN"
+    },
+    "B3": {
+     "$f64": "NaN"
+    },
+    "A3": {
+     "$f64": "NaN"
+    },
+    "F4": {
+     "$f64": "NaN"
+    },
+    "B4": {
+     "$f64": "NaN"
+    },
+    "A4": {
+     "$f64": "NaN"
+    },
+    "F5": {
+     "$f64": "NaN"
+    },
+    "B5": {
+     "$f64": "NaN"
+    },
+    "A5": {
+     "$f64": "NaN"
+    },
+    "F6": {
+     "$f64": "NaN"
+    },
+    "B6": {
+     "$f64": "NaN"
+    },
+    "A6": {
+     "$f64": "NaN"
+    },
+    "F7": {
+     "$f64": "NaN"
+    },
+    "B7": {
+     "$f64": "NaN"
+    },
+    "A7": {
+     "$f64": "NaN"
+    },
+    "F8": {
+     "$f64": "NaN"
+    },
+    "B8": {
+     "$f64": "NaN"
+    },
+    "A8": {
+     "$f64": "NaN"
+    },
+    "F9": {
+     "$f64": "NaN"
+    },
+    "B9": {
+     "$f64": "NaN"
+    },
+    "A9": {
+     "$f64": "NaN"
+    },
+    "F10": {
+     "$f64": "NaN"
+    },
+    "B10": {
+     "$f64": "NaN"
+    },
+    "A10": {
+     "$f64": "NaN"
+    },
+    "trachealCoincident": 0,
+    "trachealZeroFreq": {
+     "$f64": "NaN"
+    },
+    "trachealPoleFreq": {
+     "$f64": "NaN"
+    },
+    "pitchSyncSource": 1,
+    "fricDbAdjusted": {
+     "$f64": "NaN"
+    },
+    "fricBypassDb": {
+     "$f64": "NaN"
+    },
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1,
+    "plstepAmplitudeDb": {
+     "$f64": "NaN"
+    },
+    "fricA2": {
+     "$f64": "NaN"
+    },
+    "fricA3": {
+     "$f64": "NaN"
+    },
+    "fricA4": {
+     "$f64": "NaN"
+    },
+    "fricA5": {
+     "$f64": "NaN"
+    },
+    "fricA6": {
+     "$f64": "NaN"
+    },
+    "fricA7": {
+     "$f64": "NaN"
+    },
+    "fricA8": {
+     "$f64": "NaN"
+    },
+    "fricA9": {
+     "$f64": "NaN"
+    },
+    "fricA10": {
+     "$f64": "NaN"
+    },
+    "cascadeF1Frequency": {
+     "$f64": "NaN"
+    },
+    "cascadeF2Frequency": {
+     "$f64": "NaN"
+    },
+    "cascadeF3Frequency": {
+     "$f64": "NaN"
+    },
+    "cascadeF4Frequency": {
+     "$f64": "NaN"
+    }
+   },
+   "absent": [
+    "effortBaseTL",
+    "hpcLength",
+    "hpcF1",
+    "hpcF2",
+    "hpcF3",
+    "hpcF4",
+    "hpcB1",
+    "hpcB2",
+    "hpcB3",
+    "hpcB4",
+    "pitchSyncOQ",
+    "effectiveRd",
+    "rdDerivedOpenQuotientPct",
+    "glottalModOQ",
+    "RaRef",
+    "nasalCouplingClamped",
+    "nasalCoreFnz",
+    "nasalSecondaryCueScale",
+    "eeCovaryDb",
+    "eeGainDb",
+    "voiceGain",
+    "aspGain",
+    "fricGain",
+    "avsGain",
+    "nasalMurmurStrengthClamped",
+    "nasalParallelDb",
+    "anLinear",
+    "abLinear",
+    "anGainScaled",
+    "abGainScaled",
+    "fricGainScaled",
+    "plstepAmplitude",
+    "fricA2Linear",
+    "fricA3Linear",
+    "fricA4Linear",
+    "fricA5Linear",
+    "fricA6Linear",
+    "fricA7Linear",
+    "fricA8Linear",
+    "fricA9Linear",
+    "fricA10Linear",
+    "a1Linear",
+    "a2Linear",
+    "a3Linear",
+    "a4Linear",
+    "a5Linear",
+    "a6Linear",
+    "a7Linear",
+    "a8Linear",
+    "a9Linear",
+    "a10Linear"
+   ],
+   "errors": [
+    {
+     "rule": "hpcLength",
+     "kind": "builtin",
+     "message": "min expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "hpcF1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "hpcF2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcF3",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcF4",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcB1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "hpcB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcB1"
+    },
+    {
+     "rule": "hpcB3",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcB1"
+    },
+    {
+     "rule": "hpcB4",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "effectiveRd",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "rdDerivedOpenQuotientPct",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "glottalModOQ",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: rdDerivedOpenQuotientPct"
+    },
+    {
+     "rule": "pitchSyncOQ",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: glottalModOQ"
+    },
+    {
+     "rule": "Ra",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "effortBaseTL",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "RaRef",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "nasalCouplingClamped",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "nasalCoreFnz",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalCouplingClamped"
+    },
+    {
+     "rule": "nasalSecondaryCueScale",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalCouplingClamped"
+    },
+    {
+     "rule": "B1",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "B2",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeCovaryDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeGainDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeCovaryDb"
+    },
+    {
+     "rule": "voiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "aspGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "fricGain",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "avsGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "nasalMurmurStrengthClamped",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "nasalParallelDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalMurmurStrengthClamped"
+    },
+    {
+     "rule": "anLinear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalParallelDb"
+    },
+    {
+     "rule": "abLinear",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "anGainScaled",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalParallelDb"
+    },
+    {
+     "rule": "abGainScaled",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricGainScaled",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricGain"
+    },
+    {
+     "rule": "plstepAmplitude",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a2Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA2Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a2Linear"
+    },
+    {
+     "rule": "a3Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA3Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a3Linear"
+    },
+    {
+     "rule": "a4Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA4Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a4Linear"
+    },
+    {
+     "rule": "a5Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA5Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a5Linear"
+    },
+    {
+     "rule": "a6Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA6Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a6Linear"
+    },
+    {
+     "rule": "a7Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA7Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a7Linear"
+    },
+    {
+     "rule": "a8Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA8Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a8Linear"
+    },
+    {
+     "rule": "a9Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA9Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a9Linear"
+    },
+    {
+     "rule": "a10Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA10Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: a10Linear"
+    },
+    {
+     "rule": "a1Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    }
+   ],
+   "diagnostics": [
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "effort"
+    },
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "tractLength"
+    },
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "nasalCouplingArea"
+    }
+   ],
+   "provenance": 1
+  },
+  {
+   "frame": "infinite-inputs",
+   "values": {
+    "effort": {
+     "$f64": "Infinity"
+    },
+    "tractLength": {
+     "$f64": "Infinity"
+    },
+    "FTP": {
+     "$f64": "Infinity"
+    },
+    "FTZ": {
+     "$f64": "Infinity"
+    },
+    "BTP": {
+     "$f64": "Infinity"
+    },
+    "BTZ": {
+     "$f64": "Infinity"
+    },
+    "DF1": {
+     "$f64": "Infinity"
+    },
+    "DB1": {
+     "$f64": "Infinity"
+    },
+    "Ac": {
+     "$f64": "Infinity"
+    },
+    "Ug": {
+     "$f64": "Infinity"
+    },
+    "fricationMode": {
+     "$f64": "Infinity"
+    },
+    "fricPressureExponent": {
+     "$f64": "Infinity"
+    },
+    "fricAreaExponent": {
+     "$f64": "Infinity"
+    },
+    "fricFrontCavityCm": {
+     "$f64": "Infinity"
+    },
+    "fricCavityQ": {
+     "$f64": "Infinity"
+    },
+    "fricReferenceDb": {
+     "$f64": "Infinity"
+    },
+    "fricParallelReferenceDb": {
+     "$f64": "Infinity"
+    },
+    "F0": {
+     "$f64": "Infinity"
+    },
+    "GO": {
+     "$f64": "Infinity"
+    },
+    "G0": {
+     "$f64": "Infinity"
+    },
+    "AV": {
+     "$f64": "Infinity"
+    },
+    "AH": {
+     "$f64": "Infinity"
+    },
+    "AF": {
+     "$f64": "Infinity"
+    },
+    "AVS": {
+     "$f64": "Infinity"
+    },
+    "AN": {
+     "$f64": "Infinity"
+    },
+    "AB": {
+     "$f64": "Infinity"
+    },
+    "FN": {
+     "$f64": "Infinity"
+    },
+    "BN": {
+     "$f64": "Infinity"
+    },
+    "FZ": {
+     "$f64": "Infinity"
+    },
+    "BZ": {
+     "$f64": "Infinity"
+    },
+    "SW": {
+     "$f64": "Infinity"
+    },
+    "sourceMode": {
+     "$f64": "Infinity"
+    },
+    "Rd": {
+     "$f64": "Infinity"
+    },
+    "RdRef": {
+     "$f64": "Infinity"
+    },
+    "RdPhraseOffset": {
+     "$f64": "Infinity"
+    },
+    "EePhraseDb": {
+     "$f64": "Infinity"
+    },
+    "Ra": {
+     "$f64": "Infinity"
+    },
+    "lfMode": {
+     "$f64": "Infinity"
+    },
+    "OQ": {
+     "$f64": "Infinity"
+    },
+    "TL": {
+     "$f64": "Infinity"
+    },
+    "flutter": {
+     "$f64": "Infinity"
+    },
+    "jitter": {
+     "$f64": "Infinity"
+    },
+    "shimmer": {
+     "$f64": "Infinity"
+    },
+    "DI": {
+     "$f64": "Infinity"
+    },
+    "openPhaseRatio": {
+     "$f64": "Infinity"
+    },
+    "nasalCouplingArea": {
+     "$f64": "Infinity"
+    },
+    "nasalPlaceIndex": {
+     "$f64": "Infinity"
+    },
+    "nasalMurmurStrength": {
+     "$f64": "Infinity"
+    },
+    "F1": {
+     "$f64": "Infinity"
+    },
+    "B1": {
+     "$f64": "Infinity"
+    },
+    "A1": {
+     "$f64": "Infinity"
+    },
+    "F2": {
+     "$f64": "Infinity"
+    },
+    "B2": {
+     "$f64": "Infinity"
+    },
+    "A2": {
+     "$f64": "Infinity"
+    },
+    "F3": {
+     "$f64": "Infinity"
+    },
+    "B3": {
+     "$f64": "Infinity"
+    },
+    "A3": {
+     "$f64": "Infinity"
+    },
+    "F4": {
+     "$f64": "Infinity"
+    },
+    "B4": {
+     "$f64": "Infinity"
+    },
+    "A4": {
+     "$f64": "Infinity"
+    },
+    "F5": {
+     "$f64": "Infinity"
+    },
+    "B5": {
+     "$f64": "Infinity"
+    },
+    "A5": {
+     "$f64": "Infinity"
+    },
+    "F6": {
+     "$f64": "Infinity"
+    },
+    "B6": {
+     "$f64": "Infinity"
+    },
+    "A6": {
+     "$f64": "Infinity"
+    },
+    "F7": {
+     "$f64": "Infinity"
+    },
+    "B7": {
+     "$f64": "Infinity"
+    },
+    "A7": {
+     "$f64": "Infinity"
+    },
+    "F8": {
+     "$f64": "Infinity"
+    },
+    "B8": {
+     "$f64": "Infinity"
+    },
+    "A8": {
+     "$f64": "Infinity"
+    },
+    "F9": {
+     "$f64": "Infinity"
+    },
+    "B9": {
+     "$f64": "Infinity"
+    },
+    "A9": {
+     "$f64": "Infinity"
+    },
+    "F10": {
+     "$f64": "Infinity"
+    },
+    "B10": {
+     "$f64": "Infinity"
+    },
+    "A10": {
+     "$f64": "Infinity"
+    },
+    "effortVoiced": true,
+    "effortBaseTL": {
+     "$f64": "Infinity"
+    },
+    "pitchSyncF1Gain": 1,
+    "standardF1Gain": 0,
+    "pitchSyncSource": 1,
+    "nasalPlaceBnz": 100,
+    "fricActive": true,
+    "fricLegacyMix": 0,
+    "fricSourceArea": {
+     "$f64": "Infinity"
+    },
+    "fricCavityHz": 0,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1,
+    "plstepAmplitudeDb": {
+     "$f64": "Infinity"
+    },
+    "cascadeF1Frequency": {
+     "$f64": "Infinity"
+    },
+    "cascadeF2Frequency": {
+     "$f64": "Infinity"
+    },
+    "cascadeF3Frequency": {
+     "$f64": "Infinity"
+    },
+    "cascadeF4Frequency": {
+     "$f64": "Infinity"
+    }
+   },
+   "absent": [
+    "effortDb",
+    "hpcLength",
+    "hpcF1",
+    "hpcF2",
+    "hpcF3",
+    "hpcF4",
+    "hpcB1",
+    "hpcB2",
+    "hpcB3",
+    "hpcB4",
+    "pitchSyncOQ",
+    "effectiveRd",
+    "rdDerivedOpenQuotientPct",
+    "glottalModOQ",
+    "RaRef",
+    "nasalCouplingClamped",
+    "nasalCoreFnz",
+    "eeCovaryDb",
+    "eeGainDb",
+    "voiceGain",
+    "aspGain",
+    "fricPressureKpa",
+    "fricDriveGain",
+    "fricDbAdjusted",
+    "fricGain",
+    "avsGain",
+    "nasalMurmurStrengthClamped",
+    "nasalParallelDb",
+    "anLinear",
+    "abLinear",
+    "anGainScaled",
+    "fricGainScaled",
+    "plstepAmplitude",
+    "fricA2",
+    "fricA3",
+    "fricA4",
+    "fricA5",
+    "fricA6",
+    "fricA7",
+    "fricA8",
+    "fricA9",
+    "fricA10",
+    "fricA2Linear",
+    "fricA3Linear",
+    "fricA4Linear",
+    "fricA5Linear",
+    "fricA6Linear",
+    "fricA7Linear",
+    "fricA8Linear",
+    "fricA9Linear",
+    "fricA10Linear",
+    "a1Linear",
+    "a2Linear",
+    "a3Linear",
+    "a4Linear",
+    "a5Linear",
+    "a6Linear",
+    "a7Linear",
+    "a8Linear",
+    "a9Linear",
+    "a10Linear"
+   ],
+   "errors": [
+    {
+     "rule": "effortDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "F0",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "F1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "AV",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "AVS",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "A1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "A2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "A3",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "hpcLength",
+     "kind": "builtin",
+     "message": "min expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "hpcF1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "hpcF2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcF3",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcF4",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcF1"
+    },
+    {
+     "rule": "hpcB1",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "hpcB2",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcB1"
+    },
+    {
+     "rule": "hpcB3",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcB1"
+    },
+    {
+     "rule": "hpcB4",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: hpcLength"
+    },
+    {
+     "rule": "effectiveRd",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "rdDerivedOpenQuotientPct",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "OQ",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "glottalModOQ",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "pitchSyncOQ",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: glottalModOQ"
+    },
+    {
+     "rule": "Ra",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "TL",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effortDb"
+    },
+    {
+     "rule": "RaRef",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "nasalCouplingClamped",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "nasalCoreFnz",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalCouplingClamped"
+    },
+    {
+     "rule": "B1",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "B2",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeCovaryDb",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "eeGainDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeCovaryDb"
+    },
+    {
+     "rule": "voiceGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "aspGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: effectiveRd"
+    },
+    {
+     "rule": "fricPressureKpa",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricDriveGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricPressureKpa"
+    },
+    {
+     "rule": "fricDbAdjusted",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricDriveGain"
+    },
+    {
+     "rule": "fricGain",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "avsGain",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: eeGainDb"
+    },
+    {
+     "rule": "nasalMurmurStrengthClamped",
+     "kind": "builtin",
+     "message": "max expected finite numeric argument at index 1"
+    },
+    {
+     "rule": "nasalParallelDb",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalMurmurStrengthClamped"
+    },
+    {
+     "rule": "anLinear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalParallelDb"
+    },
+    {
+     "rule": "abLinear",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "anGainScaled",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: nasalParallelDb"
+    },
+    {
+     "rule": "fricGainScaled",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricGain"
+    },
+    {
+     "rule": "plstepAmplitude",
+     "kind": "builtin",
+     "message": "dbToLinear expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA2",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA3",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA4",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA5",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA6",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA7",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA8",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA9",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA10",
+     "kind": "builtin",
+     "message": "pow expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "a2Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA2Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA2"
+    },
+    {
+     "rule": "a3Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA3Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA3"
+    },
+    {
+     "rule": "a4Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA4Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA4"
+    },
+    {
+     "rule": "a5Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA5Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA5"
+    },
+    {
+     "rule": "a6Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA6Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA6"
+    },
+    {
+     "rule": "a7Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA7Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA7"
+    },
+    {
+     "rule": "a8Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA8Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA8"
+    },
+    {
+     "rule": "a9Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA9Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA9"
+    },
+    {
+     "rule": "a10Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    },
+    {
+     "rule": "fricA10Linear",
+     "kind": "unknown_variable",
+     "message": "Unknown variable: fricA10"
+    },
+    {
+     "rule": "a1Linear",
+     "kind": "builtin",
+     "message": "resonatorMagnitudeDb expected finite numeric argument at index 0"
+    }
+   ],
+   "diagnostics": [
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "effort"
+    },
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "tractLength"
+    },
+    {
+     "code": "W_SEMANTICS_PARAM_RANGE",
+     "name": "nasalCouplingArea"
+    }
+   ],
+   "provenance": 1
+  },
+  {
+   "frame": "boundary:A1:below:0",
+   "values": {
+    "A1": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A1:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A1:above:0",
+   "values": {
+    "A1": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A2:below:0",
+   "values": {
+    "A2": -5e-324,
+    "fricA2": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A2:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A2:above:0",
+   "values": {
+    "A2": 5e-324,
+    "fricA2": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A3:below:0",
+   "values": {
+    "A3": -5e-324,
+    "fricA3": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A3:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:A3:above:0",
+   "values": {
+    "A3": 5e-324,
+    "fricA3": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AV:below:0",
+   "values": {
+    "AV": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AV:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AV:above:0",
+   "values": {
+    "AV": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AVS:below:0",
+   "values": {
+    "AVS": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AVS:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:AVS:above:0",
+   "values": {
+    "AVS": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ac:below:0",
+   "values": {
+    "Ac": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ac:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ac:above:0",
+   "values": {
+    "Ac": 5e-324,
+    "fricActive": true,
+    "fricLegacyMix": 0,
+    "fricSourceArea": 5e-324,
+    "fricDbAdjusted": -194.99999999999997,
+    "fricGain": 0.044194173824159216,
+    "fricBypassDb": 60,
+    "abGainScaled": -0.0625,
+    "fricGainScaled": 0.044194173824159216,
+    "fricA2Linear": 0,
+    "fricA3Linear": 0,
+    "fricA4Linear": 0,
+    "fricA5Linear": 0,
+    "fricA6Linear": 0,
+    "fricA7Linear": 0,
+    "fricA8Linear": 0,
+    "fricA9Linear": 0,
+    "fricA10Linear": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B10:below:4750",
+   "values": {
+    "B10": 4749.999999999999,
+    "fricA4Linear": -1.2039583959234015,
+    "a4Linear": -1.2039583959234015
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B10:at:4750",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B10:above:4750",
+   "values": {
+    "B10": 4750.000000000001
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B7:below:722",
+   "values": {
+    "B7": 721.9999999999999,
+    "fricA2Linear": -5.947193642360658,
+    "fricA3Linear": 2.7142304950153293,
+    "fricA4Linear": -1.2039452370472805,
+    "fricA5Linear": 0.6122424609662109,
+    "fricA6Linear": -0.22329964976840727,
+    "fricA8Linear": -0.008280698116215757,
+    "fricA9Linear": 0.0008559043986388355,
+    "a1Linear": 5.330437936317249,
+    "a2Linear": -5.947193642360658,
+    "a3Linear": 2.7142304950153293,
+    "a4Linear": -1.2039452370472805,
+    "a5Linear": 0.6122424609662109,
+    "a6Linear": -0.22329964976840727,
+    "a8Linear": -0.008280698116215757,
+    "a9Linear": 0.0008559043986388355
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B7:at:722",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B7:above:722",
+   "values": {
+    "B7": 722.0000000000001,
+    "fricA2Linear": -5.947193642360658,
+    "fricA3Linear": 2.7142304950153293,
+    "fricA4Linear": -1.2039452370472805,
+    "fricA5Linear": 0.6122424609662109,
+    "fricA6Linear": -0.22329964976840727,
+    "fricA8Linear": -0.008280698116215757,
+    "fricA9Linear": 0.0008559043986388355,
+    "a1Linear": 5.330437936317249,
+    "a2Linear": -5.947193642360658,
+    "a3Linear": 2.7142304950153293,
+    "a4Linear": -1.2039452370472805,
+    "a5Linear": 0.6122424609662109,
+    "a6Linear": -0.22329964976840727,
+    "a8Linear": -0.008280698116215757,
+    "a9Linear": 0.0008559043986388355
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B8:below:1250",
+   "values": {
+    "B8": 1249.9999999999998
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B8:at:1250",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B8:above:1250",
+   "values": {
+    "B8": 1250.0000000000002
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B9:below:2125",
+   "values": {
+    "B9": 2124.9999999999995
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B9:at:2125",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:B9:above:2125",
+   "values": {
+    "B9": 2125.0000000000005
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DB1:below:0",
+   "values": {
+    "DB1": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DB1:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DB1:above:0",
+   "values": {
+    "DB1": 5e-324,
+    "pitchSyncF1Gain": 1,
+    "standardF1Gain": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DF1:below:0",
+   "values": {
+    "DF1": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DF1:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:DF1:above:0",
+   "values": {
+    "DF1": 5e-324,
+    "pitchSyncF1Gain": 1,
+    "standardF1Gain": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F0:below:0",
+   "values": {
+    "F0": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F0:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F0:above:0",
+   "values": {
+    "F0": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F1:below:0",
+   "values": {
+    "F1": -5e-324,
+    "fricA2Linear": -5.282941898504713,
+    "fricA3Linear": 2.604265209239205,
+    "fricA4Linear": -1.1788031921080622,
+    "fricA5Linear": 0.6044006571339585,
+    "fricA6Linear": -0.22134668044243178,
+    "fricA7Linear": 0.053485351070220497,
+    "fricA8Linear": -0.008239898422493853,
+    "fricA9Linear": 0.0008525476528328908,
+    "cascadeF1Frequency": -5e-324,
+    "a1Linear": 4.278269975489779,
+    "a2Linear": -5.282941898504713,
+    "a3Linear": 2.604265209239205,
+    "a4Linear": -1.1788031921080622,
+    "a5Linear": 0.6044006571339585,
+    "a6Linear": -0.22134668044243178,
+    "a7Linear": 0.053485351070220497,
+    "a8Linear": -0.008239898422493853,
+    "a9Linear": 0.0008525476528328908
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F1:at:0",
+   "values": {
+    "F1": 0,
+    "fricA2Linear": -5.282941898504713,
+    "fricA3Linear": 2.604265209239205,
+    "fricA4Linear": -1.1788031921080622,
+    "fricA5Linear": 0.6044006571339585,
+    "fricA6Linear": -0.22134668044243178,
+    "fricA7Linear": 0.053485351070220497,
+    "fricA8Linear": -0.008239898422493853,
+    "fricA9Linear": 0.0008525476528328908,
+    "cascadeF1Frequency": 0,
+    "a1Linear": 4.278269975489779,
+    "a2Linear": -5.282941898504713,
+    "a3Linear": 2.604265209239205,
+    "a4Linear": -1.1788031921080622,
+    "a5Linear": 0.6044006571339585,
+    "a6Linear": -0.22134668044243178,
+    "a7Linear": 0.053485351070220497,
+    "a8Linear": -0.008239898422493853,
+    "a9Linear": 0.0008525476528328908
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F1:above:0",
+   "values": {
+    "F1": 5e-324,
+    "fricA2Linear": -5.282941898504713,
+    "fricA3Linear": 2.604265209239205,
+    "fricA4Linear": -1.1788031921080622,
+    "fricA5Linear": 0.6044006571339585,
+    "fricA6Linear": -0.22134668044243178,
+    "fricA7Linear": 0.053485351070220497,
+    "fricA8Linear": -0.008239898422493853,
+    "fricA9Linear": 0.0008525476528328908,
+    "cascadeF1Frequency": 5e-324,
+    "a1Linear": 4.278269975489779,
+    "a2Linear": -5.282941898504713,
+    "a3Linear": 2.604265209239205,
+    "a4Linear": -1.1788031921080622,
+    "a5Linear": 0.6044006571339585,
+    "a6Linear": -0.22134668044243178,
+    "a7Linear": 0.053485351070220497,
+    "a8Linear": -0.008239898422493853,
+    "a9Linear": 0.0008525476528328908
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F10:below:9500",
+   "values": {
+    "F10": 9499.999999999998,
+    "B10": 4749.999999999999,
+    "fricA7Linear": 0.05382864420069941,
+    "fricA9Linear": 0.0008559093669327066,
+    "a7Linear": 0.05382864420069941,
+    "a9Linear": 0.0008559093669327066
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F10:at:9500",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F10:above:9500",
+   "values": {
+    "F10": 9500.000000000002,
+    "B10": 4750.000000000001,
+    "fricA3Linear": 2.714265101483395,
+    "fricA4Linear": -1.2039583959234015,
+    "fricA5Linear": 0.6122459267785433,
+    "fricA8Linear": -0.008280531799634292,
+    "a3Linear": 2.714265101483395,
+    "a4Linear": -1.2039583959234015,
+    "a5Linear": 0.6122459267785433,
+    "a8Linear": -0.008280531799634292
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F7:below:6500",
+   "values": {
+    "F7": 6499.999999999999,
+    "F8": 7499.999999999999,
+    "B8": 1249.9999999999998,
+    "fricA2Linear": -5.947274006369702,
+    "fricA4Linear": -1.2039583959234055,
+    "fricA5Linear": 0.6122459267785453,
+    "fricA6Linear": -0.22329514936263012,
+    "fricA7Linear": 0.05382864420069958,
+    "fricA8Linear": -0.008280531799634287,
+    "a1Linear": 5.330511546010058,
+    "a2Linear": -5.947274006369702,
+    "a4Linear": -1.2039583959234055,
+    "a5Linear": 0.6122459267785453,
+    "a6Linear": -0.22329514936263012,
+    "a7Linear": 0.05382864420069958,
+    "a8Linear": -0.008280531799634287
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F7:at:6500",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F7:above:6500",
+   "values": {
+    "F7": 6500.000000000001,
+    "B7": 722.2222222222223,
+    "F8": 7500.000000000001,
+    "B8": 1250.0000000000002,
+    "fricA4Linear": -1.2039583959234015,
+    "fricA5Linear": 0.6122459267785433,
+    "fricA6Linear": -0.22329514936262934,
+    "fricA7Linear": 0.05382864420069928,
+    "fricA8Linear": -0.008280531799634271,
+    "fricA9Linear": 0.0008559093669327066,
+    "a4Linear": -1.2039583959234015,
+    "a5Linear": 0.6122459267785433,
+    "a6Linear": -0.22329514936262934,
+    "a7Linear": 0.05382864420069928,
+    "a8Linear": -0.008280531799634271,
+    "a9Linear": 0.0008559093669327066
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F8:below:7500",
+   "values": {
+    "F8": 7499.999999999999,
+    "B8": 1249.9999999999998
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F8:at:7500",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F8:above:7500",
+   "values": {
+    "F8": 7500.000000000001,
+    "B8": 1250.0000000000002,
+    "fricA4Linear": -1.2039583959234015,
+    "fricA5Linear": 0.6122459267785433,
+    "fricA6Linear": -0.22329514936262934,
+    "fricA7Linear": 0.05382864420069928,
+    "fricA8Linear": -0.008280531799634271,
+    "fricA9Linear": 0.0008559093669327066,
+    "a4Linear": -1.2039583959234015,
+    "a5Linear": 0.6122459267785433,
+    "a6Linear": -0.22329514936262934,
+    "a7Linear": 0.05382864420069928,
+    "a8Linear": -0.008280531799634271,
+    "a9Linear": 0.0008559093669327066
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F9:below:8500",
+   "values": {
+    "F9": 8499.999999999998,
+    "B9": 2124.9999999999995,
+    "F10": 9499.999999999998,
+    "B10": 4749.999999999999,
+    "fricA3Linear": 2.714265101483404,
+    "fricA4Linear": -1.2039583959234055,
+    "fricA5Linear": 0.6122459267785453,
+    "fricA6Linear": -0.22329514936263045,
+    "fricA7Linear": 0.05382864420069948,
+    "fricA8Linear": -0.008280531799634313,
+    "fricA9Linear": 0.0008559093669327118,
+    "a3Linear": 2.714265101483404,
+    "a4Linear": -1.2039583959234055,
+    "a5Linear": 0.6122459267785453,
+    "a6Linear": -0.22329514936263045,
+    "a7Linear": 0.05382864420069948,
+    "a8Linear": -0.008280531799634313,
+    "a9Linear": 0.0008559093669327118
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F9:at:8500",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:F9:above:8500",
+   "values": {
+    "F9": 8500.000000000002,
+    "B9": 2125.0000000000005,
+    "F10": 9500.000000000002,
+    "B10": 4750.000000000001,
+    "fricA2Linear": -5.947274006369682,
+    "fricA3Linear": 2.714265101483395,
+    "fricA4Linear": -1.2039583959234015,
+    "fricA5Linear": 0.6122459267785433,
+    "fricA7Linear": 0.05382864420069931,
+    "fricA8Linear": -0.008280531799634287,
+    "fricA9Linear": 0.0008559093669327003,
+    "a1Linear": 5.33051154601004,
+    "a2Linear": -5.947274006369682,
+    "a3Linear": 2.714265101483395,
+    "a4Linear": -1.2039583959234015,
+    "a5Linear": 0.6122459267785433,
+    "a7Linear": 0.05382864420069931,
+    "a8Linear": -0.008280531799634287,
+    "a9Linear": 0.0008559093669327003
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:1",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:1",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:1",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:2",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:2",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:2",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:3",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:3",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:3",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:4",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:4",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:4",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:5",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:5",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:5",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:6",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:6",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:6",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:7",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:7",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:7",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:8",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:8",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:8",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:9",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:9",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:9",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:below:10",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:at:10",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:NFC:above:10",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:OQ:below:0",
+   "values": {
+    "OQ": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:OQ:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:OQ:above:0",
+   "values": {
+    "OQ": 5e-324,
+    "pitchSyncOQ": 10,
+    "glottalModOQ": 0.1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:SW:below:1",
+   "values": {
+    "SW": 0.9999999999999999
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:SW:at:1",
+   "values": {
+    "SW": 1,
+    "cascadeGain": 0,
+    "parallelVoiceGain": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:SW:above:1",
+   "values": {
+    "SW": 1.0000000000000002
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:TL:below:0",
+   "values": {
+    "TL": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:TL:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:TL:above:0",
+   "values": {
+    "TL": 5e-324,
+    "effortBaseTL": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ug:below:0",
+   "values": {
+    "Ug": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ug:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:Ug:above:0",
+   "values": {
+    "Ug": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricFrontCavityCm:below:0",
+   "values": {
+    "fricFrontCavityCm": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricFrontCavityCm:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricFrontCavityCm:above:0",
+   "values": {
+    "fricFrontCavityCm": 5e-324,
+    "fricCavityHz": {
+     "$f64": "Infinity"
+    }
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricationMode:below:0.5",
+   "values": {
+    "fricationMode": 0.49999999999999994
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricationMode:at:0.5",
+   "values": {
+    "fricationMode": 0.5
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:fricationMode:above:0.5",
+   "values": {
+    "fricationMode": 0.5000000000000001
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalMurmurStrength:below:0",
+   "values": {
+    "nasalMurmurStrength": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalMurmurStrength:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalMurmurStrength:above:0",
+   "values": {
+    "nasalMurmurStrength": 5e-324,
+    "nasalMurmurStrengthClamped": 5e-324,
+    "nasalParallelDb": 2.96e-322,
+    "anLinear": 0.0012303916502879625,
+    "anGainScaled": 0.0012303916502879625
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:below:0",
+   "values": {
+    "nasalPlaceIndex": -5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:at:0",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:above:0",
+   "values": {
+    "nasalPlaceIndex": 5e-324
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:below:1",
+   "values": {
+    "nasalPlaceIndex": 0.9999999999999999
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:at:1",
+   "values": {
+    "nasalPlaceIndex": 1,
+    "nasalPlaceFnz": 1000
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:above:1",
+   "values": {
+    "nasalPlaceIndex": 1.0000000000000002
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:below:2",
+   "values": {
+    "nasalPlaceIndex": 1.9999999999999998
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:at:2",
+   "values": {
+    "nasalPlaceIndex": 2,
+    "nasalPlaceFnz": 1780
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:above:2",
+   "values": {
+    "nasalPlaceIndex": 2.0000000000000004
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:below:3",
+   "values": {
+    "nasalPlaceIndex": 2.9999999999999996
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:at:3",
+   "values": {
+    "nasalPlaceIndex": 3,
+    "nasalPlaceFnz": 3700
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:nasalPlaceIndex:above:3",
+   "values": {
+    "nasalPlaceIndex": 3.0000000000000004
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:below:1",
+   "values": {
+    "sourceMode": 0.9999999999999999,
+    "pitchSyncSource": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:at:1",
+   "values": {},
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:above:1",
+   "values": {
+    "sourceMode": 1.0000000000000002,
+    "pitchSyncSource": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:below:2",
+   "values": {
+    "sourceMode": 1.9999999999999998,
+    "pitchSyncSource": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:at:2",
+   "values": {
+    "sourceMode": 2,
+    "pitchSyncSource": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceBypassSwitch": 1,
+    "sourceDirectSwitch": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  },
+  {
+   "frame": "boundary:sourceMode:above:2",
+   "values": {
+    "sourceMode": 2.0000000000000004,
+    "pitchSyncSource": 1,
+    "lfSourceSwitch": 0,
+    "impulseSourceSwitch": 1,
+    "sourceDirectSwitch": 0,
+    "sourceDiffSwitch": 1
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 10
+  }
+ ],
+ "baseProvenance": [
+  {
+   "subject": "realize:hpcLength",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcF1",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcF2",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcF3",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcF4",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcB1",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcB2",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcB3",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:hpcB4",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  },
+  {
+   "subject": "realize:NFC",
+   "citations": [
+    "Laine 1988 Fig. 18"
+   ]
+  }
+ ]
+}

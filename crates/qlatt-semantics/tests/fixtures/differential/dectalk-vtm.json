@@ -1,0 +1,793 @@
+{
+ "contract": 1,
+ "id": "dectalk-vtm",
+ "kind": "experiment",
+ "sampleRate": 44100,
+ "document": {
+  "bacon": "0.1",
+  "name": "dectalk-vtm",
+  "defaultScheduling": "step",
+  "params": {
+   "run": {
+    "type": "float",
+    "range": [
+     0,
+     1
+    ],
+    "default": 0,
+    "description": "1 while packets are being sent; a rise starts a run from DECtalk's start-up state"
+   },
+   "speaker_epoch": {
+    "type": "float",
+    "default": 0,
+    "description": "Count of speaker definition packets sent so far; a change reloads the definition at that frame"
+   },
+   "lang_curr": {
+    "type": "int",
+    "range": [
+     0,
+     2
+    ],
+    "default": 0,
+    "description": "0 English, 1 French, 2 German (INCLUDE/kernel.h:423-425)"
+   },
+   "vol_att": {
+    "type": "int",
+    "range": [
+     0,
+     140
+    ],
+    "default": 100,
+    "description": "Output volume, pKsd_t->vol_att"
+   },
+   "F1": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_F1"
+   },
+   "A2_CODE": {
+    "type": "int",
+    "default": 0,
+    "description": "OUT_A2: frication gain control code"
+   },
+   "F0": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Fundamental frequency; OUT_T0 is F0 x 10"
+   },
+   "F2": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_F2"
+   },
+   "F3": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_F3"
+   },
+   "B2": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_B2"
+   },
+   "B3": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_B3"
+   },
+   "PH": {
+    "type": "int",
+    "default": 0,
+    "description": "OUT_PH: (font << 8) | phoneme code"
+   },
+   "F4": {
+    "type": "int",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_F4"
+   },
+   "AG": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 100",
+    "description": "OUT_AG"
+   },
+   "AL": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 10",
+    "description": "OUT_AL"
+   },
+   "AREA_N": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 10",
+    "description": "OUT_AN"
+   },
+   "ABLADE": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 10",
+    "description": "OUT_ABLADE"
+   },
+   "PS": {
+    "type": "int",
+    "default": 0,
+    "unit": "cm H2O x 100",
+    "description": "OUT_PS"
+   },
+   "CNK": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 100",
+    "description": "OUT_CNK"
+   },
+   "DC": {
+    "type": "int",
+    "default": 0,
+    "unit": "%",
+    "description": "OUT_DC"
+   },
+   "UE": {
+    "type": "int",
+    "default": 0,
+    "unit": "cm3/s",
+    "description": "OUT_UE"
+   },
+   "BRST": {
+    "type": "int",
+    "default": 0,
+    "description": "OUT_BRST"
+   },
+   "ATB": {
+    "type": "int",
+    "default": 0,
+    "unit": "mm2 x 10",
+    "description": "OUT_ATB"
+   },
+   "PLACE": {
+    "type": "int",
+    "default": 0,
+    "description": "OUT_PLACE"
+   },
+   "last_voice": {
+    "type": "int",
+    "default": 0
+   },
+   "NOM_Open_Quo": {
+    "type": "int",
+    "default": 0,
+    "unit": "%"
+   },
+   "Tiltm": {
+    "type": "int",
+    "default": 0,
+    "unit": "dB"
+   },
+   "SPD_R4CB": {
+    "type": "int",
+    "default": 3503,
+    "unit": "Hz"
+   },
+   "SPD_R4CC": {
+    "type": "int",
+    "default": 260,
+    "unit": "Hz"
+   },
+   "SPD_R5CB": {
+    "type": "int",
+    "default": 6000,
+    "unit": "Hz"
+   },
+   "SPD_R5CC": {
+    "type": "int",
+    "default": 6000,
+    "unit": "Hz"
+   },
+   "SPD_R4PB": {
+    "type": "int",
+    "default": 3550,
+    "unit": "Hz"
+   },
+   "SPD_R5PB": {
+    "type": "int",
+    "default": 4850,
+    "unit": "Hz"
+   },
+   "SPD_T0JIT": {
+    "type": "int",
+    "default": 0
+   },
+   "SPD_R5CA": {
+    "type": "int",
+    "default": 87,
+    "unit": "dB"
+   },
+   "SPD_R4CA": {
+    "type": "int",
+    "default": 66,
+    "unit": "dB"
+   },
+   "SPD_R3CA": {
+    "type": "int",
+    "default": 58,
+    "unit": "dB"
+   },
+   "SPD_R2CA": {
+    "type": "int",
+    "default": 59,
+    "unit": "dB"
+   },
+   "SPD_R1CA": {
+    "type": "int",
+    "default": 76,
+    "unit": "dB"
+   },
+   "SPD_NOPEN1": {
+    "type": "int",
+    "default": 9800
+   },
+   "SPD_NOPEN2": {
+    "type": "int",
+    "default": 0
+   },
+   "SPD_ATURB": {
+    "type": "int",
+    "default": 0,
+    "unit": "dB"
+   },
+   "SPD_AFGAIN": {
+    "type": "int",
+    "default": 64,
+    "unit": "dB"
+   },
+   "SPD_AZGAIN": {
+    "type": "int",
+    "default": 65,
+    "unit": "dB"
+   },
+   "SPD_APGAIN": {
+    "type": "int",
+    "default": 64,
+    "unit": "dB"
+   },
+   "SPD_SEX": {
+    "type": "int",
+    "default": 1
+   },
+   "AV": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_AV; replaced by hlsyn's NAV. Unread."
+   },
+   "AH": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_AP (aspiration); replaced by NAH. Unread."
+   },
+   "A3": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_A3; replaced by NA3F. Unread."
+   },
+   "A4": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_A4; replaced by NA4F. Unread."
+   },
+   "A5": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_A5; replaced by NA5F. Unread."
+   },
+   "A6": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_A6; replaced by NA6F. Unread."
+   },
+   "AB": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_AB; replaced by NAB. Unread."
+   },
+   "TL": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "OUT_TLT; replaced by NTL. Unread."
+   },
+   "B1": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_B1; replaced by NB1. Unread."
+   },
+   "FNZ": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_FZ; replaced by NFNZ. Unread."
+   },
+   "FNP": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_FNP; replaced by NFNP. Unread."
+   },
+   "BNP": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "OUT_BNP; replaced by NBNP, which the generator does not read either. Unread."
+   },
+   "B4": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Voice cascade B4 as a frame column. Unread; see SPD_R4CC."
+   },
+   "F5": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Voice cascade F5 as a frame column. Unread; see SPD_R5CB."
+   },
+   "B5": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Voice cascade B5 as a frame column. Unread; see SPD_R5CC."
+   },
+   "breathiness": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Voice BR as a frame column. Unread; see SPD_ATURB."
+   },
+   "sourceMode": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph source selector. Unread."
+   },
+   "lfMode": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph LF source mode. Unread."
+   },
+   "Rd": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph LF shape. Unread."
+   },
+   "RdRef": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph LF reference shape. Unread."
+   },
+   "OQ": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph open quotient. Unread."
+   },
+   "flutter": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph F0 flutter. Unread."
+   },
+   "jitter": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph jitter. Unread."
+   },
+   "EePhraseDb": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph phrase-level excitation. Unread."
+   },
+   "RdPhraseOffset": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph phrase-level Rd offset. Unread."
+   },
+   "FGP": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph glottal pole frequency. Unread."
+   },
+   "BGP": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph glottal pole bandwidth. Unread."
+   },
+   "FGZ": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph glottal zero frequency. Unread."
+   },
+   "BGZ": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph glottal zero bandwidth. Unread."
+   },
+   "BGS": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph second glottal pole bandwidth. Unread."
+   },
+   "BNZ": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph nasal zero bandwidth. Unread."
+   },
+   "AN": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph nasal amplitude (not OUT_AN, which is AREA_N). Unread."
+   },
+   "F6": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph sixth formant. Unread."
+   },
+   "B6": {
+    "type": "float",
+    "default": 0,
+    "unit": "Hz",
+    "description": "Klatt-graph sixth formant bandwidth. Unread."
+   },
+   "NFC": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph cascade formant count. Unread."
+   },
+   "A1": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel F1 amplitude. Unread."
+   },
+   "A2": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel F2 amplitude (not OUT_A2, which is A2_CODE). Unread."
+   },
+   "A7": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel amplitude. Unread."
+   },
+   "A8": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel amplitude. Unread."
+   },
+   "A9": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel amplitude. Unread."
+   },
+   "A10": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel amplitude. Unread."
+   },
+   "AVS": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph parallel voicing amplitude. Unread."
+   },
+   "SW": {
+    "type": "float",
+    "default": 0,
+    "description": "Klatt-graph cascade/parallel switch. Unread."
+   },
+   "AF": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph frication amplitude. Unread."
+   },
+   "GO": {
+    "type": "float",
+    "default": 0,
+    "unit": "dB",
+    "description": "Klatt-graph overall gain. Unread."
+   }
+  },
+  "constants": {},
+  "realize": {
+   "OUT_T0": {
+    "expr": "round(F0 * 10.0)",
+    "deps": [
+     "F0"
+    ],
+    "step": true
+   }
+  }
+ },
+ "sources": {
+  "": {
+   "resource": "/experiments/dectalk-vtm/semantics.yaml",
+   "line": 12,
+   "column": 1
+  },
+  "/realize/OUT_T0": {
+   "resource": "/experiments/dectalk-vtm/semantics.yaml",
+   "line": 180,
+   "column": 5
+  }
+ },
+ "order": [
+  "OUT_T0"
+ ],
+ "tolerance": {
+  "OUT_T0": "exact"
+ },
+ "frames": [
+  {
+   "id": "defaults",
+   "why": "parameter defaults only",
+   "params": {}
+  },
+  {
+   "id": "range-min",
+   "why": "every ranged input at its min",
+   "params": {
+    "run": 0,
+    "lang_curr": 0,
+    "vol_att": 0
+   }
+  },
+  {
+   "id": "range-mid",
+   "why": "every ranged input at its mid",
+   "params": {
+    "run": 0.5,
+    "lang_curr": 1,
+    "vol_att": 70
+   }
+  },
+  {
+   "id": "range-max",
+   "why": "every ranged input at its max",
+   "params": {
+    "run": 1,
+    "lang_curr": 2,
+    "vol_att": 140
+   }
+  },
+  {
+   "id": "nan-inputs",
+   "why": "every ranged input NaN (invalid builtin inputs, range diagnostics)",
+   "params": {
+    "run": {
+     "$f64": "NaN"
+    },
+    "lang_curr": {
+     "$f64": "NaN"
+    },
+    "vol_att": {
+     "$f64": "NaN"
+    }
+   }
+  },
+  {
+   "id": "infinite-inputs",
+   "why": "every ranged input +Infinity",
+   "params": {
+    "run": {
+     "$f64": "Infinity"
+    },
+    "lang_curr": {
+     "$f64": "Infinity"
+    },
+    "vol_att": {
+     "$f64": "Infinity"
+    }
+   }
+  }
+ ],
+ "reference": [
+  {
+   "frame": "defaults",
+   "values": {
+    "run": 0,
+    "speaker_epoch": 0,
+    "lang_curr": 0,
+    "vol_att": 100,
+    "F1": 0,
+    "A2_CODE": 0,
+    "F0": 0,
+    "F2": 0,
+    "F3": 0,
+    "B2": 0,
+    "B3": 0,
+    "PH": 0,
+    "F4": 0,
+    "AG": 0,
+    "AL": 0,
+    "AREA_N": 0,
+    "ABLADE": 0,
+    "PS": 0,
+    "CNK": 0,
+    "DC": 0,
+    "UE": 0,
+    "BRST": 0,
+    "ATB": 0,
+    "PLACE": 0,
+    "last_voice": 0,
+    "NOM_Open_Quo": 0,
+    "Tiltm": 0,
+    "SPD_R4CB": 3503,
+    "SPD_R4CC": 260,
+    "SPD_R5CB": 6000,
+    "SPD_R5CC": 6000,
+    "SPD_R4PB": 3550,
+    "SPD_R5PB": 4850,
+    "SPD_T0JIT": 0,
+    "SPD_R5CA": 87,
+    "SPD_R4CA": 66,
+    "SPD_R3CA": 58,
+    "SPD_R2CA": 59,
+    "SPD_R1CA": 76,
+    "SPD_NOPEN1": 9800,
+    "SPD_NOPEN2": 0,
+    "SPD_ATURB": 0,
+    "SPD_AFGAIN": 64,
+    "SPD_AZGAIN": 65,
+    "SPD_APGAIN": 64,
+    "SPD_SEX": 1,
+    "AV": 0,
+    "AH": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0,
+    "AB": 0,
+    "TL": 0,
+    "B1": 0,
+    "FNZ": 0,
+    "FNP": 0,
+    "BNP": 0,
+    "B4": 0,
+    "F5": 0,
+    "B5": 0,
+    "breathiness": 0,
+    "sourceMode": 0,
+    "lfMode": 0,
+    "Rd": 0,
+    "RdRef": 0,
+    "OQ": 0,
+    "flutter": 0,
+    "jitter": 0,
+    "EePhraseDb": 0,
+    "RdPhraseOffset": 0,
+    "FGP": 0,
+    "BGP": 0,
+    "FGZ": 0,
+    "BGZ": 0,
+    "BGS": 0,
+    "BNZ": 0,
+    "AN": 0,
+    "F6": 0,
+    "B6": 0,
+    "NFC": 0,
+    "A1": 0,
+    "A2": 0,
+    "A7": 0,
+    "A8": 0,
+    "A9": 0,
+    "A10": 0,
+    "AVS": 0,
+    "SW": 0,
+    "AF": 0,
+    "GO": 0,
+    "OUT_T0": 0,
+    "sampleRate": 44100
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-min",
+   "values": {
+    "vol_att": 0
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-mid",
+   "values": {
+    "run": 0.5,
+    "lang_curr": 1,
+    "vol_att": 70
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "range-max",
+   "values": {
+    "run": 1,
+    "lang_curr": 2,
+    "vol_att": 140
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "nan-inputs",
+   "values": {
+    "run": {
+     "$f64": "NaN"
+    },
+    "lang_curr": {
+     "$f64": "NaN"
+    },
+    "vol_att": {
+     "$f64": "NaN"
+    }
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  },
+  {
+   "frame": "infinite-inputs",
+   "values": {
+    "run": {
+     "$f64": "Infinity"
+    },
+    "lang_curr": {
+     "$f64": "Infinity"
+    },
+    "vol_att": {
+     "$f64": "Infinity"
+    }
+   },
+   "absent": [],
+   "errors": [],
+   "diagnostics": [],
+   "provenance": 0
+  }
+ ],
+ "baseProvenance": []
+}

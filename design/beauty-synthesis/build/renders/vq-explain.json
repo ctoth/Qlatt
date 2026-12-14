@@ -1,0 +1,7290 @@
+{
+  "phrase": "she sees a calm blue moon",
+  "whyDecisionId": null,
+  "totalDecisionCount": 500,
+  "rangeApplied": null,
+  "rangeMatchedCount": 500,
+  "subjectFilterApplied": null,
+  "decisions": [
+    {
+      "id": "d000001",
+      "seq": 1,
+      "stage": "frontend",
+      "type": "lowering_spec_validated",
+      "subject": "lowering_spec:qlatt-beauty-track-lowering",
+      "reason": "Loaded validated track lowering spec qlatt-beauty-track-lowering",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/frontend.yaml"
+      ]
+    },
+    {
+      "id": "d000002",
+      "seq": 2,
+      "stage": "frontend",
+      "type": "speaker_profile_selected",
+      "subject": "speaker_profile",
+      "reason": "Resolved speaker profile base_f0_hz=110, formant_scale=1, rd_default=0.7, spectral_tilt_offset_db=0",
+      "citations": [
+        "/rules/policy/speaker-profile.yaml",
+        "O'Shaughnessy 1976",
+        "Kent & Vorperian 2018",
+        "Fant 1997 Table 1",
+        "Klatt & Klatt 1990"
+      ]
+    },
+    {
+      "id": "d000003",
+      "seq": 3,
+      "stage": "frontend",
+      "type": "source_contour_selected",
+      "subject": "source_contour",
+      "reason": "Resolved source contour preset=modal, source_mode=1, rd=0.7, rd_ref=0.7, base_f0_hz=110",
+      "citations": [
+        "/rules/policy/source-contour.yaml",
+        "Fant 1997 Table 1",
+        "Gobl 2003",
+        "Klatt & Klatt 1990",
+        "Burkhardt 2009"
+      ]
+    },
+    {
+      "id": "d000004",
+      "seq": 4,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:she",
+      "reason": "Used CMU dictionary pronunciation for 'she'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000005",
+      "seq": 5,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:sees",
+      "reason": "Used CMU dictionary pronunciation for 'sees'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000006",
+      "seq": 6,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:a",
+      "reason": "Used CMU dictionary pronunciation for 'a'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000007",
+      "seq": 7,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:calm",
+      "reason": "Used CMU dictionary pronunciation for 'calm'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000008",
+      "seq": 8,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:blue",
+      "reason": "Used CMU dictionary pronunciation for 'blue'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000009",
+      "seq": 9,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:moon",
+      "reason": "Used CMU dictionary pronunciation for 'moon'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000010",
+      "seq": 10,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:0:SH",
+      "reason": "Selected inventory target 'SH' for source phoneme 'SH'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000011",
+      "seq": 11,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:1:IY",
+      "reason": "Selected inventory target 'IY' for source phoneme 'IY'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000012",
+      "seq": 12,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:2:S",
+      "reason": "Selected inventory target 'S' for source phoneme 'S'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000013",
+      "seq": 13,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:3:IY",
+      "reason": "Selected inventory target 'IY' for source phoneme 'IY'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000014",
+      "seq": 14,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:4:Z",
+      "reason": "Selected inventory target 'Z' for source phoneme 'Z'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000015",
+      "seq": 15,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:5:AH",
+      "reason": "Selected inventory target 'AH' for source phoneme 'AH'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000006"
+      ]
+    },
+    {
+      "id": "d000016",
+      "seq": 16,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:6:K",
+      "reason": "Selected inventory target 'K' for source phoneme 'K'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000007"
+      ]
+    },
+    {
+      "id": "d000017",
+      "seq": 17,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:7:AA",
+      "reason": "Selected inventory target 'AA' for source phoneme 'AA'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000007"
+      ]
+    },
+    {
+      "id": "d000018",
+      "seq": 18,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:8:M",
+      "reason": "Selected inventory target 'M' for source phoneme 'M'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000007"
+      ]
+    },
+    {
+      "id": "d000019",
+      "seq": 19,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:9:B",
+      "reason": "Selected inventory target 'B' for source phoneme 'B'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000008"
+      ]
+    },
+    {
+      "id": "d000020",
+      "seq": 20,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:10:L",
+      "reason": "Selected inventory target 'L' for source phoneme 'L'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000008"
+      ]
+    },
+    {
+      "id": "d000021",
+      "seq": 21,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:11:UW",
+      "reason": "Selected inventory target 'UW' for source phoneme 'UW'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000008"
+      ]
+    },
+    {
+      "id": "d000022",
+      "seq": 22,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:12:M",
+      "reason": "Selected inventory target 'M' for source phoneme 'M'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000009"
+      ]
+    },
+    {
+      "id": "d000023",
+      "seq": 23,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:13:UW",
+      "reason": "Selected inventory target 'UW' for source phoneme 'UW'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000009"
+      ]
+    },
+    {
+      "id": "d000024",
+      "seq": 24,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:14:N",
+      "reason": "Selected inventory target 'N' for source phoneme 'N'",
+      "citations": [
+        "/rules/frontends/qlatt-beauty/inventory.yaml"
+      ],
+      "parents": [
+        "d000009"
+      ]
+    },
+    {
+      "id": "d000025",
+      "seq": 25,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "remap_stops_to_closures match in phase structural",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000016"
+      ]
+    },
+    {
+      "id": "d000026",
+      "seq": 26,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "remap_stops_to_closures rewrite in phase structural",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000025"
+      ]
+    },
+    {
+      "id": "d000027",
+      "seq": 27,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_9",
+      "reason": "remap_stops_to_closures match in phase structural",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000019"
+      ]
+    },
+    {
+      "id": "d000028",
+      "seq": 28,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_9",
+      "reason": "remap_stops_to_closures rewrite in phase structural",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000027"
+      ]
+    },
+    {
+      "id": "d000029",
+      "seq": 29,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "insert_mapped_voiceless_release_and_aspiration match in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (English sentence VOT defaults: initial /p/=28, /t/=39, /k/=43 ms; non-initial /p/=34, /t/=37, /k/=49 ms)",
+        "Stevens 1998",
+        "Allen et al. 1987"
+      ]
+    },
+    {
+      "id": "d000030",
+      "seq": 30,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "insert_mapped_voiceless_release_and_aspiration rewrite in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (English sentence VOT defaults: initial /p/=28, /t/=39, /k/=43 ms; non-initial /p/=34, /t/=37, /k/=49 ms)",
+        "Stevens 1998",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000029"
+      ]
+    },
+    {
+      "id": "d000031",
+      "seq": 31,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "insert_mapped_voiced_release match in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (English voiced stop short-lag mode for /b d g/ in initial position)",
+        "Stevens 1998",
+        "Allen et al. 1987"
+      ]
+    },
+    {
+      "id": "d000032",
+      "seq": 32,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "insert_mapped_voiced_release rewrite in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (English voiced stop short-lag mode for /b d g/ in initial position)",
+        "Stevens 1998",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000031"
+      ]
+    },
+    {
+      "id": "d000033",
+      "seq": 33,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000011"
+      ]
+    },
+    {
+      "id": "d000034",
+      "seq": 34,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000033"
+      ]
+    },
+    {
+      "id": "d000035",
+      "seq": 35,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000013"
+      ]
+    },
+    {
+      "id": "d000036",
+      "seq": 36,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000035"
+      ]
+    },
+    {
+      "id": "d000037",
+      "seq": 37,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000015"
+      ]
+    },
+    {
+      "id": "d000038",
+      "seq": 38,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000037"
+      ]
+    },
+    {
+      "id": "d000039",
+      "seq": 39,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ]
+    },
+    {
+      "id": "d000040",
+      "seq": 40,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000039"
+      ]
+    },
+    {
+      "id": "d000041",
+      "seq": 41,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000021"
+      ]
+    },
+    {
+      "id": "d000042",
+      "seq": 42,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000041"
+      ]
+    },
+    {
+      "id": "d000043",
+      "seq": 43,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "syllable_count_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000023"
+      ]
+    },
+    {
+      "id": "d000044",
+      "seq": 44,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "syllable_count_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1976 Rule 4 (polysyllabic shortening)"
+      ],
+      "parents": [
+        "d000043"
+      ]
+    },
+    {
+      "id": "d000045",
+      "seq": 45,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000010"
+      ]
+    },
+    {
+      "id": "d000046",
+      "seq": 46,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000045"
+      ]
+    },
+    {
+      "id": "d000047",
+      "seq": 47,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000012"
+      ]
+    },
+    {
+      "id": "d000048",
+      "seq": 48,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000047"
+      ]
+    },
+    {
+      "id": "d000049",
+      "seq": 49,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000014"
+      ]
+    },
+    {
+      "id": "d000050",
+      "seq": 50,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000049"
+      ]
+    },
+    {
+      "id": "d000051",
+      "seq": 51,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000030"
+      ]
+    },
+    {
+      "id": "d000052",
+      "seq": 52,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000051"
+      ]
+    },
+    {
+      "id": "d000053",
+      "seq": 53,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ]
+    },
+    {
+      "id": "d000054",
+      "seq": 54,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000053"
+      ]
+    },
+    {
+      "id": "d000055",
+      "seq": 55,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ]
+    },
+    {
+      "id": "d000056",
+      "seq": 56,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000055"
+      ]
+    },
+    {
+      "id": "d000057",
+      "seq": 57,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000018"
+      ]
+    },
+    {
+      "id": "d000058",
+      "seq": 58,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000057"
+      ]
+    },
+    {
+      "id": "d000059",
+      "seq": 59,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000032"
+      ]
+    },
+    {
+      "id": "d000060",
+      "seq": 60,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000059"
+      ]
+    },
+    {
+      "id": "d000061",
+      "seq": 61,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ]
+    },
+    {
+      "id": "d000062",
+      "seq": 62,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000061"
+      ]
+    },
+    {
+      "id": "d000063",
+      "seq": 63,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ]
+    },
+    {
+      "id": "d000064",
+      "seq": 64,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000063"
+      ]
+    },
+    {
+      "id": "d000065",
+      "seq": 65,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000022"
+      ]
+    },
+    {
+      "id": "d000066",
+      "seq": 66,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000065"
+      ]
+    },
+    {
+      "id": "d000067",
+      "seq": 67,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "cluster_position_annotation match in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000024"
+      ]
+    },
+    {
+      "id": "d000068",
+      "seq": 68,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "cluster_position_annotation rewrite in phase annotation",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000067"
+      ]
+    },
+    {
+      "id": "d000069",
+      "seq": 69,
+      "stage": "prosody",
+      "type": "accent_policy_selected",
+      "subject": "utterance:0",
+      "reason": "Applied accent policy require_content_word=true, required_stress=1, carrier_selection=first_primary_stress, function_words=170",
+      "citations": [
+        "/rules/frontends/qlatt-english/policy/accent-policy.yaml",
+        "O'Shaughnessy 1976",
+        "Allen 1987"
+      ]
+    },
+    {
+      "id": "d000070",
+      "seq": 70,
+      "stage": "prosody",
+      "type": "tune_selected",
+      "subject": "phrase:0",
+      "reason": "Selected declarative tune for punctuation <default> with hasPrenuclearAccent=true, nuclear=H*+L, edge=L- L%",
+      "citations": [
+        "/rules/frontends/qlatt-english/policy/tune-grammar.yaml",
+        "Pierrehumbert 1980",
+        "Ladd 2008 Ch.3"
+      ]
+    },
+    {
+      "id": "d000071",
+      "seq": 71,
+      "stage": "prosody",
+      "type": "prosodic_annotation",
+      "subject": "phrase:0",
+      "reason": "Identified phrase with 4 content words, nuclear accent on \"moon\"",
+      "citations": [
+        "Silverman 1992",
+        "O'Shaughnessy 1976",
+        "Allen 1987"
+      ]
+    },
+    {
+      "id": "d000072",
+      "seq": 72,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "non_word_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000050"
+      ]
+    },
+    {
+      "id": "d000073",
+      "seq": 73,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "non_word_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000072"
+      ]
+    },
+    {
+      "id": "d000074",
+      "seq": 74,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "non_word_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000058"
+      ]
+    },
+    {
+      "id": "d000075",
+      "seq": 75,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "non_word_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000074"
+      ]
+    },
+    {
+      "id": "d000076",
+      "seq": 76,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "non_word_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000064"
+      ]
+    },
+    {
+      "id": "d000077",
+      "seq": 77,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "non_word_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000076"
+      ]
+    },
+    {
+      "id": "d000078",
+      "seq": 78,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "non_word_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000068"
+      ]
+    },
+    {
+      "id": "d000079",
+      "seq": 79,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "non_word_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000078"
+      ]
+    },
+    {
+      "id": "d000080",
+      "seq": 80,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "word_medial_consonant_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000077"
+      ]
+    },
+    {
+      "id": "d000081",
+      "seq": 81,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "word_medial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000080"
+      ]
+    },
+    {
+      "id": "d000082",
+      "seq": 82,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "word_initial_lengthening match in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000046"
+      ]
+    },
+    {
+      "id": "d000083",
+      "seq": 83,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "word_initial_lengthening rewrite in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000082"
+      ]
+    },
+    {
+      "id": "d000084",
+      "seq": 84,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "word_initial_lengthening match in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000048"
+      ]
+    },
+    {
+      "id": "d000085",
+      "seq": 85,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "word_initial_lengthening rewrite in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000084"
+      ]
+    },
+    {
+      "id": "d000086",
+      "seq": 86,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "word_initial_lengthening match in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000052"
+      ]
+    },
+    {
+      "id": "d000087",
+      "seq": 87,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "word_initial_lengthening rewrite in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000086"
+      ]
+    },
+    {
+      "id": "d000088",
+      "seq": 88,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "word_initial_lengthening match in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000060"
+      ]
+    },
+    {
+      "id": "d000089",
+      "seq": 89,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "word_initial_lengthening rewrite in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000088"
+      ]
+    },
+    {
+      "id": "d000090",
+      "seq": 90,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "word_initial_lengthening match in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000066"
+      ]
+    },
+    {
+      "id": "d000091",
+      "seq": 91,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "word_initial_lengthening rewrite in phase duration",
+      "citations": [
+        "White 2014"
+      ],
+      "parents": [
+        "d000090"
+      ]
+    },
+    {
+      "id": "d000092",
+      "seq": 92,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000034"
+      ]
+    },
+    {
+      "id": "d000093",
+      "seq": 93,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000092"
+      ]
+    },
+    {
+      "id": "d000094",
+      "seq": 94,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000036"
+      ]
+    },
+    {
+      "id": "d000095",
+      "seq": 95,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000094"
+      ]
+    },
+    {
+      "id": "d000096",
+      "seq": 96,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000038"
+      ]
+    },
+    {
+      "id": "d000097",
+      "seq": 97,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000096"
+      ]
+    },
+    {
+      "id": "d000098",
+      "seq": 98,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000040"
+      ]
+    },
+    {
+      "id": "d000099",
+      "seq": 99,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000098"
+      ]
+    },
+    {
+      "id": "d000100",
+      "seq": 100,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000042"
+      ]
+    },
+    {
+      "id": "d000101",
+      "seq": 101,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000100"
+      ]
+    },
+    {
+      "id": "d000102",
+      "seq": 102,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "stress_duration match in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000044"
+      ]
+    },
+    {
+      "id": "d000103",
+      "seq": 103,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "stress_duration rewrite in phase duration",
+      "citations": [
+        "Klatt 1976"
+      ],
+      "parents": [
+        "d000102"
+      ]
+    },
+    {
+      "id": "d000104",
+      "seq": 104,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "accent_vowel_lengthening match in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000095"
+      ]
+    },
+    {
+      "id": "d000105",
+      "seq": 105,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "accent_vowel_lengthening rewrite in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000104"
+      ]
+    },
+    {
+      "id": "d000106",
+      "seq": 106,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "accent_vowel_lengthening match in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000099"
+      ]
+    },
+    {
+      "id": "d000107",
+      "seq": 107,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "accent_vowel_lengthening rewrite in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000106"
+      ]
+    },
+    {
+      "id": "d000108",
+      "seq": 108,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "accent_vowel_lengthening match in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000101"
+      ]
+    },
+    {
+      "id": "d000109",
+      "seq": 109,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "accent_vowel_lengthening rewrite in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000108"
+      ]
+    },
+    {
+      "id": "d000110",
+      "seq": 110,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "accent_vowel_lengthening match in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000103"
+      ]
+    },
+    {
+      "id": "d000111",
+      "seq": 111,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "accent_vowel_lengthening rewrite in phase duration",
+      "citations": [
+        "van Santen 1994 (pitch accent x stress amplificatory interaction)",
+        "White 2014",
+        "Turk & Shattuck-Hufnagel 2007 (accent lengthening greatest on primary stress)"
+      ],
+      "parents": [
+        "d000110"
+      ]
+    },
+    {
+      "id": "d000112",
+      "seq": 112,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000083"
+      ]
+    },
+    {
+      "id": "d000113",
+      "seq": 113,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000112"
+      ]
+    },
+    {
+      "id": "d000114",
+      "seq": 114,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000085"
+      ]
+    },
+    {
+      "id": "d000115",
+      "seq": 115,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000114"
+      ]
+    },
+    {
+      "id": "d000116",
+      "seq": 116,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000073"
+      ]
+    },
+    {
+      "id": "d000117",
+      "seq": 117,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000116"
+      ]
+    },
+    {
+      "id": "d000118",
+      "seq": 118,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000087"
+      ]
+    },
+    {
+      "id": "d000119",
+      "seq": 119,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000118"
+      ]
+    },
+    {
+      "id": "d000120",
+      "seq": 120,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000054"
+      ]
+    },
+    {
+      "id": "d000121",
+      "seq": 121,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000120"
+      ]
+    },
+    {
+      "id": "d000122",
+      "seq": 122,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000056"
+      ]
+    },
+    {
+      "id": "d000123",
+      "seq": 123,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000122"
+      ]
+    },
+    {
+      "id": "d000124",
+      "seq": 124,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000075"
+      ]
+    },
+    {
+      "id": "d000125",
+      "seq": 125,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000124"
+      ]
+    },
+    {
+      "id": "d000126",
+      "seq": 126,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000089"
+      ]
+    },
+    {
+      "id": "d000127",
+      "seq": 127,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000126"
+      ]
+    },
+    {
+      "id": "d000128",
+      "seq": 128,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000062"
+      ]
+    },
+    {
+      "id": "d000129",
+      "seq": 129,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000128"
+      ]
+    },
+    {
+      "id": "d000130",
+      "seq": 130,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000081"
+      ]
+    },
+    {
+      "id": "d000131",
+      "seq": 131,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000130"
+      ]
+    },
+    {
+      "id": "d000132",
+      "seq": 132,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000091"
+      ]
+    },
+    {
+      "id": "d000133",
+      "seq": 133,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000132"
+      ]
+    },
+    {
+      "id": "d000134",
+      "seq": 134,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "cluster_shortening match in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000079"
+      ]
+    },
+    {
+      "id": "d000135",
+      "seq": 135,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "cluster_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1973 (cluster shortening)"
+      ],
+      "parents": [
+        "d000134"
+      ]
+    },
+    {
+      "id": "d000136",
+      "seq": 136,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000093"
+      ]
+    },
+    {
+      "id": "d000137",
+      "seq": 137,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000136"
+      ]
+    },
+    {
+      "id": "d000138",
+      "seq": 138,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000105"
+      ]
+    },
+    {
+      "id": "d000139",
+      "seq": 139,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000138"
+      ]
+    },
+    {
+      "id": "d000140",
+      "seq": 140,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000097"
+      ]
+    },
+    {
+      "id": "d000141",
+      "seq": 141,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000140"
+      ]
+    },
+    {
+      "id": "d000142",
+      "seq": 142,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000107"
+      ]
+    },
+    {
+      "id": "d000143",
+      "seq": 143,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000142"
+      ]
+    },
+    {
+      "id": "d000144",
+      "seq": 144,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000109"
+      ]
+    },
+    {
+      "id": "d000145",
+      "seq": 145,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000144"
+      ]
+    },
+    {
+      "id": "d000146",
+      "seq": 146,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "vowel_shortening match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000111"
+      ]
+    },
+    {
+      "id": "d000147",
+      "seq": 147,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "vowel_shortening rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Allen et al. 1987",
+        "Klatt 1979"
+      ],
+      "parents": [
+        "d000146"
+      ]
+    },
+    {
+      "id": "d000148",
+      "seq": 148,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000137"
+      ]
+    },
+    {
+      "id": "d000149",
+      "seq": 149,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000148"
+      ]
+    },
+    {
+      "id": "d000150",
+      "seq": 150,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000139"
+      ]
+    },
+    {
+      "id": "d000151",
+      "seq": 151,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000150"
+      ]
+    },
+    {
+      "id": "d000152",
+      "seq": 152,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000117"
+      ]
+    },
+    {
+      "id": "d000153",
+      "seq": 153,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000152"
+      ]
+    },
+    {
+      "id": "d000154",
+      "seq": 154,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000141"
+      ]
+    },
+    {
+      "id": "d000155",
+      "seq": 155,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000154"
+      ]
+    },
+    {
+      "id": "d000156",
+      "seq": 156,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000143"
+      ]
+    },
+    {
+      "id": "d000157",
+      "seq": 157,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000156"
+      ]
+    },
+    {
+      "id": "d000158",
+      "seq": 158,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000125"
+      ]
+    },
+    {
+      "id": "d000159",
+      "seq": 159,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000158"
+      ]
+    },
+    {
+      "id": "d000160",
+      "seq": 160,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000145"
+      ]
+    },
+    {
+      "id": "d000161",
+      "seq": 161,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000160"
+      ]
+    },
+    {
+      "id": "d000162",
+      "seq": 162,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000147"
+      ]
+    },
+    {
+      "id": "d000163",
+      "seq": 163,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000162"
+      ]
+    },
+    {
+      "id": "d000164",
+      "seq": 164,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "pre_boundary_lengthening match in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000135"
+      ]
+    },
+    {
+      "id": "d000165",
+      "seq": 165,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "pre_boundary_lengthening rewrite in phase duration",
+      "citations": [
+        "Wightman et al. 1992 (pre-boundary lengthening scaled by prosodic boundary strength)",
+        "Klatt 1976",
+        "Crystal & House 1988"
+      ],
+      "parents": [
+        "d000164"
+      ]
+    },
+    {
+      "id": "d000166",
+      "seq": 166,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000113"
+      ]
+    },
+    {
+      "id": "d000167",
+      "seq": 167,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000166"
+      ]
+    },
+    {
+      "id": "d000168",
+      "seq": 168,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000149"
+      ]
+    },
+    {
+      "id": "d000169",
+      "seq": 169,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000168"
+      ]
+    },
+    {
+      "id": "d000170",
+      "seq": 170,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000115"
+      ]
+    },
+    {
+      "id": "d000171",
+      "seq": 171,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000170"
+      ]
+    },
+    {
+      "id": "d000172",
+      "seq": 172,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000151"
+      ]
+    },
+    {
+      "id": "d000173",
+      "seq": 173,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000172"
+      ]
+    },
+    {
+      "id": "d000174",
+      "seq": 174,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000153"
+      ]
+    },
+    {
+      "id": "d000175",
+      "seq": 175,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000174"
+      ]
+    },
+    {
+      "id": "d000176",
+      "seq": 176,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000155"
+      ]
+    },
+    {
+      "id": "d000177",
+      "seq": 177,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000176"
+      ]
+    },
+    {
+      "id": "d000178",
+      "seq": 178,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000119"
+      ]
+    },
+    {
+      "id": "d000179",
+      "seq": 179,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000178"
+      ]
+    },
+    {
+      "id": "d000180",
+      "seq": 180,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000121"
+      ]
+    },
+    {
+      "id": "d000181",
+      "seq": 181,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000180"
+      ]
+    },
+    {
+      "id": "d000182",
+      "seq": 182,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000123"
+      ]
+    },
+    {
+      "id": "d000183",
+      "seq": 183,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000182"
+      ]
+    },
+    {
+      "id": "d000184",
+      "seq": 184,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000157"
+      ]
+    },
+    {
+      "id": "d000185",
+      "seq": 185,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000184"
+      ]
+    },
+    {
+      "id": "d000186",
+      "seq": 186,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000159"
+      ]
+    },
+    {
+      "id": "d000187",
+      "seq": 187,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000186"
+      ]
+    },
+    {
+      "id": "d000188",
+      "seq": 188,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000127"
+      ]
+    },
+    {
+      "id": "d000189",
+      "seq": 189,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000188"
+      ]
+    },
+    {
+      "id": "d000190",
+      "seq": 190,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000129"
+      ]
+    },
+    {
+      "id": "d000191",
+      "seq": 191,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000190"
+      ]
+    },
+    {
+      "id": "d000192",
+      "seq": 192,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000131"
+      ]
+    },
+    {
+      "id": "d000193",
+      "seq": 193,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000192"
+      ]
+    },
+    {
+      "id": "d000194",
+      "seq": 194,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000161"
+      ]
+    },
+    {
+      "id": "d000195",
+      "seq": 195,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000194"
+      ]
+    },
+    {
+      "id": "d000196",
+      "seq": 196,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000133"
+      ]
+    },
+    {
+      "id": "d000197",
+      "seq": 197,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000196"
+      ]
+    },
+    {
+      "id": "d000198",
+      "seq": 198,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000163"
+      ]
+    },
+    {
+      "id": "d000199",
+      "seq": 199,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000198"
+      ]
+    },
+    {
+      "id": "d000200",
+      "seq": 200,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "duration_cap match in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000165"
+      ]
+    },
+    {
+      "id": "d000201",
+      "seq": 201,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "duration_cap rewrite in phase duration",
+      "citations": [
+        "Klatt 1976",
+        "Engineering estimate: cap prevents absurd durations from stacking multiple rules"
+      ],
+      "parents": [
+        "d000200"
+      ]
+    },
+    {
+      "id": "d000202",
+      "seq": 202,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "fricative_minimum_duration match in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000167"
+      ]
+    },
+    {
+      "id": "d000203",
+      "seq": 203,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "fricative_minimum_duration rewrite in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000202"
+      ]
+    },
+    {
+      "id": "d000204",
+      "seq": 204,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "fricative_minimum_duration match in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000171"
+      ]
+    },
+    {
+      "id": "d000205",
+      "seq": 205,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "fricative_minimum_duration rewrite in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000204"
+      ]
+    },
+    {
+      "id": "d000206",
+      "seq": 206,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "fricative_minimum_duration match in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000175"
+      ]
+    },
+    {
+      "id": "d000207",
+      "seq": 207,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "fricative_minimum_duration rewrite in phase duration",
+      "citations": [
+        "Jongman 1989 (sibilant/labiodental identification thresholds; dental fricatives poorly identified even at full duration; glottal /hh/ not tested -- value is engineering estimate)"
+      ],
+      "parents": [
+        "d000206"
+      ]
+    },
+    {
+      "id": "d000208",
+      "seq": 208,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "lock_stop_release_duration match in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000181"
+      ]
+    },
+    {
+      "id": "d000209",
+      "seq": 209,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "lock_stop_release_duration rewrite in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000208"
+      ]
+    },
+    {
+      "id": "d000210",
+      "seq": 210,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "lock_stop_release_duration match in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000183"
+      ]
+    },
+    {
+      "id": "d000211",
+      "seq": 211,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "lock_stop_release_duration rewrite in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000210"
+      ]
+    },
+    {
+      "id": "d000212",
+      "seq": 212,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "lock_stop_release_duration match in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000191"
+      ]
+    },
+    {
+      "id": "d000213",
+      "seq": 213,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "lock_stop_release_duration rewrite in phase duration",
+      "citations": [
+        "Allen et al. 1987 (fixed burst/aspiration durations)"
+      ],
+      "parents": [
+        "d000212"
+      ]
+    },
+    {
+      "id": "d000214",
+      "seq": 214,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "aspiration_frication_carryover match in phase duration",
+      "citations": [
+        "Hanson & Stevens 2003 (place-dependent frication can extend into aspiration for /t/ and /k/)",
+        "Stevens 1998 (stop release acoustics with place-dependent noise shaping)",
+        "Engineering estimate: AF carryover magnitudes and weak-scale defaults"
+      ],
+      "parents": [
+        "d000211"
+      ]
+    },
+    {
+      "id": "d000215",
+      "seq": 215,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "aspiration_frication_carryover rewrite in phase duration",
+      "citations": [
+        "Hanson & Stevens 2003 (place-dependent frication can extend into aspiration for /t/ and /k/)",
+        "Stevens 1998 (stop release acoustics with place-dependent noise shaping)",
+        "Engineering estimate: AF carryover magnitudes and weak-scale defaults"
+      ],
+      "parents": [
+        "d000214"
+      ]
+    },
+    {
+      "id": "d000216",
+      "seq": 216,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000169"
+      ]
+    },
+    {
+      "id": "d000217",
+      "seq": 217,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000216"
+      ]
+    },
+    {
+      "id": "d000218",
+      "seq": 218,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000173"
+      ]
+    },
+    {
+      "id": "d000219",
+      "seq": 219,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000218"
+      ]
+    },
+    {
+      "id": "d000220",
+      "seq": 220,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000177"
+      ]
+    },
+    {
+      "id": "d000221",
+      "seq": 221,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000220"
+      ]
+    },
+    {
+      "id": "d000222",
+      "seq": 222,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000185"
+      ]
+    },
+    {
+      "id": "d000223",
+      "seq": 223,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000222"
+      ]
+    },
+    {
+      "id": "d000224",
+      "seq": 224,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000195"
+      ]
+    },
+    {
+      "id": "d000225",
+      "seq": 225,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000224"
+      ]
+    },
+    {
+      "id": "d000226",
+      "seq": 226,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "stress_rd_adduction match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000199"
+      ]
+    },
+    {
+      "id": "d000227",
+      "seq": 227,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "stress_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Cummings & Clements 1995"
+      ],
+      "parents": [
+        "d000226"
+      ]
+    },
+    {
+      "id": "d000228",
+      "seq": 228,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000217"
+      ]
+    },
+    {
+      "id": "d000229",
+      "seq": 229,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000228"
+      ]
+    },
+    {
+      "id": "d000230",
+      "seq": 230,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000219"
+      ]
+    },
+    {
+      "id": "d000231",
+      "seq": 231,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000230"
+      ]
+    },
+    {
+      "id": "d000232",
+      "seq": 232,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000221"
+      ]
+    },
+    {
+      "id": "d000233",
+      "seq": 233,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000232"
+      ]
+    },
+    {
+      "id": "d000234",
+      "seq": 234,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000223"
+      ]
+    },
+    {
+      "id": "d000235",
+      "seq": 235,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000234"
+      ]
+    },
+    {
+      "id": "d000236",
+      "seq": 236,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000225"
+      ]
+    },
+    {
+      "id": "d000237",
+      "seq": 237,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000236"
+      ]
+    },
+    {
+      "id": "d000238",
+      "seq": 238,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "effort_rd_adduction match in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000227"
+      ]
+    },
+    {
+      "id": "d000239",
+      "seq": 239,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "effort_rd_adduction rewrite in phase formant",
+      "citations": [
+        "Liénard & Di Benedetto 1999"
+      ],
+      "parents": [
+        "d000238"
+      ]
+    },
+    {
+      "id": "d000240",
+      "seq": 240,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000203"
+      ]
+    },
+    {
+      "id": "d000241",
+      "seq": 241,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000240"
+      ]
+    },
+    {
+      "id": "d000242",
+      "seq": 242,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000229"
+      ]
+    },
+    {
+      "id": "d000243",
+      "seq": 243,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000242"
+      ]
+    },
+    {
+      "id": "d000244",
+      "seq": 244,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000205"
+      ]
+    },
+    {
+      "id": "d000245",
+      "seq": 245,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000244"
+      ]
+    },
+    {
+      "id": "d000246",
+      "seq": 246,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000231"
+      ]
+    },
+    {
+      "id": "d000247",
+      "seq": 247,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000246"
+      ]
+    },
+    {
+      "id": "d000248",
+      "seq": 248,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000207"
+      ]
+    },
+    {
+      "id": "d000249",
+      "seq": 249,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000248"
+      ]
+    },
+    {
+      "id": "d000250",
+      "seq": 250,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000233"
+      ]
+    },
+    {
+      "id": "d000251",
+      "seq": 251,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000250"
+      ]
+    },
+    {
+      "id": "d000252",
+      "seq": 252,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000179"
+      ]
+    },
+    {
+      "id": "d000253",
+      "seq": 253,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000252"
+      ]
+    },
+    {
+      "id": "d000254",
+      "seq": 254,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000209"
+      ]
+    },
+    {
+      "id": "d000255",
+      "seq": 255,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000254"
+      ]
+    },
+    {
+      "id": "d000256",
+      "seq": 256,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000215"
+      ]
+    },
+    {
+      "id": "d000257",
+      "seq": 257,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000256"
+      ]
+    },
+    {
+      "id": "d000258",
+      "seq": 258,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000235"
+      ]
+    },
+    {
+      "id": "d000259",
+      "seq": 259,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000258"
+      ]
+    },
+    {
+      "id": "d000260",
+      "seq": 260,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000187"
+      ]
+    },
+    {
+      "id": "d000261",
+      "seq": 261,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000260"
+      ]
+    },
+    {
+      "id": "d000262",
+      "seq": 262,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000189"
+      ]
+    },
+    {
+      "id": "d000263",
+      "seq": 263,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000262"
+      ]
+    },
+    {
+      "id": "d000264",
+      "seq": 264,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000213"
+      ]
+    },
+    {
+      "id": "d000265",
+      "seq": 265,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000264"
+      ]
+    },
+    {
+      "id": "d000266",
+      "seq": 266,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000193"
+      ]
+    },
+    {
+      "id": "d000267",
+      "seq": 267,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000266"
+      ]
+    },
+    {
+      "id": "d000268",
+      "seq": 268,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000237"
+      ]
+    },
+    {
+      "id": "d000269",
+      "seq": 269,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000268"
+      ]
+    },
+    {
+      "id": "d000270",
+      "seq": 270,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000197"
+      ]
+    },
+    {
+      "id": "d000271",
+      "seq": 271,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000270"
+      ]
+    },
+    {
+      "id": "d000272",
+      "seq": 272,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000239"
+      ]
+    },
+    {
+      "id": "d000273",
+      "seq": 273,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000272"
+      ]
+    },
+    {
+      "id": "d000274",
+      "seq": 274,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "phrase_rd_contour match in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000201"
+      ]
+    },
+    {
+      "id": "d000275",
+      "seq": 275,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "phrase_rd_contour rewrite in phase formant",
+      "citations": [
+        "Fant 1997",
+        "Silverman et al. 1992"
+      ],
+      "parents": [
+        "d000274"
+      ]
+    },
+    {
+      "id": "d000276",
+      "seq": 276,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "place_f2_locus match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000253"
+      ]
+    },
+    {
+      "id": "d000277",
+      "seq": 277,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "place_f2_locus rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000276"
+      ]
+    },
+    {
+      "id": "d000278",
+      "seq": 278,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "place_f2_locus match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000261"
+      ]
+    },
+    {
+      "id": "d000279",
+      "seq": 279,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "place_f2_locus rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000278"
+      ]
+    },
+    {
+      "id": "d000280",
+      "seq": 280,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "place_f2_locus match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000263"
+      ]
+    },
+    {
+      "id": "d000281",
+      "seq": 281,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "place_f2_locus rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000280"
+      ]
+    },
+    {
+      "id": "d000282",
+      "seq": 282,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "place_f2_locus match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000271"
+      ]
+    },
+    {
+      "id": "d000283",
+      "seq": 283,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "place_f2_locus rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000282"
+      ]
+    },
+    {
+      "id": "d000284",
+      "seq": 284,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "place_f2_locus match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000275"
+      ]
+    },
+    {
+      "id": "d000285",
+      "seq": 285,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "place_f2_locus rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place-dependent F2 locus transitions)"
+      ],
+      "parents": [
+        "d000284"
+      ]
+    },
+    {
+      "id": "d000286",
+      "seq": 286,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "place_rel_copy match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place locus transitions)"
+      ],
+      "parents": [
+        "d000255"
+      ]
+    },
+    {
+      "id": "d000287",
+      "seq": 287,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "place_rel_copy rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place locus transitions)"
+      ],
+      "parents": [
+        "d000286"
+      ]
+    },
+    {
+      "id": "d000288",
+      "seq": 288,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "place_rel_copy match in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place locus transitions)"
+      ],
+      "parents": [
+        "d000265"
+      ]
+    },
+    {
+      "id": "d000289",
+      "seq": 289,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "place_rel_copy rewrite in phase formant",
+      "citations": [
+        "Stevens & House 1956",
+        "Allen et al. 1987 Ch.11 (place locus transitions)"
+      ],
+      "parents": [
+        "d000288"
+      ]
+    },
+    {
+      "id": "d000290",
+      "seq": 290,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "dark_l_allophony match in phase formant",
+      "citations": [
+        "Recasens 2012 (lateral allophones)",
+        "Sproat & Fujimura 1993 (syllable-final /l/ darkening)"
+      ],
+      "parents": [
+        "d000267"
+      ]
+    },
+    {
+      "id": "d000291",
+      "seq": 291,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "dark_l_allophony rewrite in phase formant",
+      "citations": [
+        "Recasens 2012 (lateral allophones)",
+        "Sproat & Fujimura 1993 (syllable-final /l/ darkening)"
+      ],
+      "parents": [
+        "d000290"
+      ]
+    },
+    {
+      "id": "d000292",
+      "seq": 292,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "f1_stop_onset match in phase formant",
+      "citations": [
+        "Stevens 1998 (stop consonant acoustics -- low F1 at release onset)"
+      ],
+      "parents": [
+        "d000287"
+      ]
+    },
+    {
+      "id": "d000293",
+      "seq": 293,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "f1_stop_onset rewrite in phase formant",
+      "citations": [
+        "Stevens 1998 (stop consonant acoustics -- low F1 at release onset)"
+      ],
+      "parents": [
+        "d000292"
+      ]
+    },
+    {
+      "id": "d000294",
+      "seq": 294,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "f1_stop_onset match in phase formant",
+      "citations": [
+        "Stevens 1998 (stop consonant acoustics -- low F1 at release onset)"
+      ],
+      "parents": [
+        "d000289"
+      ]
+    },
+    {
+      "id": "d000295",
+      "seq": 295,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "f1_stop_onset rewrite in phase formant",
+      "citations": [
+        "Stevens 1998 (stop consonant acoustics -- low F1 at release onset)"
+      ],
+      "parents": [
+        "d000294"
+      ]
+    },
+    {
+      "id": "d000296",
+      "seq": 296,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "burst_spectral_template match in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000293"
+      ]
+    },
+    {
+      "id": "d000297",
+      "seq": 297,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "burst_spectral_template rewrite in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000296"
+      ]
+    },
+    {
+      "id": "d000298",
+      "seq": 298,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "burst_spectral_template match in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000257"
+      ]
+    },
+    {
+      "id": "d000299",
+      "seq": 299,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "burst_spectral_template rewrite in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000298"
+      ]
+    },
+    {
+      "id": "d000300",
+      "seq": 300,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "burst_spectral_template match in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000295"
+      ]
+    },
+    {
+      "id": "d000301",
+      "seq": 301,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "burst_spectral_template rewrite in phase formant",
+      "citations": [
+        "Blumstein & Stevens 1979 (burst spectral invariance)",
+        "Zue 1976",
+        "Klatt 1980",
+        "Shadle et al. 2023 (fricative HF spectra above 7 kHz)",
+        "Monson et al. 2014 (perceptual significance of HF energy)"
+      ],
+      "parents": [
+        "d000300"
+      ]
+    },
+    {
+      "id": "d000302",
+      "seq": 302,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "vcv_coarticulation match in phase formant",
+      "citations": [
+        "Recasens 1997 (DAC model -- coarticulation resistance inversely proportional to tongue-dorsum constraint)",
+        "Ohman 1966 (VCV coarticulation model -- F1 avg 62 Hz, F2 avg 280 Hz, F3 avg 153 Hz by transconsonantal vowel; same weight, magnitude differs by intrinsic formant range)",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000283"
+      ]
+    },
+    {
+      "id": "d000303",
+      "seq": 303,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "vcv_coarticulation rewrite in phase formant",
+      "citations": [
+        "Recasens 1997 (DAC model -- coarticulation resistance inversely proportional to tongue-dorsum constraint)",
+        "Ohman 1966 (VCV coarticulation model -- F1 avg 62 Hz, F2 avg 280 Hz, F3 avg 153 Hz by transconsonantal vowel; same weight, magnitude differs by intrinsic formant range)",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000302"
+      ]
+    },
+    {
+      "id": "d000304",
+      "seq": 304,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "vowel_reduction match in phase formant",
+      "citations": [
+        "Allen et al. 1987",
+        "Klatt 1976",
+        "Peterson & Barney 1952 (schwa formants)",
+        "Stevens 1998 (reduced vowels depend strongly on segmental context)",
+        "Miller 1998 (reduced vowels can remain [I]-like instead of fully schwa-like)"
+      ],
+      "parents": [
+        "d000251"
+      ]
+    },
+    {
+      "id": "d000305",
+      "seq": 305,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "vowel_reduction rewrite in phase formant",
+      "citations": [
+        "Allen et al. 1987",
+        "Klatt 1976",
+        "Peterson & Barney 1952 (schwa formants)",
+        "Stevens 1998 (reduced vowels depend strongly on segmental context)",
+        "Miller 1998 (reduced vowels can remain [I]-like instead of fully schwa-like)"
+      ],
+      "parents": [
+        "d000304"
+      ]
+    },
+    {
+      "id": "d000306",
+      "seq": 306,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "schwa_coronal_fronting match in phase formant",
+      "citations": [
+        "Miller 1998 (schwa fronting to [ɨ] in coronal environments, 67-83% accuracy, both-side coronal strongest predictor)"
+      ],
+      "parents": [
+        "d000305"
+      ]
+    },
+    {
+      "id": "d000307",
+      "seq": 307,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "schwa_coronal_fronting rewrite in phase formant",
+      "citations": [
+        "Miller 1998 (schwa fronting to [ɨ] in coronal environments, 67-83% accuracy, both-side coronal strongest predictor)"
+      ],
+      "parents": [
+        "d000306"
+      ]
+    },
+    {
+      "id": "d000308",
+      "seq": 308,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "uw_coronal_fronting match in phase formant",
+      "citations": [
+        "Miller 1998 (/u/ fronting in coronal environments, 86% accuracy with coronals on both sides)",
+        "Harrington et al. 2011 (tongue advancement, not lip unrounding, drives /u/ fronting)"
+      ],
+      "parents": [
+        "d000273"
+      ]
+    },
+    {
+      "id": "d000309",
+      "seq": 309,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "uw_coronal_fronting rewrite in phase formant",
+      "citations": [
+        "Miller 1998 (/u/ fronting in coronal environments, 86% accuracy with coronals on both sides)",
+        "Harrington et al. 2011 (tongue advancement, not lip unrounding, drives /u/ fronting)"
+      ],
+      "parents": [
+        "d000308"
+      ]
+    },
+    {
+      "id": "d000310",
+      "seq": 310,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "nasal_place_assignment match in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000279"
+      ]
+    },
+    {
+      "id": "d000311",
+      "seq": 311,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "nasal_place_assignment rewrite in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000310"
+      ]
+    },
+    {
+      "id": "d000312",
+      "seq": 312,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "nasal_place_assignment match in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000303"
+      ]
+    },
+    {
+      "id": "d000313",
+      "seq": 313,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "nasal_place_assignment rewrite in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000312"
+      ]
+    },
+    {
+      "id": "d000314",
+      "seq": 314,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "nasal_place_assignment match in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000285"
+      ]
+    },
+    {
+      "id": "d000315",
+      "seq": 315,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "nasal_place_assignment rewrite in phase formant",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 (nasal consonant oral cavity zeros)"
+      ],
+      "parents": [
+        "d000314"
+      ]
+    },
+    {
+      "id": "d000316",
+      "seq": 316,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "nasal_windows match in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000311"
+      ]
+    },
+    {
+      "id": "d000317",
+      "seq": 317,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "nasal_windows rewrite in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000316"
+      ]
+    },
+    {
+      "id": "d000318",
+      "seq": 318,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "nasal_windows match in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000313"
+      ]
+    },
+    {
+      "id": "d000319",
+      "seq": 319,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "nasal_windows rewrite in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000318"
+      ]
+    },
+    {
+      "id": "d000320",
+      "seq": 320,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "nasal_windows match in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000315"
+      ]
+    },
+    {
+      "id": "d000321",
+      "seq": 321,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "nasal_windows rewrite in phase formant",
+      "citations": [
+        "Hawkins & Stevens 1985 (time-varying anticipatory and carryover nasalization)",
+        "Chen 1997 (nasalized vowel secondary cues)",
+        "Fujimura 1962"
+      ],
+      "parents": [
+        "d000320"
+      ]
+    },
+    {
+      "id": "d000322",
+      "seq": 322,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000277"
+      ]
+    },
+    {
+      "id": "d000323",
+      "seq": 323,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000322"
+      ]
+    },
+    {
+      "id": "d000324",
+      "seq": 324,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_2",
+      "reason": "sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000297"
+      ]
+    },
+    {
+      "id": "d000325",
+      "seq": 325,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_2",
+      "reason": "sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000324"
+      ]
+    },
+    {
+      "id": "d000326",
+      "seq": 326,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_3",
+      "reason": "sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000299"
+      ]
+    },
+    {
+      "id": "d000327",
+      "seq": 327,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_3",
+      "reason": "sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000326"
+      ]
+    },
+    {
+      "id": "d000328",
+      "seq": 328,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000281"
+      ]
+    },
+    {
+      "id": "d000329",
+      "seq": 329,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000328"
+      ]
+    },
+    {
+      "id": "d000330",
+      "seq": 330,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000301"
+      ]
+    },
+    {
+      "id": "d000331",
+      "seq": 331,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980",
+        "Allen et al. 1987"
+      ],
+      "parents": [
+        "d000330"
+      ]
+    },
+    {
+      "id": "d000332",
+      "seq": 332,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000241"
+      ]
+    },
+    {
+      "id": "d000333",
+      "seq": 333,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000332"
+      ]
+    },
+    {
+      "id": "d000334",
+      "seq": 334,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000243"
+      ]
+    },
+    {
+      "id": "d000335",
+      "seq": 335,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000334"
+      ]
+    },
+    {
+      "id": "d000336",
+      "seq": 336,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000245"
+      ]
+    },
+    {
+      "id": "d000337",
+      "seq": 337,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000336"
+      ]
+    },
+    {
+      "id": "d000338",
+      "seq": 338,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000247"
+      ]
+    },
+    {
+      "id": "d000339",
+      "seq": 339,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000338"
+      ]
+    },
+    {
+      "id": "d000340",
+      "seq": 340,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000249"
+      ]
+    },
+    {
+      "id": "d000341",
+      "seq": 341,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000340"
+      ]
+    },
+    {
+      "id": "d000342",
+      "seq": 342,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000307"
+      ]
+    },
+    {
+      "id": "d000343",
+      "seq": 343,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000342"
+      ]
+    },
+    {
+      "id": "d000344",
+      "seq": 344,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000259"
+      ]
+    },
+    {
+      "id": "d000345",
+      "seq": 345,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000344"
+      ]
+    },
+    {
+      "id": "d000346",
+      "seq": 346,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000317"
+      ]
+    },
+    {
+      "id": "d000347",
+      "seq": 347,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000346"
+      ]
+    },
+    {
+      "id": "d000348",
+      "seq": 348,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000291"
+      ]
+    },
+    {
+      "id": "d000349",
+      "seq": 349,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000348"
+      ]
+    },
+    {
+      "id": "d000350",
+      "seq": 350,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000269"
+      ]
+    },
+    {
+      "id": "d000351",
+      "seq": 351,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000350"
+      ]
+    },
+    {
+      "id": "d000352",
+      "seq": 352,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000319"
+      ]
+    },
+    {
+      "id": "d000353",
+      "seq": 353,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000352"
+      ]
+    },
+    {
+      "id": "d000354",
+      "seq": 354,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000309"
+      ]
+    },
+    {
+      "id": "d000355",
+      "seq": 355,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000354"
+      ]
+    },
+    {
+      "id": "d000356",
+      "seq": 356,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000321"
+      ]
+    },
+    {
+      "id": "d000357",
+      "seq": 357,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980"
+      ],
+      "parents": [
+        "d000356"
+      ]
+    },
+    {
+      "id": "d000358",
+      "seq": 358,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "tobi_baseline_init match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008"
+      ],
+      "parents": [
+        "d000333"
+      ]
+    },
+    {
+      "id": "d000359",
+      "seq": 359,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "tobi_baseline_init rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008"
+      ],
+      "parents": [
+        "d000358"
+      ]
+    },
+    {
+      "id": "d000360",
+      "seq": 360,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "tobi_accent match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000339"
+      ]
+    },
+    {
+      "id": "d000361",
+      "seq": 361,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "tobi_accent rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000360"
+      ]
+    },
+    {
+      "id": "d000362",
+      "seq": 362,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "tobi_accent match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000345"
+      ]
+    },
+    {
+      "id": "d000363",
+      "seq": 363,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "tobi_accent rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000362"
+      ]
+    },
+    {
+      "id": "d000364",
+      "seq": 364,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "tobi_accent match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000351"
+      ]
+    },
+    {
+      "id": "d000365",
+      "seq": 365,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "tobi_accent rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000364"
+      ]
+    },
+    {
+      "id": "d000366",
+      "seq": 366,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "tobi_accent match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000355"
+      ]
+    },
+    {
+      "id": "d000367",
+      "seq": 367,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "tobi_accent rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976"
+      ],
+      "parents": [
+        "d000366"
+      ]
+    },
+    {
+      "id": "d000368",
+      "seq": 368,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "tobi_unaccented_declination match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976 (intrinsic vowel pitch; boundary-tone realization on the final sonorant)",
+        "Ladd 1985 (intrinsic vowel pitch offsets)"
+      ],
+      "parents": [
+        "d000335"
+      ]
+    },
+    {
+      "id": "d000369",
+      "seq": 369,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "tobi_unaccented_declination rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976 (intrinsic vowel pitch; boundary-tone realization on the final sonorant)",
+        "Ladd 1985 (intrinsic vowel pitch offsets)"
+      ],
+      "parents": [
+        "d000368"
+      ]
+    },
+    {
+      "id": "d000370",
+      "seq": 370,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "tobi_unaccented_declination match in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976 (intrinsic vowel pitch; boundary-tone realization on the final sonorant)",
+        "Ladd 1985 (intrinsic vowel pitch offsets)"
+      ],
+      "parents": [
+        "d000343"
+      ]
+    },
+    {
+      "id": "d000371",
+      "seq": 371,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "tobi_unaccented_declination rewrite in phase prosody",
+      "citations": [
+        "Pierrehumbert 1980",
+        "Ladd 2008",
+        "O'Shaughnessy 1976 (intrinsic vowel pitch; boundary-tone realization on the final sonorant)",
+        "Ladd 1985 (intrinsic vowel pitch offsets)"
+      ],
+      "parents": [
+        "d000370"
+      ]
+    },
+    {
+      "id": "d000372",
+      "seq": 372,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000369"
+      ]
+    },
+    {
+      "id": "d000373",
+      "seq": 373,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000372"
+      ]
+    },
+    {
+      "id": "d000374",
+      "seq": 374,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000361"
+      ]
+    },
+    {
+      "id": "d000375",
+      "seq": 375,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000374"
+      ]
+    },
+    {
+      "id": "d000376",
+      "seq": 376,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000341"
+      ]
+    },
+    {
+      "id": "d000377",
+      "seq": 377,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000376"
+      ]
+    },
+    {
+      "id": "d000378",
+      "seq": 378,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000371"
+      ]
+    },
+    {
+      "id": "d000379",
+      "seq": 379,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000378"
+      ]
+    },
+    {
+      "id": "d000380",
+      "seq": 380,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_4",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000363"
+      ]
+    },
+    {
+      "id": "d000381",
+      "seq": 381,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_4",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000380"
+      ]
+    },
+    {
+      "id": "d000382",
+      "seq": 382,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_8",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000347"
+      ]
+    },
+    {
+      "id": "d000383",
+      "seq": 383,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_8",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000382"
+      ]
+    },
+    {
+      "id": "d000384",
+      "seq": 384,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000329"
+      ]
+    },
+    {
+      "id": "d000385",
+      "seq": 385,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000384"
+      ]
+    },
+    {
+      "id": "d000386",
+      "seq": 386,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_5",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000331"
+      ]
+    },
+    {
+      "id": "d000387",
+      "seq": 387,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_5",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000386"
+      ]
+    },
+    {
+      "id": "d000388",
+      "seq": 388,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_6",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000349"
+      ]
+    },
+    {
+      "id": "d000389",
+      "seq": 389,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_6",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000388"
+      ]
+    },
+    {
+      "id": "d000390",
+      "seq": 390,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_11",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000365"
+      ]
+    },
+    {
+      "id": "d000391",
+      "seq": 391,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_11",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000390"
+      ]
+    },
+    {
+      "id": "d000392",
+      "seq": 392,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_12",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000353"
+      ]
+    },
+    {
+      "id": "d000393",
+      "seq": 393,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_12",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000392"
+      ]
+    },
+    {
+      "id": "d000394",
+      "seq": 394,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_13",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000367"
+      ]
+    },
+    {
+      "id": "d000395",
+      "seq": 395,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_13",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000394"
+      ]
+    },
+    {
+      "id": "d000396",
+      "seq": 396,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_14",
+      "reason": "connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000357"
+      ]
+    },
+    {
+      "id": "d000397",
+      "seq": 397,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_14",
+      "reason": "connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997",
+        "Hanson et al. 2001",
+        "Silverman et al. 1992",
+        "Engineering estimate: conservative qlatt contour magnitudes for stable long-phrase loudness"
+      ],
+      "parents": [
+        "d000396"
+      ]
+    },
+    {
+      "id": "d000398",
+      "seq": 398,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "f0_voiceless_onset_perturbation match in phase prosody",
+      "citations": [
+        "O'Shaughnessy 1976",
+        "cf. Hombert et al. 1979 (empirical: ~8% perturbation)",
+        "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      ],
+      "parents": [
+        "d000373"
+      ]
+    },
+    {
+      "id": "d000399",
+      "seq": 399,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "f0_voiceless_onset_perturbation rewrite in phase prosody",
+      "citations": [
+        "O'Shaughnessy 1976",
+        "cf. Hombert et al. 1979 (empirical: ~8% perturbation)",
+        "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      ],
+      "parents": [
+        "d000398"
+      ]
+    },
+    {
+      "id": "d000400",
+      "seq": 400,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "f0_voiceless_onset_perturbation match in phase prosody",
+      "citations": [
+        "O'Shaughnessy 1976",
+        "cf. Hombert et al. 1979 (empirical: ~8% perturbation)",
+        "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      ],
+      "parents": [
+        "d000375"
+      ]
+    },
+    {
+      "id": "d000401",
+      "seq": 401,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "f0_voiceless_onset_perturbation rewrite in phase prosody",
+      "citations": [
+        "O'Shaughnessy 1976",
+        "cf. Hombert et al. 1979 (empirical: ~8% perturbation)",
+        "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      ],
+      "parents": [
+        "d000400"
+      ]
+    },
+    {
+      "id": "d000402",
+      "seq": 402,
+      "stage": "frontend",
+      "type": "control_score_created",
+      "subject": "control_score:qlatt-beauty",
+      "reason": "Created declarative control score with 18 segments, 11 timed controls, 13 F0 points, and 0 F0 layer commands",
+      "citations": [
+        "/rules/control-score.yaml"
+      ]
+    },
+    {
+      "id": "d000403",
+      "seq": 403,
+      "stage": "frontend",
+      "type": "control_score_lowered",
+      "subject": "track:qlatt-beauty",
+      "reason": "Lowered declarative control score qlatt-beauty with lowering spec qlatt-beauty-track-lowering into 46 Klatt frames",
+      "citations": [
+        "/rules/control-score.yaml",
+        "/rules/frontends/qlatt-beauty/frontend.yaml"
+      ]
+    },
+    {
+      "id": "d000404",
+      "seq": 404,
+      "stage": "rules",
+      "type": "nasal_regime_selected",
+      "subject": "token:ph_8",
+      "reason": "nasal_murmur because nasal controls were assigned (tag: nasal_coupling)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000383"
+      ]
+    },
+    {
+      "id": "d000405",
+      "seq": 405,
+      "stage": "rules",
+      "type": "nasal_place_assigned",
+      "subject": "token:ph_8",
+      "reason": "nasal place set to m because nasal segment or assimilation rule matched (tag: nasal_place)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000383"
+      ]
+    },
+    {
+      "id": "d000406",
+      "seq": 406,
+      "stage": "rules",
+      "type": "nasal_coupling_contour_applied",
+      "subject": "token:ph_8",
+      "reason": "nasal coupling contour inserted because nasal context was detected (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ],
+      "parents": [
+        "d000383"
+      ]
+    },
+    {
+      "id": "d000407",
+      "seq": 407,
+      "stage": "rules",
+      "type": "nasal_secondary_cue_applied",
+      "subject": "token:ph_8",
+      "reason": "nasal secondary cue applied because nasal context was detected (tag: nasalization_secondary_cue)",
+      "citations": [
+        "Chen 1997",
+        "Maeda 1982"
+      ],
+      "parents": [
+        "d000383"
+      ]
+    },
+    {
+      "id": "d000408",
+      "seq": 408,
+      "stage": "rules",
+      "type": "nasal_regime_selected",
+      "subject": "token:ph_12",
+      "reason": "nasal_murmur because nasal controls were assigned (tag: nasal_coupling)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000393"
+      ]
+    },
+    {
+      "id": "d000409",
+      "seq": 409,
+      "stage": "rules",
+      "type": "nasal_place_assigned",
+      "subject": "token:ph_12",
+      "reason": "nasal place set to m because nasal segment or assimilation rule matched (tag: nasal_place)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000393"
+      ]
+    },
+    {
+      "id": "d000410",
+      "seq": 410,
+      "stage": "rules",
+      "type": "nasal_coupling_contour_applied",
+      "subject": "token:ph_12",
+      "reason": "nasal coupling contour inserted because nasal context was detected (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ],
+      "parents": [
+        "d000393"
+      ]
+    },
+    {
+      "id": "d000411",
+      "seq": 411,
+      "stage": "rules",
+      "type": "nasal_secondary_cue_applied",
+      "subject": "token:ph_12",
+      "reason": "nasal secondary cue applied because nasal context was detected (tag: nasalization_secondary_cue)",
+      "citations": [
+        "Chen 1997",
+        "Maeda 1982"
+      ],
+      "parents": [
+        "d000393"
+      ]
+    },
+    {
+      "id": "d000412",
+      "seq": 412,
+      "stage": "rules",
+      "type": "nasal_regime_selected",
+      "subject": "token:ph_14",
+      "reason": "nasal_murmur because nasal controls were assigned (tag: nasal_coupling)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000397"
+      ]
+    },
+    {
+      "id": "d000413",
+      "seq": 413,
+      "stage": "rules",
+      "type": "nasal_place_assigned",
+      "subject": "token:ph_14",
+      "reason": "nasal place set to n because nasal segment or assimilation rule matched (tag: nasal_place)",
+      "citations": [
+        "Fujimura 1962",
+        "Stevens 1998 Ch.10"
+      ],
+      "parents": [
+        "d000397"
+      ]
+    },
+    {
+      "id": "d000414",
+      "seq": 414,
+      "stage": "rules",
+      "type": "nasal_coupling_contour_applied",
+      "subject": "token:ph_14",
+      "reason": "nasal coupling contour inserted because nasal context was detected (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ],
+      "parents": [
+        "d000397"
+      ]
+    },
+    {
+      "id": "d000415",
+      "seq": 415,
+      "stage": "rules",
+      "type": "nasal_secondary_cue_applied",
+      "subject": "token:ph_14",
+      "reason": "nasal secondary cue applied because nasal context was detected (tag: nasalization_secondary_cue)",
+      "citations": [
+        "Chen 1997",
+        "Maeda 1982"
+      ],
+      "parents": [
+        "d000397"
+      ]
+    },
+    {
+      "id": "d000416",
+      "seq": 416,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:0",
+      "reason": "core zero equals nasal pole because oral cancellation baseline was selected (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000417",
+      "seq": 417,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:15",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000418",
+      "seq": 418,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:15",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000417"
+      ]
+    },
+    {
+      "id": "d000419",
+      "seq": 419,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:15",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000418"
+      ]
+    },
+    {
+      "id": "d000420",
+      "seq": 420,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:15",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000421",
+      "seq": 421,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:16",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000422",
+      "seq": 422,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:16",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000421"
+      ]
+    },
+    {
+      "id": "d000423",
+      "seq": 423,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:16",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000422"
+      ]
+    },
+    {
+      "id": "d000424",
+      "seq": 424,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:16",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000425",
+      "seq": 425,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:17",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000426",
+      "seq": 426,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:17",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000425"
+      ]
+    },
+    {
+      "id": "d000427",
+      "seq": 427,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:17",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000426"
+      ]
+    },
+    {
+      "id": "d000428",
+      "seq": 428,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:17",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000429",
+      "seq": 429,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:18",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000430",
+      "seq": 430,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:18",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000429"
+      ]
+    },
+    {
+      "id": "d000431",
+      "seq": 431,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:18",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000430"
+      ]
+    },
+    {
+      "id": "d000432",
+      "seq": 432,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:18",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000433",
+      "seq": 433,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:19",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000434",
+      "seq": 434,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:19",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000433"
+      ]
+    },
+    {
+      "id": "d000435",
+      "seq": 435,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:19",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000434"
+      ]
+    },
+    {
+      "id": "d000436",
+      "seq": 436,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:19",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000437",
+      "seq": 437,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:20",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000438",
+      "seq": 438,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:20",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000437"
+      ]
+    },
+    {
+      "id": "d000439",
+      "seq": 439,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:20",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000438"
+      ]
+    },
+    {
+      "id": "d000440",
+      "seq": 440,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:20",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000441",
+      "seq": 441,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:27",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000442",
+      "seq": 442,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:27",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000441"
+      ]
+    },
+    {
+      "id": "d000443",
+      "seq": 443,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:27",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000442"
+      ]
+    },
+    {
+      "id": "d000444",
+      "seq": 444,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:27",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000445",
+      "seq": 445,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:28",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000446",
+      "seq": 446,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:28",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000445"
+      ]
+    },
+    {
+      "id": "d000447",
+      "seq": 447,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:28",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000446"
+      ]
+    },
+    {
+      "id": "d000448",
+      "seq": 448,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:28",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000449",
+      "seq": 449,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:29",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000450",
+      "seq": 450,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:29",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000449"
+      ]
+    },
+    {
+      "id": "d000451",
+      "seq": 451,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:29",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000450"
+      ]
+    },
+    {
+      "id": "d000452",
+      "seq": 452,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:29",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000453",
+      "seq": 453,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:30",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000454",
+      "seq": 454,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:30",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000453"
+      ]
+    },
+    {
+      "id": "d000455",
+      "seq": 455,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:30",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000454"
+      ]
+    },
+    {
+      "id": "d000456",
+      "seq": 456,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:30",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000457",
+      "seq": 457,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:31",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000458",
+      "seq": 458,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:31",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000457"
+      ]
+    },
+    {
+      "id": "d000459",
+      "seq": 459,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:31",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000458"
+      ]
+    },
+    {
+      "id": "d000460",
+      "seq": 460,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:31",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000461",
+      "seq": 461,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:32",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000462",
+      "seq": 462,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:32",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000461"
+      ]
+    },
+    {
+      "id": "d000463",
+      "seq": 463,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:32",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000462"
+      ]
+    },
+    {
+      "id": "d000464",
+      "seq": 464,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:32",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000465",
+      "seq": 465,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:33",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000466",
+      "seq": 466,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:33",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000465"
+      ]
+    },
+    {
+      "id": "d000467",
+      "seq": 467,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:33",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000466"
+      ]
+    },
+    {
+      "id": "d000468",
+      "seq": 468,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:33",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000469",
+      "seq": 469,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:34",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000470",
+      "seq": 470,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:34",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000469"
+      ]
+    },
+    {
+      "id": "d000471",
+      "seq": 471,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:34",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000470"
+      ]
+    },
+    {
+      "id": "d000472",
+      "seq": 472,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:34",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000473",
+      "seq": 473,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:35",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000474",
+      "seq": 474,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:35",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000473"
+      ]
+    },
+    {
+      "id": "d000475",
+      "seq": 475,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:35",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000474"
+      ]
+    },
+    {
+      "id": "d000476",
+      "seq": 476,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:35",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000477",
+      "seq": 477,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:38",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000478",
+      "seq": 478,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:38",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000477"
+      ]
+    },
+    {
+      "id": "d000479",
+      "seq": 479,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:38",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000478"
+      ]
+    },
+    {
+      "id": "d000480",
+      "seq": 480,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:38",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000481",
+      "seq": 481,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:39",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000482",
+      "seq": 482,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:39",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000481"
+      ]
+    },
+    {
+      "id": "d000483",
+      "seq": 483,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:39",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000482"
+      ]
+    },
+    {
+      "id": "d000484",
+      "seq": 484,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:39",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000485",
+      "seq": 485,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:40",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000486",
+      "seq": 486,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:40",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000485"
+      ]
+    },
+    {
+      "id": "d000487",
+      "seq": 487,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:40",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000486"
+      ]
+    },
+    {
+      "id": "d000488",
+      "seq": 488,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:40",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000489",
+      "seq": 489,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:41",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000490",
+      "seq": 490,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:41",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000489"
+      ]
+    },
+    {
+      "id": "d000491",
+      "seq": 491,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:41",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000490"
+      ]
+    },
+    {
+      "id": "d000492",
+      "seq": 492,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:41",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000493",
+      "seq": 493,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:42",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000494",
+      "seq": 494,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:42",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000493"
+      ]
+    },
+    {
+      "id": "d000495",
+      "seq": 495,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:42",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000494"
+      ]
+    },
+    {
+      "id": "d000496",
+      "seq": 496,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:42",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    },
+    {
+      "id": "d000497",
+      "seq": 497,
+      "stage": "semantics",
+      "type": "nasal_core_zero_target_derived",
+      "subject": "frame:43",
+      "reason": "core zero target derived from F1 and nasal pole because coupling was active (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ]
+    },
+    {
+      "id": "d000498",
+      "seq": 498,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:43",
+      "reason": "effective core zero derived from target plus coupling ratio (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985",
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000497"
+      ]
+    },
+    {
+      "id": "d000499",
+      "seq": 499,
+      "stage": "runtime",
+      "type": "nasal_runtime_binding_applied",
+      "subject": "node:nasal-core:43",
+      "reason": "nasal runtime bindings applied because realized nasal values were present (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ],
+      "parents": [
+        "d000498"
+      ]
+    },
+    {
+      "id": "d000500",
+      "seq": 500,
+      "stage": "runtime",
+      "type": "nasal_runtime_mode_applied",
+      "subject": "primitive:nasal:43",
+      "reason": "runtime entered vowel nasalization behavior because coupling exceeded oral baseline (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ]
+    }
+  ],
+  "summary": {
+    "decisionCount": 500,
+    "uncitedCount": 0,
+    "byStage": {
+      "frontend": 5,
+      "transcribe": 21,
+      "rules": 386,
+      "prosody": 3,
+      "semantics": 43,
+      "runtime": 42
+    },
+    "byType": {
+      "lowering_spec_validated": 1,
+      "speaker_profile_selected": 1,
+      "source_contour_selected": 1,
+      "dictionary_pronunciation_selected": 6,
+      "inventory_target_selected": 15,
+      "rule_matched": 187,
+      "rule_rewrite_applied": 187,
+      "accent_policy_selected": 1,
+      "tune_selected": 1,
+      "prosodic_annotation": 1,
+      "control_score_created": 1,
+      "control_score_lowered": 1,
+      "nasal_regime_selected": 3,
+      "nasal_place_assigned": 3,
+      "nasal_coupling_contour_applied": 3,
+      "nasal_secondary_cue_applied": 3,
+      "nasal_core_zero_derived": 22,
+      "nasal_core_zero_target_derived": 21,
+      "nasal_runtime_binding_applied": 21,
+      "nasal_runtime_mode_applied": 21
+    },
+    "uncitedByStage": {},
+    "uncitedByType": {}
+  }
+}

@@ -640,7 +640,15 @@ Examples exercised by the fixtures: `regexReplace('a:B a:c', '(a):([a-z])',
 those exact spellings. See [normalization components](text-normalization.md) for
 the reader composition and retained legacy edge behavior.
 
-## Known gaps (2026-07-22)
+## Native CEL audit (2026-09-08)
 
-- CEL dialect parity between `cel-js` and a native CEL implementation
-  (e.g. cel-rust) has not been audited.
+The [Rust spike and adoption decision](../investigations/cel-prototype-rust/README.md)
+audit the corpus against pinned `cel = 0.14.5`. The decision is to adopt cel-rust
+with a Qlatt compatibility layer. Mixed numeric arithmetic, double remainder,
+Unicode string size, join, and the custom host bindings still
+require integration work; this is not a production native evaluator.
+
+The [construct report](../investigations/cel-prototype-rust/report.md) records
+support and runtime evidence. The [binding contract](../investigations/cel-prototype-rust/builtins.md)
+lists the numeric, string, normalization, and HRG functions a native host must
+provide, including their provenance and diagnostic responsibilities.

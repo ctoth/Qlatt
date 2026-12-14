@@ -1,0 +1,29 @@
+diff --git i/test/g2p-lts-engine.test.ts w/test/g2p-lts-engine.test.ts
+index 2ac37898..308faf9a 100644
+--- i/test/g2p-lts-engine.test.ts
++++ w/test/g2p-lts-engine.test.ts
+@@ -1,8 +1,24 @@
+ import { describe, expect, it } from "vitest";
+ import { applyLtsRules } from "../src/g2p/lts-engine";
++import { createDiagnostics } from "../src/diagnostics";
+ 
+ const QLATT_LTS_PATH = "/rules/frontends/qlatt-english/lts-rules.yaml";
+ 
++describe("authored LTS input policy", () => {
++  const path = "test/fixtures/lts-policy.yaml";
++  it("uses Unicode rule keys, authored case, boundary, categories and output markers", () => {
++    expect(applyLtsRules("é1", path)).toEqual(["EY", "W", "AH", "N"]);
++  });
++  it("reports unmatched input with its input position", () => {
++    const diagnostics = createDiagnostics();
++    expect(applyLtsRules("é?", path, diagnostics)).toEqual(["EY"]);
++    expect(diagnostics.getEntries()).toContainEqual(expect.objectContaining({
++      code: "W_LTS_UNMATCHED_CHARACTER",
++      data: expect.objectContaining({ character: "?", offset: 1, word: "é?" }),
++    }));
++  });
++});
++
+ // Note: Symbol normalization (AX->AH, NX->NG, WH->W) is now handled by
+ // the normalize rule phase (public/rules/frontends/qlatt-english/phases/normalize.yaml), not by
+ // the LTS engine. Tests below expect raw Elovitz notation.

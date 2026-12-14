@@ -1,0 +1,1698 @@
+[
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQZJDxA",
+        "number": 243,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/243"
+      }
+    ],
+    "mergedAt": null,
+    "number": 256,
+    "state": "OPEN",
+    "title": "Establish Frame events with clocks and value provenance",
+    "url": "https://github.com/ctoth/Qlatt/pull/256"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQYopdA",
+        "number": 236,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/236"
+      }
+    ],
+    "mergedAt": null,
+    "number": 255,
+    "state": "OPEN",
+    "title": "Keep speech server assets and experiment config warm",
+    "url": "https://github.com/ctoth/Qlatt/pull/255"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-09T03:32:55Z",
+    "number": 235,
+    "state": "MERGED",
+    "title": "NVDA driver: sidecar config, 2025.3 nvwave signature, visible check()",
+    "url": "https://github.com/ctoth/Qlatt/pull/235"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-09T02:38:11Z",
+    "number": 234,
+    "state": "MERGED",
+    "title": "Add a stdio speech server and an NVDA synth driver",
+    "url": "https://github.com/ctoth/Qlatt/pull/234"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-09T02:27:18Z",
+    "number": 233,
+    "state": "MERGED",
+    "title": "papers: add Green 2007 and Buneman 2001 provenance papers",
+    "url": "https://github.com/ctoth/Qlatt/pull/233"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-09T02:27:15Z",
+    "number": 232,
+    "state": "MERGED",
+    "title": "Guard import.meta.env reads so headless renders run under plain Node",
+    "url": "https://github.com/ctoth/Qlatt/pull/232"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQXdpzw",
+        "number": 219,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/219"
+      }
+    ],
+    "mergedAt": "2026-09-09T01:21:48Z",
+    "number": 223,
+    "state": "MERGED",
+    "title": "Restore three orphaned cited rules and detect unphased rules (#219)",
+    "url": "https://github.com/ctoth/Qlatt/pull/223"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-09T00:56:25Z",
+    "number": 222,
+    "state": "MERGED",
+    "title": "Regenerate area-function comparison after inventory change",
+    "url": "https://github.com/ctoth/Qlatt/pull/222"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQXdpQA",
+        "number": 218,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/218"
+      }
+    ],
+    "mergedAt": "2026-09-09T01:05:00Z",
+    "number": 221,
+    "state": "MERGED",
+    "title": "Add per-effect scalar resolution; spell duration folds as folds (#218)",
+    "url": "https://github.com/ctoth/Qlatt/pull/221"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQW_whg",
+        "number": 206,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/206"
+      }
+    ],
+    "mergedAt": "2026-09-09T00:54:53Z",
+    "number": 220,
+    "state": "MERGED",
+    "title": "Declare HRG scalar rounding and cited floor fallback policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/220"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYecg",
+        "number": 59,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/59"
+      }
+    ],
+    "mergedAt": "2026-09-08T23:27:32Z",
+    "number": 217,
+    "state": "MERGED",
+    "title": "Derive offline formant targets from cited tract geometry",
+    "url": "https://github.com/ctoth/Qlatt/pull/217"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYb1g",
+        "number": 54,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/54"
+      }
+    ],
+    "mergedAt": "2026-09-08T23:23:28Z",
+    "number": 216,
+    "state": "MERGED",
+    "title": "Add cited vocal effort covariation and accent contour",
+    "url": "https://github.com/ctoth/Qlatt/pull/216"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQW_u9g",
+        "number": 202,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/202"
+      }
+    ],
+    "mergedAt": "2026-09-08T23:17:15Z",
+    "number": 215,
+    "state": "MERGED",
+    "title": "Declare formant amplitude policy and require PFE coefficients",
+    "url": "https://github.com/ctoth/Qlatt/pull/215"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYr-A",
+        "number": 84,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/84"
+      }
+    ],
+    "mergedAt": "2026-09-08T22:49:52Z",
+    "number": 201,
+    "state": "MERGED",
+    "title": "Make DSP crates linkable from native Rust hosts",
+    "url": "https://github.com/ctoth/Qlatt/pull/201"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYSiw",
+        "number": 38,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/38"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNc-FA",
+        "number": 143,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/143"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdAtg",
+        "number": 144,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/144"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdCTQ",
+        "number": 145,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/145"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdFRw",
+        "number": 146,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/146"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdHeQ",
+        "number": 147,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/147"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdKSA",
+        "number": 148,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/148"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABQNdL_w",
+        "number": 149,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/149"
+      }
+    ],
+    "mergedAt": "2026-09-08T21:08:32Z",
+    "number": 200,
+    "state": "MERGED",
+    "title": "Move text normalization into composable HRG rules",
+    "url": "https://github.com/ctoth/Qlatt/pull/200"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYVIw",
+        "number": 42,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/42"
+      }
+    ],
+    "mergedAt": "2026-09-08T21:53:34Z",
+    "number": 199,
+    "state": "MERGED",
+    "title": "Read phoneme conventions from frontend inventories",
+    "url": "https://github.com/ctoth/Qlatt/pull/199"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYuMQ",
+        "number": 88,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/88"
+      }
+    ],
+    "mergedAt": "2026-09-08T21:09:20Z",
+    "number": 198,
+    "state": "MERGED",
+    "title": "Port five JavaScript worklet primitives to Rust",
+    "url": "https://github.com/ctoth/Qlatt/pull/198"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYeAA",
+        "number": 58,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/58"
+      }
+    ],
+    "mergedAt": "2026-09-08T19:20:05Z",
+    "number": 197,
+    "state": "MERGED",
+    "title": "Add a self-oscillating two-mass vocal-fold source",
+    "url": "https://github.com/ctoth/Qlatt/pull/197"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYhKg",
+        "number": 64,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/64"
+      }
+    ],
+    "mergedAt": "2026-09-08T18:43:55Z",
+    "number": 196,
+    "state": "MERGED",
+    "title": "Use Klatt Table I prestressed voiceless VOT targets (#64)",
+    "url": "https://github.com/ctoth/Qlatt/pull/196"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-08T18:43:37Z",
+    "number": 195,
+    "state": "MERGED",
+    "title": "Use Peterson Table I intrinsic vowel durations (#64)",
+    "url": "https://github.com/ctoth/Qlatt/pull/195"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-08T18:43:13Z",
+    "number": 194,
+    "state": "MERGED",
+    "title": "Calibrate tempo response from Crystal and House Table VI",
+    "url": "https://github.com/ctoth/Qlatt/pull/194"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYfdA",
+        "number": 61,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/61"
+      }
+    ],
+    "mergedAt": "2026-09-08T17:52:04Z",
+    "number": 193,
+    "state": "MERGED",
+    "title": "Add cited per-phone incompressibility floors",
+    "url": "https://github.com/ctoth/Qlatt/pull/193"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-08T18:42:43Z",
+    "number": 192,
+    "state": "MERGED",
+    "title": "Calibrate prevoiceless vowel duration from Chen Table V",
+    "url": "https://github.com/ctoth/Qlatt/pull/192"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQOFdIQ",
+        "number": 161,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/161"
+      }
+    ],
+    "mergedAt": "2026-09-08T17:30:03Z",
+    "number": 191,
+    "state": "MERGED",
+    "title": "Make pronunciation and inventory substitutions observable",
+    "url": "https://github.com/ctoth/Qlatt/pull/191"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYtrg",
+        "number": 87,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/87"
+      }
+    ],
+    "mergedAt": "2026-09-08T17:24:50Z",
+    "number": 190,
+    "state": "MERGED",
+    "title": "Make automation scheduling host-neutral",
+    "url": "https://github.com/ctoth/Qlatt/pull/190"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYcVg",
+        "number": 55,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/55"
+      }
+    ],
+    "mergedAt": "2026-09-08T17:01:37Z",
+    "number": 189,
+    "state": "MERGED",
+    "title": "Add Laine 1988 higher-pole correction experiment",
+    "url": "https://github.com/ctoth/Qlatt/pull/189"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYdbA",
+        "number": 57,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/57"
+      }
+    ],
+    "mergedAt": "2026-09-08T16:57:25Z",
+    "number": 188,
+    "state": "MERGED",
+    "title": "Add R++ and Rosenberg C glottal source modes",
+    "url": "https://github.com/ctoth/Qlatt/pull/188"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQOFeSA",
+        "number": 162,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/162"
+      }
+    ],
+    "mergedAt": "2026-09-08T16:54:32Z",
+    "number": 187,
+    "state": "MERGED",
+    "title": "Report realization failures and scheduling omissions",
+    "url": "https://github.com/ctoth/Qlatt/pull/187"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYTJw",
+        "number": 39,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/39"
+      }
+    ],
+    "mergedAt": "2026-09-08T16:26:45Z",
+    "number": 186,
+    "state": "MERGED",
+    "title": "Move source projection policy into YAML",
+    "url": "https://github.com/ctoth/Qlatt/pull/186"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYbPg",
+        "number": 53,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/53"
+      }
+    ],
+    "mergedAt": "2026-09-08T16:06:22Z",
+    "number": 185,
+    "state": "MERGED",
+    "title": "Add correlated LF jitter and shimmer in percent CV",
+    "url": "https://github.com/ctoth/Qlatt/pull/185"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQNnnGQ",
+        "number": 152,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/152"
+      }
+    ],
+    "mergedAt": "2026-09-08T16:01:02Z",
+    "number": 184,
+    "state": "MERGED",
+    "title": "Add syllable anchors and authored stress directions",
+    "url": "https://github.com/ctoth/Qlatt/pull/184"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYorQ",
+        "number": 77,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/77"
+      }
+    ],
+    "mergedAt": "2026-09-08T15:58:17Z",
+    "number": 183,
+    "state": "MERGED",
+    "title": "Require frontend-selected assets throughout shared G2P",
+    "url": "https://github.com/ctoth/Qlatt/pull/183"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYatw",
+        "number": 52,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/52"
+      }
+    ],
+    "mergedAt": "2026-09-08T08:43:09Z",
+    "number": 182,
+    "state": "MERGED",
+    "title": "feat: add measured nasal pole-zero coupling and murmur targets",
+    "url": "https://github.com/ctoth/Qlatt/pull/182"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYc2w",
+        "number": 56,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/56"
+      }
+    ],
+    "mergedAt": "2026-09-08T08:27:28Z",
+    "number": 181,
+    "state": "MERGED",
+    "title": "Port Klatt 1990 voice-quality controls to baseline and beauty",
+    "url": "https://github.com/ctoth/Qlatt/pull/181"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQOFe7g",
+        "number": 163,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/163"
+      }
+    ],
+    "mergedAt": "2026-09-08T08:07:27Z",
+    "number": 180,
+    "state": "MERGED",
+    "title": "fix(runtime): diagnose incomplete graphs and unresolved bindings",
+    "url": "https://github.com/ctoth/Qlatt/pull/180"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYivw",
+        "number": 67,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/67"
+      }
+    ],
+    "mergedAt": "2026-09-08T08:05:04Z",
+    "number": 179,
+    "state": "MERGED",
+    "title": "Declare HRG tone association and linked English F0 realization",
+    "url": "https://github.com/ctoth/Qlatt/pull/179"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQL_KNg",
+        "number": 133,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/133"
+      }
+    ],
+    "mergedAt": "2026-09-08T08:03:50Z",
+    "number": 178,
+    "state": "MERGED",
+    "title": "refactor: extract parameterized DECtalk same-word macro",
+    "url": "https://github.com/ctoth/Qlatt/pull/178"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYRZg",
+        "number": 36,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/36"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:53:08Z",
+    "number": 177,
+    "state": "MERGED",
+    "title": "fix: declare PLSTEP burst telemetry policy in semantics",
+    "url": "https://github.com/ctoth/Qlatt/pull/177"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYWag",
+        "number": 44,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/44"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:52:11Z",
+    "number": 176,
+    "state": "MERGED",
+    "title": "fix(runtime): honor declared native registry bindings",
+    "url": "https://github.com/ctoth/Qlatt/pull/176"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQL_QnQ",
+        "number": 135,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/135"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:38:51Z",
+    "number": 175,
+    "state": "MERGED",
+    "title": "refactor(prosody): share acoustic eligibility CEL macro",
+    "url": "https://github.com/ctoth/Qlatt/pull/175"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYzeA",
+        "number": 98,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/98"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:27:17Z",
+    "number": 166,
+    "state": "MERGED",
+    "title": "fix(hrg): roll back failed transaction commits",
+    "url": "https://github.com/ctoth/Qlatt/pull/166"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYXBw",
+        "number": 45,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/45"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:19:05Z",
+    "number": 159,
+    "state": "MERGED",
+    "title": "fix: derive speaker profile fields from YAML policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/159"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQNc7NQ",
+        "number": 142,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/142"
+      }
+    ],
+    "mergedAt": "2026-09-08T07:01:12Z",
+    "number": 158,
+    "state": "MERGED",
+    "title": "Preserve source spans through opt-in normalization recognition",
+    "url": "https://github.com/ctoth/Qlatt/pull/158"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQNRAcw",
+        "number": 140,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/140"
+      }
+    ],
+    "mergedAt": "2026-09-08T06:58:21Z",
+    "number": 151,
+    "state": "MERGED",
+    "title": "Validate frontend vocabularies and wire missing synthesis controls",
+    "url": "https://github.com/ctoth/Qlatt/pull/151"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYR8A",
+        "number": 37,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/37"
+      }
+    ],
+    "mergedAt": "2026-09-08T06:41:51Z",
+    "number": 150,
+    "state": "MERGED",
+    "title": "Implement cited, morphology-aware lexical stress",
+    "url": "https://github.com/ctoth/Qlatt/pull/150"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYaMg",
+        "number": 51,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/51"
+      }
+    ],
+    "mergedAt": "2026-09-08T05:46:42Z",
+    "number": 138,
+    "state": "MERGED",
+    "title": "Drive frication from airflow and source location",
+    "url": "https://github.com/ctoth/Qlatt/pull/138"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABQL_BZw",
+        "number": 131,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/131"
+      }
+    ],
+    "mergedAt": "2026-09-08T05:39:47Z",
+    "number": 137,
+    "state": "MERGED",
+    "title": "Move long-phrase midpoint selection into CEL policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/137"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYnsw",
+        "number": 75,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/75"
+      }
+    ],
+    "mergedAt": "2026-09-08T03:48:32Z",
+    "number": 136,
+    "state": "MERGED",
+    "title": "Remove builtin functions' dependency on experiment files",
+    "url": "https://github.com/ctoth/Qlatt/pull/136"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYYUQ",
+        "number": 47,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/47"
+      }
+    ],
+    "mergedAt": "2026-09-08T02:20:28Z",
+    "number": 130,
+    "state": "MERGED",
+    "title": "Complete CEL builtins and rulepack functions",
+    "url": "https://github.com/ctoth/Qlatt/pull/130"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYqHg",
+        "number": 80,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/80"
+      }
+    ],
+    "mergedAt": "2026-09-08T02:07:04Z",
+    "number": 129,
+    "state": "MERGED",
+    "title": "Derive WASM builds from Cargo workspace and validate registry bindings",
+    "url": "https://github.com/ctoth/Qlatt/pull/129"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYPkg",
+        "number": 33,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/33"
+      }
+    ],
+    "mergedAt": "2026-09-08T01:56:31Z",
+    "number": 128,
+    "state": "MERGED",
+    "title": "Read Rd projection bounds from YAML policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/128"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYkqw",
+        "number": 70,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/70"
+      }
+    ],
+    "mergedAt": "2026-09-08T01:23:45Z",
+    "number": 127,
+    "state": "MERGED",
+    "title": "Implement cited target-transition and nucleus timing",
+    "url": "https://github.com/ctoth/Qlatt/pull/127"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYT1Q",
+        "number": 40,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/40"
+      }
+    ],
+    "mergedAt": "2026-09-08T01:17:30Z",
+    "number": 126,
+    "state": "MERGED",
+    "title": "Use experiment semantics and YAML references for track conformance",
+    "url": "https://github.com/ctoth/Qlatt/pull/126"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYPAQ",
+        "number": 32,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/32"
+      }
+    ],
+    "mergedAt": "2026-09-08T01:02:03Z",
+    "number": 125,
+    "state": "MERGED",
+    "title": "Move affect presets into cited YAML",
+    "url": "https://github.com/ctoth/Qlatt/pull/125"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-07T23:55:45Z",
+    "number": 117,
+    "state": "MERGED",
+    "title": "Correct captured intonation filter expectations",
+    "url": "https://github.com/ctoth/Qlatt/pull/117"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYOhg",
+        "number": 31,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/31"
+      }
+    ],
+    "mergedAt": "2026-09-08T00:06:19Z",
+    "number": 116,
+    "state": "MERGED",
+    "title": "Declare voice-quality channels in one YAML policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/116"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-07T22:36:20Z",
+    "number": 115,
+    "state": "MERGED",
+    "title": "Fix intonation expectation for selected speaker smoothing",
+    "url": "https://github.com/ctoth/Qlatt/pull/115"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABDnbYcQ",
+        "number": 19,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/19"
+      }
+    ],
+    "mergedAt": "2026-09-07T23:00:33Z",
+    "number": 114,
+    "state": "MERGED",
+    "title": "Move lowering transition floor into declarative policy",
+    "url": "https://github.com/ctoth/Qlatt/pull/114"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABDnbVjw",
+        "number": 17,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/17"
+      }
+    ],
+    "mergedAt": "2026-09-07T21:16:46Z",
+    "number": 113,
+    "state": "MERGED",
+    "title": "fix: derive speaker formant keys from active inventory",
+    "url": "https://github.com/ctoth/Qlatt/pull/113"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABDnbS0Q",
+        "number": 15,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/15"
+      }
+    ],
+    "mergedAt": "2026-09-07T19:28:45Z",
+    "number": 112,
+    "state": "MERGED",
+    "title": "Validate normalization builtin pattern preconditions",
+    "url": "https://github.com/ctoth/Qlatt/pull/112"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-04T23:20:04Z",
+    "number": 111,
+    "state": "MERGED",
+    "title": "Fix js-yaml 5 compatibility",
+    "url": "https://github.com/ctoth/Qlatt/pull/111"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYVuA",
+        "number": 43,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/43"
+      }
+    ],
+    "mergedAt": "2026-09-04T23:46:42Z",
+    "number": 110,
+    "state": "MERGED",
+    "title": "Declare morphology allomorphs and possessive clitics",
+    "url": "https://github.com/ctoth/Qlatt/pull/110"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-05T01:28:11Z",
+    "number": 109,
+    "state": "MERGED",
+    "title": "chore(deps): bump @marcbachmann/cel-js from 7.5.1 to 8.0.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/109"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-04T22:10:47Z",
+    "number": 108,
+    "state": "MERGED",
+    "title": "chore(deps): bump zod from 4.4.3 to 4.5.4",
+    "url": "https://github.com/ctoth/Qlatt/pull/108"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-04T03:31:57Z",
+    "number": 107,
+    "state": "MERGED",
+    "title": "chore(deps): bump js-yaml from 4.3.1 to 5.4.1",
+    "url": "https://github.com/ctoth/Qlatt/pull/107"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-09-04T22:11:50Z",
+    "number": 106,
+    "state": "MERGED",
+    "title": "chore(deps-dev): bump the npm-development group across 1 directory with 5 updates",
+    "url": "https://github.com/ctoth/Qlatt/pull/106"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYxOA",
+        "number": 93,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/93"
+      }
+    ],
+    "mergedAt": "2026-09-05T01:13:23Z",
+    "number": 105,
+    "state": "MERGED",
+    "title": "Validate declarative rulepacks at load time",
+    "url": "https://github.com/ctoth/Qlatt/pull/105"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnY0Dg",
+        "number": 99,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/99"
+      }
+    ],
+    "mergedAt": null,
+    "number": 104,
+    "state": "OPEN",
+    "title": "fix(docs): correct stale explainability references and add missing flags",
+    "url": "https://github.com/ctoth/Qlatt/pull/104"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYQWQ",
+        "number": 34,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/34"
+      }
+    ],
+    "mergedAt": "2026-09-04T01:48:16Z",
+    "number": 103,
+    "state": "MERGED",
+    "title": "Move conversion domains into semantics",
+    "url": "https://github.com/ctoth/Qlatt/pull/103"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYQ2g",
+        "number": 35,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/35"
+      }
+    ],
+    "mergedAt": "2026-09-04T01:20:31Z",
+    "number": 102,
+    "state": "MERGED",
+    "title": "Make voice-quality presets fully declarative",
+    "url": "https://github.com/ctoth/Qlatt/pull/102"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYZpA",
+        "number": 50,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/50"
+      }
+    ],
+    "mergedAt": "2026-09-04T01:12:41Z",
+    "number": 101,
+    "state": "MERGED",
+    "title": "Fix pitch semitone and range routing",
+    "url": "https://github.com/ctoth/Qlatt/pull/101"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABPnYZMw",
+        "number": 49,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/49"
+      }
+    ],
+    "mergedAt": "2026-09-04T22:10:10Z",
+    "number": 100,
+    "state": "MERGED",
+    "title": "Fix affect pause timing and F0 variance",
+    "url": "https://github.com/ctoth/Qlatt/pull/100"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABDnbUAg",
+        "number": 16,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/16"
+      }
+    ],
+    "mergedAt": "2026-09-03T22:47:08Z",
+    "number": 30,
+    "state": "MERGED",
+    "title": "Move punctuation cleanup policy out of TypeScript",
+    "url": "https://github.com/ctoth/Qlatt/pull/30"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABNGZRBA",
+        "number": 27,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/27"
+      },
+      {
+        "id": "I_kwDOOXAArs8AAAABNGZRgQ",
+        "number": 28,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/28"
+      }
+    ],
+    "mergedAt": "2026-08-17T23:18:55Z",
+    "number": 29,
+    "state": "MERGED",
+    "title": "Validate formant banks and compile PFE gains before scheduling",
+    "url": "https://github.com/ctoth/Qlatt/pull/29"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-08-17T23:20:01Z",
+    "number": 26,
+    "state": "MERGED",
+    "title": "chore(deps): bump js-yaml from 4.1.1 to 4.3.1",
+    "url": "https://github.com/ctoth/Qlatt/pull/26"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-08-17T23:20:07Z",
+    "number": 25,
+    "state": "MERGED",
+    "title": "chore(deps): bump postcss from 8.5.14 to 8.5.25",
+    "url": "https://github.com/ctoth/Qlatt/pull/25"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-08-17T23:20:27Z",
+    "number": 24,
+    "state": "MERGED",
+    "title": "chore(deps): bump github.com/google/cel-go from 0.27.0 to 0.29.0 in /investigations/cel-prototype-go",
+    "url": "https://github.com/ctoth/Qlatt/pull/24"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 23,
+    "state": "CLOSED",
+    "title": "chore(deps): bump js-yaml from 4.1.1 to 4.3.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/23"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 22,
+    "state": "CLOSED",
+    "title": "chore(deps): bump js-yaml from 4.1.1 to 4.2.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/22"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-08-17T23:20:54Z",
+    "number": 21,
+    "state": "MERGED",
+    "title": "chore(deps-dev): bump vitest from 4.0.18 to 4.1.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/21"
+  },
+  {
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOOXAArs8AAAABDnbQ6A",
+        "number": 14,
+        "repository": {
+          "id": "R_kgDOOXAArg",
+          "name": "Qlatt",
+          "owner": {
+            "id": "MDQ6VXNlcjIzNjU1Mg==",
+            "login": "ctoth"
+          }
+        },
+        "url": "https://github.com/ctoth/Qlatt/issues/14"
+      }
+    ],
+    "mergedAt": "2026-05-28T04:53:46Z",
+    "number": 20,
+    "state": "MERGED",
+    "title": "Validate normalization table schema at load time",
+    "url": "https://github.com/ctoth/Qlatt/pull/20"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-05-25T22:50:49Z",
+    "number": 13,
+    "state": "MERGED",
+    "title": "Declarative frontend cleanup",
+    "url": "https://github.com/ctoth/Qlatt/pull/13"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-05-06T04:26:36Z",
+    "number": 12,
+    "state": "MERGED",
+    "title": "build(deps): bump postcss from 8.5.6 to 8.5.14",
+    "url": "https://github.com/ctoth/Qlatt/pull/12"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 11,
+    "state": "OPEN",
+    "title": "Bump vite from 7.3.1 to 7.3.2",
+    "url": "https://github.com/ctoth/Qlatt/pull/11"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 10,
+    "state": "OPEN",
+    "title": "Bump picomatch from 4.0.3 to 4.0.4",
+    "url": "https://github.com/ctoth/Qlatt/pull/10"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": "2026-08-17T23:19:36Z",
+    "number": 9,
+    "state": "MERGED",
+    "title": "build(deps): bump rollup from 4.56.0 to 4.59.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/9"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 8,
+    "state": "OPEN",
+    "title": "build(deps-dev): bump basic-ftp from 5.1.0 to 5.2.0",
+    "url": "https://github.com/ctoth/Qlatt/pull/8"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 7,
+    "state": "CLOSED",
+    "title": "Bump jsonata from 1.8.6 to 1.8.7",
+    "url": "https://github.com/ctoth/Qlatt/pull/7"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 6,
+    "state": "CLOSED",
+    "title": "build(deps): bump esbuild, vite and vitest in /old",
+    "url": "https://github.com/ctoth/Qlatt/pull/6"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 5,
+    "state": "CLOSED",
+    "title": "chore(deps-dev): bump vite from 5.4.17 to 5.4.21",
+    "url": "https://github.com/ctoth/Qlatt/pull/5"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 4,
+    "state": "CLOSED",
+    "title": "chore(deps-dev): bump vite from 5.4.17 to 5.4.20",
+    "url": "https://github.com/ctoth/Qlatt/pull/4"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 3,
+    "state": "OPEN",
+    "title": "chore(deps): bump form-data from 4.0.2 to 4.0.4",
+    "url": "https://github.com/ctoth/Qlatt/pull/3"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 2,
+    "state": "CLOSED",
+    "title": "chore(deps-dev): bump vite from 5.4.17 to 5.4.18",
+    "url": "https://github.com/ctoth/Qlatt/pull/2"
+  },
+  {
+    "closingIssuesReferences": [],
+    "mergedAt": null,
+    "number": 1,
+    "state": "CLOSED",
+    "title": "build(deps): bump esbuild and vite",
+    "url": "https://github.com/ctoth/Qlatt/pull/1"
+  }
+]

@@ -192,3 +192,15 @@ once per rule per unit, and `when` and the assignments once per frame, in a
 context of plain objects, which costs well under a microsecond per expression
 where a rule-engine `select` costs tens. `scripts/measure-frontend-time.ts`
 reports frontend time per second of speech.
+
+When the rulepack is compiled, each expression of its frame programs and
+frame rules (rule `unit`, `when` and `set` values, program `outputs`,
+`group`, `features` and `tail_frames`) is compiled to a JavaScript closure if
+every node of its checked CEL AST is one `src/declarative-frontend/cel-compiler.ts`
+supports; any other is interpreted by cel-js. `frameExpressionPlan(spec)`
+(`rule-pack.ts`) holds that split and an info diagnostic with its counts; every
+bundled frame expression compiles. A closure gives what the interpreter gives,
+value, type and error alike (`test/cel-compiler.test.ts`,
+`test/frame-expression-compile.test.ts`); the rulepack stays plain CEL, and a
+host may interpret every expression. `scripts/measure-frame-gate-time.ts`
+times the frame gate's phrases.

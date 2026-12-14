@@ -5,6 +5,7 @@ import {
   numberPhonemicText,
 } from "../../g2p/number-phonemic-text";
 import { isPlainObject } from "../../yaml-loader";
+import { type CelExpressionPlan, runCelClosure } from "../cel-compiler";
 import { evaluateExpression } from "../cel-expressions";
 import {
   type InventoryParameterFallback,
@@ -12,7 +13,7 @@ import {
   type InventorySpec,
   materializePhonemeTarget,
 } from "../inventory";
-import { type CompiledRulepack, rulepackMapOrigins } from "../rule-pack";
+import { type CompiledRulepack, frameExpressionPlan, rulepackMapOrigins } from "../rule-pack";
 import { trajectoryControlWindows } from "../trajectory-control-windows";
 import {
   type FrameRegisterValue,
@@ -1049,7 +1050,11 @@ function buildEvaluationContext(options: EvaluationContextOptions): EvaluationCo
   );
 }
 
-function evaluate(expression: unknown, context: EvaluationContext): unknown {
+function evaluate(
+  expression: unknown,
+  context: EvaluationContext,
+  plan?: CelExpressionPlan,
+): unknown {
   if (typeof expression !== "string") return expression;
   // Evaluation is synchronous and nests (a scan evaluates its condition in
   // the candidate's context), so the scope's cursor is set to this context's
@@ -1060,8 +1065,16 @@ function evaluate(expression: unknown, context: EvaluationContext): unknown {
   cursor.index = context.index;
   cursor.rule = context.ruleIndex;
   try {
+    // An expression the rulepack's plan compiled runs as its closure; the
+    // context functions are the ones the interpreter would reach through
+    // the owner while this evaluation is active.
+    const closure = plan?.compiled.get(expression);
     return normalizeCelValue(
-      context.owner.evaluate(expression, context.values, context.functions),
+      closure
+        ? runCelClosure(closure, expression, context.values, context.functions, () =>
+            context.owner.evaluate(expression, context.values, context.functions),
+          )
+        : context.owner.evaluate(expression, context.values, context.functions),
       context.isItemView,
     );
   } finally {
@@ -2481,6 +2494,7 @@ function runFrameRules(
     throw new Error(`E_FRAME_PROGRAM_UNKNOWN: frame program '${programName}' is not declared`);
   }
   const relationName = program.relation;
+  const plan = frameExpressionPlan(spec);
   const writeKey = String(program.write);
   const tag = String(program.tag);
   const programCitations = stringArray(program.citations);
@@ -2565,7 +2579,11 @@ function runFrameRules(
     const context = contextAt(transaction, start);
     const features: Record<string, unknown> = {};
     for (const [name, declaration] of featureSpecs) {
-      features[name] = evaluate(isPlainObject(declaration) ? declaration.value : null, context);
+      features[name] = evaluate(
+        isPlainObject(declaration) ? declaration.value : null,
+        context,
+        plan,
+      );
     }
     // Frame k of the run covers [k, k + 1) frame periods from the first
     // Item's start. A unit owns the frames between its rounded ends; an Item
@@ -2602,7 +2620,7 @@ function runFrameRules(
     const tail =
       program.tail_frames == null
         ? 0
-        : evaluate(program.tail_frames, contextAt(transaction, start + members.length - 1));
+        : evaluate(program.tail_frames, contextAt(transaction, start + members.length - 1), plan);
     if (typeof tail !== "number" || !Number.isInteger(tail) || tail < 0) {
       throw new Error(
         `E_FRAME_TAIL: frame program '${programName}' tail_frames is ${String(tail)} at Item '${members[members.length - 1]?.id}'`,
@@ -2674,6 +2692,7 @@ function runFrameRules(
     units: machineUnits,
     edgeFeatures,
     params,
+    plan,
     ...(isPlainObject(program.group)
       ? {
           group: {

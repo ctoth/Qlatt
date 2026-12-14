@@ -1,0 +1,21 @@
+[package]
+name = "qlatt-semantics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native evaluation of Qlatt semantics.yaml realization rules (docs/host-contract.md section 4)"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+# Pinned by the #85 dialect audit (investigations/cel-prototype-rust).
+cel = { version = "=0.14.5", features = ["json"] }
+indexmap = "2"
+# preserve_order: JSON object order is JavaScript Object.keys order, which the
+# reference dependency sort depends on. float_roundtrip: exact binary64 parsing.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[dev-dependencies]
+# Reads authored YAML (the klatt80 amplitude domain) in tests instead of copying it.
+serde_yaml = "0.9"

@@ -1,0 +1,5 @@
+{
+  "body": "## Problem\nNo Rust graph executor exists; the only implementation is 965 lines of WebAudio-typed TypeScript that a native host cannot reuse. The runtime has partial host injection (`audioWorkletNodeCtor`, `assetLoader`, duck-typed AudioParam) but stops at \"another WebAudio implementation\", not \"no WebAudio\".\n\n## Evidence\n- `src/klatt-runtime.ts:155,185-197,205-212,329,359-365,591-631,767-832`; `docs/host-contract.md` section 1; `../bacon` is TypeScript-only validation.\n\n## Acceptance criteria\n- A `crates/qlatt-host` binary: track JSON plus experiment id in, WAV out.\n- Implements host-contract section 5 automation and section 6 rendering (128-sample quantum, k-rate params, unity fan-in summing, no hidden latency, explicit seeds).\n- Passes the conformance fixture set for `klatt80-baseline`.\n- Depends on the rlib, CEL parity, fixture, and JS-primitive issues.\n\nEffort: L.\n",
+  "state": "OPEN",
+  "title": "Prototype a Rust native host for one experiment"
+}

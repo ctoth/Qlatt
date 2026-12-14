@@ -1,0 +1,67 @@
+{
+  "amplitude": {
+    "number": 202,
+    "url": "https://github.com/ctoth/Qlatt/issues/202",
+    "title": "Formant banks: declare amplitude ranges/defaults and reject missing PFE coefficients"
+  },
+  "bank_audit": {
+    "number": 203,
+    "url": "https://github.com/ctoth/Qlatt/issues/203",
+    "title": "Design audit: classify the single-formant-bank compiler constraint"
+  },
+  "frontend": {
+    "number": 204,
+    "url": "https://github.com/ctoth/Qlatt/issues/204",
+    "title": "Frontend: declare residual rate defaults, transition overrides and parameter exclusions"
+  },
+  "syllables": {
+    "number": 205,
+    "url": "https://github.com/ctoth/Qlatt/issues/205",
+    "title": "Frontend: require syllabification tables and remove the nucleus-counting fallback"
+  },
+  "scalars": {
+    "number": 206,
+    "url": "https://github.com/ctoth/Qlatt/issues/206",
+    "title": "HRG scalars: declare rounding and incompressibility fallback policy"
+  },
+  "lowering": {
+    "number": 207,
+    "url": "https://github.com/ctoth/Qlatt/issues/207",
+    "title": "HRG lowering: declare profile roles and pause eligibility"
+  },
+  "inline": {
+    "number": 208,
+    "url": "https://github.com/ctoth/Qlatt/issues/208",
+    "title": "Inline input: declare marker syntax, emphasis mapping and affect precedence"
+  },
+  "lts": {
+    "number": 209,
+    "url": "https://github.com/ctoth/Qlatt/issues/209",
+    "title": "LTS: declare input categories, case, boundaries and prosodic markers"
+  },
+  "metrics": {
+    "number": 210,
+    "url": "https://github.com/ctoth/Qlatt/issues/210",
+    "title": "Track analysis: share declared voicing, silence and warning policy"
+  },
+  "transcription": {
+    "number": 211,
+    "url": "https://github.com/ctoth/Qlatt/issues/211",
+    "title": "Transcription: declare compound recovery and dictionary adapter conventions"
+  },
+  "direction_audit": {
+    "number": 212,
+    "url": "https://github.com/ctoth/Qlatt/issues/212",
+    "title": "Design audit: reconcile Direction Track rate, vocabulary and composition policy"
+  },
+  "input_citations": {
+    "number": 213,
+    "url": "https://github.com/ctoth/Qlatt/issues/213",
+    "title": "Input provenance: source attribution from owning policy resources"
+  },
+  "g2p_order": {
+    "number": 214,
+    "url": "https://github.com/ctoth/Qlatt/issues/214",
+    "title": "G2P: declare pronunciation layer priority"
+  }
+}

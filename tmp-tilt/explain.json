@@ -1,0 +1,2635 @@
+{
+  "phrase": "hello world",
+  "whyDecisionId": null,
+  "totalDecisionCount": 178,
+  "rangeApplied": null,
+  "rangeMatchedCount": 178,
+  "subjectFilterApplied": null,
+  "decisions": [
+    {
+      "id": "d000001",
+      "seq": 1,
+      "stage": "frontend",
+      "type": "lowering_spec_validated",
+      "subject": "lowering_spec:dectalk-english-track-lowering",
+      "reason": "Loaded validated track lowering spec dectalk-english-track-lowering",
+      "citations": [
+        "/rules/frontends/dectalk-english/frontend.yaml"
+      ]
+    },
+    {
+      "id": "d000002",
+      "seq": 2,
+      "stage": "frontend",
+      "type": "speaker_profile_selected",
+      "subject": "speaker_profile",
+      "reason": "Resolved speaker profile base_f0_hz=110, formant_scale=1, rd_default=0.7, spectral_tilt_offset_db=0",
+      "citations": [
+        "/rules/policy/speaker-profile.yaml",
+        "O'Shaughnessy 1976",
+        "Kent & Vorperian 2018",
+        "Fant 1997 Table 1",
+        "Klatt & Klatt 1990"
+      ]
+    },
+    {
+      "id": "d000003",
+      "seq": 3,
+      "stage": "frontend",
+      "type": "source_contour_selected",
+      "subject": "source_contour",
+      "reason": "Resolved source contour preset=modal, source_mode=1, rd=0.7, rd_ref=0.7, base_f0_hz=110",
+      "citations": [
+        "/rules/policy/source-contour.yaml",
+        "Fant 1997 Table 1",
+        "Gobl 2003",
+        "Klatt & Klatt 1990",
+        "Burkhardt 2009"
+      ]
+    },
+    {
+      "id": "d000004",
+      "seq": 4,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:hello",
+      "reason": "Used CMU dictionary pronunciation for 'hello'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000005",
+      "seq": 5,
+      "stage": "transcribe",
+      "type": "dictionary_pronunciation_selected",
+      "subject": "word:world",
+      "reason": "Used CMU dictionary pronunciation for 'world'",
+      "citations": [
+        "CMU Pronouncing Dictionary"
+      ]
+    },
+    {
+      "id": "d000006",
+      "seq": 6,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:0:HH",
+      "reason": "Selected inventory target 'HH' for source phoneme 'HH'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000007",
+      "seq": 7,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:1:EH",
+      "reason": "Selected inventory target 'EH' for source phoneme 'EH'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000008",
+      "seq": 8,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:2:L",
+      "reason": "Selected inventory target 'L' for source phoneme 'L'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000009",
+      "seq": 9,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:3:OW",
+      "reason": "Selected inventory target 'OW' for source phoneme 'OW'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000004"
+      ]
+    },
+    {
+      "id": "d000010",
+      "seq": 10,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:4:W",
+      "reason": "Selected inventory target 'W' for source phoneme 'W'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000011",
+      "seq": 11,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:5:ER",
+      "reason": "Selected inventory target 'ER' for source phoneme 'ER'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000012",
+      "seq": 12,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:6:L",
+      "reason": "Selected inventory target 'L' for source phoneme 'L'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000013",
+      "seq": 13,
+      "stage": "transcribe",
+      "type": "inventory_target_selected",
+      "subject": "token:7:D",
+      "reason": "Selected inventory target 'D' for source phoneme 'D'",
+      "citations": [
+        "/rules/frontends/dectalk-english/inventory.yaml"
+      ],
+      "parents": [
+        "d000005"
+      ]
+    },
+    {
+      "id": "d000014",
+      "seq": 14,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_3",
+      "reason": "dectalk_apply_diphthong_trajectories match in phase structural",
+      "citations": [
+        "DECtalk 4.63 p_us_rom.h (us_maltar/us_maldip male diphthong trajectories)",
+        "DECtalk 4.63 ph_setar.c set_trans() (trajectory points are realized as time-ordered target transitions across the vowel)",
+        "Engineering approximation: render DECtalk ramp targets as piecewise control windows so the frontend stays declarative"
+      ],
+      "parents": [
+        "d000009"
+      ]
+    },
+    {
+      "id": "d000015",
+      "seq": 15,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_3",
+      "reason": "dectalk_apply_diphthong_trajectories rewrite in phase structural",
+      "citations": [
+        "DECtalk 4.63 p_us_rom.h (us_maltar/us_maldip male diphthong trajectories)",
+        "DECtalk 4.63 ph_setar.c set_trans() (trajectory points are realized as time-ordered target transitions across the vowel)",
+        "Engineering approximation: render DECtalk ramp targets as piecewise control windows so the frontend stays declarative"
+      ],
+      "parents": [
+        "d000014"
+      ]
+    },
+    {
+      "id": "d000016",
+      "seq": 16,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_insert_voiced_stop_release_final match in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (utterance-final voiced stops receive weak release)",
+        "DECtalk 4.63 p_us_rom.h (us_burdr and us_ptram/us_malamp stop burst timing + spectra)",
+        "Engineering bridge: reuse qlatt structural weak-release policy for the final-release attenuation shape while using DECtalk burst timing"
+      ],
+      "parents": [
+        "d000013"
+      ]
+    },
+    {
+      "id": "d000017",
+      "seq": 17,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_insert_voiced_stop_release_final rewrite in phase structural",
+      "citations": [
+        "Lisker & Abramson 1964 (utterance-final voiced stops receive weak release)",
+        "DECtalk 4.63 p_us_rom.h (us_burdr and us_ptram/us_malamp stop burst timing + spectra)",
+        "Engineering bridge: reuse qlatt structural weak-release policy for the final-release attenuation shape while using DECtalk burst timing"
+      ],
+      "parents": [
+        "d000016"
+      ]
+    },
+    {
+      "id": "d000018",
+      "seq": 18,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000006"
+      ]
+    },
+    {
+      "id": "d000019",
+      "seq": 19,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000018"
+      ]
+    },
+    {
+      "id": "d000020",
+      "seq": 20,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000007"
+      ]
+    },
+    {
+      "id": "d000021",
+      "seq": 21,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000020"
+      ]
+    },
+    {
+      "id": "d000022",
+      "seq": 22,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000008"
+      ]
+    },
+    {
+      "id": "d000023",
+      "seq": 23,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000022"
+      ]
+    },
+    {
+      "id": "d000024",
+      "seq": 24,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ]
+    },
+    {
+      "id": "d000025",
+      "seq": 25,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000024"
+      ]
+    },
+    {
+      "id": "d000026",
+      "seq": 26,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000010"
+      ]
+    },
+    {
+      "id": "d000027",
+      "seq": 27,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000026"
+      ]
+    },
+    {
+      "id": "d000028",
+      "seq": 28,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000011"
+      ]
+    },
+    {
+      "id": "d000029",
+      "seq": 29,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000028"
+      ]
+    },
+    {
+      "id": "d000030",
+      "seq": 30,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000012"
+      ]
+    },
+    {
+      "id": "d000031",
+      "seq": 31,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000030"
+      ]
+    },
+    {
+      "id": "d000032",
+      "seq": 32,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000017"
+      ]
+    },
+    {
+      "id": "d000033",
+      "seq": 33,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000032"
+      ]
+    },
+    {
+      "id": "d000034",
+      "seq": 34,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_index_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ]
+    },
+    {
+      "id": "d000035",
+      "seq": 35,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_index_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (backward maximal-onset syllabification)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_cons/us_syl_vowels (onset-cluster + nucleus tables)"
+      ],
+      "parents": [
+        "d000034"
+      ]
+    },
+    {
+      "id": "d000036",
+      "seq": 36,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000019"
+      ]
+    },
+    {
+      "id": "d000037",
+      "seq": 37,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000036"
+      ]
+    },
+    {
+      "id": "d000038",
+      "seq": 38,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000021"
+      ]
+    },
+    {
+      "id": "d000039",
+      "seq": 39,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000038"
+      ]
+    },
+    {
+      "id": "d000040",
+      "seq": 40,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000023"
+      ]
+    },
+    {
+      "id": "d000041",
+      "seq": 41,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000040"
+      ]
+    },
+    {
+      "id": "d000042",
+      "seq": 42,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000025"
+      ]
+    },
+    {
+      "id": "d000043",
+      "seq": 43,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000042"
+      ]
+    },
+    {
+      "id": "d000044",
+      "seq": 44,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000027"
+      ]
+    },
+    {
+      "id": "d000045",
+      "seq": 45,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000044"
+      ]
+    },
+    {
+      "id": "d000046",
+      "seq": 46,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000029"
+      ]
+    },
+    {
+      "id": "d000047",
+      "seq": 47,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000046"
+      ]
+    },
+    {
+      "id": "d000048",
+      "seq": 48,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000031"
+      ]
+    },
+    {
+      "id": "d000049",
+      "seq": 49,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000048"
+      ]
+    },
+    {
+      "id": "d000050",
+      "seq": 50,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000033"
+      ]
+    },
+    {
+      "id": "d000051",
+      "seq": 51,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000050"
+      ]
+    },
+    {
+      "id": "d000052",
+      "seq": 52,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_role_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000035"
+      ]
+    },
+    {
+      "id": "d000053",
+      "seq": 53,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_role_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (onset/nucleus/coda assignment via SBOUND placement)",
+        "DECtalk 4.63 p_us_sy1.c us_syl_vowels (nucleus membership)"
+      ],
+      "parents": [
+        "d000052"
+      ]
+    },
+    {
+      "id": "d000054",
+      "seq": 54,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000037"
+      ]
+    },
+    {
+      "id": "d000055",
+      "seq": 55,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000054"
+      ]
+    },
+    {
+      "id": "d000056",
+      "seq": 56,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000039"
+      ]
+    },
+    {
+      "id": "d000057",
+      "seq": 57,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000056"
+      ]
+    },
+    {
+      "id": "d000058",
+      "seq": 58,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000041"
+      ]
+    },
+    {
+      "id": "d000059",
+      "seq": 59,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000058"
+      ]
+    },
+    {
+      "id": "d000060",
+      "seq": 60,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000043"
+      ]
+    },
+    {
+      "id": "d000061",
+      "seq": 61,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000060"
+      ]
+    },
+    {
+      "id": "d000062",
+      "seq": 62,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000045"
+      ]
+    },
+    {
+      "id": "d000063",
+      "seq": 63,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000062"
+      ]
+    },
+    {
+      "id": "d000064",
+      "seq": 64,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000047"
+      ]
+    },
+    {
+      "id": "d000065",
+      "seq": 65,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000064"
+      ]
+    },
+    {
+      "id": "d000066",
+      "seq": 66,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000049"
+      ]
+    },
+    {
+      "id": "d000067",
+      "seq": 67,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000066"
+      ]
+    },
+    {
+      "id": "d000068",
+      "seq": 68,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000051"
+      ]
+    },
+    {
+      "id": "d000069",
+      "seq": 69,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000068"
+      ]
+    },
+    {
+      "id": "d000070",
+      "seq": 70,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_position_annotation match in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000053"
+      ]
+    },
+    {
+      "id": "d000071",
+      "seq": 71,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "syllable_position_annotation rewrite in phase annotation",
+      "citations": [
+        "DECtalk 4.63 ph_syl.c ph_syllab (word-position from syllable index + count)"
+      ],
+      "parents": [
+        "d000070"
+      ]
+    },
+    {
+      "id": "d000072",
+      "seq": 72,
+      "stage": "prosody",
+      "type": "accent_policy_selected",
+      "subject": "utterance:0",
+      "reason": "Applied accent policy require_content_word=true, required_stress=1, carrier_selection=first_primary_stress, function_words=170",
+      "citations": [
+        "/rules/frontends/qlatt-english/policy/accent-policy.yaml",
+        "O'Shaughnessy 1976",
+        "Allen 1987"
+      ]
+    },
+    {
+      "id": "d000073",
+      "seq": 73,
+      "stage": "prosody",
+      "type": "tune_selected",
+      "subject": "phrase:0",
+      "reason": "Selected declarative tune for punctuation <default> with hasPrenuclearAccent=true, nuclear=H*+L, edge=L- L%",
+      "citations": [
+        "/rules/frontends/qlatt-english/policy/tune-grammar.yaml",
+        "Pierrehumbert 1980",
+        "Ladd 2008 Ch.3"
+      ]
+    },
+    {
+      "id": "d000074",
+      "seq": 74,
+      "stage": "prosody",
+      "type": "prosodic_annotation",
+      "subject": "phrase:0",
+      "reason": "Identified phrase with 2 content words, nuclear accent on \"world\"",
+      "citations": [
+        "Silverman 1992",
+        "O'Shaughnessy 1976",
+        "Allen 1987"
+      ]
+    },
+    {
+      "id": "d000075",
+      "seq": 75,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_clause_final_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 2 (clause-final lengthening)",
+        "DECtalk 4.63 ph_defs.h NF40MS=38ms sonorant, NF20MS=19ms voiced obstruent"
+      ],
+      "parents": [
+        "d000071"
+      ]
+    },
+    {
+      "id": "d000076",
+      "seq": 76,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_clause_final_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 2 (clause-final lengthening)",
+        "DECtalk 4.63 ph_defs.h NF40MS=38ms sonorant, NF20MS=19ms voiced obstruent"
+      ],
+      "parents": [
+        "d000075"
+      ]
+    },
+    {
+      "id": "d000077",
+      "seq": 77,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_non_final_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000057"
+      ]
+    },
+    {
+      "id": "d000078",
+      "seq": 78,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_non_final_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000077"
+      ]
+    },
+    {
+      "id": "d000079",
+      "seq": 79,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_non_final_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000061"
+      ]
+    },
+    {
+      "id": "d000080",
+      "seq": 80,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_non_final_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000079"
+      ]
+    },
+    {
+      "id": "d000081",
+      "seq": 81,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_non_final_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000065"
+      ]
+    },
+    {
+      "id": "d000082",
+      "seq": 82,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_non_final_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 3 (non-phrase-final shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000081"
+      ]
+    },
+    {
+      "id": "d000083",
+      "seq": 83,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_polysyllable_nonfinal_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:374-394 Rule 4 (non-monosyllable, non-word-final shortening, N85PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FFIRSTSYL/FMEDIALSYL/FFINALSYL classification)"
+      ],
+      "parents": [
+        "d000078"
+      ]
+    },
+    {
+      "id": "d000084",
+      "seq": 84,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_polysyllable_nonfinal_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:374-394 Rule 4 (non-monosyllable, non-word-final shortening, N85PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FFIRSTSYL/FMEDIALSYL/FFINALSYL classification)"
+      ],
+      "parents": [
+        "d000083"
+      ]
+    },
+    {
+      "id": "d000085",
+      "seq": 85,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_polysyllabic_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:398-406 Rule 5 (polysyllabic shortening, N80PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMONOSYL classification)"
+      ],
+      "parents": [
+        "d000084"
+      ]
+    },
+    {
+      "id": "d000086",
+      "seq": 86,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_polysyllabic_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:398-406 Rule 5 (polysyllabic shortening, N80PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMONOSYL classification)"
+      ],
+      "parents": [
+        "d000085"
+      ]
+    },
+    {
+      "id": "d000087",
+      "seq": 87,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_polysyllabic_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:398-406 Rule 5 (polysyllabic shortening, N80PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMONOSYL classification)"
+      ],
+      "parents": [
+        "d000080"
+      ]
+    },
+    {
+      "id": "d000088",
+      "seq": 88,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_polysyllabic_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:398-406 Rule 5 (polysyllabic shortening, N80PRCNT)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMONOSYL classification)"
+      ],
+      "parents": [
+        "d000087"
+      ]
+    },
+    {
+      "id": "d000089",
+      "seq": 89,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "dectalk_non_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000059"
+      ]
+    },
+    {
+      "id": "d000090",
+      "seq": 90,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "dectalk_non_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000089"
+      ]
+    },
+    {
+      "id": "d000091",
+      "seq": 91,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_non_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000067"
+      ]
+    },
+    {
+      "id": "d000092",
+      "seq": 92,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_non_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000091"
+      ]
+    },
+    {
+      "id": "d000093",
+      "seq": 93,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_non_initial_consonant_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000069"
+      ]
+    },
+    {
+      "id": "d000094",
+      "seq": 94,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_non_initial_consonant_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 6 (non-word-initial consonant shortening)"
+      ],
+      "parents": [
+        "d000093"
+      ]
+    },
+    {
+      "id": "d000095",
+      "seq": 95,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000055"
+      ]
+    },
+    {
+      "id": "d000096",
+      "seq": 96,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000095"
+      ]
+    },
+    {
+      "id": "d000097",
+      "seq": 97,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000086"
+      ]
+    },
+    {
+      "id": "d000098",
+      "seq": 98,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000097"
+      ]
+    },
+    {
+      "id": "d000099",
+      "seq": 99,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000090"
+      ]
+    },
+    {
+      "id": "d000100",
+      "seq": 100,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000099"
+      ]
+    },
+    {
+      "id": "d000101",
+      "seq": 101,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000063"
+      ]
+    },
+    {
+      "id": "d000102",
+      "seq": 102,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000101"
+      ]
+    },
+    {
+      "id": "d000103",
+      "seq": 103,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000092"
+      ]
+    },
+    {
+      "id": "d000104",
+      "seq": 104,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000103"
+      ]
+    },
+    {
+      "id": "d000105",
+      "seq": 105,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000094"
+      ]
+    },
+    {
+      "id": "d000106",
+      "seq": 106,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000105"
+      ]
+    },
+    {
+      "id": "d000107",
+      "seq": 107,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_unstressed_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000076"
+      ]
+    },
+    {
+      "id": "d000108",
+      "seq": 108,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_unstressed_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c:429-495 Rule 7 (unstressed shortening; medial syllabic prcnt>>1)",
+        "DECtalk 4.63 ph_sort2.c:69-111 init_med_final (FMEDIALSYL classification)"
+      ],
+      "parents": [
+        "d000107"
+      ]
+    },
+    {
+      "id": "d000109",
+      "seq": 109,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000096"
+      ]
+    },
+    {
+      "id": "d000110",
+      "seq": 110,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000109"
+      ]
+    },
+    {
+      "id": "d000111",
+      "seq": 111,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000098"
+      ]
+    },
+    {
+      "id": "d000112",
+      "seq": 112,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000111"
+      ]
+    },
+    {
+      "id": "d000113",
+      "seq": 113,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000100"
+      ]
+    },
+    {
+      "id": "d000114",
+      "seq": 114,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000113"
+      ]
+    },
+    {
+      "id": "d000115",
+      "seq": 115,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000088"
+      ]
+    },
+    {
+      "id": "d000116",
+      "seq": 116,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000115"
+      ]
+    },
+    {
+      "id": "d000117",
+      "seq": 117,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000102"
+      ]
+    },
+    {
+      "id": "d000118",
+      "seq": 118,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000117"
+      ]
+    },
+    {
+      "id": "d000119",
+      "seq": 119,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000082"
+      ]
+    },
+    {
+      "id": "d000120",
+      "seq": 120,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000119"
+      ]
+    },
+    {
+      "id": "d000121",
+      "seq": 121,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000104"
+      ]
+    },
+    {
+      "id": "d000122",
+      "seq": 122,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000121"
+      ]
+    },
+    {
+      "id": "d000123",
+      "seq": 123,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000106"
+      ]
+    },
+    {
+      "id": "d000124",
+      "seq": 124,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000123"
+      ]
+    },
+    {
+      "id": "d000125",
+      "seq": 125,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_emphasis_lengthening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000108"
+      ]
+    },
+    {
+      "id": "d000126",
+      "seq": 126,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_emphasis_lengthening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 8 (emphasis lengthening)"
+      ],
+      "parents": [
+        "d000125"
+      ]
+    },
+    {
+      "id": "d000127",
+      "seq": 127,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_consonant_cluster_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 13 (consonant cluster shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000122"
+      ]
+    },
+    {
+      "id": "d000128",
+      "seq": 128,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_consonant_cluster_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 13 (consonant cluster shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000127"
+      ]
+    },
+    {
+      "id": "d000129",
+      "seq": 129,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_consonant_cluster_shortening match in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 13 (consonant cluster shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000124"
+      ]
+    },
+    {
+      "id": "d000130",
+      "seq": 130,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_consonant_cluster_shortening rewrite in phase duration",
+      "citations": [
+        "DECtalk 4.63 p_us_tim.c Rule 13 (consonant cluster shortening, N70PRCNT)"
+      ],
+      "parents": [
+        "d000129"
+      ]
+    },
+    {
+      "id": "d000131",
+      "seq": 131,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_sw_explicit_override match in phase formant",
+      "citations": [
+        "Klatt 1980 (SW cascade/parallel routing switch)",
+        "DECtalk 4.63 p_us_st1.c (stop releases explicitly drive parallel excitation)"
+      ],
+      "parents": [
+        "d000126"
+      ]
+    },
+    {
+      "id": "d000132",
+      "seq": 132,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_sw_explicit_override rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (SW cascade/parallel routing switch)",
+        "DECtalk 4.63 p_us_st1.c (stop releases explicitly drive parallel excitation)"
+      ],
+      "parents": [
+        "d000131"
+      ]
+    },
+    {
+      "id": "d000133",
+      "seq": 133,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000110"
+      ]
+    },
+    {
+      "id": "d000134",
+      "seq": 134,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000133"
+      ]
+    },
+    {
+      "id": "d000135",
+      "seq": 135,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000112"
+      ]
+    },
+    {
+      "id": "d000136",
+      "seq": 136,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000135"
+      ]
+    },
+    {
+      "id": "d000137",
+      "seq": 137,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000114"
+      ]
+    },
+    {
+      "id": "d000138",
+      "seq": 138,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000137"
+      ]
+    },
+    {
+      "id": "d000139",
+      "seq": 139,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000116"
+      ]
+    },
+    {
+      "id": "d000140",
+      "seq": 140,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000139"
+      ]
+    },
+    {
+      "id": "d000141",
+      "seq": 141,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000118"
+      ]
+    },
+    {
+      "id": "d000142",
+      "seq": 142,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000141"
+      ]
+    },
+    {
+      "id": "d000143",
+      "seq": 143,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000120"
+      ]
+    },
+    {
+      "id": "d000144",
+      "seq": 144,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000143"
+      ]
+    },
+    {
+      "id": "d000145",
+      "seq": 145,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000128"
+      ]
+    },
+    {
+      "id": "d000146",
+      "seq": 146,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000145"
+      ]
+    },
+    {
+      "id": "d000147",
+      "seq": 147,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_sw_default_assignment match in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000130"
+      ]
+    },
+    {
+      "id": "d000148",
+      "seq": 148,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_sw_default_assignment rewrite in phase formant",
+      "citations": [
+        "Klatt 1980 (cascade/parallel source routing)",
+        "DECtalk 4.63 p_us_st1.c"
+      ],
+      "parents": [
+        "d000147"
+      ]
+    },
+    {
+      "id": "d000149",
+      "seq": 149,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_0",
+      "reason": "dectalk_baseline_declination match in phase prosody",
+      "citations": [
+        "DECtalk 4.63 Ph_drwt02.c f0basetypes[0][] (declarative baseline)",
+        "Klatt 1982 (baseline declination component)"
+      ],
+      "parents": [
+        "d000134"
+      ]
+    },
+    {
+      "id": "d000150",
+      "seq": 150,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_0",
+      "reason": "dectalk_baseline_declination rewrite in phase prosody",
+      "citations": [
+        "DECtalk 4.63 Ph_drwt02.c f0basetypes[0][] (declarative baseline)",
+        "Klatt 1982 (baseline declination component)"
+      ],
+      "parents": [
+        "d000149"
+      ]
+    },
+    {
+      "id": "d000151",
+      "seq": 151,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_hat_rise match in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 1 (FHAT_BEGINS -> STEP hatsize)",
+        "Klatt 1982 (hat rise at first accent in phrase)"
+      ],
+      "parents": [
+        "d000140"
+      ]
+    },
+    {
+      "id": "d000152",
+      "seq": 152,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_hat_rise rewrite in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 1 (FHAT_BEGINS -> STEP hatsize)",
+        "Klatt 1982 (hat rise at first accent in phrase)"
+      ],
+      "parents": [
+        "d000151"
+      ]
+    },
+    {
+      "id": "d000153",
+      "seq": 153,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_hat_fall match in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 3 (FHAT_ENDS timing and negative STEP)",
+        "DECtalk 4.63 ph_inton1.c:1125,:1137,:1142,:1210 (clause-type f0fall: final 180 / comma 120 / non-final 150 / question 80)",
+        "Klatt 1982 (hat fall: cancel rise + phrase-final lowering)"
+      ],
+      "parents": [
+        "d000144"
+      ]
+    },
+    {
+      "id": "d000154",
+      "seq": 154,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_hat_fall rewrite in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 3 (FHAT_ENDS timing and negative STEP)",
+        "DECtalk 4.63 ph_inton1.c:1125,:1137,:1142,:1210 (clause-type f0fall: final 180 / comma 120 / non-final 150 / question 80)",
+        "Klatt 1982 (hat fall: cancel rise + phrase-final lowering)"
+      ],
+      "parents": [
+        "d000153"
+      ]
+    },
+    {
+      "id": "d000155",
+      "seq": 155,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_stress_impulse match in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 2 (stress impulse)",
+        "Klatt 1982 (stress-component F0 impulse)"
+      ],
+      "parents": [
+        "d000152"
+      ]
+    },
+    {
+      "id": "d000156",
+      "seq": 156,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_stress_impulse rewrite in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 2 (stress impulse)",
+        "Klatt 1982 (stress-component F0 impulse)"
+      ],
+      "parents": [
+        "d000155"
+      ]
+    },
+    {
+      "id": "d000157",
+      "seq": 157,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_stress_impulse match in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 2 (stress impulse)",
+        "Klatt 1982 (stress-component F0 impulse)"
+      ],
+      "parents": [
+        "d000154"
+      ]
+    },
+    {
+      "id": "d000158",
+      "seq": 158,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_stress_impulse rewrite in phase prosody",
+      "citations": [
+        "DECtalk 4.63 ph_inton1.c Rule 2 (stress impulse)",
+        "Klatt 1982 (stress-component F0 impulse)"
+      ],
+      "parents": [
+        "d000157"
+      ]
+    },
+    {
+      "id": "d000159",
+      "seq": 159,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_1",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000136"
+      ]
+    },
+    {
+      "id": "d000160",
+      "seq": 160,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_1",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000159"
+      ]
+    },
+    {
+      "id": "d000161",
+      "seq": 161,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_2",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000138"
+      ]
+    },
+    {
+      "id": "d000162",
+      "seq": 162,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_2",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000161"
+      ]
+    },
+    {
+      "id": "d000163",
+      "seq": 163,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000156"
+      ]
+    },
+    {
+      "id": "d000164",
+      "seq": 164,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_0",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000163"
+      ]
+    },
+    {
+      "id": "d000165",
+      "seq": 165,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_4",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000142"
+      ]
+    },
+    {
+      "id": "d000166",
+      "seq": 166,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_4",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000165"
+      ]
+    },
+    {
+      "id": "d000167",
+      "seq": 167,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_5",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000158"
+      ]
+    },
+    {
+      "id": "d000168",
+      "seq": 168,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_5",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000167"
+      ]
+    },
+    {
+      "id": "d000169",
+      "seq": 169,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_6",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000146"
+      ]
+    },
+    {
+      "id": "d000170",
+      "seq": 170,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_6",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000169"
+      ]
+    },
+    {
+      "id": "d000171",
+      "seq": 171,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:ph_7",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000148"
+      ]
+    },
+    {
+      "id": "d000172",
+      "seq": 172,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:ph_7",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000171"
+      ]
+    },
+    {
+      "id": "d000173",
+      "seq": 173,
+      "stage": "rules",
+      "type": "rule_matched",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_connected_speech_source_contour match in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000132"
+      ]
+    },
+    {
+      "id": "d000174",
+      "seq": 174,
+      "stage": "rules",
+      "type": "rule_rewrite_applied",
+      "subject": "token:phone_ins_1",
+      "reason": "dectalk_connected_speech_source_contour rewrite in phase prosody",
+      "citations": [
+        "Fant 1997 (connected-speech source contour model for Ee and Rd shaping)",
+        "Hanson et al. 2001 (phrase-final spectral tilt and breathiness support Rd softening near boundaries)",
+        "Silverman et al. 1992 (ToBI break index tier; BI>=4 reset for major phrase boundaries)"
+      ],
+      "parents": [
+        "d000173"
+      ]
+    },
+    {
+      "id": "d000175",
+      "seq": 175,
+      "stage": "frontend",
+      "type": "control_score_created",
+      "subject": "control_score:dectalk-english",
+      "reason": "Created declarative control score with 9 segments, 3 timed controls, 0 F0 points, and 5 F0 layer commands",
+      "citations": [
+        "/rules/control-score.yaml"
+      ]
+    },
+    {
+      "id": "d000176",
+      "seq": 176,
+      "stage": "frontend",
+      "type": "control_score_lowered",
+      "subject": "track:dectalk-english",
+      "reason": "Lowered declarative control score dectalk-english with lowering spec dectalk-english-track-lowering into 168 Klatt frames",
+      "citations": [
+        "/rules/control-score.yaml",
+        "/rules/frontends/dectalk-english/frontend.yaml"
+      ]
+    },
+    {
+      "id": "d000177",
+      "seq": 177,
+      "stage": "rules",
+      "type": "nasal_regime_selected",
+      "subject": "token:phone_ins_0",
+      "reason": "nasalized_vowel because nasal controls were assigned (tag: nasal_coupling)",
+      "citations": [
+        "Hawkins & Stevens 1985"
+      ],
+      "parents": [
+        "d000164"
+      ]
+    },
+    {
+      "id": "d000178",
+      "seq": 178,
+      "stage": "semantics",
+      "type": "nasal_core_zero_derived",
+      "subject": "frame:0",
+      "reason": "core zero equals nasal pole because oral cancellation baseline was selected (tag: nasal_coupling)",
+      "citations": [
+        "Klatt 1980 Table I"
+      ]
+    }
+  ],
+  "summary": {
+    "decisionCount": 178,
+    "uncitedCount": 0,
+    "byStage": {
+      "frontend": 5,
+      "transcribe": 10,
+      "rules": 159,
+      "prosody": 3,
+      "semantics": 1
+    },
+    "byType": {
+      "lowering_spec_validated": 1,
+      "speaker_profile_selected": 1,
+      "source_contour_selected": 1,
+      "dictionary_pronunciation_selected": 2,
+      "inventory_target_selected": 8,
+      "rule_matched": 79,
+      "rule_rewrite_applied": 79,
+      "accent_policy_selected": 1,
+      "tune_selected": 1,
+      "prosodic_annotation": 1,
+      "control_score_created": 1,
+      "control_score_lowered": 1,
+      "nasal_regime_selected": 1,
+      "nasal_core_zero_derived": 1
+    },
+    "uncitedByStage": {},
+    "uncitedByType": {}
+  }
+}

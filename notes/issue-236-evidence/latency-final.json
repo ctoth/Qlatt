@@ -1,0 +1,25 @@
+{
+  "startupMs": 3455.3781,
+  "firstRequestMs": 1310.8188999999998,
+  "secondRequestMs": 840.0477000000001,
+  "rounds": 3,
+  "means": [
+    {
+      "phrase": "OK.",
+      "audioSeconds": 1.02,
+      "ms": 828.2161666666674
+    },
+    {
+      "phrase": "Hello world.",
+      "audioSeconds": 1.246031746031746,
+      "ms": 928.0012666666665
+    },
+    {
+      "phrase": "The quick brown fox jumps over the lazy dog.",
+      "audioSeconds": 3.9550113378684806,
+      "ms": 2080.7057333333332
+    }
+  ],
+  "fixedMs": 395.12047384147274,
+  "perAudioSecondMs": 426.22462332793816
+}

@@ -26,6 +26,11 @@ let _celEvalTimeMs = 0;
 let _celTimingEnabled = false;
 const _celExpressionProfile = new Map<string, { count: number; ms: number }>();
 
+/** Count one evaluation made by a compiled closure (cel-compiler.ts). */
+export function countCelEvaluation(): void {
+  _celEvalCount++;
+}
+
 /** Total number of CEL evaluations since last reset. */
 export function getCelEvalCount(): number {
   return _celEvalCount;
@@ -190,7 +195,7 @@ function matchesValue(value: unknown, pattern: unknown): boolean {
  * the semantics evaluator; normative definitions are in
  * docs/host-contract.md section 4.
  */
-const PURE_FUNCTIONS: Readonly<Record<string, (...args: unknown[]) => unknown>> = {
+export const PURE_CEL_FUNCTIONS: Readonly<Record<string, (...args: unknown[]) => unknown>> = {
   isTrue: (obj, field) => isTrueValue(obj, field),
   lower: (value) => lowerValue(value),
   get: (obj, field, fallback) => getValue(obj, field, fallback),
@@ -369,7 +374,7 @@ function createCelEnvironment(
       const args = Array.from({ length: arity }, () => "dyn").join(", ");
       const signature = `${name}(${args}): dyn`;
       if (binding === "pure") {
-        const pure = PURE_FUNCTIONS[name];
+        const pure = PURE_CEL_FUNCTIONS[name];
         if (!pure) throw new Error(`CEL catalog function '${name}' has no pure implementation`);
         env.registerFunction(signature, pure);
         continue;
@@ -400,6 +405,24 @@ function createCelEnvironment(
 export class ItemViewType {}
 
 const celEnv = createCelEnvironment();
+// Its own environment, so that checking an expression for the compiler
+// (cel-compiler.ts) annotates an AST the interpreter never runs.
+const compilationEnv = createCelEnvironment();
+
+/**
+ * The checked AST of an expression as the interpreter would type it (every
+ * variable dyn), for the compiler; null when it does not parse or check.
+ */
+export function checkExpressionForCompilation(expression: string): ASTNode | null {
+  let parsed: ParseResult;
+  try {
+    parsed = compilationEnv.parse(expression);
+  } catch {
+    return null;
+  }
+  return parsed.check().valid ? parsed.ast : null;
+}
+
 const boundExpressionCaches = new WeakMap<object, Map<string, CompiledCelExpression>>();
 const boundEnvironments = new WeakMap<object, Environment>();
 const checkEnvironments = new Map<string, Environment>();
@@ -443,6 +466,14 @@ function checkEnvironment(variables: Iterable<string>): Environment {
   return env;
 }
 
+let dynamicCheckEnv: Environment | undefined;
+
+/** The environment that checks an expression whose variables are all dynamic. */
+function dynamicCheckEnvironment(): Environment {
+  dynamicCheckEnv ??= createCelEnvironment(null, true);
+  return dynamicCheckEnv;
+}
+
 /**
  * Coerce @marcbachmann/cel-js results: BigInt (CEL int) → JS number.
  * The rest of the codebase expects plain JS numbers everywhere. Lists are
@@ -451,13 +482,13 @@ function checkEnvironment(variables: Iterable<string>): Environment {
  * identity-bearing values keep their identity. Maps are left untouched for
  * the same reason.
  */
-function coerceResult(value: unknown): unknown {
+export function coerceCelResult(value: unknown): unknown {
   if (typeof value === "bigint") return Number(value);
   if (Array.isArray(value)) {
     let coerced: unknown[] | null = null;
     for (let index = 0; index < value.length; index++) {
       const element = value[index];
-      const converted = coerceResult(element);
+      const converted = coerceCelResult(element);
       if (converted === element) continue;
       coerced ??= [...value];
       coerced[index] = converted;
@@ -551,19 +582,23 @@ export function validateExpressionSyntax(
     if (relationError) return relationError;
   }
 
-  if (options.variables) {
-    try {
-      const checked = checkEnvironment(options.variables).check(expression);
-      if (!checked.valid) {
-        const message =
-          checked.error instanceof Error
-            ? checked.error.message
-            : String(checked.error ?? "CEL type check failed");
-        if (message.includes("Unknown variable")) throw new Error(message);
-      }
-    } catch (error) {
-      return error instanceof Error ? error.message : String(error);
+  // Parsing alone defers macro-shape and type errors until evaluation. Check
+  // every expression, including dormant dispatch branches, without executing
+  // it. Programmatic callers may use dynamic variables, but must still obey
+  // CEL's macro and operator contracts. Keep the specialized checks above first.
+  try {
+    const env =
+      options.variables === undefined
+        ? dynamicCheckEnvironment()
+        : checkEnvironment(options.variables);
+    const checked = env.check(expression);
+    if (!checked.valid) {
+      return checked.error instanceof Error
+        ? checked.error.message
+        : String(checked.error ?? "CEL type check failed");
     }
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
   }
 
   return null;
@@ -583,7 +618,7 @@ export function evaluateExpression(
 
   if (_celTimingEnabled) {
     const t0 = performance.now();
-    const result = coerceResult(compiled(isRecord(context) ? context : {}));
+    const result = coerceCelResult(compiled(isRecord(context) ? context : {}));
     const elapsed = performance.now() - t0;
     _celEvalTimeMs += elapsed;
     const entry = _celExpressionProfile.get(expression);
@@ -595,7 +630,7 @@ export function evaluateExpression(
     }
     return result;
   }
-  return coerceResult(compiled(isRecord(context) ? context : {}));
+  return coerceCelResult(compiled(isRecord(context) ? context : {}));
 }
 
 /** Read-only HRG helpers and fixed maths; no effectful kernels. */

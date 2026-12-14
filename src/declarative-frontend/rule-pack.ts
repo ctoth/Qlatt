@@ -49,8 +49,10 @@ import {
   type YamlNodeSpans,
   yamlDocumentSpans,
 } from "../yaml-loader";
+import type { CelExpressionPlan } from "./cel-compiler";
 import type { CelMacroDefinition } from "./cel-macros";
 import { FRAME_COPY_RULE } from "./hrg/frame";
+import { buildFrameExpressionPlan } from "./hrg/frame-program";
 import {
   type FrontendResources,
   type InventorySpec,
@@ -829,6 +831,16 @@ export function rulepackHrgSchema(spec: CompiledRulepack) {
 const BUNDLED_RULEPACK_CACHE = new Map<string, CompiledRulepack>();
 const RULEPACK_DIAGNOSTICS = new WeakMap<object, readonly ValidationDiagnostic[]>();
 const VALIDATED_RULEPACKS = new WeakSet<object>();
+const FRAME_EXPRESSION_PLANS = new WeakMap<object, CelExpressionPlan>();
+
+/**
+ * Which frame expressions of a compiled rulepack run as compiled closures and
+ * which are interpreted (cel-compiler.ts): decided once, when the rulepack is
+ * compiled. Its `diagnostics` hold one info entry with the counts.
+ */
+export function frameExpressionPlan(spec: CompiledRulepack): CelExpressionPlan | undefined {
+  return FRAME_EXPRESSION_PLANS.get(spec);
+}
 
 /** Successful compiler validation, including its original inventory/schema context. */
 export function assertCompiledRulepack(spec: CompiledRulepack): void {
@@ -850,6 +862,7 @@ function validationInventoryPhonemes(inventory: InventorySpec | null): string[] 
 
 function recordDiagnostics(spec: CompiledRulepack, diagnostics: ValidationDiagnostic[]): void {
   VALIDATED_RULEPACKS.add(spec);
+  FRAME_EXPRESSION_PLANS.set(spec, buildFrameExpressionPlan(spec));
   RULEPACK_DIAGNOSTICS.set(
     spec,
     Object.freeze(diagnostics.map((diagnostic) => Object.freeze({ ...diagnostic }))),

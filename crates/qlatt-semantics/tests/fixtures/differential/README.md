@@ -13,7 +13,8 @@ cargo test -p qlatt-semantics
 ```
 
 `test/semantics-differential.test.ts` regenerates the reference in memory and fails
-when a committed file differs, so a change to any `semantics.yaml`, the TypeScript
+when a committed file differs beyond the tolerance classes below (a different
+Node version can move `transcendental` values in the last bits), so a change to any `semantics.yaml`, the TypeScript
 evaluator or the generator must be followed by regeneration. With
 `QLATT_DIFFERENTIAL_REPORT=<file>` the Rust test writes its summary table;
 with `QLATT_DIFFERENTIAL_MISMATCHES=<file>` it writes every mismatch.

@@ -38,8 +38,12 @@ const corpus = readVoiceCorpus(
 );
 
 describe("a sign on digits that are no number", () => {
-  it("is spelled by the lexicon, and no word of the corpus is left without phones", () => {
-    for (const entry of corpus.entries) {
+  // One case per corpus text: as one case the twelve frontend runs took 15.4 s
+  // on master and 18.9 s with frame events on a local Windows run, and passed
+  // the 30 s test timeout on CI's runners.
+  it.each(corpus.entries.map((entry) => [entry.id, entry] as const))(
+    "%s: is spelled by the lexicon, and no word is left without phones",
+    (_id, entry) => {
       const provenance = createProvenanceCollector();
       const diagnostics = createDiagnostics();
       textToKlattTrackDetailed(entry.text, undefined, 30, {
@@ -53,8 +57,8 @@ describe("a sign on digits that are no number", () => {
         diagnostics.getEntries().filter((event) => event.code === "EMPTY_PRONUNCIATION_SILENCE"),
         entry.id,
       ).toEqual([]);
-    }
-  });
+    },
+  );
 
   it("records the spelling as the word's pronunciation source", () => {
     const provenance = createProvenanceCollector();

@@ -1,0 +1,1382 @@
+[
+ {
+  "src": "agent-notes/issue-73-local-housekeeping-review.md",
+  "dst": "agent-notes/issue-73-local-housekeeping-review.md"
+ },
+ {
+  "src": "agent-notes/issue-73-local-housekeeping.md",
+  "dst": "agent-notes/issue-73-local-housekeeping.md"
+ },
+ {
+  "src": "agent-notes/issue-campaign.md",
+  "dst": "agent-notes/issue-campaign.md"
+ },
+ {
+  "src": "drafts-verse-issues.md",
+  "dst": "agent-notes/drafts-verse-issues.md"
+ },
+ {
+  "src": "goal.md",
+  "dst": "agent-notes/goal.md"
+ },
+ {
+  "src": "ordering.md",
+  "dst": "agent-notes/ordering.md"
+ },
+ {
+  "src": "notes-224-explain-rules-checkpoint.md",
+  "dst": "agent-notes/notes-224-explain-rules-checkpoint.md"
+ },
+ {
+  "src": "notes-252-checkpoint.md",
+  "dst": "agent-notes/notes-252-checkpoint.md"
+ },
+ {
+  "src": "notes-backlog-newer-checkpoint.md",
+  "dst": "agent-notes/notes-backlog-newer-checkpoint.md"
+ },
+ {
+  "src": "notes-backlog-older-checkpoint.md",
+  "dst": "agent-notes/notes-backlog-older-checkpoint.md"
+ },
+ {
+  "src": "notes-issue-134-checkpoint.md",
+  "dst": "agent-notes/notes-issue-134-checkpoint.md"
+ },
+ {
+  "src": "notes-issue-46-children.json",
+  "dst": "agent-notes/notes-issue-46-children.json"
+ },
+ {
+  "src": "notes-issue-46-complete.py",
+  "dst": "agent-notes/notes-issue-46-complete.py"
+ },
+ {
+  "src": "notes-issue-46-lts-policy.yaml",
+  "dst": "agent-notes/notes-issue-46-lts-policy.yaml"
+ },
+ {
+  "src": "notes-issue-46-lts-regression.patch",
+  "dst": "agent-notes/notes-issue-46-lts-regression.patch"
+ },
+ {
+  "src": "notes-issue-46-split.py",
+  "dst": "agent-notes/notes-issue-46-split.py"
+ },
+ {
+  "src": "notes-issue-campaign-checkpoint.md",
+  "dst": "agent-notes/notes-issue-campaign-checkpoint.md"
+ },
+ {
+  "src": "notes-lts-acquisition-checkpoint.md",
+  "dst": "agent-notes/notes-lts-acquisition-checkpoint.md"
+ },
+ {
+  "src": "C\uf03aUsersQ.claudeplansvalidated-growing-lecun-agent-a0984d6064523d26f.md",
+  "dst": "agent-notes/claude-plan-validated-growing-lecun-agent-a0984d6064523d26f.md"
+ },
+ {
+  "src": "C\uf03aUsersQcodeQlatt.claudeexploration_notes.md",
+  "dst": "agent-notes/claude-exploration-notes.md"
+ },
+ {
+  "src": "docs/frame-evaluation-reconciliation.md",
+  "dst": "docs/frame-evaluation-reconciliation.md"
+ },
+ {
+  "src": "docs/frontend-rule-program.md",
+  "dst": "docs/frontend-rule-program.md"
+ },
+ {
+  "src": "design/beauty-synthesis/build/01-build-surface.md",
+  "dst": "design/beauty-synthesis/build/01-build-surface.md"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-baseline-ah.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-baseline-ah.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-baseline-hello.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-baseline-hello.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-baseline-seesaw.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-baseline-seesaw.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-beauty-ah.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-beauty-ah.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-beauty-hello.json",
+  "dst": "design/beauty-synthesis/build/renders/be-beauty-hello.json"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-beauty-hello.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-beauty-hello.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/be-beauty-seesaw.wav",
+  "dst": "design/beauty-synthesis/build/renders/be-beauty-seesaw.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-beauty-aa.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-beauty-aa.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-beauty-iy.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-beauty-iy.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-beauty-uw.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-beauty-uw.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-english-aa.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-english-aa.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-english-iy.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-english-iy.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/corner-english-uw.wav",
+  "dst": "design/beauty-synthesis/build/renders/corner-english-uw.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/fe-skeleton-hello-beautybackend.wav",
+  "dst": "design/beauty-synthesis/build/renders/fe-skeleton-hello-beautybackend.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/fe-skeleton-hello.wav",
+  "dst": "design/beauty-synthesis/build/renders/fe-skeleton-hello.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/inv-cat.wav",
+  "dst": "design/beauty-synthesis/build/renders/inv-cat.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/inv-moon.wav",
+  "dst": "design/beauty-synthesis/build/renders/inv-moon.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/male-baseline-cat.wav",
+  "dst": "design/beauty-synthesis/build/renders/male-baseline-cat.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/male-baseline-moon.wav",
+  "dst": "design/beauty-synthesis/build/renders/male-baseline-moon.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-baseline.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-baseline.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-emph.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-emph.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-longdecl.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-longdecl.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-main.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-main.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-qtest.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-qtest.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-question.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-question.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-question2.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-question2.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/pros-statement.wav",
+  "dst": "design/beauty-synthesis/build/renders/pros-statement.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/scaffold-hello-ref.wav",
+  "dst": "design/beauty-synthesis/build/renders/scaffold-hello-ref.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/scaffold-hello.wav",
+  "dst": "design/beauty-synthesis/build/renders/scaffold-hello.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/vq-explain.json",
+  "dst": "design/beauty-synthesis/build/renders/vq-explain.json"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/vq-stress.json",
+  "dst": "design/beauty-synthesis/build/renders/vq-stress.json"
+ },
+ {
+  "src": "design/beauty-synthesis/build/renders/vq-stress.wav",
+  "dst": "design/beauty-synthesis/build/renders/vq-stress.wav"
+ },
+ {
+  "src": "design/beauty-synthesis/demo/baseline-moon.wav",
+  "dst": "design/beauty-synthesis/demo/baseline-moon.wav"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/01-models.md",
+  "dst": "notes/backlog-audit-2026-09-09/01-models.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/02-packages-native.md",
+  "dst": "notes/backlog-audit-2026-09-09/02-packages-native.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/03-explain-gui.md",
+  "dst": "notes/backlog-audit-2026-09-09/03-explain-gui.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/04-language.md",
+  "dst": "notes/backlog-audit-2026-09-09/04-language.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/05-policy.md",
+  "dst": "notes/backlog-audit-2026-09-09/05-policy.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/06-attributes.md",
+  "dst": "notes/backlog-audit-2026-09-09/06-attributes.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/changes.json",
+  "dst": "notes/backlog-audit-2026-09-09/changes.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/inventory.md",
+  "dst": "notes/backlog-audit-2026-09-09/inventory.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-118-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-118-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-118-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-118-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-120-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-120-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-120-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-120-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-121-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-121-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-121-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-121-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-122-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-122-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-122-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-122-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-123-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-123-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-123-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-123-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-141-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-141-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-141-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-141-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-153-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-153-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-153-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-153-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-154-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-154-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-154-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-154-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-155-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-155-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-155-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-155-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-156-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-156-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-156-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-156-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-157-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-157-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-157-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-157-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-167-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-167-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-167-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-167-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-168-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-168-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-168-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-168-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-169-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-169-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-169-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-169-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-170-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-170-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-170-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-170-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-171-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-171-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-171-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-171-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-172-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-172-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-172-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-172-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-204-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-204-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-204-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-204-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-207-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-207-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-207-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-207-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-211-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-211-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-211-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-211-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-224-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-224-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-224-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-224-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-225-closed.json",
+  "dst": "notes/backlog-audit-2026-09-09/issue-225-closed.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-225-disposition.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-225-disposition.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-226-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-226-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-226-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-226-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-227-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-227-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-227-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-227-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-230-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-230-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-230-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-230-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-231-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-231-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-231-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-231-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-236-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-236-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-236-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-236-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-237-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-237-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-237-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-237-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-243-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-243-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-243-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-243-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-248-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-248-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-248-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-248-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-249-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-249-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-249-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-249-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-251-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-251-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-251-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-251-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-252-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-252-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-252-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-252-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-254-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-254-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-254-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-254-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-41-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-41-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-41-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-41-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-46-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-46-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-46-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-46-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-60-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-60-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-60-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-60-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-62-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-62-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-62-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-62-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-63-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-63-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-63-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-63-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-65-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-65-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-66-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-66-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-66-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-66-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-68-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-68-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-68-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-68-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-69-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-69-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-69-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-69-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-71-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-71-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-71-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-71-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-72-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-72-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-72-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-72-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-73-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-73-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-73-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-73-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-76-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-76-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-76-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-76-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-79-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-79-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-79-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-79-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-81-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-81-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-81-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-81-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-82-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-82-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-82-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-82-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-83-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-83-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-83-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-83-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-85-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-85-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-85-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-85-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-86-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-86-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-86-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-86-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-90-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-90-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-90-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-90-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-91-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-91-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-91-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-91-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-92-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-92-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-92-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-92-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-94-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-94-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-94-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-94-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-95-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-95-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-95-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-95-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-96-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-96-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-96-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-96-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-97-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-97-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-97-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-97-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-99-proposed.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-99-proposed.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issue-99-published.md",
+  "dst": "notes/backlog-audit-2026-09-09/issue-99-published.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issues-after.json",
+  "dst": "notes/backlog-audit-2026-09-09/issues-after.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/issues-before.json",
+  "dst": "notes/backlog-audit-2026-09-09/issues-before.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/new-native_matrix.md",
+  "dst": "notes/backlog-audit-2026-09-09/new-native_matrix.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/new-render_options.md",
+  "dst": "notes/backlog-audit-2026-09-09/new-render_options.md"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/prs.json",
+  "dst": "notes/backlog-audit-2026-09-09/prs.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/publication.json",
+  "dst": "notes/backlog-audit-2026-09-09/publication.json"
+ },
+ {
+  "src": "notes/backlog-audit-2026-09-09/report.md",
+  "dst": "notes/backlog-audit-2026-09-09/report.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-226.md",
+  "dst": "notes/frame-reconciliation/issue-226.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-227.md",
+  "dst": "notes/frame-reconciliation/issue-227.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-228.md",
+  "dst": "notes/frame-reconciliation/issue-228.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-229.md",
+  "dst": "notes/frame-reconciliation/issue-229.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-230.md",
+  "dst": "notes/frame-reconciliation/issue-230.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-240.md",
+  "dst": "notes/frame-reconciliation/issue-240.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-241.md",
+  "dst": "notes/frame-reconciliation/issue-241.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-243.md",
+  "dst": "notes/frame-reconciliation/issue-243.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-244.md",
+  "dst": "notes/frame-reconciliation/issue-244.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-245.md",
+  "dst": "notes/frame-reconciliation/issue-245.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-246.md",
+  "dst": "notes/frame-reconciliation/issue-246.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-247.md",
+  "dst": "notes/frame-reconciliation/issue-247.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/issue-249.md",
+  "dst": "notes/frame-reconciliation/issue-249.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/manifest.json",
+  "dst": "notes/frame-reconciliation/manifest.json"
+ },
+ {
+  "src": "notes/frame-reconciliation/new-issue.md",
+  "dst": "notes/frame-reconciliation/new-issue.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/pr-256-before.json",
+  "dst": "notes/frame-reconciliation/pr-256-before.json"
+ },
+ {
+  "src": "notes/frame-reconciliation/pr-256-body.md",
+  "dst": "notes/frame-reconciliation/pr-256-body.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-226.md",
+  "dst": "notes/frame-reconciliation/published-226.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-227.md",
+  "dst": "notes/frame-reconciliation/published-227.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-228.md",
+  "dst": "notes/frame-reconciliation/published-228.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-229.md",
+  "dst": "notes/frame-reconciliation/published-229.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-230.md",
+  "dst": "notes/frame-reconciliation/published-230.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-240.md",
+  "dst": "notes/frame-reconciliation/published-240.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-241.md",
+  "dst": "notes/frame-reconciliation/published-241.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-243.md",
+  "dst": "notes/frame-reconciliation/published-243.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-244.md",
+  "dst": "notes/frame-reconciliation/published-244.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-245.md",
+  "dst": "notes/frame-reconciliation/published-245.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-246.md",
+  "dst": "notes/frame-reconciliation/published-246.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-247.md",
+  "dst": "notes/frame-reconciliation/published-247.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published-249.md",
+  "dst": "notes/frame-reconciliation/published-249.md"
+ },
+ {
+  "src": "notes/frame-reconciliation/published.json",
+  "dst": "notes/frame-reconciliation/published.json"
+ },
+ {
+  "src": "notes/frame-reconciliation/reconciliation-comment.md",
+  "dst": "notes/frame-reconciliation/reconciliation-comment.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/claude-review-round1.md",
+  "dst": "notes/frontend-rule-review/claude-review-round1.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/claude-review-round2.md",
+  "dst": "notes/frontend-rule-review/claude-review-round2.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/claude-review.md",
+  "dst": "notes/frontend-rule-review/claude-review.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/disposition.md",
+  "dst": "notes/frontend-rule-review/disposition.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/prompt-round2.md",
+  "dst": "notes/frontend-rule-review/prompt-round2.md"
+ },
+ {
+  "src": "notes/frontend-rule-review/prompt.md",
+  "dst": "notes/frontend-rule-review/prompt.md"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-after-idle.json",
+  "dst": "notes/issue-236-evidence/latency-after-idle.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-after-paired.json",
+  "dst": "notes/issue-236-evidence/latency-after-paired.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-after.json",
+  "dst": "notes/issue-236-evidence/latency-after.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-before-paired.json",
+  "dst": "notes/issue-236-evidence/latency-before-paired.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-before.json",
+  "dst": "notes/issue-236-evidence/latency-before.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/latency-final.json",
+  "dst": "notes/issue-236-evidence/latency-final.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/revision-after.json",
+  "dst": "notes/issue-236-evidence/revision-after.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/revision-before.json",
+  "dst": "notes/issue-236-evidence/revision-before.json"
+ },
+ {
+  "src": "notes/issue-236-evidence/write-revised-pr.mjs",
+  "dst": "notes/issue-236-evidence/write-revised-pr.mjs"
+ },
+ {
+  "src": "notes/rust-cel-issues/bench.md",
+  "dst": "notes/rust-cel-issues/bench.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/created.json",
+  "dst": "notes/rust-cel-issues/created.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/executor.md",
+  "dst": "notes/rust-cel-issues/executor.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/file_issues.py",
+  "dst": "notes/rust-cel-issues/file_issues.py"
+ },
+ {
+  "src": "notes/rust-cel-issues/hrg.md",
+  "dst": "notes/rust-cel-issues/hrg.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-226-after.md",
+  "dst": "notes/rust-cel-issues/issue-226-after.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-226-before.json",
+  "dst": "notes/rust-cel-issues/issue-226-before.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-227-after.md",
+  "dst": "notes/rust-cel-issues/issue-227-after.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-227-before.json",
+  "dst": "notes/rust-cel-issues/issue-227-before.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-83-after.md",
+  "dst": "notes/rust-cel-issues/issue-83-after.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-83-before.json",
+  "dst": "notes/rust-cel-issues/issue-83-before.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-85-after.md",
+  "dst": "notes/rust-cel-issues/issue-85-after.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-85-before.json",
+  "dst": "notes/rust-cel-issues/issue-85-before.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-89-after.md",
+  "dst": "notes/rust-cel-issues/issue-89-after.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/issue-89-before.json",
+  "dst": "notes/rust-cel-issues/issue-89-before.json"
+ },
+ {
+  "src": "notes/rust-cel-issues/semantics.md",
+  "dst": "notes/rust-cel-issues/semantics.md"
+ },
+ {
+  "src": "notes/rust-cel-issues/strings.md",
+  "dst": "notes/rust-cel-issues/strings.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/claude-followup.md",
+  "dst": "notes/synthesizer-composition/claude-followup.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/claude-review-prompt.md",
+  "dst": "notes/synthesizer-composition/claude-review-prompt.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/claude-review.md",
+  "dst": "notes/synthesizer-composition/claude-review.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/design.md",
+  "dst": "notes/synthesizer-composition/design.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-248-updated.md",
+  "dst": "notes/synthesizer-composition/issue-248-updated.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-252-updated.md",
+  "dst": "notes/synthesizer-composition/issue-252-updated.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-253-updated.md",
+  "dst": "notes/synthesizer-composition/issue-253-updated.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-74-updated.md",
+  "dst": "notes/synthesizer-composition/issue-74-updated.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-bacon-composition.md",
+  "dst": "notes/synthesizer-composition/issue-bacon-composition.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-bacon.md",
+  "dst": "notes/synthesizer-composition/issue-bacon.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-composition.md",
+  "dst": "notes/synthesizer-composition/issue-composition.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-expanded.md",
+  "dst": "notes/synthesizer-composition/issue-expanded.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-history.md",
+  "dst": "notes/synthesizer-composition/issue-history.md"
+ },
+ {
+  "src": "notes/synthesizer-composition/issue-resolver.md",
+  "dst": "notes/synthesizer-composition/issue-resolver.md"
+ },
+ {
+  "src": "investigations/dectalk-klglott-worklet-voice.md",
+  "dst": "investigations/dectalk-klglott-worklet-voice.md"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/.gitignore",
+  "dst": "investigations/pos-tagger-comparison/.gitignore"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/README.md",
+  "dst": "investigations/pos-tagger-comparison/README.md"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/browser-results.json",
+  "dst": "investigations/pos-tagger-comparison/browser-results.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/browser.mjs",
+  "dst": "investigations/pos-tagger-comparison/browser.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/compare.mjs",
+  "dst": "investigations/pos-tagger-comparison/compare.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/compromise.mjs",
+  "dst": "investigations/pos-tagger-comparison/compromise.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/corpus.json",
+  "dst": "investigations/pos-tagger-comparison/corpus.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/inspect-results.mjs",
+  "dst": "investigations/pos-tagger-comparison/inspect-results.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/integration-probe.mjs",
+  "dst": "investigations/pos-tagger-comparison/integration-probe.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/integration-results.json",
+  "dst": "investigations/pos-tagger-comparison/integration-results.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/issue-65-before-selection.md",
+  "dst": "investigations/pos-tagger-comparison/issue-65-before-selection.md"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/issue-65-license-updated.md",
+  "dst": "investigations/pos-tagger-comparison/issue-65-license-updated.md"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/issue-65-updated.md",
+  "dst": "investigations/pos-tagger-comparison/issue-65-updated.md"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/natural.mjs",
+  "dst": "investigations/pos-tagger-comparison/natural.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/package-lock.json",
+  "dst": "investigations/pos-tagger-comparison/package-lock.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/package.json",
+  "dst": "investigations/pos-tagger-comparison/package.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/probe.mjs",
+  "dst": "investigations/pos-tagger-comparison/probe.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/results.json",
+  "dst": "investigations/pos-tagger-comparison/results.json"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/shared.mjs",
+  "dst": "investigations/pos-tagger-comparison/shared.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/update-issue.mjs",
+  "dst": "investigations/pos-tagger-comparison/update-issue.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/update-license.mjs",
+  "dst": "investigations/pos-tagger-comparison/update-license.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/verify.mjs",
+  "dst": "investigations/pos-tagger-comparison/verify.mjs"
+ },
+ {
+  "src": "investigations/pos-tagger-comparison/wink.mjs",
+  "dst": "investigations/pos-tagger-comparison/wink.mjs"
+ },
+ {
+  "src": "projects/soliton-gestures/phase0/duffing-lattice.ts",
+  "dst": "projects/soliton-gestures/phase0/duffing-lattice.ts"
+ },
+ {
+  "src": "projects/soliton-gestures/phase0/findings.md",
+  "dst": "projects/soliton-gestures/phase0/findings.md"
+ },
+ {
+  "src": "projects/soliton-gestures/phase0/report.md",
+  "dst": "projects/soliton-gestures/phase0/report.md"
+ },
+ {
+  "src": "projects/soliton-gestures/phase0/results.json",
+  "dst": "projects/soliton-gestures/phase0/results.json"
+ },
+ {
+  "src": "projects/soliton-gestures/phase0/run-phase0.ts",
+  "dst": "projects/soliton-gestures/phase0/run-phase0.ts"
+ },
+ {
+  "src": "tmp-tilt/explain.json",
+  "dst": "tmp-tilt/explain.json"
+ },
+ {
+  "src": "tmp-tilt/hf-ratio.mjs",
+  "dst": "tmp-tilt/hf-ratio.mjs"
+ },
+ {
+  "src": "tmp-tilt/paul-after.json",
+  "dst": "tmp-tilt/paul-after.json"
+ },
+ {
+  "src": "tmp-tilt/paul-after.wav",
+  "dst": "tmp-tilt/paul-after.wav"
+ },
+ {
+  "src": "tmp-tilt/paul-before.json",
+  "dst": "tmp-tilt/paul-before.json"
+ },
+ {
+  "src": "tmp-tilt/paul-before.wav",
+  "dst": "tmp-tilt/paul-before.wav"
+ },
+ {
+  "src": "tmp-tilt/paul-tl20.json",
+  "dst": "tmp-tilt/paul-tl20.json"
+ },
+ {
+  "src": "tmp-tilt/paul-tl20.wav",
+  "dst": "tmp-tilt/paul-tl20.wav"
+ },
+ {
+  "src": "tmp-tilt/paul-tl31.json",
+  "dst": "tmp-tilt/paul-tl31.json"
+ },
+ {
+  "src": "tmp-tilt/paul-tl31.wav",
+  "dst": "tmp-tilt/paul-tl31.wav"
+ },
+ {
+  "src": "tmp-tilt/paul-tl34.json",
+  "dst": "tmp-tilt/paul-tl34.json"
+ },
+ {
+  "src": "tmp-tilt/paul-tl34.wav",
+  "dst": "tmp-tilt/paul-tl34.wav"
+ },
+ {
+  "src": "tmp-tilt/spectral-stats.mjs",
+  "dst": "tmp-tilt/spectral-stats.mjs"
+ },
+ {
+  "src": "scripts/measure/hf-band-energy.mjs",
+  "dst": "scripts/measure/hf-band-energy.mjs"
+ },
+ {
+  "src": "scripts/measure/measure.py",
+  "dst": "scripts/measure/measure.py"
+ },
+ {
+  "src": "scripts/measure/measure.ts",
+  "dst": "scripts/measure/measure.ts"
+ },
+ {
+  "src": "scripts/measure/pyproject.toml",
+  "dst": "scripts/measure/pyproject.toml"
+ },
+ {
+  "src": "scripts/measure/uv.lock",
+  "dst": "scripts/measure/uv.lock"
+ },
+ {
+  "src": "scripts/oracle/compare-klsyn88.ts",
+  "dst": "scripts/oracle/compare-klsyn88.ts"
+ },
+ {
+  "src": "scripts/oracle/compare-wav-bands.ts",
+  "dst": "scripts/oracle/compare-wav-bands.ts"
+ },
+ {
+  "src": "scripts/oracle/klatt-frames-to-doc.ts",
+  "dst": "scripts/oracle/klatt-frames-to-doc.ts"
+ },
+ {
+  "src": "scripts/oracle/klatt-frames-to-paramdoc.ts",
+  "dst": "scripts/oracle/klatt-frames-to-paramdoc.ts"
+ },
+ {
+  "src": "scripts/oracle/run-klatt80-oracle.ts",
+  "dst": "scripts/oracle/run-klatt80-oracle.ts"
+ },
+ {
+  "src": "scripts/analyze-rule-shapes.mjs",
+  "dst": "scripts/analyze-rule-shapes.mjs"
+ },
+ {
+  "src": "scripts/audit-open-issues.py",
+  "dst": "scripts/audit-open-issues.py"
+ },
+ {
+  "src": "scripts/close-disproved-scalar-issue.py",
+  "dst": "scripts/close-disproved-scalar-issue.py"
+ },
+ {
+  "src": "scripts/debug-bi4.mjs",
+  "dst": "scripts/debug-bi4.mjs"
+ },
+ {
+  "src": "scripts/debug-bi4.ts",
+  "dst": "scripts/debug-bi4.ts"
+ },
+ {
+  "src": "scripts/diag-tilt-binding.ts",
+  "dst": "scripts/diag-tilt-binding.ts"
+ },
+ {
+  "src": "scripts/dt-sw-av-check.ts",
+  "dst": "scripts/dt-sw-av-check.ts"
+ },
+ {
+  "src": "scripts/dt-t4b-diag.ts",
+  "dst": "scripts/dt-t4b-diag.ts"
+ },
+ {
+  "src": "scripts/dt-voice-br-check.ts",
+  "dst": "scripts/dt-voice-br-check.ts"
+ },
+ {
+  "src": "scripts/dt-voice-f5-check.ts",
+  "dst": "scripts/dt-voice-f5-check.ts"
+ },
+ {
+  "src": "scripts/dt-voice-hs-scale.ts",
+  "dst": "scripts/dt-voice-hs-scale.ts"
+ },
+ {
+  "src": "scripts/dt-vtm1-source-ab.ts",
+  "dst": "scripts/dt-vtm1-source-ab.ts"
+ },
+ {
+  "src": "scripts/dt1b-default-vs-paul.ts",
+  "dst": "scripts/dt1b-default-vs-paul.ts"
+ },
+ {
+  "src": "scripts/dt1b-frame-keys.ts",
+  "dst": "scripts/dt1b-frame-keys.ts"
+ },
+ {
+  "src": "scripts/finalize-backlog-audit.py",
+  "dst": "scripts/finalize-backlog-audit.py"
+ },
+ {
+  "src": "scripts/gen-dectalk-loci-yaml.mjs",
+  "dst": "scripts/gen-dectalk-loci-yaml.mjs"
+ },
+ {
+  "src": "scripts/groom-backlog.py",
+  "dst": "scripts/groom-backlog.py"
+ },
+ {
+  "src": "scripts/inspect-dectalk-featb.mjs",
+  "dst": "scripts/inspect-dectalk-featb.mjs"
+ },
+ {
+  "src": "scripts/lint-audio.ts",
+  "dst": "scripts/lint-audio.ts"
+ },
+ {
+  "src": "scripts/measure-tilt-window.mjs",
+  "dst": "scripts/measure-tilt-window.mjs"
+ },
+ {
+  "src": "scripts/probe-backlog-scalars.ts",
+  "dst": "scripts/probe-backlog-scalars.ts"
+ },
+ {
+  "src": "scripts/reconcile-frame-issues.py",
+  "dst": "scripts/reconcile-frame-issues.py"
+ },
+ {
+  "src": "scripts/verify-tilt-b-sweep.mjs",
+  "dst": "scripts/verify-tilt-b-sweep.mjs"
+ }
+]

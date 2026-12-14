@@ -32,40 +32,45 @@ describe("standalone Klatt conversion constants", () => {
     expect(loadYamlDocumentSync).not.toHaveBeenCalled();
   });
 
-  it("preserves every amplitude entry from the baseline experiment", async () => {
-    const { readFileSync } = await import("node:fs");
-    const { load } = await import("js-yaml");
-    const { constants } = load(
-      readFileSync("public/experiments/klatt80-baseline/semantics.yaml", "utf8"),
-    ) as {
-      constants: {
-        ndbCor: number[];
-        klsynAmpTable: number[];
-        ndbCorMinHz: number;
-        ndbCorMaxHz: number;
-        ndbCorBinHz: number;
-        klsynAmpScale: number;
-        dbFloorDb: number;
-        dbCeilingDb: number;
-        dbPerDoubling: number;
+  // Native hosts read the domain from the owning document (host contract
+  // section 4); every document that carries it must agree with these builtins.
+  it.each(["klatt80-baseline", "klsyn88", "qlatt-beauty"])(
+    "preserves every amplitude entry carried by %s",
+    async (experiment) => {
+      const { readFileSync } = await import("node:fs");
+      const { load } = await import("js-yaml");
+      const { constants } = load(
+        readFileSync(`public/experiments/${experiment}/semantics.yaml`, "utf8"),
+      ) as {
+        constants: {
+          ndbCor: number[];
+          klsynAmpTable: number[];
+          ndbCorMinHz: number;
+          ndbCorMaxHz: number;
+          ndbCorBinHz: number;
+          klsynAmpScale: number;
+          dbFloorDb: number;
+          dbCeilingDb: number;
+          dbPerDoubling: number;
+        };
       };
-    };
-    const builtins = await import("../src/builtin-functions");
+      const builtins = await import("../src/builtin-functions");
 
-    expect(builtins.ndbCor).toEqual(constants.ndbCor);
-    expect(builtins.klsynAmpTable).toEqual(constants.klsynAmpTable);
-    for (let db = constants.dbFloorDb; db <= constants.dbCeilingDb; db += 0.5) {
-      const expected = db <= constants.dbFloorDb ? 0 : 2 ** (db / constants.dbPerDoubling);
-      expect(builtins.dbToLinear(db)).toBe(expected);
-    }
-    for (const [db, amplitude] of constants.klsynAmpTable.entries()) {
-      expect(builtins.dbToLinearKlsyn(db)).toBe(amplitude * constants.klsynAmpScale);
-    }
-    for (let hz = constants.ndbCorMinHz; hz < constants.ndbCorMaxHz; hz += 1) {
-      const bin = Math.floor((hz - constants.ndbCorMinHz) / constants.ndbCorBinHz);
-      expect(builtins.proximity(hz)).toBe(constants.ndbCor[bin]);
-    }
-  });
+      expect(builtins.ndbCor).toEqual(constants.ndbCor);
+      expect(builtins.klsynAmpTable).toEqual(constants.klsynAmpTable);
+      for (let db = constants.dbFloorDb; db <= constants.dbCeilingDb; db += 0.5) {
+        const expected = db <= constants.dbFloorDb ? 0 : 2 ** (db / constants.dbPerDoubling);
+        expect(builtins.dbToLinear(db)).toBe(expected);
+      }
+      for (const [db, amplitude] of constants.klsynAmpTable.entries()) {
+        expect(builtins.dbToLinearKlsyn(db)).toBe(amplitude * constants.klsynAmpScale);
+      }
+      for (let hz = constants.ndbCorMinHz; hz < constants.ndbCorMaxHz; hz += 1) {
+        const bin = Math.floor((hz - constants.ndbCorMinHz) / constants.ndbCorBinHz);
+        expect(builtins.proximity(hz)).toBe(constants.ndbCor[bin]);
+      }
+    },
+  );
 
   it("preserves conversion boundaries and nonfinite handling", async () => {
     const { dbToLinear, dbToLinearKlsyn, proximity } = await import("../src/builtin-functions");

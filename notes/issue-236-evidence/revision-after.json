@@ -1,0 +1,1643 @@
+{
+  "rounds": 5,
+  "processes": 3,
+  "startup": {
+    "count": 3,
+    "minMs": 2907.2760000000003,
+    "maxMs": 2992.694300000003,
+    "meanMs": 2961.718000000001,
+    "p50Ms": 2985.1837000000014,
+    "p95Ms": 2991.943240000003
+  },
+  "coldOK": {
+    "count": 3,
+    "minMs": 1176.7584999999963,
+    "maxMs": 1248.7106999999996,
+    "meanMs": 1214.7716333333317,
+    "p50Ms": 1218.8456999999994,
+    "p95Ms": 1245.7241999999997
+  },
+  "warm": [
+    {
+      "phrase": "OK.",
+      "audioSeconds": 1.02,
+      "elapsed": {
+        "count": 15,
+        "minMs": 695.0485999999946,
+        "maxMs": 783.0285000000003,
+        "meanMs": 733.8146533333334,
+        "p50Ms": 736.5794000000024,
+        "p95Ms": 775.4259400000001
+      },
+      "stages": {
+        "assetsConfig": {
+          "count": 15,
+          "minMs": 1.2305999999998676,
+          "maxMs": 1.8131000000003041,
+          "meanMs": 1.4052266666667492,
+          "p50Ms": 1.340199999998731,
+          "p95Ms": 1.7551399999995736
+        },
+        "frontendAndContext": {
+          "count": 15,
+          "minMs": 47.15769999999975,
+          "maxMs": 76.77379999999994,
+          "meanMs": 55.520953333333395,
+          "p50Ms": 51.105900000000474,
+          "p95Ms": 74.19506999999994
+        },
+        "runtime.validation": {
+          "count": 15,
+          "minMs": 0.7875999999996566,
+          "maxMs": 1.3403000000016618,
+          "meanMs": 0.9291266666667071,
+          "p50Ms": 0.8941999999988184,
+          "p95Ms": 1.194070000000647
+        },
+        "runtime.wasmAssets": {
+          "count": 15,
+          "minMs": 0.22839999999996508,
+          "maxMs": 1.960399999999936,
+          "meanMs": 0.399086666666517,
+          "p50Ms": 0.2872000000006665,
+          "p95Ms": 0.8975900000001258
+        },
+        "runtime.workletRegistration": {
+          "count": 15,
+          "minMs": 311.1404000000002,
+          "maxMs": 352.3762000000006,
+          "meanMs": 326.1594333333334,
+          "p50Ms": 323.70650000000023,
+          "p95Ms": 345.1384799999998
+        },
+        "runtime.evaluatorAndBindings": {
+          "count": 15,
+          "minMs": 0.3793000000005122,
+          "maxMs": 0.5488000000004831,
+          "meanMs": 0.4310600000000098,
+          "p50Ms": 0.4143999999996595,
+          "p95Ms": 0.5393500000004678
+        },
+        "runtime.initialSemantics": {
+          "count": 15,
+          "minMs": 4.18920000000071,
+          "maxMs": 17.261199999999917,
+          "meanMs": 7.560500000000017,
+          "p50Ms": 4.763800000000629,
+          "p95Ms": 17.164320000000043
+        },
+        "runtime.nodeCreation": {
+          "count": 15,
+          "minMs": 11.467999999999847,
+          "maxMs": 14.327499999999418,
+          "meanMs": 12.328300000000066,
+          "p50Ms": 12.128700000000208,
+          "p95Ms": 13.534120000000256
+        },
+        "runtime.connections": {
+          "count": 15,
+          "minMs": 0.3510999999998603,
+          "maxMs": 0.4933000000000902,
+          "meanMs": 0.3929533333332074,
+          "p50Ms": 0.3786000000000058,
+          "p95Ms": 0.4768499999999221
+        },
+        "runtime.processorReady": {
+          "count": 15,
+          "minMs": 32.658400000000256,
+          "maxMs": 37.293900000000576,
+          "meanMs": 34.73213999999995,
+          "p50Ms": 34.26970000000074,
+          "p95Ms": 36.589070000000355
+        },
+        "runtime.applyValues": {
+          "count": 15,
+          "minMs": 0.6679999999996653,
+          "maxMs": 0.8930000000000291,
+          "meanMs": 0.7227600000000772,
+          "p50Ms": 0.7181000000000495,
+          "p95Ms": 0.8060600000011617
+        },
+        "runtimeTotal": {
+          "count": 15,
+          "minMs": 364.14980000000014,
+          "maxMs": 406.1316000000006,
+          "meanMs": 383.8876266666665,
+          "p50Ms": 384.71859999999833,
+          "p95Ms": 400.8207000000003
+        },
+        "scheduling": {
+          "count": 15,
+          "minMs": 58.926799999999275,
+          "maxMs": 78.70049999999992,
+          "meanMs": 69.13940666666659,
+          "p50Ms": 70.60570000000007,
+          "p95Ms": 76.48416000000016
+        },
+        "rendering": {
+          "count": 15,
+          "minMs": 211.15729999999985,
+          "maxMs": 240.09799999999996,
+          "meanMs": 222.0442333333336,
+          "p50Ms": 222.66300000000047,
+          "p95Ms": 234.75252000000037
+        },
+        "payload": {
+          "count": 15,
+          "minMs": 0.20249999999941792,
+          "maxMs": 2.2135000000007494,
+          "meanMs": 0.6220000000001165,
+          "p50Ms": 0.2628999999997177,
+          "p95Ms": 2.1528100000002266
+        }
+      }
+    },
+    {
+      "phrase": "Hello world.",
+      "audioSeconds": 1.246031746031746,
+      "elapsed": {
+        "count": 15,
+        "minMs": 769.7282999999952,
+        "maxMs": 879.9600999999966,
+        "meanMs": 823.4000799999994,
+        "p50Ms": 826.0756999999994,
+        "p95Ms": 867.8492599999979
+      },
+      "stages": {
+        "assetsConfig": {
+          "count": 15,
+          "minMs": 1.2092999999986205,
+          "maxMs": 1.3774999999995998,
+          "meanMs": 1.2897466666666635,
+          "p50Ms": 1.3110999999989872,
+          "p95Ms": 1.367279999999937
+        },
+        "frontendAndContext": {
+          "count": 15,
+          "minMs": 61.146199999999226,
+          "maxMs": 103.66030000000046,
+          "meanMs": 71.80047333333326,
+          "p50Ms": 64.5565000000006,
+          "p95Ms": 102.72195000000029
+        },
+        "runtime.validation": {
+          "count": 15,
+          "minMs": 0.7768999999971129,
+          "maxMs": 0.9340999999994892,
+          "meanMs": 0.8357199999998557,
+          "p50Ms": 0.8176999999996042,
+          "p95Ms": 0.9221300000007432
+        },
+        "runtime.wasmAssets": {
+          "count": 15,
+          "minMs": 0.17439999999987776,
+          "maxMs": 0.29290000000037253,
+          "meanMs": 0.22929999999990588,
+          "p50Ms": 0.20679999999993015,
+          "p95Ms": 0.29220000000022994
+        },
+        "runtime.workletRegistration": {
+          "count": 15,
+          "minMs": 307.70939999999973,
+          "maxMs": 336.23089999999866,
+          "meanMs": 321.2609200000001,
+          "p50Ms": 319.2998000000007,
+          "p95Ms": 333.18324000000064
+        },
+        "runtime.evaluatorAndBindings": {
+          "count": 15,
+          "minMs": 0.37229999999908614,
+          "maxMs": 0.4312000000008993,
+          "meanMs": 0.3973866666664738,
+          "p50Ms": 0.3973999999998341,
+          "p95Ms": 0.43057000000026163
+        },
+        "runtime.initialSemantics": {
+          "count": 15,
+          "minMs": 4.1468000000022585,
+          "maxMs": 7.619499999999789,
+          "meanMs": 5.516240000000228,
+          "p50Ms": 5.280400000000554,
+          "p95Ms": 6.9661200000005
+        },
+        "runtime.nodeCreation": {
+          "count": 15,
+          "minMs": 11.365399999998772,
+          "maxMs": 13.27219999999943,
+          "meanMs": 12.168566666666266,
+          "p50Ms": 11.87289999999848,
+          "p95Ms": 12.96083999999928
+        },
+        "runtime.connections": {
+          "count": 15,
+          "minMs": 0.3397000000004482,
+          "maxMs": 0.44900000000052387,
+          "meanMs": 0.38202666666699464,
+          "p50Ms": 0.3879000000006272,
+          "p95Ms": 0.4383600000006481
+        },
+        "runtime.processorReady": {
+          "count": 15,
+          "minMs": 32.15689999999995,
+          "maxMs": 72.0747999999985,
+          "meanMs": 37.34671999999979,
+          "p50Ms": 33.95389999999952,
+          "p95Ms": 50.64072999999968
+        },
+        "runtime.applyValues": {
+          "count": 15,
+          "minMs": 0.6210000000010041,
+          "maxMs": 0.8525000000008731,
+          "meanMs": 0.7171466666667887,
+          "p50Ms": 0.7223999999996522,
+          "p95Ms": 0.828000000000975
+        },
+        "runtimeTotal": {
+          "count": 15,
+          "minMs": 359.47810000000027,
+          "maxMs": 410.1417000000001,
+          "meanMs": 379.07951999999983,
+          "p50Ms": 376.1412999999993,
+          "p95Ms": 402.26347999999996
+        },
+        "scheduling": {
+          "count": 15,
+          "minMs": 86.05559999999969,
+          "maxMs": 126.863400000002,
+          "meanMs": 101.10992666666685,
+          "p50Ms": 96.83959999999934,
+          "p95Ms": 122.14183000000193
+        },
+        "rendering": {
+          "count": 15,
+          "minMs": 248.87360000000263,
+          "maxMs": 290.1256999999987,
+          "meanMs": 267.85063999999994,
+          "p50Ms": 268.54279999999926,
+          "p95Ms": 287.66519999999974
+        },
+        "payload": {
+          "count": 15,
+          "minMs": 0.24290000000110012,
+          "maxMs": 2.3320999999996275,
+          "meanMs": 0.7067933333333712,
+          "p50Ms": 0.30609999999978754,
+          "p95Ms": 2.3127800000000205
+        }
+      }
+    },
+    {
+      "phrase": "The quick brown fox jumps over the lazy dog.",
+      "audioSeconds": 3.9550113378684806,
+      "elapsed": {
+        "count": 15,
+        "minMs": 1625.3443000000043,
+        "maxMs": 2106.3852000000043,
+        "meanMs": 1783.110960000001,
+        "p50Ms": 1763.6561000000002,
+        "p95Ms": 2027.5119300000013
+      },
+      "stages": {
+        "assetsConfig": {
+          "count": 15,
+          "minMs": 1.2544999999990978,
+          "maxMs": 1.604299999999057,
+          "meanMs": 1.3260533333330387,
+          "p50Ms": 1.3007999999990716,
+          "p95Ms": 1.4819399999998493
+        },
+        "frontendAndContext": {
+          "count": 15,
+          "minMs": 206.8494000000028,
+          "maxMs": 273.02829999999994,
+          "meanMs": 229.22236000000035,
+          "p50Ms": 223.45640000000276,
+          "p95Ms": 268.32716999999985
+        },
+        "runtime.validation": {
+          "count": 15,
+          "minMs": 0.7938000000012835,
+          "maxMs": 1.2075000000004366,
+          "meanMs": 0.9579600000004576,
+          "p50Ms": 0.9115000000001601,
+          "p95Ms": 1.1442900000005465
+        },
+        "runtime.wasmAssets": {
+          "count": 15,
+          "minMs": 0.1683999999986554,
+          "maxMs": 0.3447999999989406,
+          "meanMs": 0.23364666666633033,
+          "p50Ms": 0.22899999999935972,
+          "p95Ms": 0.29762000000027905
+        },
+        "runtime.workletRegistration": {
+          "count": 15,
+          "minMs": 308.5483000000004,
+          "maxMs": 401.9395999999997,
+          "meanMs": 327.68764666666664,
+          "p50Ms": 323.8271000000004,
+          "p95Ms": 357.9272399999999
+        },
+        "runtime.evaluatorAndBindings": {
+          "count": 15,
+          "minMs": 0.3878999999978987,
+          "maxMs": 0.49680000000080327,
+          "meanMs": 0.41723333333344875,
+          "p50Ms": 0.4136999999991531,
+          "p95Ms": 0.4757299999995666
+        },
+        "runtime.initialSemantics": {
+          "count": 15,
+          "minMs": 4.004899999999907,
+          "maxMs": 18.97820000000138,
+          "meanMs": 6.848293333333519,
+          "p50Ms": 4.708999999998923,
+          "p95Ms": 16.298460000000155
+        },
+        "runtime.nodeCreation": {
+          "count": 15,
+          "minMs": 11.449899999999616,
+          "maxMs": 16.67199999999866,
+          "meanMs": 12.685733333333095,
+          "p50Ms": 12.451099999998405,
+          "p95Ms": 14.531960000000433
+        },
+        "runtime.connections": {
+          "count": 15,
+          "minMs": 0.3400000000001455,
+          "maxMs": 0.6429000000007363,
+          "meanMs": 0.4045866666665461,
+          "p50Ms": 0.3932999999997264,
+          "p95Ms": 0.511440000000948
+        },
+        "runtime.processorReady": {
+          "count": 15,
+          "minMs": 29.825700000001234,
+          "maxMs": 41.781300000000556,
+          "meanMs": 34.80516000000025,
+          "p50Ms": 34.006900000000314,
+          "p95Ms": 38.37846000000226
+        },
+        "runtime.applyValues": {
+          "count": 15,
+          "minMs": 0.6313000000009197,
+          "maxMs": 0.916799999999057,
+          "meanMs": 0.7475799999995919,
+          "p50Ms": 0.7551000000003114,
+          "p95Ms": 0.8514199999992342
+        },
+        "runtimeTotal": {
+          "count": 15,
+          "minMs": 359.69620000000214,
+          "maxMs": 482.9520999999986,
+          "meanMs": 385.01403999999997,
+          "p50Ms": 380.3022000000001,
+          "p95Ms": 421.55341999999956
+        },
+        "scheduling": {
+          "count": 15,
+          "minMs": 298.0452000000005,
+          "maxMs": 495.6115000000009,
+          "meanMs": 398.27500000000015,
+          "p50Ms": 410.72730000000047,
+          "p95Ms": 463.1886199999995
+        },
+        "rendering": {
+          "count": 15,
+          "minMs": 706.9293999999973,
+          "maxMs": 1044.9738000000016,
+          "meanMs": 765.1631866666665,
+          "p50Ms": 747.9514999999992,
+          "p95Ms": 869.2929800000019
+        },
+        "payload": {
+          "count": 15,
+          "minMs": 0.6188000000001921,
+          "maxMs": 0.8924000000006345,
+          "meanMs": 0.7133866666667624,
+          "p50Ms": 0.6856000000007043,
+          "p95Ms": 0.8671300000010888
+        }
+      }
+    }
+  ],
+  "fittedEstimate": {
+    "fixedMs": 374.9036037525399,
+    "perAudioSecondMs": 356.14845488044017,
+    "note": "Descriptive fit across phrases, not a causal DSP/fixed-cost decomposition. runtime.* stages are included in runtimeTotal. Worklet registration includes worker startup."
+  },
+  "trials": [
+    {
+      "startupMs": 2907.2760000000003,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1218.8456999999994,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 772.1677,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 847.9386999999997,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1786.7920999999997,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 754.6230999999998,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 838.5373999999993,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1993.7091,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 740.9250000000011,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 826.0756999999994,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1754.4981000000007,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 730.5845000000008,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 777.5617999999995,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1636.5938000000024,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 706.076100000002,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 842.233400000001,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1834.9703000000009,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {
+        "assetsConfig": 51.63540000000012,
+        "frontendAndContext": 280.8375000000001,
+        "runtime.validation": 1.5351999999998043,
+        "runtime.wasmAssets": 5.02390000000014,
+        "runtime.workletRegistration": 426.12829999999985,
+        "runtime.evaluatorAndBindings": 1.0941000000002532,
+        "runtime.initialSemantics": 22.564499999999953,
+        "runtime.nodeCreation": 16.103999999999814,
+        "runtime.connections": 0.8470000000002074,
+        "runtime.processorReady": 66.66879999999992,
+        "runtime.applyValues": 1.796100000000024,
+        "runtimeTotal": 543.0976,
+        "scheduling": 114.74529999999959,
+        "rendering": 220.69060000000036,
+        "payload": 2.859399999999823
+      },
+      "warmStages": [
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2305999999998676,
+            "frontendAndContext": 73.08989999999994,
+            "runtime.validation": 0.9666999999999462,
+            "runtime.wasmAssets": 0.2930999999998676,
+            "runtime.workletRegistration": 319.1707000000006,
+            "runtime.evaluatorAndBindings": 0.4333999999998923,
+            "runtime.initialSemantics": 17.021999999999935,
+            "runtime.nodeCreation": 12.128700000000208,
+            "runtime.connections": 0.40610000000015134,
+            "runtime.processorReady": 36.029099999999744,
+            "runtime.applyValues": 0.7317999999995664,
+            "runtimeTotal": 387.52390000000014,
+            "scheduling": 78.70049999999992,
+            "rendering": 228.1278999999995,
+            "payload": 2.2135000000007494
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3774999999995998,
+            "frontendAndContext": 103.66030000000046,
+            "runtime.validation": 0.8364000000001397,
+            "runtime.wasmAssets": 0.24539999999979045,
+            "runtime.workletRegistration": 317.15329999999994,
+            "runtime.evaluatorAndBindings": 0.39940000000024156,
+            "runtime.initialSemantics": 5.1983000000000175,
+            "runtime.nodeCreation": 12.827399999999216,
+            "runtime.connections": 0.3879000000006272,
+            "runtime.processorReady": 38.068999999999505,
+            "runtime.applyValues": 0.7308000000002721,
+            "runtimeTotal": 376.1412999999993,
+            "scheduling": 104.52130000000034,
+            "rendering": 258.3193000000001,
+            "payload": 2.3320999999996275
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3204999999998108,
+            "frontendAndContext": 273.02829999999994,
+            "runtime.validation": 1.0830999999998312,
+            "runtime.wasmAssets": 0.23019999999996799,
+            "runtime.workletRegistration": 317.4350000000004,
+            "runtime.evaluatorAndBindings": 0.41460000000006403,
+            "runtime.initialSemantics": 5.066399999999703,
+            "runtime.nodeCreation": 12.280499999999847,
+            "runtime.connections": 0.3941000000004351,
+            "runtime.processorReady": 33.266999999999825,
+            "runtime.applyValues": 0.7766999999994368,
+            "runtimeTotal": 371.2475000000004,
+            "scheduling": 386.22859999999946,
+            "rendering": 750.7102000000004,
+            "payload": 0.7067999999999302
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2979999999997744,
+            "frontendAndContext": 52.063500000000204,
+            "runtime.validation": 0.9125999999996566,
+            "runtime.wasmAssets": 0.2528999999994994,
+            "runtime.workletRegistration": 331.59500000000025,
+            "runtime.evaluatorAndBindings": 0.5353000000004613,
+            "runtime.initialSemantics": 7.230399999999463,
+            "runtime.nodeCreation": 12.903699999999844,
+            "runtime.connections": 0.4933000000000902,
+            "runtime.processorReady": 37.293900000000576,
+            "runtime.applyValues": 0.7339999999994689,
+            "runtimeTotal": 392.16060000000016,
+            "scheduling": 75.1197000000002,
+            "rendering": 232.46160000000054,
+            "payload": 0.27189999999973224
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3360000000011496,
+            "frontendAndContext": 66.35410000000047,
+            "runtime.validation": 0.8552999999992608,
+            "runtime.wasmAssets": 0.279500000000553,
+            "runtime.workletRegistration": 331.59300000000076,
+            "runtime.evaluatorAndBindings": 0.3973999999998341,
+            "runtime.initialSemantics": 4.62119999999959,
+            "runtime.nodeCreation": 12.680000000000291,
+            "runtime.connections": 0.404500000000553,
+            "runtime.processorReady": 37.500199999998586,
+            "runtime.applyValues": 0.8175000000010186,
+            "runtimeTotal": 389.4213,
+            "scheduling": 97.90740000000005,
+            "rendering": 281.79569999999876,
+            "payload": 0.2800999999999476
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3166999999994005,
+            "frontendAndContext": 240.7385000000013,
+            "runtime.validation": 1.2075000000004366,
+            "runtime.wasmAssets": 0.26740000000063446,
+            "runtime.workletRegistration": 401.9395999999997,
+            "runtime.evaluatorAndBindings": 0.46669999999903666,
+            "runtime.initialSemantics": 18.97820000000138,
+            "runtime.nodeCreation": 16.67199999999866,
+            "runtime.connections": 0.6429000000007363,
+            "runtime.processorReady": 41.781300000000556,
+            "runtime.applyValues": 0.7692999999999302,
+            "runtimeTotal": 482.9520999999986,
+            "scheduling": 495.6115000000009,
+            "rendering": 767.5103999999992,
+            "payload": 0.8563000000012835
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.5807999999997264,
+            "frontendAndContext": 59.65970000000016,
+            "runtime.validation": 1.3403000000016618,
+            "runtime.wasmAssets": 0.303699999998571,
+            "runtime.workletRegistration": 323.70650000000023,
+            "runtime.evaluatorAndBindings": 0.4143999999996595,
+            "runtime.initialSemantics": 4.763800000000629,
+            "runtime.nodeCreation": 12.205799999999726,
+            "runtime.connections": 0.3680999999996857,
+            "runtime.processorReady": 36.28700000000026,
+            "runtime.applyValues": 0.7457000000013068,
+            "runtimeTotal": 380.3876999999993,
+            "scheduling": 74.90459999999985,
+            "rendering": 222.66300000000047,
+            "payload": 0.25060000000121363
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.279500000000553,
+            "frontendAndContext": 67.14300000000003,
+            "runtime.validation": 0.7980999999999767,
+            "runtime.wasmAssets": 0.2919000000001688,
+            "runtime.workletRegistration": 326.5818999999992,
+            "runtime.evaluatorAndBindings": 0.39350000000013097,
+            "runtime.initialSemantics": 6.507500000001528,
+            "runtime.nodeCreation": 11.855199999999968,
+            "runtime.connections": 0.38879999999880965,
+            "runtime.processorReady": 33.371000000001004,
+            "runtime.applyValues": 0.7227999999995518,
+            "runtimeTotal": 381.2016000000003,
+            "scheduling": 94.76629999999932,
+            "rendering": 279.35020000000077,
+            "payload": 0.3760999999994965
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3469999999997526,
+            "frontendAndContext": 221.68059999999969,
+            "runtime.validation": 0.8681999999989785,
+            "runtime.wasmAssets": 0.27740000000085274,
+            "runtime.workletRegistration": 339.0648000000001,
+            "runtime.evaluatorAndBindings": 0.4236000000000786,
+            "runtime.initialSemantics": 4.766799999999421,
+            "runtime.nodeCreation": 13.04529999999977,
+            "runtime.connections": 0.455100000001039,
+            "runtime.processorReady": 35.16599999999926,
+            "runtime.applyValues": 0.916799999999057,
+            "runtimeTotal": 395.2397000000001,
+            "scheduling": 373.94760000000133,
+            "rendering": 758.2757999999994,
+            "payload": 0.7539999999989959
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.3119000000006054,
+            "frontendAndContext": 49.87850000000071,
+            "runtime.validation": 0.8517000000010739,
+            "runtime.wasmAssets": 1.960399999999936,
+            "runtime.workletRegistration": 342.03659999999945,
+            "runtime.evaluatorAndBindings": 0.3812999999991007,
+            "runtime.initialSemantics": 4.272399999999834,
+            "runtime.nodeCreation": 11.615600000000995,
+            "runtime.connections": 0.3644000000003871,
+            "runtime.processorReady": 35.759000000000015,
+            "runtime.applyValues": 0.6694999999999709,
+            "runtimeTotal": 398.09739999999874,
+            "scheduling": 61.460800000000745,
+            "rendering": 218.58460000000014,
+            "payload": 0.23940000000038708
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.2492000000002008,
+            "frontendAndContext": 62.76679999999942,
+            "runtime.validation": 0.8176999999996042,
+            "runtime.wasmAssets": 0.19089999999960128,
+            "runtime.workletRegistration": 319.79299999999967,
+            "runtime.evaluatorAndBindings": 0.40160000000105356,
+            "runtime.initialSemantics": 6.1239000000005035,
+            "runtime.nodeCreation": 11.365399999998772,
+            "runtime.connections": 0.35270000000127766,
+            "runtime.processorReady": 32.15689999999995,
+            "runtime.applyValues": 0.6719999999986612,
+            "runtimeTotal": 372.0593000000008,
+            "scheduling": 86.05559999999969,
+            "rendering": 253.86549999999988,
+            "payload": 0.26679999999942083
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3945999999996275,
+            "frontendAndContext": 211.03139999999985,
+            "runtime.validation": 0.9115000000001601,
+            "runtime.wasmAssets": 0.2348999999994703,
+            "runtime.workletRegistration": 327.8941999999988,
+            "runtime.evaluatorAndBindings": 0.3905000000013388,
+            "runtime.initialSemantics": 4.134600000001228,
+            "runtime.nodeCreation": 11.634699999998702,
+            "runtime.connections": 0.3679999999985739,
+            "runtime.processorReady": 35.394200000002456,
+            "runtime.applyValues": 0.6718999999975495,
+            "runtimeTotal": 381.83820000000196,
+            "scheduling": 317.86209999999846,
+            "rendering": 720.1303000000007,
+            "payload": 0.7824000000000524
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.4641000000010536,
+            "frontendAndContext": 48.380999999997584,
+            "runtime.validation": 0.8086999999977706,
+            "runtime.wasmAssets": 0.30199999999967986,
+            "runtime.workletRegistration": 319.14990000000034,
+            "runtime.evaluatorAndBindings": 0.38100000000122236,
+            "runtime.initialSemantics": 4.18920000000071,
+            "runtime.nodeCreation": 11.860000000000582,
+            "runtime.connections": 0.37259999999878346,
+            "runtime.processorReady": 33.077799999999115,
+            "runtime.applyValues": 0.7688000000016473,
+            "runtimeTotal": 371.1087000000007,
+            "scheduling": 61.112199999999575,
+            "rendering": 222.76550000000134,
+            "payload": 0.21860000000015134
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3110999999989872,
+            "frontendAndContext": 64.39660000000003,
+            "runtime.validation": 0.8293999999987136,
+            "runtime.wasmAssets": 0.18439999999827705,
+            "runtime.workletRegistration": 331.8771000000015,
+            "runtime.evaluatorAndBindings": 0.3915000000015425,
+            "runtime.initialSemantics": 6.225699999999051,
+            "runtime.nodeCreation": 11.721999999997934,
+            "runtime.connections": 0.3415000000022701,
+            "runtime.processorReady": 33.57129999999961,
+            "runtime.applyValues": 0.6849999999976717,
+            "runtimeTotal": 386.02479999999923,
+            "scheduling": 120.11830000000191,
+            "rendering": 268.54279999999926,
+            "payload": 0.30930000000080327
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.257000000001426,
+            "frontendAndContext": 214.7982000000011,
+            "runtime.validation": 0.8527000000030966,
+            "runtime.wasmAssets": 0.24169999999867287,
+            "runtime.workletRegistration": 330.4441000000006,
+            "runtime.evaluatorAndBindings": 0.49680000000080327,
+            "runtime.initialSemantics": 4.708999999998923,
+            "runtime.nodeCreation": 13.392800000001444,
+            "runtime.connections": 0.4080999999969208,
+            "runtime.processorReady": 36.920100000003,
+            "runtime.applyValues": 0.7712999999966996,
+            "runtimeTotal": 388.47789999999804,
+            "scheduling": 432.5810999999994,
+            "rendering": 794.0012000000024,
+            "payload": 0.7281000000002678
+          }
+        }
+      ]
+    },
+    {
+      "startupMs": 2985.1837000000014,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1248.7106999999996,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 783.0285000000003,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 862.6588999999985,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1769.084600000002,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 736.5794000000024,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 835.0748999999996,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 2106.3852000000043,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 709.7766000000047,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 811.8694000000032,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1756.0336000000025,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 725.9632999999958,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 769.7282999999952,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1709.5573999999979,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 721.9035999999978,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 879.9600999999966,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1775.8694000000032,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {
+        "assetsConfig": 64.2515999999996,
+        "frontendAndContext": 286.1841000000004,
+        "runtime.validation": 1.5895000000000437,
+        "runtime.wasmAssets": 5.3893999999995685,
+        "runtime.workletRegistration": 460.85400000000027,
+        "runtime.evaluatorAndBindings": 0.9537000000000262,
+        "runtime.initialSemantics": 20.546699999999873,
+        "runtime.nodeCreation": 17.18060000000014,
+        "runtime.connections": 0.8832999999999629,
+        "runtime.processorReady": 31.853599999999915,
+        "runtime.applyValues": 1.722400000000107,
+        "runtimeTotal": 542.3266999999996,
+        "scheduling": 119.0978,
+        "rendering": 229.0338000000006,
+        "payload": 3.0117999999993117
+      },
+      "warmStages": [
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.8131000000003041,
+            "frontendAndContext": 76.77379999999994,
+            "runtime.validation": 1.1314000000002125,
+            "runtime.wasmAssets": 0.44210000000020955,
+            "runtime.workletRegistration": 331.91420000000016,
+            "runtime.evaluatorAndBindings": 0.4386999999996988,
+            "runtime.initialSemantics": 17.261199999999917,
+            "runtime.nodeCreation": 12.89260000000013,
+            "runtime.connections": 0.3977000000004409,
+            "runtime.processorReady": 32.93049999999948,
+            "runtime.applyValues": 0.7343000000000757,
+            "runtimeTotal": 398.5446000000002,
+            "scheduling": 73.83019999999942,
+            "rendering": 228.66130000000067,
+            "payload": 2.126800000000003
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.234799999999268,
+            "frontendAndContext": 102.31980000000021,
+            "runtime.validation": 0.9340999999994892,
+            "runtime.wasmAssets": 0.2602999999999156,
+            "runtime.workletRegistration": 316.1361999999999,
+            "runtime.evaluatorAndBindings": 0.43029999999998836,
+            "runtime.initialSemantics": 5.280400000000554,
+            "runtime.nodeCreation": 12.54359999999997,
+            "runtime.connections": 0.41049999999995634,
+            "runtime.processorReady": 35.077800000000025,
+            "runtime.applyValues": 0.7223999999996522,
+            "runtimeTotal": 372.10660000000007,
+            "scheduling": 96.6226999999999,
+            "rendering": 286.6107000000002,
+            "payload": 2.298200000000179
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.2824000000000524,
+            "frontendAndContext": 266.3123999999998,
+            "runtime.validation": 1.0813000000007378,
+            "runtime.wasmAssets": 0.22899999999935972,
+            "runtime.workletRegistration": 322.39990000000034,
+            "runtime.evaluatorAndBindings": 0.44359999999960564,
+            "runtime.initialSemantics": 5.427700000000186,
+            "runtime.nodeCreation": 12.48620000000028,
+            "runtime.connections": 0.41119999999955326,
+            "runtime.processorReady": 36.56870000000072,
+            "runtime.applyValues": 0.8145999999997002,
+            "runtimeTotal": 380.1298000000006,
+            "scheduling": 384.7005999999992,
+            "rendering": 732.6563000000006,
+            "payload": 0.6769999999996799
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2745000000004438,
+            "frontendAndContext": 50.42270000000008,
+            "runtime.validation": 0.849699999999757,
+            "runtime.wasmAssets": 0.2460000000000946,
+            "runtime.workletRegistration": 316.16259999999966,
+            "runtime.evaluatorAndBindings": 0.5488000000004831,
+            "runtime.initialSemantics": 6.217200000000048,
+            "runtime.nodeCreation": 12.058199999999488,
+            "runtime.connections": 0.4697999999998501,
+            "runtime.processorReady": 35.264900000000125,
+            "runtime.applyValues": 0.727100000000064,
+            "runtimeTotal": 372.7401999999993,
+            "scheduling": 70.60570000000007,
+            "rendering": 240.09799999999996,
+            "payload": 0.2776000000012573
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.319999999999709,
+            "frontendAndContext": 67.4294000000009,
+            "runtime.validation": 0.8860999999997148,
+            "runtime.wasmAssets": 0.29290000000037253,
+            "runtime.workletRegistration": 336.23089999999866,
+            "runtime.evaluatorAndBindings": 0.4312000000008993,
+            "runtime.initialSemantics": 4.973299999999654,
+            "runtime.nodeCreation": 13.27219999999943,
+            "runtime.connections": 0.4338000000007014,
+            "runtime.processorReady": 41.45470000000023,
+            "runtime.applyValues": 0.7078000000001339,
+            "runtimeTotal": 398.8870999999999,
+            "scheduling": 96.83959999999934,
+            "rendering": 268.6231000000007,
+            "payload": 0.30609999999978754
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.2617000000009284,
+            "frontendAndContext": 226.40329999999994,
+            "runtime.validation": 1.1172000000005937,
+            "runtime.wasmAssets": 0.20529999999962456,
+            "runtime.workletRegistration": 323.8271000000004,
+            "runtime.evaluatorAndBindings": 0.39129999999931897,
+            "runtime.initialSemantics": 4.5208999999995285,
+            "runtime.nodeCreation": 12.236399999999776,
+            "runtime.connections": 0.41820000000006985,
+            "runtime.processorReady": 36.60850000000028,
+            "runtime.applyValues": 0.7551000000003114,
+            "runtimeTotal": 380.3022000000001,
+            "scheduling": 449.29309999999896,
+            "rendering": 1044.9738000000016,
+            "payload": 0.6543999999994412
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.42870000000039,
+            "frontendAndContext": 51.32599999999911,
+            "runtime.validation": 0.8941999999988184,
+            "runtime.wasmAssets": 0.22839999999996508,
+            "runtime.workletRegistration": 318.20570000000043,
+            "runtime.evaluatorAndBindings": 0.38880000000062864,
+            "runtime.initialSemantics": 4.4209999999984575,
+            "runtime.nodeCreation": 12.236300000000483,
+            "runtime.connections": 0.3786000000000058,
+            "runtime.processorReady": 35.966700000000856,
+            "runtime.applyValues": 0.6679999999996653,
+            "runtimeTotal": 373.5661,
+            "scheduling": 58.926799999999275,
+            "rendering": 222.9403000000002,
+            "payload": 0.2647000000015396
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.2179999999989377,
+            "frontendAndContext": 62.76209999999992,
+            "runtime.validation": 0.8016999999999825,
+            "runtime.wasmAssets": 0.2507999999997992,
+            "runtime.workletRegistration": 318.8732,
+            "runtime.evaluatorAndBindings": 0.38589999999931024,
+            "runtime.initialSemantics": 4.373799999999392,
+            "runtime.nodeCreation": 11.792600000000675,
+            "runtime.connections": 0.3397000000004482,
+            "runtime.processorReady": 32.53429999999935,
+            "runtime.applyValues": 0.6851000000006024,
+            "runtimeTotal": 370.2569000000003,
+            "scheduling": 109.58660000000054,
+            "rendering": 266.4437999999991,
+            "payload": 0.29020000000127766
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.2544999999990978,
+            "frontendAndContext": 224.9416000000001,
+            "runtime.validation": 0.8906999999999243,
+            "runtime.wasmAssets": 0.2579999999998108,
+            "runtime.workletRegistration": 320.731600000001,
+            "runtime.evaluatorAndBindings": 0.4136999999991531,
+            "runtime.initialSemantics": 4.267600000001039,
+            "runtime.nodeCreation": 12.469199999999546,
+            "runtime.connections": 0.3551000000006752,
+            "runtime.processorReady": 34.006900000000314,
+            "runtime.applyValues": 0.7536999999992986,
+            "runtimeTotal": 374.3632999999991,
+            "scheduling": 416.5975000000017,
+            "rendering": 735.3176999999996,
+            "payload": 0.6652999999987514
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.373199999999997,
+            "frontendAndContext": 47.15769999999975,
+            "runtime.validation": 0.7875999999996566,
+            "runtime.wasmAssets": 0.24439999999958673,
+            "runtime.workletRegistration": 331.78570000000036,
+            "runtime.evaluatorAndBindings": 0.48179999999956635,
+            "runtime.initialSemantics": 6.96900000000096,
+            "runtime.nodeCreation": 12.046800000000076,
+            "runtime.connections": 0.3510999999998603,
+            "runtime.processorReady": 34.1294999999991,
+            "runtime.applyValues": 0.8930000000000291,
+            "runtimeTotal": 387.8935999999994,
+            "scheduling": 75.1237000000001,
+            "rendering": 213.1201999999994,
+            "payload": 0.2908000000006723
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.2239000000008673,
+            "frontendAndContext": 61.146199999999226,
+            "runtime.validation": 0.8114999999997963,
+            "runtime.wasmAssets": 0.276400000000649,
+            "runtime.workletRegistration": 310.8114000000005,
+            "runtime.evaluatorAndBindings": 0.3882999999987078,
+            "runtime.initialSemantics": 4.184700000001612,
+            "runtime.nodeCreation": 11.603799999998955,
+            "runtime.connections": 0.3544999999994616,
+            "runtime.processorReady": 33.28909999999996,
+            "runtime.applyValues": 0.6210000000010041,
+            "runtimeTotal": 362.5028000000002,
+            "scheduling": 89.55819999999949,
+            "rendering": 253.5554000000011,
+            "payload": 0.3051999999988766
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.2711999999992258,
+            "frontendAndContext": 207.84699999999975,
+            "runtime.validation": 0.7938000000012835,
+            "runtime.wasmAssets": 0.22249999999985448,
+            "runtime.workletRegistration": 308.5483000000004,
+            "runtime.evaluatorAndBindings": 0.3878999999978987,
+            "runtime.initialSemantics": 4.004899999999907,
+            "runtime.nodeCreation": 11.449899999999616,
+            "runtime.connections": 0.3400000000001455,
+            "runtime.processorReady": 33.04479999999967,
+            "runtime.applyValues": 0.7200000000011642,
+            "runtimeTotal": 359.69620000000214,
+            "scheduling": 388.957699999999,
+            "rendering": 747.9514999999992,
+            "payload": 0.6856000000007043
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2772000000004482,
+            "frontendAndContext": 47.35060000000158,
+            "runtime.validation": 0.8152000000009139,
+            "runtime.wasmAssets": 0.27929999999832944,
+            "runtime.workletRegistration": 326.684500000003,
+            "runtime.evaluatorAndBindings": 0.4007999999994354,
+            "runtime.initialSemantics": 4.257900000000518,
+            "runtime.nodeCreation": 14.327499999999418,
+            "runtime.connections": 0.35319999999774154,
+            "runtime.processorReady": 33.745200000001205,
+            "runtime.applyValues": 0.6975999999995111,
+            "runtimeTotal": 381.7428,
+            "scheduling": 70.20839999999953,
+            "rendering": 220.1758000000009,
+            "payload": 0.22449999999662396
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.2092999999986205,
+            "frontendAndContext": 63.76559999999881,
+            "runtime.validation": 0.7768999999971129,
+            "runtime.wasmAssets": 0.20530000000144355,
+            "runtime.workletRegistration": 319.2998000000007,
+            "runtime.evaluatorAndBindings": 0.3826999999982945,
+            "runtime.initialSemantics": 4.1468000000022585,
+            "runtime.nodeCreation": 11.87289999999848,
+            "runtime.connections": 0.349900000001071,
+            "runtime.processorReady": 72.0747999999985,
+            "runtime.applyValues": 0.8525000000008731,
+            "runtimeTotal": 410.1417000000001,
+            "scheduling": 126.863400000002,
+            "rendering": 274.40109999999913,
+            "payload": 0.38070000000152504
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.604299999999057,
+            "frontendAndContext": 223.45640000000276,
+            "runtime.validation": 0.9789000000018859,
+            "runtime.wasmAssets": 0.3447999999989406,
+            "runtime.workletRegistration": 324.53429999999935,
+            "runtime.evaluatorAndBindings": 0.41460000000006403,
+            "runtime.initialSemantics": 14.012300000002142,
+            "runtime.nodeCreation": 12.451099999998405,
+            "runtime.connections": 0.3932999999997264,
+            "runtime.processorReady": 29.825700000001234,
+            "runtime.applyValues": 0.6450999999979103,
+            "runtimeTotal": 383.837099999997,
+            "scheduling": 411.0407000000014,
+            "rendering": 752.0141000000003,
+            "payload": 0.66990000000078
+          }
+        }
+      ]
+    },
+    {
+      "startupMs": 2992.694300000003,
+      "cold": {
+        "phrase": "OK.",
+        "ms": 1176.7584999999963,
+        "audioSeconds": 1.02
+      },
+      "warm": [
+        {
+          "phrase": "OK.",
+          "ms": 753.7053000000014,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 818.5699999999997,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1763.6561000000002,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 696.5300999999963,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 780.8962000000029,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1783.294200000004,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 739.6929999999993,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 846.2887000000046,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1756.352199999994,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 740.6150000000052,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 817.2514999999985,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1625.3443000000043,
+          "audioSeconds": 3.9550113378684806
+        },
+        {
+          "phrase": "OK.",
+          "ms": 695.0485999999946,
+          "audioSeconds": 1.02
+        },
+        {
+          "phrase": "Hello world.",
+          "ms": 796.3561999999947,
+          "audioSeconds": 1.246031746031746
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "ms": 1694.5239999999976,
+          "audioSeconds": 3.9550113378684806
+        }
+      ],
+      "coldStages": {
+        "assetsConfig": 54.02059999999983,
+        "frontendAndContext": 284.6377000000002,
+        "runtime.validation": 1.5563999999999396,
+        "runtime.wasmAssets": 4.950199999999768,
+        "runtime.workletRegistration": 419.5505000000003,
+        "runtime.evaluatorAndBindings": 1.0826999999999316,
+        "runtime.initialSemantics": 20.101200000000063,
+        "runtime.nodeCreation": 18.366899999999987,
+        "runtime.connections": 0.8527999999996609,
+        "runtime.processorReady": 32.57100000000037,
+        "runtime.applyValues": 1.5854999999996835,
+        "runtimeTotal": 501.9499999999998,
+        "scheduling": 112.40610000000015,
+        "rendering": 216.4657000000002,
+        "payload": 2.7950999999993655
+      },
+      "warmStages": [
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2943000000004758,
+            "frontendAndContext": 72.30709999999999,
+            "runtime.validation": 0.9792999999999665,
+            "runtime.wasmAssets": 0.33840000000054715,
+            "runtime.workletRegistration": 323.2410999999993,
+            "runtime.evaluatorAndBindings": 0.4198000000005777,
+            "runtime.initialSemantics": 17.122800000000097,
+            "runtime.nodeCreation": 11.941199999999299,
+            "runtime.connections": 0.39540000000033615,
+            "runtime.processorReady": 34.042099999999664,
+            "runtime.applyValues": 0.7181000000000495,
+            "runtimeTotal": 389.52809999999954,
+            "scheduling": 75.53430000000026,
+            "rendering": 211.15729999999985,
+            "payload": 2.012300000000323
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3185999999996056,
+            "frontendAndContext": 99.63780000000042,
+            "runtime.validation": 0.8172000000004118,
+            "runtime.wasmAssets": 0.20679999999993015,
+            "runtime.workletRegistration": 310.317,
+            "runtime.evaluatorAndBindings": 0.41229999999995925,
+            "runtime.initialSemantics": 7.619499999999789,
+            "runtime.nodeCreation": 12.474100000000362,
+            "runtime.connections": 0.40020000000004075,
+            "runtime.processorReady": 33.95389999999952,
+            "runtime.applyValues": 0.7744000000002416,
+            "runtimeTotal": 367.2689999999993,
+            "scheduling": 96.60840000000007,
+            "rendering": 250.16820000000007,
+            "payload": 2.304500000000189
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3199000000004162,
+            "frontendAndContext": 256.3800000000001,
+            "runtime.validation": 1.0410999999994601,
+            "runtime.wasmAssets": 0.22000000000025466,
+            "runtime.workletRegistration": 312.5717999999997,
+            "runtime.evaluatorAndBindings": 0.4036000000005515,
+            "runtime.initialSemantics": 5.1273999999993976,
+            "runtime.nodeCreation": 12.51640000000043,
+            "runtime.connections": 0.38950000000022555,
+            "runtime.processorReady": 33.29599999999937,
+            "runtime.applyValues": 0.7782000000006519,
+            "runtimeTotal": 366.6193999999996,
+            "scheduling": 410.72730000000047,
+            "rendering": 725.0576999999994,
+            "payload": 0.6485000000002401
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.2921999999998661,
+            "frontendAndContext": 51.105900000000474,
+            "runtime.validation": 0.8303999999998268,
+            "runtime.wasmAssets": 0.23670000000038272,
+            "runtime.workletRegistration": 311.1404000000002,
+            "runtime.evaluatorAndBindings": 0.45089999999981956,
+            "runtime.initialSemantics": 6.089799999999741,
+            "runtime.nodeCreation": 11.467999999999847,
+            "runtime.connections": 0.40980000000035943,
+            "runtime.processorReady": 32.658400000000256,
+            "runtime.applyValues": 0.6783999999997832,
+            "runtimeTotal": 364.14980000000014,
+            "scheduling": 67.52309999999943,
+            "rendering": 211.1929,
+            "payload": 0.2526000000007116
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3278000000000247,
+            "frontendAndContext": 64.5565000000006,
+            "runtime.validation": 0.8497000000006665,
+            "runtime.wasmAssets": 0.19169999999940046,
+            "runtime.workletRegistration": 307.70939999999973,
+            "runtime.evaluatorAndBindings": 0.3974999999991269,
+            "runtime.initialSemantics": 4.658100000000559,
+            "runtime.nodeCreation": 11.85779999999977,
+            "runtime.connections": 0.3955999999998312,
+            "runtime.processorReady": 32.579499999999825,
+            "runtime.applyValues": 0.6541000000015629,
+            "runtimeTotal": 359.47810000000027,
+            "scheduling": 91.28309999999874,
+            "rendering": 262.46249999999964,
+            "payload": 0.2960000000002765
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.4295000000001892,
+            "frontendAndContext": 215.99379999999837,
+            "runtime.validation": 1.044899999998961,
+            "runtime.wasmAssets": 0.2139999999999418,
+            "runtime.workletRegistration": 317.59439999999995,
+            "runtime.evaluatorAndBindings": 0.3941000000013446,
+            "runtime.initialSemantics": 15.149999999999636,
+            "runtime.nodeCreation": 12.184199999999691,
+            "runtime.connections": 0.40170000000034634,
+            "runtime.processorReady": 33.474199999998746,
+            "runtime.applyValues": 0.7071000000014465,
+            "runtimeTotal": 381.3558000000012,
+            "scheduling": 433.10139999999956,
+            "rendering": 745.9033,
+            "payload": 0.6918000000005122
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.7302999999992608,
+            "frontendAndContext": 56.15100000000166,
+            "runtime.validation": 1.003500000000713,
+            "runtime.wasmAssets": 0.24220000000059372,
+            "runtime.workletRegistration": 329.7097999999987,
+            "runtime.evaluatorAndBindings": 0.3793000000005122,
+            "runtime.initialSemantics": 4.613999999999578,
+            "runtime.nodeCreation": 11.889800000000832,
+            "runtime.connections": 0.36889999999948486,
+            "runtime.processorReady": 35.60900000000038,
+            "runtime.applyValues": 0.6811999999990803,
+            "runtimeTotal": 384.71859999999833,
+            "scheduling": 73.64360000000124,
+            "rendering": 221.89409999999953,
+            "payload": 0.2628999999997177
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.3629000000000815,
+            "frontendAndContext": 66.15530000000035,
+            "runtime.validation": 0.7945999999992637,
+            "runtime.wasmAssets": 0.19429999999920256,
+            "runtime.workletRegistration": 330.0013000000017,
+            "runtime.evaluatorAndBindings": 0.3775999999998021,
+            "runtime.initialSemantics": 6.140799999999217,
+            "runtime.nodeCreation": 12.591899999999441,
+            "runtime.connections": 0.37340000000040163,
+            "runtime.processorReady": 33.93130000000019,
+            "runtime.applyValues": 0.7338999999992666,
+            "runtimeTotal": 385.34939999999915,
+            "scheduling": 101.6213000000007,
+            "rendering": 290.1256999999987,
+            "payload": 0.3080000000009022
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.3007999999990716,
+            "frontendAndContext": 232.84900000000016,
+            "runtime.validation": 0.8412000000007538,
+            "runtime.wasmAssets": 0.19129999999859137,
+            "runtime.workletRegistration": 332.5021000000015,
+            "runtime.evaluatorAndBindings": 0.4301999999988766,
+            "runtime.initialSemantics": 4.275499999999738,
+            "runtime.nodeCreation": 13.614800000001196,
+            "runtime.connections": 0.34649999999965075,
+            "runtime.processorReady": 33.23459999999977,
+            "runtime.applyValues": 0.8233999999993102,
+            "runtimeTotal": 386.46960000000036,
+            "scheduling": 362.7312000000002,
+            "rendering": 769.0046999999995,
+            "payload": 0.8924000000006345
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.369300000000294,
+            "frontendAndContext": 48.485899999999674,
+            "runtime.validation": 0.8060999999997875,
+            "runtime.wasmAssets": 0.2872000000006665,
+            "runtime.workletRegistration": 352.3762000000006,
+            "runtime.evaluatorAndBindings": 0.40419999999903666,
+            "runtime.initialSemantics": 4.565500000000611,
+            "runtime.nodeCreation": 12.156199999999444,
+            "runtime.connections": 0.39509999999972933,
+            "runtime.processorReady": 34.26970000000074,
+            "runtime.applyValues": 0.6772000000000844,
+            "runtimeTotal": 406.1316000000006,
+            "scheduling": 60.26929999999993,
+            "rendering": 223.0694999999996,
+            "payload": 0.2212999999992462
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.2519000000011147,
+            "frontendAndContext": 63.07020000000011,
+            "runtime.validation": 0.9170000000012806,
+            "runtime.wasmAssets": 0.1944999999996071,
+            "runtime.workletRegistration": 327.84979999999996,
+            "runtime.evaluatorAndBindings": 0.3992999999991298,
+            "runtime.initialSemantics": 6.686100000000806,
+            "runtime.nodeCreation": 12.438000000000102,
+            "runtime.connections": 0.44900000000052387,
+            "runtime.processorReady": 35.436899999998786,
+            "runtime.applyValues": 0.750900000000911,
+            "runtimeTotal": 385.3205999999991,
+            "scheduling": 91.63470000000052,
+            "rendering": 274.6219999999994,
+            "payload": 0.24290000000110012
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.2595999999994092,
+            "frontendAndContext": 216.02549999999974,
+            "runtime.validation": 0.8482999999996537,
+            "runtime.wasmAssets": 0.19980000000032305,
+            "runtime.workletRegistration": 325.1937999999991,
+            "runtime.evaluatorAndBindings": 0.39730000000054133,
+            "runtime.initialSemantics": 4.156100000000151,
+            "runtime.nodeCreation": 11.763199999999415,
+            "runtime.connections": 0.3600000000005821,
+            "runtime.processorReady": 35.58629999999903,
+            "runtime.applyValues": 0.6792000000004919,
+            "runtimeTotal": 379.3707000000013,
+            "scheduling": 298.0452000000005,
+            "rendering": 727.0113999999994,
+            "payload": 0.6694999999999709
+          }
+        },
+        {
+          "phrase": "OK.",
+          "timings": {
+            "assetsConfig": 1.340199999998731,
+            "frontendAndContext": 48.66100000000006,
+            "runtime.validation": 0.959500000000844,
+            "runtime.wasmAssets": 0.3294999999998254,
+            "runtime.workletRegistration": 315.5125999999982,
+            "runtime.evaluatorAndBindings": 0.4074000000000524,
+            "runtime.initialSemantics": 4.4112999999997555,
+            "runtime.nodeCreation": 13.194100000000617,
+            "runtime.connections": 0.3702000000012049,
+            "runtime.processorReady": 33.91929999999775,
+            "runtime.applyValues": 0.7167000000008557,
+            "runtimeTotal": 370.02070000000094,
+            "scheduling": 60.1281999999992,
+            "rendering": 213.75150000000212,
+            "payload": 0.20249999999941792
+          }
+        },
+        {
+          "phrase": "Hello world.",
+          "timings": {
+            "assetsConfig": 1.325700000001234,
+            "frontendAndContext": 61.84339999999793,
+            "runtime.validation": 0.8101000000024214,
+            "runtime.wasmAssets": 0.17439999999987776,
+            "runtime.workletRegistration": 314.6864999999998,
+            "runtime.evaluatorAndBindings": 0.37229999999908614,
+            "runtime.initialSemantics": 6.003499999998894,
+            "runtime.nodeCreation": 11.631600000000617,
+            "runtime.connections": 0.34839999999894644,
+            "runtime.processorReady": 35.20010000000184,
+            "runtime.applyValues": 0.6270000000004075,
+            "runtimeTotal": 370.03229999999894,
+            "scheduling": 112.66200000000026,
+            "rendering": 248.87360000000263,
+            "payload": 0.30569999999715947
+          }
+        },
+        {
+          "phrase": "The quick brown fox jumps over the lazy dog.",
+          "timings": {
+            "assetsConfig": 1.271099999998114,
+            "frontendAndContext": 206.8494000000028,
+            "runtime.validation": 0.809000000001106,
+            "runtime.wasmAssets": 0.1683999999986554,
+            "runtime.workletRegistration": 310.6336999999985,
+            "runtime.evaluatorAndBindings": 0.3900000000030559,
+            "runtime.initialSemantics": 4.1270000000004075,
+            "runtime.nodeCreation": 12.08929999999964,
+            "runtime.connections": 0.38509999999951106,
+            "runtime.processorReady": 33.90309999999954,
+            "runtime.applyValues": 0.6313000000009197,
+            "runtimeTotal": 363.311099999999,
+            "scheduling": 412.69940000000133,
+            "rendering": 706.9293999999973,
+            "payload": 0.6188000000001921
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "contract": 1,
+ "generator": "scripts/semantics-differential.ts",
+ "sampleRate": 44100,
+ "tolerances": {
+  "exact": {
+   "relative": 0,
+   "absolute": 0
+  },
+  "transcendental": {
+   "relative": 1e-12,
+   "absolute": 1e-12
+  }
+ },
+ "transcendentalFunctions": [
+  "pow",
+  "exp",
+  "log",
+  "dbToLinear",
+  "resonatorMagnitudeDb"
+ ],
+ "experiments": [
+  {
+   "id": "dectalk-english",
+   "status": "compared",
+   "file": "dectalk-english.json",
+   "frames": 135
+  },
+  {
+   "id": "dectalk-vtm",
+   "status": "compared",
+   "file": "dectalk-vtm.json",
+   "frames": 6
+  },
+  {
+   "id": "klatt80-baseline",
+   "status": "compared",
+   "file": "klatt80-baseline.json",
+   "frames": 129
+  },
+  {
+   "id": "klsyn88",
+   "status": "compared",
+   "file": "klsyn88.json",
+   "frames": 39
+  },
+  {
+   "id": "laine88",
+   "status": "compared",
+   "file": "laine88.json",
+   "frames": 129
+  },
+  {
+   "id": "qlatt-beauty",
+   "status": "compared",
+   "file": "qlatt-beauty.json",
+   "frames": 117
+  },
+  {
+   "id": "steinecke95",
+   "status": "compared",
+   "file": "steinecke95.json",
+   "frames": 135
+  },
+  {
+   "id": "stevens91",
+   "status": "rejected-by-preparation",
+   "reason": "E_SEMANTICS_REFERENCE: stevens91: /experiments/klatt80-baseline/semantics.yaml:1119:15 /realize/fricA7/expr: Unknown semantic reference 'A7'"
+  },
+  {
+   "id": "test-inherit",
+   "status": "compared",
+   "file": "test-inherit.json",
+   "frames": 129
+  }
+ ],
+ "probes": [
+  "dialect-probes.json"
+ ],
+ "invalidDocuments": "invalid-documents.json"
+}

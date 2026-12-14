@@ -1,0 +1,81 @@
+{
+ "contract": 1,
+ "cases": [
+  {
+   "id": "syntax-error",
+   "why": "unparseable expression",
+   "native": true,
+   "document": {
+    "name": "invalid",
+    "realize": {
+     "bad": "1 +"
+    }
+   },
+   "reference": {
+    "code": "E_SEMANTICS_EXPRESSION",
+    "message": "bad: ParseError: Unexpected token: EOF"
+   }
+  },
+  {
+   "id": "dependency-cycle",
+   "why": "two rules declare each other",
+   "native": true,
+   "document": {
+    "name": "invalid",
+    "realize": {
+     "a": {
+      "expr": "b",
+      "deps": [
+       "b"
+      ]
+     },
+     "b": {
+      "expr": "a",
+      "deps": [
+       "a"
+      ]
+     }
+    }
+   },
+   "reference": {
+    "code": "E_SEMANTICS_DEPENDENCY",
+    "message": "cycle: Cyclic dependency, node was:\"a\""
+   }
+  },
+  {
+   "id": "self-dependency",
+   "why": "a rule declares itself",
+   "native": true,
+   "document": {
+    "name": "invalid",
+    "realize": {
+     "s": {
+      "expr": "s",
+      "deps": [
+       "s"
+      ]
+     }
+    }
+   },
+   "reference": {
+    "code": "E_SEMANTICS_DEPENDENCY",
+    "message": "cycle: Cyclic dependency, node was:\"s\""
+   }
+  },
+  {
+   "id": "static-type-error",
+   "why": "ill-typed literal operands; cel-js type checking rejects it during preparation",
+   "native": false,
+   "document": {
+    "name": "invalid",
+    "realize": {
+     "t": "'a' + 1"
+    }
+   },
+   "reference": {
+    "code": "E_SEMANTICS_EXPRESSION",
+    "message": "t: TypeError: no such overload: string + int"
+   }
+  }
+ ]
+}

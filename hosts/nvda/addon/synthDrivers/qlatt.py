@@ -198,12 +198,14 @@ class SynthDriver(SynthDriver):
         # outputDevice=DEFAULT_DEVICE_KEY, wantDucking=True, purpose=SPEECH).
         self._player = nvwave.WavePlayer(channels=1, samplesPerSec=SAMPLE_RATE, bitsPerSample=16)
         self._lock = threading.Lock()
+        # Shutdown must be able to close a pipe while the worker waits for audio.
+        self._server_lock = threading.Lock()
         self._cancelled = threading.Event()
         self._thread = None
 
     def terminate(self):
         self.cancel()
-        with self._lock:
+        with self._server_lock:
             self._player.close()
             self._server.close()
 
@@ -285,7 +287,7 @@ class SynthDriver(SynthDriver):
         self._thread = threading.Thread(target=self._speak_chunks, args=(chunks, cancelled), daemon=True)
         self._thread.start()
 
-    def _render_chunk(self, *args):
+    def _render_chunk(self, cancelled, *args):
         if self._server.process.poll() is None:
             try:
                 return self._server.speak(*args)
@@ -296,8 +298,11 @@ class SynthDriver(SynthDriver):
                 if self._server.process.poll() is None:
                     raise
         try:
-            self._server.close()
-            self._server = QlattServer(*self._server_args)
+            with self._server_lock:
+                if cancelled.is_set():
+                    return b"", [], SAMPLE_RATE
+                self._server.close()
+                self._server = QlattServer(*self._server_args)
             return self._server.speak(*args)
         except Exception as error:
             raise ServerRestartFailed("qlatt server restart failed") from error
@@ -313,12 +318,15 @@ class SynthDriver(SynthDriver):
                 if text and not failed:
                     try:
                         pcm, markers, sample_rate = self._render_chunk(
+                            cancelled,
                             text, self._voice, self._rate_scale(rate_setting), self._pitch_scale(pitch_setting),
                             None if position == spoken_chunks[0] else 0,
                             None if position == spoken_chunks[-1] else 0,
                             indexes,
                         )
                     except Exception as error:
+                        if cancelled.is_set():
+                            break
                         log.exception("qlatt render failed for %r", text)
                         failed = isinstance(error, ServerRestartFailed)
                         pcm = b""

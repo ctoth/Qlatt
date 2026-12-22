@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { summarizeTrackMetrics } from "../src/analysis/track-metrics";
 import { loadExperimentConfig } from "../src/experiments/load-experiment-config";
-import { textToKlattTrack } from "../src/tts-frontend";
+import { textToKlattTrack, textToKlattTrackDetailed } from "../src/tts-frontend";
 
 const metricsPolicy = (await loadExperimentConfig("klatt80-baseline")).semantics.analysis!.metrics!;
 
@@ -57,6 +57,21 @@ function summarizePhrase(phrase: string, baseF0: number): PhraseSummary {
 }
 
 describe("tts frontend declarative golden summary", () => {
+  it("starts anticipatory coupling at the onset of a short vowel before N", () => {
+    const { utterance } = textToKlattTrackDetailed("Ship shape, sheep shop, and cheap chips.", 110);
+    const nasal = utterance
+      .relation("Segment")
+      .listItems()
+      .find((item) => item.get("phoneme") === "N");
+    expect(nasal?.get("control_windows")).toContainEqual(
+      expect.objectContaining({
+        target: "prev",
+        start_ms: 0,
+        tag: "nasal_coupling",
+      }),
+    );
+  });
+
   it("matches locked corpus summary metrics", () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {

@@ -43,6 +43,12 @@ checkout and streams 16-bit PCM back through nvwave.
 
 ## Status and known limits
 
+- If the Node server exits, the driver starts a replacement and retries the
+  interrupted chunk once. Server stderr goes to the NVDA log. If recovery
+  fails, the driver reports the failure once and skips the remaining speech
+  in that utterance. Run `python hosts/nvda/test_live_restart.py` from a
+  built checkout to exercise this with Node and a simulated audio player.
+
 - Loaded and speaking inside NVDA 2025.3.2 on 2026-09-09 from the scratchpad.
   Written against the `synthDriverHandler` and `nvwave` sources at
   release-2025.3. Two things were wrong on the first try and are fixed: a

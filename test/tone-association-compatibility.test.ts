@@ -100,6 +100,8 @@ import { textToKlattTrackDetailed } from "../src/tts-frontend";
 // See agent-notes/campaign-issue-205.md and scripts/review-syllabification-goldens.mjs.
 // #500, #501 and #503 change Qlatt durations and the active stop inventory.
 // Keep the full track controls at the new timings.
+// #517 restores the integer zero floor on AH in structural.yaml. Only three
+// AH samples change on the DECtalk "Gag, gang; go!" track.
 describe("tone association preserves the existing frontend tracks", () => {
   for (const frontendId of ["qlatt-english", "qlatt-beauty", "dectalk-english"]) {
     it.each(["The cat sat.", "Did Bob buy a blue balloon?", "Gag, gang; go!", "sip sip."])(

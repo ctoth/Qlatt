@@ -51,6 +51,7 @@ class CancellationTests(unittest.TestCase):
         self.driver._voice = "qlatt-english"
         self.driver._cancelled = threading.Event()
         self.driver._lock = threading.Lock()
+        self.driver._server_lock = threading.Lock()
         self.driver._player = Mock()
         self.driver._server = Mock()
         self.driver._server_args = ("node", str(pathlib.Path(__file__).resolve().parents[2]))
@@ -112,6 +113,29 @@ for line in sys.stdin:
             start.assert_called_once_with(*self.driver._server_args)
             start.return_value.speak.assert_called_once()
         self.driver._player.feed.assert_called_once()
+
+    def test_terminate_interrupts_a_stalled_request_without_restarting(self):
+        self.threads.stop()
+        started, closed = threading.Event(), threading.Event()
+
+        def stalled(*args):
+            started.set()
+            if not closed.wait(timeout=3):
+                raise RuntimeError("server was never closed")
+            raise EOFError()
+
+        self.driver._server.speak.side_effect = stalled
+        self.driver._server.close.side_effect = closed.set
+        with patch.object(driver_module, "QlattServer") as start:
+            self.driver.speak(["wait"])
+            self.assertTrue(started.wait(timeout=3))
+            self.driver.terminate()
+            self.driver._thread.join(timeout=3)
+            self.assertFalse(self.driver._thread.is_alive())
+            self.assertTrue(closed.is_set())
+            start.assert_not_called()
+        driver_module.log.exception.assert_not_called()
+        notifications.synthDoneSpeaking.notify.assert_not_called()
 
     def test_restart_failure_is_logged_once_for_all_chunks(self):
         self.driver._server.process.poll.return_value = 1

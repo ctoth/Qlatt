@@ -254,7 +254,8 @@ function resolveSequenceWindowFromStringBounds(
 
   if (start) {
     const match = decisions.find((decision) => matchesSelector(decision[selector], start));
-    startSeq = match?.seq;
+    if (!match) throw new Error(`Unmatched range start '${start}'`);
+    startSeq = match.seq;
   }
   if (end) {
     // Selection decisions can precede a batched materialization transaction.
@@ -273,13 +274,12 @@ function resolveSequenceWindowFromStringBounds(
       if (startSeq == null) return true;
       return decision.seq >= startSeq;
     });
-    if (firstEndIndex >= 0) {
-      endSeq = decisions[firstEndIndex].seq;
-      let cursor = firstEndIndex + 1;
-      while (cursor < decisions.length && matchesSelector(decisions[cursor][selector], end)) {
-        endSeq = decisions[cursor].seq;
-        cursor += 1;
-      }
+    if (firstEndIndex < 0) throw new Error(`Unmatched range end '${end}'`);
+    endSeq = decisions[firstEndIndex].seq;
+    let cursor = firstEndIndex + 1;
+    while (cursor < decisions.length && matchesSelector(decisions[cursor][selector], end)) {
+      endSeq = decisions[cursor].seq;
+      cursor += 1;
     }
   }
 
@@ -287,7 +287,7 @@ function resolveSequenceWindowFromStringBounds(
 }
 
 export function applyRange(decisions: DecisionRecord[], range: RangeSpec): DecisionRecord[] {
-  if (!Array.isArray(decisions) || decisions.length === 0) return [];
+  if (!Array.isArray(decisions)) return [];
 
   if (range.kind === "seq") {
     const start = typeof range.start === "number" ? range.start : undefined;

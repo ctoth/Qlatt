@@ -9,12 +9,38 @@ import { selectRenderBackend } from "../src/rendering/select-backend.ts";
 import type { RenderRequest } from "../src/rendering/types.ts";
 import { writeWav } from "../src/rendering/write-wav.ts";
 
+const options = new Set([
+  "phrase",
+  "base-f0",
+  "frontend-id",
+  "speaker",
+  "experiment-id",
+  "engine",
+  "rate",
+  "transition-ms",
+  "sample-rate",
+  "out-json",
+  "out-wav",
+  "golden",
+  "write-golden",
+  "include-track",
+  "lead-time",
+  "tail-time",
+  "noise-seed",
+  "compare-golden",
+  "allow-browser",
+  "host",
+]);
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i += 1) {
-  const key = process.argv[i];
-  if (!key.startsWith("--")) continue;
-  const value = process.argv[i + 1];
-  args.set(key.slice(2), value);
+  const arg = process.argv[i];
+  const equals = arg.indexOf("=");
+  const key = arg.slice(2, equals < 0 ? undefined : equals);
+  if (!arg.startsWith("--") || !options.has(key)) throw new Error(`Unknown option '${arg}'`);
+  const value = equals < 0 ? process.argv[++i] : arg.slice(equals + 1);
+  if (value == null || (equals < 0 && value.startsWith("--")))
+    throw new Error(`Missing value for --${key}`);
+  args.set(key, value);
 }
 
 const scriptPath = fileURLToPath(import.meta.url);

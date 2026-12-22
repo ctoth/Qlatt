@@ -774,8 +774,6 @@ export function transcribeText(
     }
     return used;
   };
-  const _isEffectivePunctuation = (word: string): boolean =>
-    isPunctuationTokenWithTables(word, transcriptionTables);
   const getEffectiveSymbol = (word: string): string[] | null => {
     return getDiagnosticSymbolPronunciationWithTables(word, transcriptionTables);
   };

@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { AudioWorkletNode as NodeAudioWorkletNode, OfflineAudioContext } from "node-web-audio-api";
 import { createDiagnostics } from "../../diagnostics.ts";
 import { preloadF0Filters } from "../../f0-filters-loader.ts";
@@ -8,32 +7,8 @@ import { originSpan } from "../../text-parser/interpreter.ts";
 import { textToKlattTrackDetailed } from "../../tts-frontend.ts";
 import { summarizeTrack } from "../track-summary.ts";
 import type { RenderBackend, RenderPayload, RenderRequest } from "../types.ts";
+import { buildWorkletProcessorOptionsByNodeId } from "../worklet-processor-options.ts";
 import { createNodeRenderResources, loadNodeRenderResources } from "./node-render-resources.ts";
-
-function deriveNodeNoiseSeed(baseSeed: number, nodeId: string): number {
-  const seedBytes = createHash("sha256")
-    .update(`${Math.trunc(baseSeed)}:${nodeId}`)
-    .digest();
-  const derived = seedBytes.readUInt32LE(0);
-  return derived || 1;
-}
-
-function buildWorkletProcessorOptionsByNodeId(
-  graph: { nodes: Record<string, { type: string }> },
-  baseSeed: number,
-): Record<string, Record<string, unknown>> {
-  if (!Number.isFinite(baseSeed)) {
-    return {};
-  }
-  const overrides: Record<string, Record<string, unknown>> = {};
-  for (const [nodeId, nodeDef] of Object.entries(graph.nodes)) {
-    if (nodeDef.type !== "noise-source" && nodeDef.type !== "frication-source") continue;
-    overrides[nodeId] = {
-      seed: deriveNodeNoiseSeed(baseSeed, nodeId),
-    };
-  }
-  return overrides;
-}
 
 /** The caller owns disposal when retaining assets across renders. */
 export function createNodeRuntimeBackend({
@@ -99,7 +74,7 @@ export function createNodeRuntimeBackend({
         const ctx = new OfflineAudioContext(1, length, request.sampleRate);
         mark("frontendAndContext");
         const debugLogging = process.env.QLATT_RENDER_DEBUG === "1";
-        const workletProcessorOptionsByNodeId = buildWorkletProcessorOptionsByNodeId(
+        const workletProcessorOptionsByNodeId = await buildWorkletProcessorOptionsByNodeId(
           config.graph as { nodes: Record<string, { type: string }> },
           request.noiseSeed,
         );

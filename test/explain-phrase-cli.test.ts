@@ -60,6 +60,17 @@ async function runCli(args: string[]) {
 }
 
 describe("explain phrase cli", () => {
+  it.each([
+    [["--verbos", "--stage", "ruels"], "--verbos"],
+    [["--strict-citatons=true"], "--strict-citatons"],
+    [["--stage", "rules,ruels"], "ruels"],
+    [["--range", "token:missing-"], "missing"],
+    [["--range", "id:-d9999999"], "d9999999"],
+  ] as const)("rejects %j and names the invalid input", async (args, bad) => {
+    const result = await runCli(["--phrase", "hi", ...args]);
+    expect(result.code).toBe(1);
+    expect(result.stderr).toContain(bad);
+  });
   it("queries an actual lowered vowel frame in milliseconds and retains its ancestry", async () => {
     const detailed = frontend.textToKlattTrackDetailed("cat", undefined, undefined, {
       captureTooling: true,
@@ -177,15 +188,16 @@ describe("explain phrase cli", () => {
     expect(compact.stdout).not.toContain("[feature_write]");
   });
 
-  it.each(["rules", "no-such-stage"])(
+  it.each(["--stage=rules", "--subject=no-such-subject"])(
     "exports a self-contained selected HTML DAG: %s",
-    async (stage) => {
-      const args = ["hello world", `--stage=${stage}`];
+    async (filter) => {
+      const args = ["hello world", filter];
       const json = await runCli([...args, "--format=json"]);
       const html = await runCli([...args, "--format=html"]);
       expect(json.code).toBe(0);
       expect(html.code).toBe(0);
       const { decisions } = parseExplainPayload(json.stdout);
+      if (filter.startsWith("--subject")) expect(decisions).toHaveLength(0);
       const ids = new Set(decisions.map((decision) => decision.id));
       expect(
         [...html.stdout.matchAll(/<li id="detail-([^"]+)">/g)].map((match) => match[1]),

@@ -13,7 +13,12 @@ const frontend = loadYamlDocumentSync<{ resources: { lexicon: string } }>(
 );
 const outPath = path.resolve(root, "public", frontend.resources.lexicon.replace(/^\/+/, ""));
 
-const payload = `${JSON.stringify(dictionary)}\n`;
+// CMUdict annotates some pronunciations with a trailing # comment.
+const entries = Object.entries(dictionary).map(([word, phones]) => [
+  word,
+  phones.split("#", 1)[0].trimEnd(),
+]);
+const payload = `${JSON.stringify(Object.fromEntries(entries))}\n`;
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, payload, "utf8");
 console.log(`Wrote ${Object.keys(dictionary).length} entries to ${outPath}`);

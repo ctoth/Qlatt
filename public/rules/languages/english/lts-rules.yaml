@@ -10,6 +10,8 @@ input_policy:
   categories:
     NUMBER: '0123456789'
   fallback: PUNCT
+  # English spelling doubles a consonant in e.g. -apping (#532).
+  collapse_doubled: 'BCDFGHJKLMNPQRSTVWXZ'
   filtered_markers: ['< >', '<,>', '<.>', '<?>', '<->']
   citations:
     - 'Engineering convention: existing English LTS case, boundary, category and marker handling'
@@ -20,6 +22,8 @@ context_symbols:
   $: '[BCDFGHJKLMNPQRSTVWXZ][EI]'
   '%': (?:ER|E|ES|ED|ING|ELY)
   '&': (?:S|C|G|Z|X|J|CH|SH)
+  # Final sibilants for possessives. A bare G can be hard (dog's).
+  '~': (?:S|Z|X|J|CH|SH|[CG]E)
   '@': (?:T|S|R|D|L|Z|N|J|TH|CH|SH)
   ^: '[BCDFGHJKLMNPQRSTVWXZ]'
   +: '[EIY]'
@@ -44,21 +48,30 @@ rules_by_letter:
       right: ''
       phonemes:
         - <->
-    - left: '. '
-      letters: ''' S'
+    # English possessive allomorphs (#532, Elovitz et al. punctuation table).
+    - left: '~'
+      letters: "'S"
+      right: ''
+      phonemes: [IH, Z]
+    - left: '.'
+      letters: "'S"
       right: ''
       phonemes:
         - Z
-    - left: '#:.E '
-      letters: ''' S'
+    - left: '#:.E'
+      letters: "'S"
       right: ''
       phonemes:
         - Z
-    - left: '# '
-      letters: ''' S'
+    - left: '#'
+      letters: "'S"
       right: ''
       phonemes:
         - Z
+    - left: ''
+      letters: "'S"
+      right: ''
+      phonemes: [S]
     - left: ''
       letters: ''' '
       right: ''

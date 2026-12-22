@@ -69,6 +69,10 @@ def load_settings():
     return settings
 
 
+class ServerRestartFailed(RuntimeError):
+    """The replacement process could not render the interrupted chunk."""
+
+
 class QlattServer:
     """One speak-server process; requests are serialized by the caller."""
 
@@ -87,12 +91,20 @@ class QlattServer:
             cwd=repo,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
             text=True,
             encoding="utf-8",
+            errors="replace",
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         self._next_id = 0
+        self._stderr_thread = threading.Thread(target=self._log_stderr, daemon=True)
+        self._stderr_thread.start()
+
+    def _log_stderr(self):
+        with self.process.stderr as stderr:
+            for line in stderr:
+                log.warning("qlatt speak-server: %s", line.rstrip())
 
     def request(self, op, **fields):
         self._next_id += 1
@@ -103,7 +115,7 @@ class QlattServer:
         while True:
             line = self.process.stdout.readline()
             if not line:
-                raise RuntimeError("qlatt speak-server exited")
+                raise EOFError("qlatt speak-server exited")
             event = json.loads(line)
             if event.get("id") != self._next_id:
                 continue
@@ -131,15 +143,21 @@ class QlattServer:
         return pcm, audio.get("markers", []), int(audio.get("sampleRate", SAMPLE_RATE))
 
     def close(self):
+        if self.process.stdin.closed:
+            return
         try:
-            self.process.stdin.write(json.dumps({"op": "quit"}) + "\n")
-            self.process.stdin.flush()
+            with self.process.stdin as stdin:
+                if self.process.poll() is None:
+                    stdin.write(json.dumps({"op": "quit"}) + "\n")
         except OSError:
             pass
         try:
             self.process.wait(timeout=2)
         except subprocess.TimeoutExpired:
             self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+        self._stderr_thread.join(timeout=2)
 
 
 class SynthDriver(SynthDriver):
@@ -170,7 +188,8 @@ class SynthDriver(SynthDriver):
         self._voice = settings["frontend"]
         self._rate = 50
         self._pitch = 50
-        self._server = QlattServer(settings["node"], settings["repo"])
+        self._server_args = (settings["node"], settings["repo"])
+        self._server = QlattServer(*self._server_args)
         hello = self._server.request("hello")[-1]
         self._voices = OrderedDict(
             (frontend, VoiceInfo(frontend, frontend)) for frontend in hello.get("frontends", [self._voice])
@@ -184,8 +203,9 @@ class SynthDriver(SynthDriver):
 
     def terminate(self):
         self.cancel()
-        self._player.close()
-        self._server.close()
+        with self._lock:
+            self._player.close()
+            self._server.close()
 
     # --- settings -------------------------------------------------------
 
@@ -265,23 +285,42 @@ class SynthDriver(SynthDriver):
         self._thread = threading.Thread(target=self._speak_chunks, args=(chunks, cancelled), daemon=True)
         self._thread.start()
 
+    def _render_chunk(self, *args):
+        if self._server.process.poll() is None:
+            try:
+                return self._server.speak(*args)
+            except (EOFError, BrokenPipeError, ConnectionResetError):
+                pass
+            except OSError:
+                # Windows can report EINVAL on a write to an exited child.
+                if self._server.process.poll() is None:
+                    raise
+        try:
+            self._server.close()
+            self._server = QlattServer(*self._server_args)
+            return self._server.speak(*args)
+        except Exception as error:
+            raise ServerRestartFailed("qlatt server restart failed") from error
+
     def _speak_chunks(self, chunks, cancelled):
         with self._lock:
             # Index-only chunks do not render, so they cannot own padding.
             spoken_chunks = [position for position, chunk in enumerate(chunks) if chunk[0]]
+            failed = False
             for position, (text, indexes, rate_setting, pitch_setting) in enumerate(chunks):
                 if cancelled.is_set():
                     break
-                if text:
+                if text and not failed:
                     try:
-                        pcm, markers, sample_rate = self._server.speak(
+                        pcm, markers, sample_rate = self._render_chunk(
                             text, self._voice, self._rate_scale(rate_setting), self._pitch_scale(pitch_setting),
                             None if position == spoken_chunks[0] else 0,
                             None if position == spoken_chunks[-1] else 0,
                             indexes,
                         )
-                    except Exception:
+                    except Exception as error:
                         log.exception("qlatt render failed for %r", text)
+                        failed = isinstance(error, ServerRestartFailed)
                         pcm = b""
                     if pcm and not cancelled.is_set():
                         cursor = 0

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "v1",
+  "corpusId": "dectalk-long-notes-v1",
+  "description": "User durations longer than a sentence pause in phoneme mode (#506).",
+  "defaults": { "voiceId": "paul", "rate": 180, "sampleRate": 11025, "frontendId": "dectalk-english", "transitionMs": 30 },
+  "entries": [
+    { "id": "ao-1300", "text": "[:phoneme arpabet speak on][ao<1300>].", "group": "duration" },
+    { "id": "ao-2000", "text": "[:phoneme arpabet speak on][ao<2000>].", "group": "duration" }
+  ]
+}

@@ -575,12 +575,6 @@ function resamplePoly(x: Float64Array, p: number, q: number, filter: Float64Arra
 
   const filterLen = filter.length;
 
-  // Pad filter length to be a multiple of p
-  const padLen = p - (filterLen % p === 0 ? p : filterLen % p);
-  const paddedFilter = new Float64Array(filterLen + padLen);
-  paddedFilter.set(filter);
-
-  const numTaps = paddedFilter.length / p;
   const outLen = Math.ceil((x.length * p) / q);
   const out = new Float64Array(outLen);
 
@@ -588,21 +582,16 @@ function resamplePoly(x: Float64Array, p: number, q: number, filter: Float64Arra
   const halfLen = (filterLen - 1) / 2;
 
   for (let i = 0; i < outLen; i++) {
-    // Which sample in the upsampled sequence?
-    const upIdx = i * q;
-    // Phase index within polyphase filter
-    const phase = upIdx % p;
-    // Starting input sample index
-    const startInput = Math.floor(upIdx / p);
-
+    // Input k is at k*p in the zero-inserted signal. Only visit taps in the FIR.
+    const center = i * q + halfLen;
+    const first = Math.max(0, Math.ceil((center - filterLen + 1) / p));
+    const last = Math.min(x.length - 1, Math.floor(center / p));
     let sum = 0;
-    for (let t = 0; t < numTaps; t++) {
-      const inputIdx = startInput - Math.floor(halfLen / p) + t - Math.floor(padLen / (2 * p));
-      if (inputIdx >= 0 && inputIdx < x.length) {
-        sum += x[inputIdx] * paddedFilter[phase + t * p];
-      }
+    for (let k = first; k <= last; k++) {
+      sum += x[k] * filter[center - k * p];
     }
-    out[i] = sum;
+    // Restore unity gain after zero insertion (scipy.signal.resample_poly).
+    out[i] = sum * p;
   }
   return out;
 }

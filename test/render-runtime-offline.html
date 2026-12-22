@@ -13,6 +13,7 @@
       import { createKlattInterpreter } from "../src/klatt-interpreter.ts";
       import { createKlattRuntime } from "../src/klatt-runtime.ts";
       import { summarizeTrack } from "../src/rendering/track-summary.ts";
+      import { buildWorkletProcessorOptionsByNodeId } from "../src/rendering/worklet-processor-options.ts";
       import { createBrowserRuntimeAssetLoader } from "../src/runtime-assets/browser-loader.ts";
       import { textToKlattTrackDetailed } from "../src/tts-frontend.ts";
 
@@ -35,6 +36,7 @@
         pitchScale,
         transitionMs,
         sampleRate = 48000,
+        noiseSeed,
         leadTime = 0.05,
         tailTime = 0.2,
         track,
@@ -49,11 +51,13 @@
         if (!Array.isArray(track)) {
           await preloadF0Filters(createBrowserRuntimeAssetLoader(WORKLET_BASE_PATH));
         }
+        const diagnostics = createDiagnostics({ maxEntries: 1000 });
         const frontend = Array.isArray(track)
           ? undefined
           : // A base F0 of null reaches the frontend as absent (null is how a
             // driver's JSON says none).
             textToKlattTrackDetailed(phrase, baseF0 ?? undefined, transitionMs, {
+              diagnostics,
               frontendId,
               rate,
               speaker,
@@ -69,10 +73,9 @@
         const length = Math.max(1, Math.ceil(totalTime * sampleRate));
 
         const ctx = new OfflineAudioContext(1, length, sampleRate);
-        // What the graph's nodes report (where a run started, a fallback, a
-        // fault) goes back with the samples.
-        const diagnostics = createDiagnostics({ maxEntries: 1000 });
         const runtime = await createKlattRuntime({
+          workletProcessorOptionsByNodeId: await buildWorkletProcessorOptionsByNodeId(config.graph, noiseSeed),
+          orderedMixing: Number.isFinite(noiseSeed),
           diagnostics,
           audioContext: ctx,
           config,

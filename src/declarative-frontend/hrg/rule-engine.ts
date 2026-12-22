@@ -158,8 +158,14 @@ function parametersFor(
 }
 
 function numericAggregate(args: unknown[], mode: "min" | "max"): number {
-  const values = (args.length === 1 && Array.isArray(args[0]) ? args[0] : args).filter(
-    (value): value is number => typeof value === "number" && Number.isFinite(value),
+  const values = (args.length === 1 && Array.isArray(args[0]) ? args[0] : args).map(
+    (value: unknown) => {
+      const number = typeof value === "bigint" ? Number(value) : value;
+      if (typeof number !== "number" || !Number.isFinite(number)) {
+        throw new TypeError(`${mode} requires finite numeric arguments`);
+      }
+      return number;
+    },
   );
   return mode === "min" ? Math.min(...values) : Math.max(...values);
 }
@@ -339,19 +345,20 @@ function buildEvaluationScope(
     return siblings[siblings.length - 1] === item;
   };
   const nextBoundary = (item: Item): Item | undefined => {
-    const word = item.get("word");
-    if (typeof word !== "string" || item.get("phoneme") === silenceSymbol()) return undefined;
+    const word = transaction.read(item, "word");
+    if (typeof word !== "string" || transaction.read(item, "phoneme") === silenceSymbol())
+      return undefined;
     const start = items.indexOf(item);
     for (let candidateIndex = start + 1; candidateIndex < items.length; candidateIndex += 1) {
       const candidate = items[candidateIndex];
-      const breakIndex = candidate.get("breakIndex");
+      const breakIndex = transaction.read(candidate, "breakIndex");
       if (
-        candidate.get("phoneme") === silenceSymbol() ||
-        candidate.get("punctuationSymbol") != null ||
+        transaction.read(candidate, "phoneme") === silenceSymbol() ||
+        transaction.read(candidate, "punctuationSymbol") != null ||
         (typeof breakIndex === "number" && breakIndex >= 2)
       )
         return candidate;
-      const candidateWord = candidate.get("word");
+      const candidateWord = transaction.read(candidate, "word");
       if (typeof candidateWord === "string" && candidateWord !== word) return undefined;
     }
     return undefined;

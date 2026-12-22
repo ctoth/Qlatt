@@ -19,6 +19,23 @@ function audioHash(payload: RenderPayload) {
     .digest("hex");
 }
 
+it("rejects a misspelled render output option before rendering", () => {
+  const run = spawnSync(
+    process.execPath,
+    [
+      "--loader",
+      "ts-node/esm/transpile-only",
+      "--experimental-specifier-resolution=node",
+      "scripts/render-phrase.ts",
+      "--out",
+      "x.wav",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(run.status).toBe(1);
+  expect(run.stderr).toContain("--out");
+}, 30000);
+
 it("renders through the CLI from a temporary working directory", () => {
   const repoRoot = fileURLToPath(new URL("../", import.meta.url));
   const loader = createRequire(import.meta.url).resolve("ts-node/esm/transpile-only");
@@ -65,6 +82,31 @@ it("renders through the CLI from a temporary working directory", () => {
     rmSync(dir, { recursive: true, force: true });
   }
 }, 60_000);
+
+it.each([8000, 10000])(
+  "renders finite audio at %i Hz",
+  async (sampleRate) => {
+    const payload = await createNodeRuntimeBackend().render({
+      repoRoot: process.cwd(),
+      phrase: "See me.",
+      frontendId: "qlatt-english",
+      experimentId: "klatt80-baseline",
+      engine: "runtime",
+      rate: 1,
+      sampleRate,
+      leadTime: 0.02,
+      tailTime: 0.05,
+      includeTrack: false,
+      noiseSeed: 87,
+      persistWav: true,
+      allowBrowserRender: false,
+      renderHost: "node",
+    });
+    expect(payload.samples.every(Number.isFinite)).toBe(true);
+    expect(payload.metrics.peak).toBeGreaterThan(0);
+  },
+  30000,
+);
 
 it("matches fresh renders through concurrent A/B and A replay with isolated runtime state", async () => {
   const config = vi.spyOn(configModule, "loadExperimentConfig");

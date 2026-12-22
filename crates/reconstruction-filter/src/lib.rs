@@ -216,8 +216,9 @@ impl SolvePlan {
     }
 }
 
-#[repr(C)]
-pub struct ReconstructionFilter {
+pub struct ReconstructionFilter(Option<Network>);
+
+struct Network {
     source_conductance: f64,
     branches: [DynamicBranch; 10],
     solve_plan: SolvePlan,
@@ -225,11 +226,32 @@ pub struct ReconstructionFilter {
 
 impl ReconstructionFilter {
     fn new(sample_rate: f32) -> Self {
-        let sr = if sample_rate.is_finite() && sample_rate > 1_000.0 {
+        let sr = if sample_rate.is_finite() && sample_rate > 0.0 {
             sample_rate as f64
         } else {
             48_000.0
         };
+        // The prewarp tangent has its first pole at Nyquist.
+        Self((sr > 2.0 * PREWARP_FREQ_HZ).then(|| Network::new(sr)))
+    }
+
+    fn reset(&mut self) {
+        if let Some(network) = &mut self.0 {
+            network.reset();
+        }
+    }
+
+    fn process(&mut self, input: &[f32], output: &mut [f32]) {
+        if let Some(network) = &mut self.0 {
+            network.process(input, output);
+        } else {
+            output.copy_from_slice(input);
+        }
+    }
+}
+
+impl Network {
+    fn new(sr: f64) -> Self {
         let omega_warp = 2.0 * core::f64::consts::PI * PREWARP_FREQ_HZ;
         let trap_k = omega_warp / (omega_warp / (2.0 * sr)).tan();
 
@@ -299,6 +321,11 @@ pub extern "C" fn reconstruction_filter_new(sample_rate: f32) -> *mut Reconstruc
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn reconstruction_filter_bypassed(ptr: *const ReconstructionFilter) -> bool {
+    (*ptr).0.is_none()
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn reconstruction_filter_free(ptr: *mut ReconstructionFilter) {
     if !ptr.is_null() {
         drop(Box::from_raw(ptr));
@@ -334,6 +361,17 @@ klatt_wasm_common::export_alloc_fns!();
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn passthrough_at_or_below_prewarp_nyquist() {
+        for sr in [10000.0, 8000.0] {
+            let mut filter = ReconstructionFilter::new(sr);
+            let input = [1.0, 0.0, -0.25, 0.5];
+            let mut output = [0.0; 4];
+            filter.process(&input, &mut output);
+            assert_eq!(input, output);
+        }
+    }
 
     #[allow(clippy::needless_range_loop)] // intentionally mirrors the legacy indexed solver
     fn solve_4x4_reference(mut a: [[f64; 4]; 4], mut b: [f64; 4]) -> [f64; 4] {
@@ -376,7 +414,7 @@ mod tests {
 
     #[test]
     fn cached_solve_plan_is_bit_identical_to_per_sample_elimination() {
-        let filter = ReconstructionFilter::new(48_000.0);
+        let filter = ReconstructionFilter::new(48_000.0).0.unwrap();
         let mut matrix = [[0.0_f64; 4]; 4];
         matrix[0][0] += filter.source_conductance;
         matrix[3][3] += 1.0 / R_LOAD;

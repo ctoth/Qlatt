@@ -3,12 +3,16 @@ import type { HrgSchema } from "../src/declarative-frontend/hrg";
 import { Utterance } from "../src/declarative-frontend/hrg";
 import { runGraphRuleEngine } from "../src/declarative-frontend/hrg/rule-engine";
 import { compileRuleEngineSpec } from "../src/declarative-frontend/rule-pack";
+import { qlattInventoryResource } from "./utils/qlatt-english-inventory";
 
 const SCHEMA = {
   itemTypes: {
     segment: {
       features: {
         flag: { kind: "boolean" },
+        word: { kind: "string" },
+        phoneme: { kind: "string" },
+        breakIndex: { kind: "number" },
         duration: { kind: "number" },
       },
     },
@@ -33,6 +37,62 @@ function fixture(): Utterance {
 }
 
 describe("graph-native CEL read-set tracking", () => {
+  function apply(value: string) {
+    const utterance = fixture();
+    const first = utterance.getItem("first")!;
+    const second = utterance.getItem("second")!;
+    first.set("word", "cat", INPUT);
+    first.set("phoneme", "AE", INPUT);
+    second.set("phoneme", "T", INPUT);
+    second.set("breakIndex", 2, INPUT);
+    const spec = compileRuleEngineSpec({
+      relations: {
+        Segment: {
+          type: "base",
+          scalars: { duration: {} },
+          features: {
+            flag: [true, false],
+            word: [],
+            phoneme: [],
+            breakIndex: [],
+            next_boundary: [],
+          },
+        },
+      },
+      rules: {
+        read: {
+          select: { relation: "Segment", where: "current.flag" },
+          apply: [{ field: "duration", op: "set", value, tag: "read_set" }],
+          citations: INPUT.citations,
+        },
+      },
+      phases: [{ name: "rules", rules: ["read"] }],
+    });
+    runGraphRuleEngine(utterance, spec, { inventory: qlattInventoryResource(utterance) });
+    return { first, second };
+  }
+
+  it("keeps integer literal arguments in mixed numeric extrema", () => {
+    expect(apply("max(0, -current.duration)").first.get("duration")).toBe(0);
+    expect(apply("min(3, current.duration)").first.get("duration")).toBe(3);
+  });
+
+  it("rejects non-numeric extrema", () => {
+    expect(() => apply("max('bad', current.duration)")).toThrow(/numeric/i);
+  });
+
+  it("records the features that made the next item a boundary", () => {
+    const { first, second } = apply("current.next_boundary != null ? 20 : 10");
+    expect(first.get("duration")).toBe(20);
+    expect(first.latestWrite("duration")?.parents).toEqual(
+      expect.arrayContaining([
+        first.latestWrite("word")!.decisionId,
+        first.latestWrite("phoneme")!.decisionId,
+        second.latestWrite("breakIndex")!.decisionId,
+        second.latestWrite("phoneme")!.decisionId,
+      ]),
+    );
+  });
   it("does not parent a short-circuited navigation branch", () => {
     const utterance = fixture();
     const first = utterance.getItem("first");

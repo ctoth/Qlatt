@@ -14,7 +14,7 @@ interface Processor {
 }
 afterEach(() => vi.unstubAllGlobals());
 
-async function loadProcessor(name: string) {
+async function loadProcessor(name: string, rate = 48000) {
   vi.resetModules();
   let Constructor!: new (options: unknown) => Processor;
   vi.stubGlobal(
@@ -28,7 +28,7 @@ async function loadProcessor(name: string) {
       };
     },
   );
-  vi.stubGlobal("sampleRate", 48000);
+  vi.stubGlobal("sampleRate", rate);
   vi.stubGlobal("registerProcessor", (_name: string, ctor: typeof Constructor) => {
     Constructor = ctor;
   });
@@ -38,6 +38,24 @@ async function loadProcessor(name: string) {
       processorOptions: { seed, wasmBytes: readFileSync(`public/worklets/${name}.wasm`) },
     });
 }
+
+it.each([8000, 10000])("passes through reconstruction at %i Hz and reports once", async (rate) => {
+  const create = await loadProcessor("reconstruction-filter", rate);
+  const processor = create();
+  await vi.waitFor(() =>
+    expect(processor.messages).toContainEqual(expect.objectContaining({ type: "ready" })),
+  );
+  const input = Float32Array.from([0.5, -0.25, 0, 1]);
+  const out = new Float32Array(input.length);
+  for (let i = 0; i < 2; i++) {
+    processor.process([[input]], [[out]], {});
+    expect(out).toEqual(input);
+  }
+  expect(processor.messages.filter((m) => m.type === "diagnostic")).toEqual([
+    expect.objectContaining({ level: "info", code: "reconstruction-filter-bypass" }),
+  ]);
+  processor.port.onmessage({ data: { type: "dispose" } });
+});
 
 it("replays explicit seeds, preserves disconnected modulation, and resets the Rust noise state", async () => {
   const create = await loadProcessor("noise-source");
@@ -119,7 +137,7 @@ it("gives all five primitives a spec-owned WASM binding", () => {
 });
 
 for (const entry of reference.cases) {
-  it(`${entry.name} preserves pre-port samples at ${entry.rate} Hz across blocks and parameter changes`, async () => {
+  it(`${entry.name} matches reference samples at ${entry.rate} Hz across blocks and parameter changes`, async () => {
     vi.resetModules();
     let Constructor!: new (options: unknown) => Processor;
     let report!: (value: unknown) => void;

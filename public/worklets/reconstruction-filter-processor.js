@@ -11,6 +11,7 @@ import { computeRmsPeak, initWasmModule, resolveWasmUrl, WasmBuffer, } from "./w
 const wasmUrl = resolveWasmUrl("./reconstruction-filter.wasm");
 class ReconstructionFilterProcessor extends AudioWorkletProcessor {
     disposed = false;
+    reportBypass = false;
     wasm;
     state;
     inputBuffer;
@@ -54,6 +55,7 @@ class ReconstructionFilterProcessor extends AudioWorkletProcessor {
             const instance = instantiated instanceof WebAssembly.Instance ? instantiated : instantiated.instance;
             this.wasm = instance.exports;
             this.state = this.wasm.reconstruction_filter_new(sampleRate);
+            this.reportBypass = Boolean(this.wasm.reconstruction_filter_bypassed(this.state));
             this.inputBuffer = new WasmBuffer(this.wasm);
             this.outputBuffer = new WasmBuffer(this.wasm);
             this.ready = true;
@@ -72,6 +74,14 @@ class ReconstructionFilterProcessor extends AudioWorkletProcessor {
         if (!this.ready || !this.wasm || !this.inputBuffer || !this.outputBuffer) {
             outputChannel.fill(0);
             return true;
+        }
+        if (this.reportBypass) {
+            this.reportBypass = false;
+            this.port.postMessage({
+                type: "diagnostic", level: "info", node: this.nodeId, code: "reconstruction-filter-bypass",
+                message: "Reconstruction filter bypassed because the prewarp frequency reaches or exceeds Nyquist.",
+                data: { sampleRate },
+            });
         }
         const input = inputs[0];
         const inputChannel = input && input[0] ? input[0] : null;

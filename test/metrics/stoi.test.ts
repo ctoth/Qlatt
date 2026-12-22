@@ -195,6 +195,19 @@ describe("overlapAndAdd", () => {
 });
 
 describe("resampleOct", () => {
+  it.each([22050, 44100, 48000, 20000])("preserves a 3 kHz tone from %i Hz", (rate) => {
+    const actual = resampleOct(generateTone(3000, rate, 1), 10000, rate);
+    const expected = generateTone(3000, 10000, 1);
+    expect(actual.length).toBe(expected.length);
+    let signal = 0;
+    let error = 0;
+    // Exclude the filter's startup and end transients (#511).
+    for (let i = 100; i < expected.length - 100; i++) {
+      signal += expected[i] ** 2;
+      error += (actual[i] - expected[i]) ** 2;
+    }
+    expect(10 * Math.log10(signal / error)).toBeGreaterThan(50);
+  });
   it("preserves signal length ratio approximately", () => {
     const x = generateTone(440, 44100, 0.5);
     const y = resampleOct(x, 10000, 44100);

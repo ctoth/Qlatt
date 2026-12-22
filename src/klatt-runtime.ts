@@ -331,6 +331,8 @@ export interface KlattRuntimeOptions {
   assetLoader?: RuntimeAssetLoader; // Host-specific worklet and WASM loader
   audioWorkletNodeCtor?: AudioWorkletNodeConstructor; // Host-specific AudioWorkletNode constructor
   workletProcessorOptionsByNodeId?: Record<string, Record<string, unknown>>; // Generic per-node worklet processor option overrides
+  /** Use a fixed addition order for reproducible offline browser renders. */
+  orderedMixing?: boolean;
   wasmModules?: Record<string, ArrayBuffer>; // Pre-loaded WASM modules (optional)
   logger?: (msg: string) => void; // Optional logging callback
   telemetry?: boolean; // Enable worklet debug metrics (default: false)
@@ -523,11 +525,17 @@ export async function createKlattRuntime(options: KlattRuntimeOptions): Promise<
     if (typeof requested === "number") return `explicit numeric port ${requested}`;
     return `named port '${requested}' in primitive '${graph.nodes[getNodeId(ref)].type}'`;
   }
+  const mixes = new Map<string, { remaining: number; input?: GainNode }>();
   for (const connection of graph.connections ?? []) {
     const [from, to] = Array.isArray(connection) ? connection : [connection.from, connection.to];
     portIndex(from, "out");
-    if (typeof to === "string" || to.param === undefined) portIndex(to, "in");
-    else if (to.port !== undefined) {
+    if (typeof to === "string" || to.param === undefined) {
+      const port = portIndex(to, "in");
+      if (options.orderedMixing) {
+        const key = `${getNodeId(to)}:${port}`;
+        mixes.set(key, { remaining: (mixes.get(key)?.remaining ?? 0) + 1 });
+      }
+    } else if (to.port !== undefined) {
       fail("runtime.invalid_port", "AudioParam destination cannot also declare a port", {
         from,
         to,
@@ -812,7 +820,16 @@ export async function createKlattRuntime(options: KlattRuntimeOptions): Promise<
           fromNode.connect(targetParam, fromPort);
           log(`  Connected ${fromId}[${fromPort}] -> ${toId}.${toParamName} (AudioParam)`);
         } else {
-          fromNode.connect(toNode, fromPort, toPort);
+          // Blink's AudioSummingJunction stores connections in a hash set.
+          // Limit each sum to two operands so their order cannot affect rounding.
+          const mix = mixes.get(`${toId}:${toPort}`);
+          const target = mix?.input ?? toNode;
+          const port = mix?.input ? 0 : toPort;
+          fromNode.connect(target, fromPort, port);
+          if (mix && --mix.remaining > 1) {
+            mix.input = audioContext.createGain();
+            mix.input.connect(target, 0, port);
+          }
           log(`  Connected ${fromId}[${fromPort}] -> ${toId}[${toPort}]`);
         }
         options.provenance?.add({

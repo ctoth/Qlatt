@@ -1023,11 +1023,12 @@ relations:
     scalars:
       # A duration is a whole number of DECtalk frames times the frame period,
       # set once per allophone by dectalk_allophone_duration; nothing rounds or
-      # floors it afterwards. The longest is a sentence pause with the next
-      # clause's opening pause at the slowest rate: sprat0 75 gives sprat1
-      # 30720 (ph_timng.c:262-288), so mlsh1(94, 30720) + mlsh1(5, 30720) =
-      # 176 + 9 = 185 frames of 6.4 ms.
-      duration: { unit: ms, max: 1184 }
+      # floors it afterwards. Written notes can exceed a sentence pause.
+      # DECtalk 4.63 PH/ph_task.c:835-852 stores the duration in user_durs,
+      # a signed short (PH/ph_data.h:814). PH/p_us_tim.c:189-206 uses
+      # mstofr(user_durs + 4), so the largest positive value gives
+      # floor((32767 + 4) / 6.4) = 5120 frames, or 32768 ms.
+      duration: { unit: ms, max: 32768 }
   # Word over Syllable over Segment. A Segment's Word carries what the lexicon
   # says of the word: form_classes and phrase_start.
   SylStructure:

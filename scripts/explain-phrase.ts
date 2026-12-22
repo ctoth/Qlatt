@@ -124,6 +124,26 @@ function defaultIo(): CliIo {
 function parseArgv(argv: string[]): ParsedArgs {
   const flags = new Map<string, string>();
   const positional: string[] = [];
+  const valuedFlags = new Set([
+    "phrase",
+    "format",
+    "base-f0",
+    "transition-ms",
+    "stage",
+    "field-boundary",
+    "item",
+    "field",
+    "why-not",
+    "why-param",
+    "at",
+    "why",
+    "subject",
+    "range",
+    "out",
+    "frontend",
+    "speaker",
+    "field-phase",
+  ]);
   const booleanFlags = new Set([
     "strict",
     "strict-citations",
@@ -141,11 +161,13 @@ function parseArgv(argv: string[]): ParsedArgs {
     }
     const option = arg.slice(2);
     const equals = option.indexOf("=");
+    const key = equals < 0 ? option : option.slice(0, equals);
+    if (!booleanFlags.has(key) && !valuedFlags.has(key))
+      throw new Error(`Unknown option '--${key}'`);
     if (equals !== -1) {
-      flags.set(option.slice(0, equals), option.slice(equals + 1));
+      flags.set(key, option.slice(equals + 1));
       continue;
     }
-    const key = option;
     if (booleanFlags.has(key)) {
       flags.set(key, "true");
       continue;
@@ -156,7 +178,7 @@ function parseArgv(argv: string[]): ParsedArgs {
       i += 1;
       continue;
     }
-    flags.set(key, "true");
+    throw new Error(`Missing value for --${key}`);
   }
 
   const phrase = flags.get("phrase") ?? positional.join(" ").trim();
@@ -183,14 +205,11 @@ function parseArgv(argv: string[]): ParsedArgs {
   }
 
   const stageRaw = flags.get("stage");
-  const stages = stageRaw
-    ? new Set(
-        stageRaw
-          .split(",")
-          .map((value) => value.trim())
-          .filter(Boolean) as ProvenanceStage[],
-      )
-    : null;
+  const stages = stageRaw === undefined ? null : new Set<ProvenanceStage>();
+  for (const stage of stageRaw?.split(",").map((value) => value.trim()) ?? []) {
+    if (!Object.hasOwn(STAGE_COLORS, stage)) throw new Error(`Unknown stage '${stage}'`);
+    stages?.add(stage as ProvenanceStage);
+  }
   const fieldBoundary = flags.get("field-boundary") ?? "after";
   if (fieldBoundary !== "before" && fieldBoundary !== "after") {
     throw new Error(`Invalid --field-boundary '${fieldBoundary}'. Use before or after.`);

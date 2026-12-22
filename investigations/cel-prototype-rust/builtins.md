@@ -40,7 +40,7 @@ the distinction from the graph bindings below.
 | `dbToLinearKlsyn(db)` | Zero for negative db; clamp `floor(db)` to the amplitude table bounds, then multiply the indexed value by `klsynAmpScale`. |
 | `proximity(delta)` | Zero outside `[ndbCorMinHz, ndbCorMaxHz)`; otherwise `ndbCor[floor((delta-ndbCorMinHz)/ndbCorBinHz)]`. |
 | `resonatorMagnitudeDb(evalFreq, poleFreq, poleBW, sampleRate)` | Let `r=exp(-pi*poleBW/sampleRate)`, `t=2*pi*poleFreq/sampleRate`, `w=2*pi*evalFreq/sampleRate`. Set `d1=(cos(w)-r*cos(t))²+(sin(w)-r*sin(t))²`, `d2=(cos(w)-r*cos(t))²+(sin(w)+r*sin(t))²`; return `10*log10(1/(d1*d2))`. |
-| `min`, `max` | Semantics: minimum/maximum of validated numeric arguments. Graph: one list or 1–4 positional arguments; retain only finite JS numbers, then take min/max. Empty input yields positive/negative infinity respectively. The graph result-normalization layer rejects non-finite results. |
+| `min`, `max` | Semantics and graph take the minimum/maximum of validated numeric arguments. The graph accepts one list or 1–4 positional arguments, converts CEL integers to JS numbers and requires every value to be a finite number. Empty input yields positive/negative infinity respectively. The graph result-normalization layer rejects non-finite results. |
 | `pow(x,y)` | `x ** y`. |
 | `sqrt(x)`, `exp(x)`, `abs(x)`, `log(x)` | Square root, natural exponential, absolute value, natural logarithm, respectively; use binary64/ECMAScript Math domain behavior. Graph wrappers first use ECMAScript Number conversion; semantics wrappers require finite numeric inputs. |
 | `floor(x)`, `ceil(x)` | Greatest integer ≤ x / least integer ≥ x. Require finite numeric inputs in both catalogs. |

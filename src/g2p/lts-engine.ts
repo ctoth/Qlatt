@@ -37,6 +37,7 @@ export interface LtsRulesData {
     boundary_marker: string;
     categories: Record<string, string>;
     fallback: string | null;
+    collapse_doubled?: string;
     filtered_markers: string[];
     citations: string[];
   };
@@ -69,6 +70,8 @@ export function parseLtsRulesData(value: unknown): LtsRulesData {
   if (policy.fallback !== null && (typeof policy.fallback !== "string" || !policy.fallback.trim()))
     fail("fallback");
   if (!strings(policy.filtered_markers)) fail("filtered_markers");
+  if (policy.collapse_doubled !== undefined && typeof policy.collapse_doubled !== "string")
+    fail("collapse_doubled");
   if (!strings(policy.citations) || policy.citations.length === 0) fail("citations");
   const categories = new Map<string, string>();
   for (const [name, members] of Object.entries(policy.categories)) {
@@ -241,6 +244,7 @@ export function applyLtsRules(
   const elovitzPhonemes: string[] = [];
 
   let pos = 0;
+  let previousSingle: LtsRule | undefined;
   while (pos < input.length) {
     const ch = String.fromCodePoint(input.codePointAt(pos)!);
     const category = Object.hasOwn(rules_by_letter, ch)
@@ -255,7 +259,19 @@ export function applyLtsRules(
     for (const rule of rules ?? []) {
       const consumed = tryRule(rule, input, pos, context_symbols, contexts, rawRegex);
       if (consumed > 0) {
-        elovitzPhonemes.push(...rule.phonemes);
+        // Preserve contextual changes (e.g. CC -> K S) and multi-letter rules.
+        const single =
+          consumed === ch.length &&
+          rule.phonemes.length === 1 &&
+          policy.collapse_doubled?.includes(ch);
+        if (
+          !single ||
+          previousSingle?.letters !== ch ||
+          previousSingle.phonemes[0] !== rule.phonemes[0]
+        ) {
+          elovitzPhonemes.push(...rule.phonemes);
+        }
+        previousSingle = single ? rule : undefined;
         pos += consumed;
         matched = true;
         break;
@@ -263,6 +279,7 @@ export function applyLtsRules(
     }
 
     if (!matched) {
+      previousSingle = undefined;
       const origin = origins[pos];
       if (origin) {
         dropped.set(origin.position, {

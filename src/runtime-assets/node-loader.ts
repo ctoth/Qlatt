@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { readBinaryFromFsSync, resolveFileFromFsSync } from "../path-utils";
+import { readBinaryFromFsSync } from "../path-utils";
 import type { RuntimeAssetLoader } from "./types";
 
 type NodeRuntimeAssetLoader = RuntimeAssetLoader;
@@ -64,7 +64,16 @@ function inlineWasmUtils(
 export async function createNodeRuntimeAssetLoader(
   baseDir: string,
 ): Promise<NodeRuntimeAssetLoader> {
-  const normalizedDir = path.resolve(baseDir);
+  const normalizedDir = fs.realpathSync(baseDir);
+  function contained(file: string): boolean {
+    const relative = path.relative(normalizedDir, file);
+    return (
+      relative !== "" &&
+      relative !== ".." &&
+      !relative.startsWith(`..${path.sep}`) &&
+      !path.isAbsolute(relative)
+    );
+  }
   const wasmUtilsPath = path.resolve(normalizedDir, "wasm-utils.js");
   const wasmUtilsSource = readUtf8File(wasmUtilsPath);
   const transformedModules = new Map<string, string>();
@@ -75,8 +84,9 @@ export async function createNodeRuntimeAssetLoader(
       const pathname = req.url
         ? decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname)
         : "/";
-      const moduleName = pathname.replace(/^\/+/, "");
-      if (!moduleName) {
+      const moduleName = pathname.slice(1);
+      const file = path.resolve(normalizedDir, moduleName);
+      if (path.isAbsolute(moduleName) || !contained(file)) {
         res.statusCode = 404;
         res.end("Not found");
         return;
@@ -84,8 +94,8 @@ export async function createNodeRuntimeAssetLoader(
 
       let source = transformedModules.get(moduleName);
       if (!source) {
-        const resolved = resolveFileFromFsSync(path.resolve(normalizedDir, moduleName));
-        if (!resolved) {
+        const resolved = fs.existsSync(file) ? fs.realpathSync(file) : undefined;
+        if (!resolved || !contained(resolved) || !fs.statSync(resolved).isFile()) {
           res.statusCode = 404;
           res.end("Not found");
           return;

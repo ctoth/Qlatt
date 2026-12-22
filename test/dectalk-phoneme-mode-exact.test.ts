@@ -37,6 +37,7 @@
  *   ... scripts/oracle/export-dectalk-vtm-fixture.ts \
  *     --corpus test/oracle-corpora/dectalk-us-phoneme-mode-v1.json \
  *     --out-dir test/fixtures/dectalk-phoneme-mode --wav-only
+ * Repeat with test/oracle-corpora/dectalk-long-notes-v1.json for #506.
  */
 
 import path from "node:path";
@@ -53,6 +54,9 @@ import { normalizeText, textToKlattTrackDetailed } from "../src/tts-frontend";
 const fixtureDir = path.join("test", "fixtures", "dectalk-phoneme-mode");
 const corpus = readVoiceCorpus(
   path.join("test", "oracle-corpora", "dectalk-us-phoneme-mode-v1.json"),
+);
+const longNotes = readVoiceCorpus(
+  path.join("test", "oracle-corpora", "dectalk-long-notes-v1.json"),
 );
 
 /** Not DECtalk's samples yet. */
@@ -180,10 +184,14 @@ describe("DECtalk's phoneme mode", () => {
     expect(Object.keys(NOT_EXACT).filter((id) => !ids.includes(id))).toEqual([]);
   });
 
-  it.each(corpus.entries.map((entry) => [entry.id, entry] as const))(
+  it.each(
+    [corpus, longNotes].flatMap(({ entries, defaults }) =>
+      entries.map((entry) => [entry.id, entry, defaults] as const),
+    ),
+  )(
     "%s against the say.exe WAV, sample for sample",
-    async (id, entry) => {
-      const result = await compareVoiceEntry(entry, corpus.defaults, fixtureDir);
+    async (id, entry, defaults) => {
+      const result = await compareVoiceEntry(entry, defaults, fixtureDir);
       expect(result.error).toBeUndefined();
       expect(result.problems).toEqual([]);
       expect(result.samplesOracle).toBeGreaterThan(0);

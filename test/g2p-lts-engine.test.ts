@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createDiagnostics } from "../src/diagnostics";
 import { applyLtsRules, type LtsRulesData, parseLtsRulesData } from "../src/g2p/lts-engine";
@@ -139,6 +140,31 @@ describe("context pattern compilation", () => {
 });
 
 describe("individual rule application", () => {
+  it.each([
+    ["zorblob's", ["B", "Z"]],
+    ["vlosh's", ["SH", "IH", "Z"]],
+    ["vlop's", ["P", "S"]],
+    ["zobla's", ["Z"]],
+    ["vlatch's", ["CH", "IH", "Z"]],
+  ] as const)("pronounces the possessive of %s", (word, ending) => {
+    expect(applyLtsRules(word, QLATT_LTS_RULES).slice(-ending.length)).toEqual(ending);
+  });
+
+  it.each([
+    ["zubbit", "B"],
+    ["vlapping", "P"],
+    ["snaffle", "F"],
+  ])("speaks the doubled consonant in %s once", (word, phone) => {
+    expect(applyLtsRules(word, QLATT_LTS_RULES).filter((p) => p === phone)).toEqual([phone]);
+  });
+
+  it("omits source comments from aalto and every other CMU pronunciation", () => {
+    const dictionary = JSON.parse(
+      readFileSync("public/rules/languages/english/cmu-dictionary.json", "utf8"),
+    ) as Record<string, string>;
+    expect(dictionary.aalto).not.toContain("#");
+    expect(Object.values(dictionary).filter((p) => p.includes("#"))).toEqual([]);
+  });
   it('" THE " -> DH AX', () => {
     // Rule: left=" " letters="THE" right=" " phonemes=["DH","AX"]
     // AX preserved; normalize phase maps to AH later

@@ -2,6 +2,7 @@
 
 import importlib.util
 import pathlib
+import subprocess
 import sys
 import threading
 import types
@@ -50,8 +51,12 @@ class CancellationTests(unittest.TestCase):
         self.driver._voice = "qlatt-english"
         self.driver._cancelled = threading.Event()
         self.driver._lock = threading.Lock()
+        self.driver._server_lock = threading.Lock()
         self.driver._player = Mock()
         self.driver._server = Mock()
+        self.driver._server_args = ("node", str(pathlib.Path(__file__).resolve().parents[2]))
+        self.driver._server.process.poll.return_value = None
+        driver_module.log.reset_mock()
         def render(text, frontend, rate, pitch, lead, tail, indexes):
             return b"pcm!", [dict(kind="index", index=entry["index"], sample=2) for entry in indexes], 22050
 
@@ -72,6 +77,86 @@ class CancellationTests(unittest.TestCase):
 
     def speak(self, text, index):
         self.driver.speak([text, commands.IndexCommand(index)])
+
+    def test_kill_between_utterances_restores_audio_and_logs_stderr(self):
+        self.threads.stop()
+        # A real pipe and process, with the speak-server wire format.
+        child = """
+import json, sys
+for line in sys.stdin:
+    msg = json.loads(line)
+    if msg["op"] == "quit":
+        break
+    print("last server message", file=sys.stderr, flush=True)
+    print(json.dumps(dict(id=msg["id"], event="audio", pcm="cGNtIQ==")))
+    print(json.dumps(dict(id=msg["id"], event="done")), flush=True)
+"""
+        popen = subprocess.Popen
+        with patch.object(subprocess, "Popen", lambda args, **kw: popen([sys.executable, "-c", child], **kw)):
+            self.driver._server = driver_module.QlattServer(*self.driver._server_args)
+            try:
+                self.driver._speak_chunks([("first", [], 50, 50)], threading.Event())
+                self.driver._server.process.kill()
+                self.driver._server.process.wait(timeout=5)
+                self.driver._speak_chunks([("second", [], 50, 50)], threading.Event())
+            finally:
+                self.driver._server.close()
+        self.assertEqual([call.args for call in self.driver._player.feed.call_args_list], [(b"pcm!",)]*2)
+        self.assertIn("last server message", str(driver_module.log.mock_calls))
+
+    def test_exit_during_chunk_retries_once(self):
+        self.driver._server.speak.side_effect = EOFError()
+        with patch.object(driver_module, "QlattServer") as start:
+            start.return_value.speak.side_effect = self.render
+            self.speak("again", 1)
+            self.workers[0]()
+            start.assert_called_once_with(*self.driver._server_args)
+            start.return_value.speak.assert_called_once()
+        self.driver._player.feed.assert_called_once()
+
+    def test_terminate_interrupts_a_stalled_request_without_restarting(self):
+        self.threads.stop()
+        started, closed = threading.Event(), threading.Event()
+
+        def stalled(*args):
+            started.set()
+            if not closed.wait(timeout=3):
+                raise RuntimeError("server was never closed")
+            raise EOFError()
+
+        self.driver._server.speak.side_effect = stalled
+        self.driver._server.close.side_effect = closed.set
+        with patch.object(driver_module, "QlattServer") as start:
+            self.driver.speak(["wait"])
+            self.assertTrue(started.wait(timeout=3))
+            self.driver.terminate()
+            self.driver._thread.join(timeout=3)
+            self.assertFalse(self.driver._thread.is_alive())
+            self.assertTrue(closed.is_set())
+            start.assert_not_called()
+        driver_module.log.exception.assert_not_called()
+        notifications.synthDoneSpeaking.notify.assert_not_called()
+
+    def test_restart_failure_is_logged_once_for_all_chunks(self):
+        self.driver._server.process.poll.return_value = 1
+        with patch.object(driver_module, "QlattServer") as start:
+            start.return_value.speak.side_effect = BrokenPipeError()
+            self.driver.speak(["one", commands.RateCommand(10), "two"])
+            self.workers[0]()
+            start.assert_called_once()
+            start.return_value.speak.assert_called_once()
+        driver_module.log.exception.assert_called_once()
+        self.driver._player.feed.assert_not_called()
+        notifications.synthDoneSpeaking.notify.assert_called_once()
+
+    def test_application_error_does_not_restart_server(self):
+        self.driver._server.speak.side_effect = [RuntimeError("bad input"), (b"pcm!", [], 22050)]
+        with patch.object(driver_module, "QlattServer") as start:
+            self.driver.speak(["bad", commands.RateCommand(10), "good"])
+            self.workers[0]()
+            start.assert_not_called()
+        self.driver._player.feed.assert_called_once_with(b"pcm!")
+        driver_module.log.exception.assert_called_once()
 
     def test_three_indexes_share_one_render_and_keep_equal_sample_order(self):
         self.driver.speak([

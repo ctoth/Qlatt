@@ -13,17 +13,19 @@ const experiments = ["klatt80-baseline", "qlatt-beauty"];
 // docs/splice-tree-golden-review.md.
 // #500 and #501 change only the ER duration in "hello world" (English
 // 114 to 139 ms, Beauty 103 to 120 ms). Recaptured with the pinned CI engine.
+// #496, #497, #526 and #527 change pitch timing and source controls.
+// Recaptured with the seeded CI renderer after checking the isolated outputs.
 const defaultHashes: Record<string, string> = {
-  // #54: cited accent/phrase effort; the zero-effort control below preserves #64.
-  "klatt80-baseline": "8470d534059e2e326787bae81d0f0e958f46853b2c225345066b11d3e115cc54",
+  // #54: cited accent/phrase effort; the zero-effort control is separate.
+  "klatt80-baseline": "ed5dee5b7cbba7d486bb720f27388b3efb783f6604e9bff97897509acaa2d4bf",
   // #53: beauty requests jitter=0.25, now percent CV (Schoentgen Model II).
-  "qlatt-beauty": "a1db1c1b85c04ba490378d28e213f50f04cb72d0cae195ea05886ec5b7e9fcd3",
+  "qlatt-beauty": "31ef295a473af25f6860d74bb267322902681f5a8f32fdd2d7fd4184666075b8",
 };
 // Captured with jitter explicitly disabled on unchanged #53 base 32c63af5.
 const zeroJitterHashes: Record<string, string> = {
   // #54: default effort contour, with jitter disabled.
   "klatt80-baseline": defaultHashes["klatt80-baseline"],
-  "qlatt-beauty": "08dcd7f6210fd2f24ca4b6a8ae1c1b1450f66e23773785487a3f573269c43faa",
+  "qlatt-beauty": "42a879c435f80bb83f046db3771d3206e9dcdc0d70c7df36059717b698863923",
 };
 const frontend = (experiment: string) =>
   experiment === "qlatt-beauty" ? "qlatt-beauty" : "qlatt-english";
@@ -63,11 +65,11 @@ function hash(samples: number[]) {
 }
 
 describe.each(experiments)("%s Klatt 1990 voice quality", (experimentId) => {
-  it("preserves the pre-effort audio at explicit zero effort", async () => {
+  it("matches the render at explicit zero effort", async () => {
     const output = await render(experimentId, { effort: 0, jitter: 0 });
     expect(hash(output.samples)).toBe(
       experimentId === "klatt80-baseline"
-        ? "32d89ce6e24ef26a974d610ec312f27c16a7f8612176f02b4a5942e589f4d09e"
+        ? "de912c9696fcb7b03d0f1f598d3eb712faef2c9431c131d3176e23156c4a3acb"
         : zeroJitterHashes[experimentId],
     );
   }, 30000);

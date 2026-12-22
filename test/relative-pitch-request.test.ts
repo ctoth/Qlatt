@@ -52,10 +52,10 @@ describe("pitch_scale 2", () => {
   it("doubles qlatt-english's base and span", () => {
     const doubled = speak("qlatt-english", STATEMENT, { pitchScale: 2 });
     expect(doubled.resolvedSpeaker).toMatchObject({ base_f0_hz: 220, f0_range_hz: 160 });
-    // The statement's highest F0 is its first H* accent: base + range * 0.85
-    // (qlatt-english policy.f0.h_star_height), so it doubles with them.
-    expect(maxF0(speak("qlatt-english", STATEMENT).track)).toBeCloseTo(110 + 80 * 0.85, 6);
-    expect(maxF0(doubled.track)).toBeCloseTo(220 + 160 * 0.85, 6);
+    // #497: the voiceless onset scales the preceding H* by 1.08,
+    // reaching the speaker's ceiling in both cases.
+    expect(maxF0(speak("qlatt-english", STATEMENT).track)).toBeCloseTo(110 + 80, 6);
+    expect(maxF0(doubled.track)).toBeCloseTo(220 + 160, 6);
   });
 
   // Its default voice's level and span: 138 and 95.
@@ -100,7 +100,7 @@ describe("a requested span", () => {
       speaker: { pitch_scale: 2, f0_range_hz: 80 },
     });
     expect(result.resolvedSpeaker).toMatchObject({ base_f0_hz: 220, f0_range_hz: 80 });
-    expect(maxF0(result.track)).toBeCloseTo(220 + 80 * 0.85, 6);
+    expect(maxF0(result.track)).toBeCloseTo(220 + 80, 6);
   });
 });
 

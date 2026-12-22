@@ -56,6 +56,18 @@ it.each(["klatt80-baseline", "qlatt-beauty", "stevens91", "steinecke95", "dectal
   30000,
 );
 
+it.each(["stevens91", "dectalk-english"])(
+  "%s detects a 49 dB aspiration step and ignores a 48 dB step",
+  async (id) => {
+    // Klatt 1980 PLSTEP threshold, with a return to baseline between edges.
+    const track = [0, 48, 0, 49, 0].map((AH, i) => ({ time: i * 0.02, params: { AH } }));
+    const samples = await tap(id, "ahEdgeDetector", track);
+    expect(samples.filter((v) => v > 0).length).toBe(1);
+    expect(samples.indexOf(1)).toBeCloseTo(0.06 * rate, 0);
+  },
+  30000,
+);
+
 function sustained(AV: number, RdPhraseOffset: number) {
   return [0, 0.2].map((time) => ({
     time,

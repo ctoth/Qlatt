@@ -36,16 +36,17 @@ const COMMA = "When the sun came up, the birds began to sing.";
 // Captured at 7fc65d8c, before the pitch level and span became the speaker's:
 // qlatt-beauty then read its own policy leaves (female_base_hz 138, range_hz
 // 95) and qlatt-english its range_hz leaf (80). No pitch is requested.
+// #501 changes when the contour is sampled by correcting vowel counts.
 const DEFAULT_CONTOURS: Record<string, Record<string, string>> = {
   "qlatt-beauty": {
-    [STATEMENT]: "ef37721a19238c88c8ddcd1d71e80cf6dacbf7f13b8f8955c2c890a15a66cf77",
-    [QUESTION]: "ada9db412d266151784113ef4dedc430ac90886a62ea2399d26f14fe1a98fcfb",
-    [COMMA]: "95910ca801b492b307e5e7ea7ef1e4a6491f994f9fba93fca42d68309c762867",
+    [STATEMENT]: "b60c8b529217abefe6fda89032b3eecb69465fd6bbd2a6adedf28fb0f69c35b2",
+    [QUESTION]: "163c96f9053c5c412385694c8548f9658a1d4f10d8a79016255ae9190f5608ed",
+    [COMMA]: "18822b1876ef326c813ccb92e7e6fe686e2c8d2249536980fa87b9ee6b403ced",
   },
   "qlatt-english": {
-    [STATEMENT]: "43e0b7a3cb38aecb75e77b1d9dfeee9ea49a75eacd9f325bb4941f4631ba1fa4",
-    [QUESTION]: "ebbec38730760b550722658fbcf5ae38f9cfd2a02e4a00798e187c420b75c563",
-    [COMMA]: "19534dfda530ebb46d64467ac5d3c8bc48cf1d0f1d9e0bb1c0e38f8ac0e3685d",
+    [STATEMENT]: "4630923dbf835082ac82aef406e87ea2bcc7116c4bb708e3f07ae83dca769d0c",
+    [QUESTION]: "520aab6a34e23ef4615cf7924c5b257ddd3df1eb50588070d1219ac975552edf",
+    [COMMA]: "4bd878186f8bccac16043fee1f239d79ea22d65b2b6a6f802aa69453d2a5869e",
   },
 };
 

@@ -20,6 +20,7 @@ import type { SourceTranscriptionInput } from "./declarative-frontend/source-rec
 import { pronounce, pronounceClause } from "./g2p";
 import { isLtsTableDocument } from "./g2p/table-lts-pronounce";
 import type { DictLookup, PronunciationResult } from "./g2p/types";
+import { wordEntry } from "./g2p/word-entry";
 import {
   DICTIONARY_CANDIDATE_OPERATIONS,
   type DictionaryCandidateOperation,
@@ -153,7 +154,7 @@ function makeDictLookup(
           if (word.includes("(")) candidate = word.replace(/\(\d+\)$/, "");
           break;
       }
-      const entry = candidate === undefined ? undefined : map[candidate];
+      const entry = candidate === undefined ? undefined : wordEntry(map, candidate);
       if (entry) return entry.split(" ");
     }
     return null;
@@ -487,7 +488,7 @@ function getDiagnosticSymbolPronunciationWithTables(
     normalized = normalized.slice(1);
   while (normalized && tables.diagnosticDelimiters.includes(normalized.at(-1)!))
     normalized = normalized.slice(0, -1);
-  const phones = tables.diagnosticSymbols[normalized];
+  const phones = wordEntry(tables.diagnosticSymbols, normalized);
   return Array.isArray(phones) && phones.length > 0 ? [...phones] : null;
 }
 
@@ -808,7 +809,7 @@ export function transcribeText(
   const emptyPronunciations: { word: string; token: string; applied: string; duration: number }[] =
     [];
   const hasDirectDictionaryEntry = (token: string): boolean =>
-    typeof effectiveDictMap[token.toLowerCase()] === "string";
+    typeof wordEntry(effectiveDictMap, token.toLowerCase()) === "string";
 
   // Use effective lookup functions for symbol mode detection
   const nonPunctuation = orthographyWords.filter((w) => w.word.length > 0 && !w.isPunctuation);
@@ -927,7 +928,7 @@ export function transcribeText(
 
       const letterPronunciation =
         typeof inputToken.pronunciationKey === "string"
-          ? (transcriptionTables.letterNames[inputToken.pronunciationKey] ?? null)
+          ? (wordEntry(transcriptionTables.letterNames, inputToken.pronunciationKey) ?? null)
           : null;
       const symbolPronunciation =
         letterPronunciation == null && useSymbolMode ? getEffectiveSymbol(sourceWord) : null;

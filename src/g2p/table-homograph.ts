@@ -11,6 +11,8 @@
  * reading has the rule for the first word.
  */
 
+import { wordEntry } from "./word-entry";
+
 /** The name of each bit of a form class word, and the rules that use them. */
 export interface HomographTable {
   formClassNames?: readonly (string | null)[];
@@ -133,10 +135,10 @@ export function chooseHomograph(
   classSoFar: number,
   context: ClauseContext,
 ): { secondary: boolean; bySuffixRule: boolean } | null {
-  const other = table.homographs?.[word];
+  const other = wordEntry(table.homographs, word);
   const rules = table.homographRules;
   if (!other || !rules) return null;
-  const primaryClass = table.wordFormClasses?.[word] ?? 0;
+  const primaryClass = wordEntry(table.wordFormClasses, word) ?? 0;
   const place = context.before.length + 1;
   const noun = bit(table, "noun");
   const verb = bit(table, "verb");

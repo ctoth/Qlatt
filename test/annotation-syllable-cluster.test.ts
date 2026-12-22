@@ -126,12 +126,17 @@ describe("annotation phase: syllable count and cluster position", () => {
     expect(vowelPhones.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("monosyllabic word 'cat' gets word_syllable_count=1 (no polysyllabic shortening)", () => {
-    const result = textToKlattTrackDetailed("cat", 120);
-    expect(result.track.length).toBeGreaterThan(2);
-    // Single vowel — polysyllabic shortening should NOT fire.
-    const vowelPhones = activeSegments(result).filter((item) => item.get("phoneme") === "AE");
-    expect(vowelPhones.length).toBeGreaterThanOrEqual(1);
+  it.each(["cat", "stop", "time", "candle"])("counts only active nuclei in %s", (word) => {
+    const result = textToKlattTrackDetailed(word, 120);
+    const vowels = activeSegments(result).filter((item) => item.get("type") === "vowel");
+    const count = word === "candle" ? 2 : 1;
+    expect(vowels).toHaveLength(count);
+    for (const vowel of vowels) expect(vowel.get("word_syllable_count")).toBe(count);
+    expect(
+      result.utterance.provenance
+        .getDecisions()
+        .some((decision) => decision.reason.includes("polysyllabic_shortening")),
+    ).toBe(count > 1);
   });
 
   it("multi-word phrase: counts are per-word, not global", () => {

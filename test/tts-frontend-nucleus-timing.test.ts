@@ -12,6 +12,23 @@ function nucleus(word: string) {
 }
 
 describe("Hertz nucleus timing", () => {
+  it("lets rate and phrase position scale both parts of My pie.", () => {
+    function durations(rate: number) {
+      const segments = textToKlattTrackDetailed("My pie.", 110, undefined, { rate })
+        .utterance.segments.listItems()
+        .filter(
+          (item) =>
+            item.get("active") !== false && ["vowel", "glide"].includes(String(item.get("type"))),
+        );
+      expect(segments).toHaveLength(4);
+      return segments.map((item) => Number(item.get("duration")));
+    }
+    const normal = durations(1);
+    const fast = durations(2);
+    for (const [index, duration] of fast.entries())
+      expect(duration).toBeLessThanOrEqual(normal[index]);
+    expect(normal[2] + normal[3]).toBeGreaterThan(normal[0] + normal[1]);
+  });
   it.each([
     ["tie", 145],
     ["tied", 200],
@@ -20,7 +37,15 @@ describe("Hertz nucleus timing", () => {
   ] as const)("allocates the cited nucleus budget for %s", (word, expectedMs) => {
     const { vowel, tail } = nucleus(word);
     expect(tail).toBeDefined();
-    expect(Number(vowel.get("duration")) + Number(tail.get("duration"))).toBeCloseTo(expectedMs, 5);
+    // The budget is assigned before stress, rate and boundary scaling (#500).
+    const allocation = vowel
+      .writes("duration")
+      .find((write) => write.ruleId === "hertz_nucleus_timing");
+    const reserved = tail
+      .writes("duration")
+      .find((write) => allocation?.parents.includes(write.decisionId));
+    // The duration scalar has a one millisecond quantum, including the ER remainder.
+    expect(allocation?.value).toBe(Math.round(expectedMs - Number(reserved?.value)));
     expect(vowel.get("nucleus_duration_ms")).toBe(expectedMs);
   });
 

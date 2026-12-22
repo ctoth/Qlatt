@@ -1,7 +1,9 @@
 maps:
   tn_recognition_policy:
     years: 'no'
-    fractions: 'no'
+    fractions: 'yes'
+    fold_letters: 'yes'
+    spoken_symbols: 'yes'
     hundreds: hundred
     # A bare number is written out in words by the text rules.
     bare_numbers: words

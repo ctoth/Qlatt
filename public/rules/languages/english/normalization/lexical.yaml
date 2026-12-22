@@ -3,6 +3,18 @@
 tags:
   normalization_lexical: Orthographic normalization and terminal word separation
 maps:
+  tn_spoken_symbols:
+    '%': percent
+    '-': minus
+    '−': minus
+    '°': degrees
+    '&': and
+    '@': at
+    '+': plus
+  tn_letter_folds: {ł: l, ø: o, đ: d, ß: ss, æ: ae, œ: oe}
+  tn_address_suffixes:
+    st.: street
+    dr.: drive
   tn_abbreviations:
     dr.: doctor
     mr.: mister
@@ -79,11 +91,24 @@ rules:
     select:
       relation: Normalization
       where: "current.kind == 'abbreviation' && current.outputType == 'source'"
+    define:
+      key: "lower(current.payload.key)"
+      followingCapital: "matches(get(current.payload, 'following', ''), '^[A-Z]')"
+      address: >-
+        key in maps.tn_address_suffixes && current.payload.tail == '' &&
+        (!followingCapital || matches(get(current.payload, 'previous', ''), '^[A-Z]'))
+      sentenceEnd: >-
+        key.endsWith('.') && current.payload.tail == '' &&
+        ('final' in current.payload || (followingCapital && (address ||
+          key in ['ave.', 'blvd.', 'rd.', 'sr.', 'jr.', 'inc.', 'corp.', 'co.', 'etc.'])))
     expand_text:
       allowed_types: [request]
       tag: normalization_lexical
-      output: "tn_words(vocabulary('tn_abbreviations', lower(current.payload.key)) + lower(current.payload.tail))"
+      output: >-
+        tn_words(vocabulary(address ? 'tn_address_suffixes' : 'tn_abbreviations', key)
+          + lower(current.payload.tail)) + (sentenceEnd ? tn_words('.') : [])
     citations:
+      - "Issue #490: distinguish street suffixes from titles and preserve sentence ends"
       - "Allen, Hunnicutt & Klatt 1987; abbreviation expansion"
   tn_initialism:
     kind: structural
@@ -314,8 +339,9 @@ rules:
           ? [{'type': 'terminal', 'text': current.payload.value}]
           : current.kind == 'ordinal' && get(maps.tn_recognition_policy, 'ordinal_numbers', 'words') == 'source'
             ? [{'type': 'terminal', 'text': lower(current.text)}]
-          : tn_number_request(double(current.payload.value), current.kind == 'ordinal' ? 'hundred' : maps.tn_recognition_policy.hundreds, current.kind == 'ordinal', '')
+          : tn_number_request(double(split(current.payload.value, ',').join('')), current.kind == 'ordinal' ? 'hundred' : maps.tn_recognition_policy.hundreds, current.kind == 'ordinal', '')
     citations:
+      - "Issue #491: strip grouping separators before numeric conversion"
       - "Issue #144: explicit bare-number convention"
       - "DECtalk 4.63 LTS/ls_task.c:3776-3806 (an all-digit word is spoken by the number routines, not looked up)"
   # A number-like word recognised whole (tn_number_token_source) stays one
@@ -651,22 +677,39 @@ rules:
       output: "[{'type': 'request', 'kind': 'words', 'payload': {'text': '.'}}]"
     citations:
       - "DECtalk 4.63 PH/ph_task.c:665-676 (pending symbols are ended with PERIOD when a control item arrives)"
+  tn_spoken_symbol:
+    kind: structural
+    select:
+      relation: Normalization
+      where: "current.outputType == 'source' && current.kind == 'spoken_symbol'"
+    expand_text:
+      allowed_types: [request]
+      tag: normalization_lexical
+      output: "tn_words(vocabulary('tn_spoken_symbols', current.payload.symbol))"
+    citations: ['Issue #492: English readings for symbols']
   tn_unmatched_words:
     kind: structural
     select:
       relation: Normalization
       where: "current.outputType == 'source' && current.kind in ['', 'word']"
+    define:
+      spelling: >-
+        get(maps.tn_recognition_policy, 'fold_letters', 'no') == 'yes'
+          ? foldSource(current.text, current.sourceStart, maps.tn_letter_folds,
+              maps.tn_lexical_policy.unlisted, transcription.punctuation_tokens)
+          : current.text
     expand_text:
       allowed_types: [request]
       tag: normalization_lexical
       output: >-
-        regexSplit(tn_clean_text(current.text), '(' + literalPattern(transcription.punctuation_tokens) + ')')
+        regexSplit(tn_clean_text(spelling), '(' + literalPattern(transcription.punctuation_tokens) + ')')
           .map(part, {'type': 'request', 'kind': 'words', 'payload': {'text':
             part in transcription.punctuation_tokens ? part
               : regexReplace(regexReplace(part, maps.tn_lexical_policy.unlisted, ' ', 'g'), maps.tn_lexical_policy.whitespace, ' ', 'g')}})
     citations:
       - "Issue #16: declared punctuation cleanup"
+      - "Issues #492 and #493: fold letters and report unsupported characters at source offsets"
       - "Allen, Hunnicutt & Klatt 1987; case and whitespace normalization"
 phases:
   - name: normalization_lexical
-    rules: [tn_dictionary_abbreviation, tn_abbreviation, tn_dotted_capitals, tn_spelled_capitals, tn_whole_word, tn_marked_word, tn_lone_dash, tn_symbol_word, tn_lone_period, tn_stripped_parenthesis_mark, tn_silent_mark, tn_stripped_mark, tn_forced_comma, tn_initialism, tn_initial, tn_bare_number_request, tn_number_token, tn_clock_time, tn_date_text, tn_plural_number, tn_money_text, tn_spell_mode_word, tn_spell_mode_first_verb, tn_spell_mode_wh_mark, tn_parser_pause, tn_parser_phones, tn_parser_clause_end, tn_unmatched_words]
+    rules: [tn_dictionary_abbreviation, tn_abbreviation, tn_dotted_capitals, tn_spelled_capitals, tn_whole_word, tn_marked_word, tn_lone_dash, tn_symbol_word, tn_lone_period, tn_stripped_parenthesis_mark, tn_silent_mark, tn_stripped_mark, tn_forced_comma, tn_initialism, tn_initial, tn_bare_number_request, tn_number_token, tn_clock_time, tn_date_text, tn_plural_number, tn_money_text, tn_spell_mode_word, tn_spell_mode_first_verb, tn_spell_mode_wh_mark, tn_parser_pause, tn_parser_phones, tn_parser_clause_end, tn_spoken_symbol, tn_unmatched_words]

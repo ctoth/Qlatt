@@ -209,16 +209,20 @@ text_recognition:
         - 'DECtalk 4.63 LTS/ls_dict.c:916-920 (an entry that is the word plus a period), 960-964 (a lower-case letter matches only a lower-case entry letter)'
     - id: tn_abbreviation_source
       table: tn_abbreviations
-      prefix: '\b'
-      suffix: '(?<tail>\w*)'
+      # Look around the match without consuming neighboring words. Check
+      # case on the captures because the abbreviation itself ignores case.
+      prefix: '\b(?:(?<=[^.!?\s]\s+(?<previous>[a-z]+)\s+)|)'
+      suffix: '(?<tail>\w*)(?=(?:\s+(?<following>[a-z0-9]))?)(?=(?<final>["”’'')\]]*\s*$)|)'
       flags: i
       class: abbreviation
-      captures: {key: key, tail: tail}
-      # The shared abbreviation list, unless the frontend has its own source.
-      when: "get(maps.tn_recognition_policy, 'abbreviations', 'shared') == 'shared'"
+      captures: {key: key, tail: tail, previous: previous, following: following, final: final}
+      when: >-
+        get(maps.tn_recognition_policy, 'abbreviations', 'shared') == 'shared'
+        && (lower(captures.key) != 'no.' ||
+          (captures.tail == '' && captures.following != null && matches(captures.following, '^[0-9]')))
       speak: current.text
       vocabulary_keys: '[]'
-      citations: ['Allen, Hunnicutt & Klatt 1987; abbreviation prefix matching']
+      citations: ['Allen, Hunnicutt & Klatt 1987; abbreviation prefix matching', 'Issue #490: context in the original spelling']
     # A word of capitals with a period between each two ("U.S", "F.B.I"): every
     # letter is spelled, and a period after the last letter belongs to the
     # word, not to the sentence. Only for a frontend whose policy asks for it
@@ -998,14 +1002,16 @@ text_recognition:
       vocabulary_keys: '[]'
       citations: ['Ebden & Sproat 2015; implicit period time recognition']
     - id: tn_currency_source
-      pattern: '(?<currency>[$£€])(?<major>[0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)(?:\.(?<minor>[0-9]{1,2}))?(?<tail>[0-9]*)'
+      pattern: '(?<currency>[$£€¥])(?<major>[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.(?<minor>[0-9]{1,2}))?(?<tail>[0-9]*)'
       flags: ''
       class: currency
       captures: {currency: currency, major: major, minor: minor, tail: tail}
-      when: 'captures.currency in maps.tn_currencies'
+      when: >-
+        captures.currency in maps.tn_currencies &&
+        (captures.currency == '$' || maps.tn_recognition_policy.bare_numbers == 'words')
       speak: current.text
       vocabulary_keys: '[]'
-      citations: ['Issue #145: preserve original Qlatt currency grammar and partial-match suffix']
+      citations: ['Issue #145: currency grammar and partial-match suffix', 'Issue #492: currency symbols and full major units']
     - id: tn_decimal_source
       pattern: '\b(?<integer>[0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)\.(?<fractional>[0-9]+)\b'
       flags: ''
@@ -1016,12 +1022,13 @@ text_recognition:
       vocabulary_keys: '[]'
       citations: ['Allen, Hunnicutt & Klatt 1987; decimal recognition']
     - id: tn_fraction_source
-      pattern: '\b(?<numerator>[0-9]{1,2})/(?<denominator>[0-9]{1,3})(?<percent>%?)'
+      pattern: '(?:(?<=(?<left>[0-9]/))|)\b(?<numerator>[0-9]{1,2})/(?<denominator>[0-9]{1,3})(?<percent>%?)(?=(?<right>/[0-9]|[0-9])?)'
       flags: ''
       class: fraction
       captures: {numerator: numerator, denominator: denominator, percent: percent}
       when: >-
         maps.tn_recognition_policy.fractions == 'yes'
+        && (maps.tn_recognition_policy.bare_numbers == 'digits' || (captures.left == null && captures.right == null))
         && !captures.numerator.startsWith('0') && !captures.denominator.startsWith('0')
         && (size(captures.denominator) < 3 || captures.denominator == maps.tn_recognition_policy.fraction_exception)
       speak: current.text
@@ -1048,14 +1055,24 @@ text_recognition:
       vocabulary_keys: '[]'
       citations: ['DECtalk 4.63 ls_util.c:598-622; bare-year eligibility']
     - id: tn_cardinal_source
-      pattern: '\b(?<value>[0-9]+)\b'
+      pattern: '\b(?<value>[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\b'
       flags: ''
       class: cardinal
       captures: {value: value}
       when: 'true'
       speak: current.text
       vocabulary_keys: '[]'
-      citations: ['Allen, Hunnicutt & Klatt 1987; cardinal recognition']
+      citations: ['Allen, Hunnicutt & Klatt 1987; cardinal recognition', 'Issue #491: grouped cardinals']
+    - id: tn_spoken_symbol_source
+      pattern: '(?<symbol>(?<=[0-9])%|(?<![0-9])[-−](?=[$£€¥]?[0-9])|[°&@+])'
+      flags: ''
+      class: spoken_symbol
+      captures: {symbol: symbol}
+      enabled: "get(maps.tn_recognition_policy, 'spoken_symbols', 'no') == 'yes'"
+      when: 'true'
+      speak: current.text
+      vocabulary_keys: '[]'
+      citations: ['Issue #492: preserve spoken operators and units']
     - id: tn_word_source
       pattern: '\S+'
       flags: u

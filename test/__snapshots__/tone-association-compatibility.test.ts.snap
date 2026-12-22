@@ -8,18 +8,18 @@ exports[`tone association preserves the existing frontend tracks > dectalk-engli
 
 exports[`tone association preserves the existing frontend tracks > dectalk-english: sip sip. 1`] = `"ff7e187efc78f6a3d3ed5f94d3866b0103131e1dd8792cef6fa9b2a68acc58e4"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-beauty: Did Bob buy a blue balloon? 1`] = `"2b5d795923a4a76cbc535cfc925ae03b1ca27fd678dcd8342234c73aa75ee470"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-beauty: Did Bob buy a blue balloon? 1`] = `"f1cb4692cefb60c055c109530adbff5172b5bb789305e3ee1781c2d5c1d9cd40"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-beauty: Gag, gang; go! 1`] = `"2a5bbd81a7be6bbd1f19289df2411b35a4fb60f0349b8a6a37a44dd79d4a2f3f"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-beauty: Gag, gang; go! 1`] = `"33d96403128b7c8e831f48020f35180d81822b6bf145dd1dadac8cc3a52e36d5"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-beauty: The cat sat. 1`] = `"e023e9987713f8d413c1c8965d8cce0a48620f459ae0134b8a58799d932d6202"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-beauty: The cat sat. 1`] = `"6482240b947933644d42edc653cfc3c6a296059c96fc7c77bc22a28922fb16fa"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-beauty: sip sip. 1`] = `"be592c574966540572e1df2e026288f38d08166271ebd6b628b91e34cecd6ef3"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-beauty: sip sip. 1`] = `"e055d9116542672ed58253139f39ddcc05e122cf6becdf10cc34261e2fef6dfd"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-english: Did Bob buy a blue balloon? 1`] = `"fd61db2da7c2208fd6f825b80e2eb73a80596ae2d034ac1ab950276a6ed20aa6"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-english: Did Bob buy a blue balloon? 1`] = `"858ea3c4bfccbcb6987b159d84403e683d20af5f0f78d32ddbbbde3c9d6c1b7f"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-english: Gag, gang; go! 1`] = `"27de9f3e17b832a53dd9a0c2ad6fd6581f14629b3e2a9af2d138b9eded1ab1e7"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-english: Gag, gang; go! 1`] = `"a146e1cc9ef724b54f03cafc134cd8edfa6e5bf121efdef319f9f61c9b8d9f0f"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-english: The cat sat. 1`] = `"5c4f24bef33eae3fc326bbc23918ead3f722de6d1469c7843c0deeafd9314c8e"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-english: The cat sat. 1`] = `"e9e02e4d7d9cbbb9af740e3ff396a5dc422b6b6211961d26e8cfb56fb4caf24b"`;
 
-exports[`tone association preserves the existing frontend tracks > qlatt-english: sip sip. 1`] = `"2c2f43e4198299734e8b9945e3cef90d5d85a0f0265fc2bc0b5c31edb3cd4ae2"`;
+exports[`tone association preserves the existing frontend tracks > qlatt-english: sip sip. 1`] = `"c1448dc6e22a669f1f47c41d1dc7b0b50e3948fb6d3eb4093e952621f3438d56"`;

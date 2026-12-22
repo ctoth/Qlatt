@@ -4,11 +4,26 @@ tags:
 maps:
   tn_currencies:
     '$': dollar
+    '£': pound
+    '€': euro
+    '¥': yen
   tn_currency_units:
     dollar.one: dollar
     dollar.many: dollars
     dollar.minor_one: cent
     dollar.minor_many: cents
+    pound.one: pound
+    pound.many: pounds
+    pound.minor_one: penny
+    pound.minor_many: pence
+    euro.one: euro
+    euro.many: euros
+    euro.minor_one: cent
+    euro.minor_many: cents
+    yen.one: yen
+    yen.many: yen
+    yen.minor_one: sen
+    yen.minor_many: sen
   tn_currency_policy:
     precision: '2'
     padding: '00'
@@ -40,6 +55,7 @@ rules:
               + tn_words(majorWords + ' ' + vocabulary('tn_currency_policy', 'joiner'))
               + tn_number_request(minor, 'hundred', false, '') + tn_words(minorWords + tail)
     citations:
+      - "Issue #492: English currency readings"
       - "Allen, Hunnicutt & Klatt 1987; FORMAT money reading"
       - "Ebden & Sproat 2015; money class composition"
 phases:

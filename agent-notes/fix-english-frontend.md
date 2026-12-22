@@ -1,0 +1,30 @@
+<!-- codex-stop: 01a29fbe-6a4e-7de0-a84c-75220797457e -->
+- [x] Fix #490 abbreviation context and punctuation | Evidence: g2p-text-normalize.test.ts covers the reported spellings and sentence ends in both voices.
+- [x] Fix #491 grouped cardinals | Evidence: both grouped amounts and spaced list control passed.
+- [x] Fix #492 meaningful symbols, currencies and fractions | Evidence: symbol and fraction examples plus date controls passed.
+- [x] Fix #493 Latin folding and loss diagnostics | Evidence: both voices passed folded words and original UTF-16 offsets after an expansion and a surrogate pair.
+- [x] Fix #494 dictionary key collisions | Evidence: all nine word and frontend combinations passed in english-segments.test.ts.
+- [x] Fix #495 local directions across pauses | Evidence: both directions on both punctuation cases passed with unchanged pause lengths.
+- [x] Fix #500 nucleus scaling | Evidence: My pie at rates 1 and 2 and four initial budget checks passed.
+- [x] Fix #501 inactive syllable members | Evidence: annotation-syllable-cluster.test.ts checked the counts and shortening decisions.
+- [x] Fix #503 stop deletion | Evidence: Last week and Old man lose their clustered stop and both vowel controls keep it.
+- [x] Fix #504 glottalization | Evidence: country, industry and entry retained releases and atlas still glottalized.
+- [ ] Push and open a linked PR
+- [ ] Follow CI through completion
+
+# Goal
+Fix ten open English frontend issues and submit the changes for review.
+
+## State
+All ten reports reproduced against master in 62 failing cases. All 218 tests in seven targeted files now pass with eight updated track snapshots.
+
+## Decisions and why
+Use one branch because the reports share recognition, graph and timing behavior.
+Exercise reported inputs on the original rules first.
+
+## Surprises
+An empty splice needs to close the interval by moving the surviving boundary. The duration scalar rounds each write to whole milliseconds.
+Active vowel counts and the earlier nucleus budget change 19 of 20 phrases in each of the ordinary and fast corpora. Maximum absolute time changes were 169 and 143 ms. Six default pitch traces and the eight Qlatt tone tracks changed. The four DECtalk tone tracks held.
+
+## Next step
+Publish and follow CI.

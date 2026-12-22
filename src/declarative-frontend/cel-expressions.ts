@@ -266,6 +266,7 @@ export const CEL_FUNCTION_CATALOG = [
   { name: "params_of", arities: [1], binding: "context" },
   { name: "target", arities: [1, 2], binding: "context" },
   { name: "vocabulary", arities: [2], binding: "context" },
+  { name: "foldSource", arities: [5], binding: "context" },
   { name: "number_phonemes", arities: [2], binding: "context" },
   { name: "assoc", arities: [2], binding: "context" },
   { name: "max", arities: [1, 2, 3, 4], binding: "context" },

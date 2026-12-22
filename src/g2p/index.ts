@@ -66,6 +66,7 @@ import {
   type PronunciationResult,
   parsePronunciationLayers,
 } from "./types";
+import { wordEntry } from "./word-entry";
 
 /** The control symbols numberWords carries (INCLUDE/l_com_ph.h). */
 const WORD_SYMBOLS: ReadonlySet<number> = new Set([
@@ -123,7 +124,7 @@ export function pronounce(
   // start before it, "He left and shut the door." has one.
   const specialClass = context.edgeStripped
     ? undefined
-    : table?.specialWordFormClasses?.[lowerWord];
+    : wordEntry(table?.specialWordFormClasses, lowerWord);
   const classed = (
     mask: number,
   ): { formClasses?: string[]; formClassWord?: number; receivedFormClasses?: string[] } => {
@@ -141,21 +142,23 @@ export function pronounce(
   // (table-homograph.ts). `classSoFar` is the suffix's class for a root.
   const entryOf = (entry: string, classSoFar: number) => {
     const choice = table ? chooseHomograph(table, entry, classSoFar, context) : null;
-    const other = choice?.secondary ? table?.homographs?.[entry] : undefined;
+    const other = choice?.secondary ? wordEntry(table?.homographs, entry) : undefined;
     return {
       other,
       bySuffixRule: choice?.bySuffixRule === true,
       isHomograph: choice !== null,
-      formClass: other ? other.formClass : (table?.wordFormClasses?.[entry] ?? 0),
-      rulesBlockedAt: other ? other.rulesBlockedAt : table?.wordRuleBlocks?.[entry],
-      boundaryAfter: other ? other.boundaryAfter : table?.wordBoundaries?.[entry],
+      formClass: other ? other.formClass : (wordEntry(table?.wordFormClasses, entry) ?? 0),
+      rulesBlockedAt: other ? other.rulesBlockedAt : wordEntry(table?.wordRuleBlocks, entry),
+      boundaryAfter: other ? other.boundaryAfter : wordEntry(table?.wordBoundaries, entry),
     };
   };
   // The phrase a word starts is read from the dictionary entry that was
   // reached, a suffixed word's root included; the fixed-class words come from
   // DECtalk's mini dictionary and never reach it.
   const phrased = (entryClass: number | null): { phraseStart?: "vp" | "pp" } => {
-    const fixed = context.edgeStripped ? undefined : table?.specialWordPhraseStarts?.[lowerWord];
+    const fixed = context.edgeStripped
+      ? undefined
+      : wordEntry(table?.specialWordPhraseStarts, lowerWord);
     if (fixed) return { phraseStart: fixed };
     return table?.wordFormClasses &&
       entryClass !== null &&
@@ -619,7 +622,7 @@ export function pronounce(
     context.numberBefore !== undefined &&
     lowerWord.endsWith(".") &&
     (context.markAfter === undefined || context.markAfter === ".")
-      ? table?.numberAbbreviations?.[lowerWord.slice(0, -1)]
+      ? wordEntry(table?.numberAbbreviations, lowerWord.slice(0, -1))
       : undefined;
   if (table && unit) {
     const parts = numberWords(context.numberBefore === "1" ? unit.singular : unit.plural, table);
@@ -634,7 +637,8 @@ export function pronounce(
   // A word the table speaks by where it stands: one form apart from
   // punctuation, with its own class, and another against a punctuation mark
   // ("a box." and "box a."; DECtalk 4.63 LTS/ls_task.c:2647-2673).
-  const placed = table?.wordsByPunctuation?.[lowerWord];
+  const placed = wordEntry(table?.wordsByPunctuation, lowerWord);
+  const letter = wordEntry(table?.letterPhones, lowerWord);
   // Right after a plain number or an ordinal the word is neither form: it is
   // spelled, the letter's name with the class `noun` (:2655-2657: the article
   // only while the count a number starts stands at 0 or 1, and it stands at
@@ -645,13 +649,13 @@ export function pronounce(
   // number among them: "80-120 a night" and "$80- a night" have EY.
   if (
     placed &&
-    table?.letterPhones?.[lowerWord] &&
+    letter &&
     (context.afterNumber === "plain" ||
       context.afterNumber === "ordinal" ||
       context.afterNumber === "part")
   ) {
     return {
-      phonemes: [...table.letterPhones[lowerWord]],
+      phonemes: [...letter],
       source: "spelling",
       word: lowerWord,
       ...nounClass(),
@@ -673,7 +677,7 @@ export function pronounce(
   // "capitalized" by the test at :665). A suffixed word's root is searched
   // the same way: "Misses" has the phones of "Miss".
   const capitalisedEntry = (candidate: string) =>
-    context.capitalised ? table?.capitalisedEntries?.[candidate] : undefined;
+    context.capitalised ? wordEntry(table?.capitalisedEntries, candidate) : undefined;
   const lookupAsWritten: DictLookup = (candidate) => {
     const capitalised = capitalisedEntry(candidate);
     return capitalised ? [...capitalised.phonemes] : dictLookup(candidate);
@@ -698,7 +702,7 @@ export function pronounce(
     // sign", "!" "exclamation point"): the boundary is one of the entry's
     // symbols and goes to the phonemic stage with the phones (DECtalk 4.63
     // dapi/src/dic/Dic_us.txt, a space in the phoneme field).
-    const breaks = placed || entry.other ? undefined : table?.wordBreaks?.[lowerWord];
+    const breaks = placed || entry.other ? undefined : wordEntry(table?.wordBreaks, lowerWord);
     if (breaks && breaks.length > 0) {
       const bounds = [...breaks.map((index) => index + 1), dictResult.length];
       const parts = bounds.map((end, at) => {

@@ -1,5 +1,87 @@
 import { describe, expect, it } from "vitest";
+import { loadBundledRulepackSpec } from "../src/declarative-frontend/rule-pack";
+import { createDiagnostics } from "../src/diagnostics";
+import { textToKlattTrackDetailed } from "../src/tts-frontend";
 import { normalizeText, numberToWords } from "./g2p-fixture";
+
+describe.each(["qlatt-english", "qlatt-beauty"])("%s source readings", (frontendId) => {
+  const spec = loadBundledRulepackSpec(frontendId);
+  it.each([
+    ["I said no.", "i said no ."],
+    ["Yes and no. Then he left.", "yes and no . then he left ."],
+    ["Meet me on Main St. today.", "meet me on main street today ."],
+    ["He lives at 12 Elm Dr. now.", "he lives at twelve elm drive now ."],
+    ["No. 5", "number five"],
+    ["St. John", "saint john"],
+    ["Dr. Smith", "doctor smith"],
+    ["Jones Inc.", "jones incorporated ."],
+    ["I live on Main St. Then turn.", "i live on main street . then turn ."],
+    ["Ask Dr. Jones.", "ask doctor jones ."],
+    [
+      "She works at Jones Inc. Then she leaves.",
+      "she works at jones incorporated . then she leaves .",
+    ],
+    ["10,000 people", "ten thousand people"],
+    ["1,000,000 people", "one million people"],
+    ["I have 1, 2, 3", "i have one , two , three"],
+    ["5%", "five percent"],
+    ["-5 degrees", "minus five degrees"],
+    ["−5", "minus five"],
+    ["-$5", "minus five dollars"],
+    ["A & B", "a and b"],
+    ["20°C", "twenty degrees c"],
+    ["a@b + c", "a at b plus c"],
+    ["£5", "five pounds"],
+    ["€10.50", "ten euros and fifty cents"],
+    ["¥12", "twelve yen"],
+    ["1/2 cup", "one half cup"],
+    ["3/4 of 1/3", "three fourths of one third"],
+    ["13/2/2020", "thirteen two two thousand twenty"],
+    ["2020-00-01", "two thousand twenty zero one"],
+    ["café naïve résumé", "cafe naive resume"],
+    ["Łódź ø đ ß æ œ", "lodz o d ss ae oe"],
+  ])("reads %s", (text, expected) => {
+    expect(normalizeText(text, spec)).toBe(expected);
+  });
+
+  it("keeps a curly apostrophe without reporting a lost character", () => {
+    const diagnostics = createDiagnostics();
+    textToKlattTrackDetailed("I can’t.", undefined, undefined, { frontendId, diagnostics });
+    expect(normalizeText("I can’t.", spec)).toBe("i can't .");
+    expect(
+      diagnostics
+        .getEntries()
+        .filter((entry) => entry.code === "NORMALIZATION_UNSUPPORTED_CHARACTER"),
+    ).toEqual([]);
+  });
+
+  it("names the loss when the entire input is unsupported", () => {
+    const diagnostics = createDiagnostics();
+    textToKlattTrackDetailed("привет", undefined, undefined, { frontendId, diagnostics });
+    const warnings = diagnostics
+      .getEntries()
+      .filter((entry) => entry.code === "NORMALIZATION_UNSUPPORTED_CHARACTER");
+    expect(warnings).toHaveLength(6);
+    for (const [index, character] of [..."привет"].entries()) {
+      expect(warnings[index].message).toContain(character);
+    }
+  });
+
+  it("reports each unsupported character at its original UTF-16 offset", () => {
+    const diagnostics = createDiagnostics();
+    textToKlattTrackDetailed("ß5 привет🧩☃", undefined, undefined, { frontendId, diagnostics });
+    const losses = diagnostics
+      .getEntries()
+      .filter((entry) => entry.code === "NORMALIZATION_UNSUPPORTED_CHARACTER");
+    expect(losses.map((entry) => entry.data)).toEqual(
+      [..."привет🧩☃"].map((character, index) => ({
+        character,
+        offset: [3, 4, 5, 6, 7, 8, 9, 11][index],
+      })),
+    );
+    for (const entry of losses) expect(entry.level).toBe("warn");
+  });
+});
 
 describe("numberToWords", () => {
   it("converts 0", () => {
@@ -176,7 +258,7 @@ describe("normalizeText", () => {
     });
 
     it("expands Ave.", () => {
-      expect(normalizeText("5th Ave.")).toBe("fifth avenue");
+      expect(normalizeText("5th Ave.")).toBe("fifth avenue .");
     });
 
     it("expands dotted initialisms", () => {

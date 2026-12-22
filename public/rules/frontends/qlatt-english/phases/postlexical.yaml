@@ -112,27 +112,11 @@ rules:
           - same_word(prev, current)
           - "next != null && next.type != 'vowel'"
           - not: same_word(next, current)
-    apply:
-      - field: duration
-        op: set
-        value: 0
-        tag: t_deletion
-      - field: inherentDuration
-        op: set
-        value: 0
-        tag: t_deletion
-      - field: AV
-        op: set
-        value: 0
-        tag: t_deletion
-      - field: AF
-        op: set
-        value: 0
-        tag: t_deletion
-      - field: AH
-        op: set
-        value: 0
-        tag: t_deletion
+    splice:
+      type: replace_range
+      range_left: current.sync_left
+      range_right: current.sync_right
+      insert: []
     citations:
       - Miller 1998 (t-deletion in coda clusters)
       - Allen et al. 1987
@@ -143,13 +127,11 @@ rules:
       where:
         all:
           - "current.phoneme == 'T'"
+          - "syllable_role() == 'coda'"
           - "next != null && (next.type == 'nasal' || next.type == 'liquid' || next.type == 'glide')"
           - same_word(next, current)
     define:
-      after_sonorant: ahead(current, 2.0)
       gs_target: target("GS")
-    # Klatt 1975 Table I /tr, tw, str/ retain oral releases before stress.
-    constraint: "!(next.phoneme in ['R', 'W'] && after_sonorant != null && after_sonorant.type == 'vowel' && has(after_sonorant.stress) && after_sonorant.stress > 0 && has(after_sonorant.word) && has(current.word) && after_sonorant.word == current.word)"
     splice:
       type: replace_range
       range_left: current.sync_left
@@ -204,27 +186,11 @@ rules:
           - same_word(prev, current)
           - "next != null && next.type != 'vowel'"
           - not: same_word(next, current)
-    apply:
-      - field: duration
-        op: set
-        value: 0
-        tag: d_deletion
-      - field: inherentDuration
-        op: set
-        value: 0
-        tag: d_deletion
-      - field: AV
-        op: set
-        value: 0
-        tag: d_deletion
-      - field: AF
-        op: set
-        value: 0
-        tag: d_deletion
-      - field: AH
-        op: set
-        value: 0
-        tag: d_deletion
+    splice:
+      type: replace_range
+      range_left: current.sync_left
+      range_right: current.sync_right
+      insert: []
     citations:
       - Miller 1998 (d-deletion in coda clusters, mirrors t-deletion)
       - Allen et al. 1987

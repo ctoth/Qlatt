@@ -16,6 +16,8 @@
  * scripts/build-dectalk-lts-table.ts.
  */
 
+import { wordEntry } from "./word-entry";
+
 export interface NumberPhones {
   /** "zero" to "nine", stressed. */
   units: readonly (readonly number[])[];
@@ -407,7 +409,7 @@ export function speakMoneyBeforeQuantity(amount: string, lists: NumberPhones): n
  * dollars"). Null when `word` is not in the table.
  */
 export function speakQuantityAfterMoney(word: string, lists: NumberPhones): number[] | null {
-  const phones = lists.quantityWords?.[word];
+  const phones = wordEntry(lists.quantityWords, word);
   if (!phones) return null;
   return [...phones, ...lists.dollar, ...lists.plural.otherwise];
 }

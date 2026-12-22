@@ -324,10 +324,12 @@ function buildEvaluationScope(
     const node = structureRelation?.node(item);
     if (!node) return [];
     transaction.dependOn(node.write.decisionId);
-    return node.daughters.map((daughter) => {
-      transaction.dependOn(daughter.write.decisionId);
-      return daughter.item;
-    });
+    return node.daughters
+      .map((daughter) => {
+        transaction.dependOn(daughter.write.decisionId);
+        return daughter.item;
+      })
+      .filter((child) => !child.has("active") || transaction.read(child, "active") !== false);
   };
   const isFinalSyllable = (item: Item): boolean => {
     if (item.type !== "syllable") return false;
@@ -713,6 +715,40 @@ function buildEvaluationScope(
   // The functions of every context of this scope. None of them closes over an
   // Item position: those that mean "the current Item" read `cursor`.
   const functions: EvaluationContext["functions"] = {
+    // #492, #493. Fold one source character at a time so expansions and
+    // surrogate pairs cannot shift the UTF-16 coordinates of later warnings.
+    foldSource: (text, start, replacements, unlisted, punctuation) => {
+      if (
+        typeof text !== "string" ||
+        typeof start !== "number" ||
+        !isPlainObject(replacements) ||
+        typeof unlisted !== "string" ||
+        !Array.isArray(punctuation)
+      ) {
+        throw new Error(
+          "E_NORMALIZATION_FOLD: expected source text, offset, letter map, pattern and punctuation",
+        );
+      }
+      const excluded = new RegExp(unlisted, "u");
+      let result = "";
+      let offset = start;
+      for (const character of text) {
+        const base = character.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+        const folded = Object.hasOwn(replacements, base) ? replacements[base] : base;
+        if (typeof folded !== "string")
+          throw new Error("E_NORMALIZATION_FOLD: expected a string replacement");
+        if ([...folded].some((part) => excluded.test(part) && !punctuation.includes(part))) {
+          utterance.diagnostics.warn(
+            `Unsupported character '${character}' at source offset ${offset}`,
+            { character, offset },
+            "NORMALIZATION_UNSUPPORTED_CHARACTER",
+          );
+        }
+        result += folded;
+        offset += character.length;
+      }
+      return result;
+    },
     vocabulary: (table, key) => {
       const invalidLookup = (message: string): never => {
         utterance.diagnostics.error(
@@ -1756,7 +1792,9 @@ function applySplice(
   splice: unknown,
   context: EvaluationContext,
 ): void {
-  if (!isPlainObject(splice) || !Array.isArray(splice.insert) || splice.insert.length === 0) return;
+  if (!isPlainObject(splice) || !Array.isArray(splice.insert)) return;
+  // Replacing a range with no new items deletes it from the active relation.
+  if (splice.insert.length === 0 && splice.type !== "replace_range") return;
   const transaction = match.transaction;
   const resolveTarget = (name: string): Item | undefined =>
     name === "current"
@@ -1918,6 +1956,19 @@ function applySplice(
   }
   if (inserted.length > 0 && leftMarkId && rightMarkId) {
     transaction.partitionAnchors(inserted, leftMarkId, rightMarkId);
+  } else if (splice.insert.length === 0 && rangeSuppressed.length && leftMarkId && rightMarkId) {
+    // Keep the base intervals contiguous without changing a surviving duration.
+    const next = match.items[match.items.indexOf(rangeSuppressed[rangeSuppressed.length - 1]) + 1];
+    const neighbor = next ?? match.items[match.items.indexOf(rangeSuppressed[0]) - 1];
+    const anchor = neighbor && utterance.intervalAnchor(neighbor);
+    if (anchor) {
+      transaction.dependOn(anchor.decisionId);
+      transaction.partitionAnchors(
+        [neighbor],
+        next ? leftMarkId : anchor.leftMarkId,
+        next ? anchor.rightMarkId : rightMarkId,
+      );
+    }
   }
 }
 

@@ -10,6 +10,7 @@
  * that matches counts.
  */
 
+import { wordEntry } from "../g2p/word-entry";
 import type { DictionaryState, TextParserTable } from "./interpreter";
 
 const HIT = 1;
@@ -38,7 +39,7 @@ export function dictionaryLookup(
   return (word) => {
     const key = word.toLowerCase();
     if (!hasWord(key)) return 0;
-    const entries = table.capitalSpellings[key] ?? [key];
+    const entries = wordEntry(table.capitalSpellings, key) ?? [key];
     if (!entries.some((entry) => spells(entry, word))) return 0;
     return word.endsWith(".") ? ABBREVIATION : HIT;
   };

@@ -22,7 +22,7 @@
   {
     "frontend": "qlatt-english",
     "input": "xdr. dr.foo dr.. Dr. DR.",
-    "expected": "xdr . doctorfoo doctor . doctor doctor"
+    "expected": "xdr . doctorfoo drive . doctor drive ."
   },
   {
     "frontend": "qlatt-english",
@@ -37,7 +37,7 @@
   {
     "frontend": "qlatt-english",
     "input": "foo/bar foo-bar foo_bar 😀 café",
-    "expected": "foo bar foo bar foo_bar caf"
+    "expected": "foo bar foo bar foo_bar cafe"
   },
   {
     "frontend": "qlatt-english",
@@ -52,7 +52,7 @@
   {
     "frontend": "qlatt-english",
     "input": "$1 $2 $0 $0.00 $0.01 $1.00 $1.01 $2.1 $1234 $1,234.56 $999999999 $1000000000",
-    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one hundred twenty three dollars4 one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine dollars999999 one hundred dollars0000000"
+    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one thousand two hundred thirty four dollars one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine million nine hundred ninety nine thousand nine hundred ninety nine dollars 1000000000 dollars"
   },
   {
     "frontend": "qlatt-english",
@@ -72,7 +72,7 @@
   {
     "frontend": "qlatt-english",
     "input": "0.05 1,234.05 1234.56 1/2 2/2 3/4 1/100 1/101 01/2 1/02 3/4%",
-    "expected": "zero point zero five one thousand two hundred thirty four point zero five one thousand two hundred thirty four point five six one two two two three four one one hundred one one hundred one one two one two three four"
+    "expected": "zero point zero five one thousand two hundred thirty four point zero five one thousand two hundred thirty four point five six one half two halves three fourths one one hundredth one one hundred one one two one two three fourths percent"
   },
   {
     "frontend": "dectalk-english",
@@ -97,7 +97,7 @@
   {
     "frontend": "dectalk-english",
     "input": "xdr. dr.foo dr.. Dr. DR.",
-    "expected": "xdr . doctorfoo doctor . doctor doctor"
+    "expected": "xdr . doctorfoo drive . doctor drive ."
   },
   {
     "frontend": "dectalk-english",
@@ -127,7 +127,7 @@
   {
     "frontend": "dectalk-english",
     "input": "$1 $2 $0 $0.00 $0.01 $1.00 $1.01 $2.1 $1234 $1,234.56 $999999999 $1000000000",
-    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one hundred twenty three dollars4 one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine dollars999999 one hundred dollars0000000"
+    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one thousand two hundred thirty four dollars one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine million nine hundred ninety nine thousand nine hundred ninety nine dollars 1000000000 dollars"
   },
   {
     "frontend": "dectalk-english",
@@ -172,7 +172,7 @@
   {
     "frontend": "qlatt-beauty",
     "input": "xdr. dr.foo dr.. Dr. DR.",
-    "expected": "xdr . doctorfoo doctor . doctor doctor"
+    "expected": "xdr . doctorfoo drive . doctor drive ."
   },
   {
     "frontend": "qlatt-beauty",
@@ -187,7 +187,7 @@
   {
     "frontend": "qlatt-beauty",
     "input": "foo/bar foo-bar foo_bar 😀 café",
-    "expected": "foo bar foo bar foo_bar caf"
+    "expected": "foo bar foo bar foo_bar cafe"
   },
   {
     "frontend": "qlatt-beauty",
@@ -202,7 +202,7 @@
   {
     "frontend": "qlatt-beauty",
     "input": "$1 $2 $0 $0.00 $0.01 $1.00 $1.01 $2.1 $1234 $1,234.56 $999999999 $1000000000",
-    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one hundred twenty three dollars4 one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine dollars999999 one hundred dollars0000000"
+    "expected": "one dollar two dollars zero dollars zero cents one cent one dollar one dollar and one cent two dollars and ten cents one thousand two hundred thirty four dollars one thousand two hundred thirty four dollars and fifty six cents nine hundred ninety nine million nine hundred ninety nine thousand nine hundred ninety nine dollars 1000000000 dollars"
   },
   {
     "frontend": "qlatt-beauty",
@@ -222,6 +222,6 @@
   {
     "frontend": "qlatt-beauty",
     "input": "0.05 1,234.05 1234.56 1/2 2/2 3/4 1/100 1/101 01/2 1/02 3/4%",
-    "expected": "zero point zero five one thousand two hundred thirty four point zero five one thousand two hundred thirty four point five six one two two two three four one one hundred one one hundred one one two one two three four"
+    "expected": "zero point zero five one thousand two hundred thirty four point zero five one thousand two hundred thirty four point five six one half two halves three fourths one one hundredth one one hundred one one two one two three fourths percent"
   }
 ]

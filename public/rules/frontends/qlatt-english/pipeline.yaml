@@ -531,6 +531,9 @@ phases:
       - assign_word_boundary_break_index
   - name: duration
     rules:
+      # #500 Allocate the inherent nucleus before contextual and rate scaling.
+      - hertz_nucleus_floor
+      - hertz_nucleus_timing
       - duration_floor_from_inventory
       - non_word_initial_consonant_shortening
       - word_medial_consonant_shortening
@@ -551,8 +554,6 @@ phases:
       - stop_unreleasing
       - s_cluster_aspiration_reduction
       - aspiration_frication_carryover
-      - hertz_nucleus_floor
-      - hertz_nucleus_timing
       - duration_floor_stop_release
       - duration_floor_default
     resolve_scalars:

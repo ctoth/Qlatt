@@ -129,8 +129,9 @@ describe("abbreviations in dectalk-english", () => {
   });
 
   it("leaves the shared list to a frontend that does not ask for its dictionary", () => {
-    // "No." is "number" in the shared list.
-    expect(phones("No.", "qlatt-english")).toContain("M");
+    // #490. The shared list expands No. only before a written number.
+    expect(phones("No.", "qlatt-english")).toEqual(["N", "AO1", "W", "SIL"]);
+    expect(phones("No. 5", "qlatt-english")).toEqual(phones("number five", "qlatt-english"));
   });
 });
 

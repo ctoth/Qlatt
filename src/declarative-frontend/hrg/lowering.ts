@@ -1950,28 +1950,16 @@ export function lowerToFrames(
     }
     if (!item) return { values, decisions, parents };
     const tokenIndex = tokenIndexForSegment(item);
+    // Inter-word pauses have no Word and inherit only utterance-wide directions.
+    if (tokenIndex == null) return { values, decisions, parents };
     const local = affectDirectives.filter(
       (directive) =>
         directive.scope.kind === "token_range" &&
-        tokenIndex != null &&
         tokenIndex >= directive.scope.startToken &&
         tokenIndex <= directive.scope.endToken &&
         (!directive.syllableIds ||
           directive.syllableIds.has(item.node("SylStructure")?.parent?.item.id ?? "")),
     );
-    if (
-      tokenIndex == null &&
-      affectDirectives.some((directive) => directive.scope.kind === "token_range")
-    ) {
-      utterance.diagnostics.error(
-        "Local Affect cannot resolve a Segment through Word/SylStructure identity",
-        { itemId: item.id },
-        "HRG_LOWER_AFFECT_ATTACHMENT_REQUIRED",
-      );
-      throw new Error(
-        `E_HRG_LOWER_AFFECT_ATTACHMENT_REQUIRED: Segment '${item.id}' has no Word attachment`,
-      );
-    }
     for (const { channel: field } of channels) {
       const winner = local
         .filter((directive) => directive.fields.has(field))

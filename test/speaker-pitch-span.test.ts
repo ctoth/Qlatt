@@ -39,16 +39,17 @@ const COMMA = "When the sun came up, the birds began to sing.";
 // #501 changes when the contour is sampled by correcting vowel counts.
 // #517 moves nasal control samples into the short vowel in "on". At timestamps
 // present in both tracks, F0 is unchanged for both voices and sentences.
+// #496 and #497 place points after the lead-in and perturb the local contour.
 const DEFAULT_CONTOURS: Record<string, Record<string, string>> = {
   "qlatt-beauty": {
-    [STATEMENT]: "38e2abf5c6756d2f10bc53442f542d6e343fdb9132b796db19eb3fa2020597ed",
-    [QUESTION]: "4cc02b88bee1def5ec8d8f690d51b08a7a73fed3582fc102bb3567f8c9e68ca6",
-    [COMMA]: "18822b1876ef326c813ccb92e7e6fe686e2c8d2249536980fa87b9ee6b403ced",
+    [STATEMENT]: "a3b7534c4c00d0247a3b1c33bbe6a9423a843f1397aea0f28eebc461fe99248c",
+    [QUESTION]: "84e5c50c99cbcda19afbb777a35e4584f1aa42483e7cf92b8e73c895ff026b7a",
+    [COMMA]: "f75c5374a75772fe706a0b13d14774a9467ffe5bd7efb92c585fba7df53a0d48",
   },
   "qlatt-english": {
-    [STATEMENT]: "8ed945776e2505075147ea1f266a044c77837f6b9a847f67648e3e67363ec728",
-    [QUESTION]: "69e1210ba936e0fa5238770e314d06c738fc1b48b0cb834101788165315e390a",
-    [COMMA]: "4bd878186f8bccac16043fee1f239d79ea22d65b2b6a6f802aa69453d2a5869e",
+    [STATEMENT]: "23517462f91d0c2516a83d3b42cd50254f268cb854f28e727f55bac6ba8b5a08",
+    [QUESTION]: "0477ecfe49c204d88701cf574fdc3c9d9d88d476bfca459d40b4163a26a24585",
+    [COMMA]: "0528b161b07985f3bcc5ebf04db191caf372660158969e5020aa431463e505ea",
   },
 };
 
@@ -100,16 +101,19 @@ describe("a requested base pitch", () => {
 });
 
 describe("a requested pitch span", () => {
-  // The statement's highest F0 is its first H* accent: base + range * 0.85
-  // (qlatt-english policy.f0.h_star_height).
+  // The voiceless onset after the H* accent adds 8%, capped at the ceiling
+  // (qlatt-english f0_voiceless_onset_perturbation).
   it("changes qlatt-english's span", () => {
-    expect(Math.max(...voicedF0("qlatt-english", STATEMENT))).toBeCloseTo(110 + 80 * 0.85, 6);
+    expect(Math.max(...voicedF0("qlatt-english", STATEMENT))).toBeCloseTo(
+      Math.min(190, (110 + 80 * 0.85) * 1.08),
+      6,
+    );
     const wide = speak("qlatt-english", STATEMENT, undefined, { f0_range_hz: 160 });
     expect(wide.resolvedSpeaker.f0_range_hz).toBe(160);
     expect(wide.resolvedSpeaker.base_f0_hz).toBe(110);
     expect(
       Math.max(...voicedF0("qlatt-english", STATEMENT, undefined, { f0_range_hz: 160 })),
-    ).toBeCloseTo(110 + 160 * 0.85, 6);
+    ).toBeCloseTo(Math.min(270, (110 + 160 * 0.85) * 1.08), 6);
   });
 
   // Control: the profile's own value, requested, is the default track.

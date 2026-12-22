@@ -102,6 +102,8 @@ import { textToKlattTrackDetailed } from "../src/tts-frontend";
 // Keep the full track controls at the new timings.
 // #517 restores the integer zero floor on AH in structural.yaml. Only three
 // AH samples change on the DECtalk "Gag, gang; go!" track.
+// #496 and #497 shift Qlatt pitch events by the lead-in and use the
+// underlying contour at each vowel for onset perturbations.
 describe("tone association preserves the existing frontend tracks", () => {
   for (const frontendId of ["qlatt-english", "qlatt-beauty", "dectalk-english"]) {
     it.each(["The cat sat.", "Did Bob buy a blue balloon?", "Gag, gang; go!", "sip sip."])(

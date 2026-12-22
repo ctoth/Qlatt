@@ -506,6 +506,23 @@ pub unsafe extern "C" fn dectalk_backend_frame(
     }
 }
 
+/// Requested index when the last frame saturated its frication gain, else zero.
+///
+/// # Safety
+/// `ptr` must be null or a live pointer returned by `dectalk_backend_new`.
+#[no_mangle]
+pub unsafe extern "C" fn dectalk_backend_clipped_frication_gain(ptr: *const Backend) -> i32 {
+    let Some(backend) = ptr.as_ref() else {
+        return 0;
+    };
+    let requested = backend.vtm.AFcgain;
+    if requested >= super::AMPTABLE.len() as i16 {
+        i32::from(requested)
+    } else {
+        0
+    }
+}
+
 /// [`Backend::silent_frame`]. Returns 0, `DECTALK_VTM_BAD_ARGUMENT`, or a
 /// [`BackendError::code`].
 ///

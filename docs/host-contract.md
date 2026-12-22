@@ -417,14 +417,10 @@ experiments. The report lists unreachable definitions and their owners without
 pruning them. Source attribution follows authored documents through composition
 and expansion. This does not define #248's portable envelope or URL identities.
 
-The current `stevens91` entry is rejected: its cascade-only formants 7–10 do not
-declare parallel amplitude inputs `A7`–`A10` or realizations `a7Linear`–`a10Linear`,
-but inherited baseline `fricA7`–`fricA10` and their linear rules reference them.
-The first diagnostic names the baseline `realize_each` expression at line 1119
-and expanded field `/realize/fricA7/expr`. The report exits nonzero for this
-invalid entry; it does not claim every bundled model is valid. Model repair is
-tracked separately in #254. Its authored formant bank and inherited PLSTEP
-policy retain independent unit coverage, without an unchecked runtime route.
+Stevens91 keeps formants 7–10 in the cascade only. Its semantics override the
+inherited parallel frication rules for those formants with zero contributions.
+The graph uses the baseline nasal pole and zero controls when the aerodynamic
+model is disabled. The backend has no declared frontend pairing.
 
 Each `meta.formantBanks.*.formants[]` entry with `parallelSource` must declare
 `ampRange: [minimum, maximum]` and `ampDefault`, alongside `ndbScale` and `sign`.

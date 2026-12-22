@@ -1020,7 +1020,9 @@ impl Vtm {
         }
 
         // vtm3.c:831-836: scale the frication amplitudes by spdef GF.
-        let afc = i32::from(self.amptable(self.AFcgain));
+        // A legal speaker gain plus packet gain can exceed the table (#540).
+        // Keep the requested index for the host's per-utterance warning.
+        let afc = i32::from(self.amptable(self.AFcgain.min(AMPTABLE.len() as i16 - 1)));
         r2pg = frac1mul(i32::from(r2pg), afc) as i16;
         r3pg = frac1mul(i32::from(r3pg), afc) as i16;
         r4pa = frac1mul(i32::from(r4pa), afc) as i16;

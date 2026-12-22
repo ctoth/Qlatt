@@ -13,6 +13,11 @@
 
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+  compareVoiceEntry,
+  isExact,
+  readVoiceCorpus,
+} from "../scripts/oracle/dectalk-voice-compare";
 import { readVtmFixture } from "../scripts/oracle/dectalk-vtm-fixture";
 import { loadBundledFrontendManifest } from "../src/declarative-frontend/rule-pack";
 import { defaultExperimentFor } from "../src/experiments/frontend-pairing";
@@ -31,6 +36,52 @@ const experimentIds = loadBundledPackages().backends.map((entry) => entry.id);
 
 describe("dectalk-english frontend through its paired experiment", () => {
   const experimentId = defaultExperimentFor(FRONTEND, frontendManifest, experimentIds);
+
+  it("keeps in-range frication sample-exact", async () => {
+    const corpus = readVoiceCorpus("test/oracle-corpora/dectalk-frication-v1.json");
+    const result = await compareVoiceEntry(
+      corpus.entries[0]!,
+      corpus.defaults,
+      "test/fixtures/dectalk-frication",
+    );
+    expect(result.problems).toEqual([]);
+    expect(isExact(result)).toBe(true);
+  }, 30000);
+
+  async function renderGain(gf: number) {
+    const track = textToKlattTrack(`[:dv gf ${gf}] She sat down.`, undefined, 30, {
+      frontendId: FRONTEND,
+    });
+    return renderDectalkVtmTrack({
+      repoRoot: process.cwd(),
+      track,
+      sampleRate: 11025,
+      frontendId: FRONTEND,
+      experimentId: experimentId as string,
+      startTime: PAGE_START_DELAY_SEC,
+    });
+  }
+  it.each([82, 87])(
+    "limits gf %i once without losing frication frames",
+    async (gf) => {
+      const render = await renderGain(gf);
+      expect(
+        render.diagnostics.filter((d) => d.level !== "info").map((d) => [d.level, d.code]),
+      ).toEqual([["warn", "dectalk-vtm.frication_gain_clamped"]]);
+      const samples = renderToInt16(render);
+      const reference = renderToInt16(await renderGain(80));
+      expect(samples.length).toBe(reference.length);
+      for (let i = 0; i < render.frames; i++) {
+        if (reference.subarray(i * 71, (i + 1) * 71).some((v) => v !== 0)) {
+          expect(
+            samples.subarray(i * 71, (i + 1) * 71).some((v) => v !== 0),
+            `frame ${i}`,
+          ).toBe(true);
+        }
+      }
+    },
+    30000,
+  );
 
   it("is paired with dectalk-vtm", () => {
     expect(experimentId).toBe("dectalk-vtm");

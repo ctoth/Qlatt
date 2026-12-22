@@ -150,7 +150,7 @@ nodes:
     type: lf-source
     params:
       f0: { bind: F0 }
-      rd: { bind: Rd }
+      rd: { bind: effectiveRd }
       lfMode: { bind: lfMode }
       oq: { bind: OQ }
       tl: { bind: TL }
@@ -241,14 +241,14 @@ nodes:
     type: edge-detector
     params:
       threshold: { bind: plstepThreshold }  # Klatt 80: 49 dB rise (from semantics constant)
-      input: { bind: AF }  # Monitor frication amplitude
+      input: { bind: afStep }  # Monitor frication amplitude
 
   # Edge detector for AH (aspiration amplitude)
   ahEdgeDetector:
     type: edge-detector
     params:
       threshold: { bind: plstepThreshold }  # Klatt 80: 49 dB rise (from semantics constant)
-      input: { bind: AH }  # Monitor aspiration amplitude
+      input: { bind: ahStep }  # Monitor aspiration amplitude
 
   # Sum triggers (OR gate - either AF or AH trigger fires the envelope)
   plstepTriggerSum:

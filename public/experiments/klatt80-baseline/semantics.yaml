@@ -562,6 +562,9 @@ constants:
 
 # Realize rules - convert input params to realized values
 realize:
+  # Klatt 1980 PLSTEP detects adjacent frame jumps. Keep source gains ramped.
+  afStep: { expr: "AF", deps: [AF], step: true }
+  ahStep: { expr: "AH", deps: [AH], step: true }
   # Read the input voicing sentinels before the same-name AV/F0 realizations.
   # No AV/F0 deps here: those names below deliberately replace their inputs.
   # Klatt 1980: zero AV and nonpositive AVS are source-off controls.

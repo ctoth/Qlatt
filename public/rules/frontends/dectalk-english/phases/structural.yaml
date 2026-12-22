@@ -155,7 +155,7 @@ rules:
       asp_target: target(asp)
       prev_token: prev
       next_unstressed: >-
-        has(next_token.stress) ? next_token.stress != 1 :
+        has(next_token.stress) ? next_token.stress == 0 :
         (next_token.type == 'vowel' ? true : false)
       next_is_sonorant_consonant: "next_token.type in ['liquid', 'nasal', 'glide']"
       next_is_front_vowel: "next_token.phoneme in ['IY', 'IH', 'IX', 'EY', 'EH', 'AE']"
@@ -322,46 +322,6 @@ rules:
       - "DECtalk 4.63 p_us_st1.c Special Rule 3 (voiced stop burst/voicebar is realized within the burst interval, not as added segment time)"
       - "DECtalk 4.63 p_us_rom.h (us_burdr and us_ptram/us_malamp stop burst timing + spectra)"
       - "Engineering approximation: represent DECtalk's in-stop burst by reallocating closure time to an inserted release segment"
-
-  dectalk_insert_voiced_stop_release_final:
-    kind: structural
-    select:
-      relation: Segment
-      where: current.phoneme in ['B', 'D', 'G'] && next == null
-    define:
-      rel: "current.phoneme + \"_REL\""
-      weak: "true"
-      rel_target: target(rel)
-      profile_ref: "prev != null && prev.phoneme != 'SIL' ? prev : current"
-      profile_class: >-
-        isTrue(profile_ref, 'is_obstruent') ? 'obstruent' :
-        (profile_ref.type == 'vowel' && isTrue(profile_ref, 'front') ? 'front_vowel' :
-        (isTrue(profile_ref, 'is_back_rounded') ? 'back_rounded_vowel' : 'back_unrounded_vowel'))
-      rel_profile: "rel_target.stopReleaseProfiles[profile_class]"
-      rel_params: "merge(rel_target, merge(rel_profile, {'AF': max(0, rel_target.AF - params.policy.duration.weak_release_amplitude_reduction_db), 'AH': max(0, rel_target.AH - params.policy.duration.weak_release_amplitude_reduction_db)}))"
-      rel_duration: >-
-        max(params.policy.duration.weak_release_min_ms, get(rel_target, 'burstDuration', rel_target.duration) *
-        params.policy.duration.weak_release_scale)
-    splice:
-      type: replace_range
-      range_left: current.sync_left
-      range_right: current.sync_right
-      insert:
-        - copy_from: current
-        - phoneme: rel
-          stress: "get(current, 'stress', null)"
-          word: "get(current, 'word', null)"
-          weak: weak
-          target: rel_params
-          duration: rel_duration
-          inherentDuration: rel_target.inherentDuration
-          minimumDuration: "get(rel_target, 'minimumDuration', null)"
-          type: rel_target.type
-          inventorySW: "get(rel_target, 'inventorySW', get(rel_params, 'SW', 0))"
-    citations:
-      - "Lisker & Abramson 1964 (utterance-final voiced stops receive weak release)"
-      - "DECtalk 4.63 p_us_rom.h (us_burdr and us_ptram/us_malamp stop burst timing + spectra)"
-      - "Engineering bridge: reuse qlatt structural weak-release policy for the final-release attenuation shape while using DECtalk burst timing"
 
   dectalk_weaken_interdental_frication:
     kind: structural

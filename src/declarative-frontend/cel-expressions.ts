@@ -259,7 +259,7 @@ export const CEL_FUNCTION_CATALOG = [
   { name: "at_ratio", arities: [2], binding: "context" },
   { name: "at_sync", arities: [1], binding: "context" },
   { name: "at_offset", arities: [2], binding: "context" },
-  { name: "prev_point", arities: [1], binding: "context" },
+  { name: "prev_point", arities: [1, 3], binding: "context" },
   { name: "ahead", arities: [1, 2], binding: "context" },
   { name: "behind", arities: [1, 2], binding: "context" },
   { name: "total", arities: [1], binding: "context" },
@@ -311,7 +311,7 @@ export function isCatalogFunctionName(name: string): boolean {
 }
 
 const FUNCTION_CALL_PATTERN = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g;
-const RELATION_HELPER_PATTERN = /\b(total|prev_point)\s*\(\s*(['"])([^'"]+)\2\s*\)/g;
+const RELATION_HELPER_PATTERN = /\b(total|prev_point)\s*\(\s*(['"])([^'"]+)\2\s*(?=[,)])/g;
 const PATH_HELPER_PATTERN = /\bpath\s*\(\s*[^,]+,\s*(['"])([^'"]+)\1\s*\)/g;
 const PATH_RELATION_SEGMENT_PATTERN = /(?:^|\.)R:([A-Za-z_][A-Za-z0-9_]*)/g;
 const CURSOR_DEPTH_PATTERN = /\b(prev|next)(\d+)\b/g;

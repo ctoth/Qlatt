@@ -1095,8 +1095,10 @@ rules:
     kind: scalar
     select:
       relation: Segment
+      # TX is the output of ph_aloph.c, after ph_sort.c has assigned
+      # stress. Do not stress it anew from a nasal rewritten as EN.
       where: >-
-        current.phoneme != 'SIL' && current.type != 'vowel'
+        !(current.phoneme in ['SIL', 'TX']) && current.type != 'vowel'
         && !(current.phoneme in ['EL', 'EM', 'EN'])
         && has(current.word) && current.word != ''
     define:
@@ -1503,7 +1505,7 @@ rules:
         p != null && (p.type in ['vowel', 'glide', 'liquid', 'nasal']) &&
         !(p.phoneme in ['M', 'N', 'NG'])
       prev_is_stressed_vowel: >-
-        p != null && p.type == 'vowel' && (get(p, 'stress', null) == 1)
+        p != null && p.type == 'vowel' && get(p, 'stress', 0) > 0
       next_syllabic: >-
         n != null && (n.type == 'vowel' || n.phoneme in ['EL', 'EM', 'EN'])
       next_word_boundary: >-
@@ -1562,7 +1564,7 @@ rules:
         p != null && (p.type in ['vowel', 'glide', 'liquid', 'nasal']) &&
         !(p.phoneme in ['M', 'N', 'NG'])
       prev_is_stressed_vowel: >-
-        p != null && p.type == 'vowel' && (get(p, 'stress', null) == 1)
+        p != null && p.type == 'vowel' && get(p, 'stress', 0) > 0
       next_syllabic: >-
         n != null && (n.type == 'vowel' || n.phoneme in ['EL', 'EM', 'EN'])
       next_word_boundary: >-
@@ -1706,6 +1708,7 @@ rules:
       n: next
       b2: "isTrue(current, 'after_deleted_geminate') ? behind(current, 1) : behind(current, 2)"
       two_back_not_syllabic: >-
+        (p != null && p.phoneme == 'SIL' && get(p, 'punctuationSymbol', null) != null) ||
         b2 == null || !(b2.type == 'vowel' || b2.phoneme in ['EL', 'EM', 'EN'])
       next_word_boundary: >-
         n == null ? true :
@@ -1781,6 +1784,8 @@ rules:
       # the /t/, in DECtalk's input, is not syllabic.
       b3: "isTrue(p, 'after_deleted_geminate') ? behind(current, 2) : behind(current, 3)"
       two_back_not_syllabic: >-
+        (behind(current, 2) != null && behind(current, 2).phoneme == 'SIL' &&
+          get(behind(current, 2), 'punctuationSymbol', null) != null) ||
         b3 == null || !(b3.type == 'vowel' || b3.phoneme in ['EL', 'EM', 'EN'])
       after_unstressed_t: "p != null && p.phoneme == 'T' && get(p, 'stress', 0) == 0"
       before_syllabic_or_silence: >-
@@ -1836,10 +1841,7 @@ rules:
   #   }
   # FNASAL (ph_defs.h) = nasals M N NG (the same set the glottalization rule's
   # FSON2 clause names); use next.type == 'nasal'.  EN is already in the inventory
-  # (syllabic schwa+nasal).  The current phoneme between a TX and a nasal is a
-  # vowel by construction; we additionally gate on current.type == 'vowel' so the
-  # rule can only collapse a genuine vowel nucleus (faithful to the recon's
-  # "current is an unstressed vowel").
+  # (syllabic schwa+nasal). ph_aloph.c:1042-1051 also accepts a consonant.
   #
   # PRECEDENCE: this reads the PRIOR token's already-rewritten output (== TX), so
   # it must run AFTER glottalization (which produces TX) and after flapping; it is
@@ -1847,17 +1849,14 @@ rules:
   # reads last_outph).  The #ifdef HLSYN r-block between this and the dental rule
   # (L1052-1063) is compiled out and not ported.
   #
-  # Mechanism: a structural splice over the [vowel, nasal] range, replacing both
-  # with ONE syllabic EN token copied from the EN inventory target (inheriting the
-  # NASAL's word; EN is inherently unstressed so no stress is carried).  This both
-  # deletes the vowel and rewrites the nasal to EN in a single edit, matching
-  # DECtalk's `phonemes[n+1]=EN; dodelete=TRUE`.
+  # ph_aloph.c:1042-1051 deletes the unstressed phone and changes the
+  # following nasal to EN, preserving the nasal's structure flags.
   # -------------------------------------------------------------------------
   dectalk_syllabic_n_after_tx:
     kind: postlexical
     select:
       relation: Segment
-      where: "current.type == 'vowel' && !isTrue(current, 'rules_blocked')"
+      where: "!isTrue(current, 'rules_blocked')"
     define:
       p: prev
       n: next
@@ -1874,8 +1873,7 @@ rules:
       range_right: n.sync_right
       insert:
         - copy_from: next
-          copy_fields:
-            - word
+          copy_fields: *structure_word
           phoneme: "'EN'"
           type: en.type
           target: en
@@ -1884,7 +1882,7 @@ rules:
           minimumDuration: "get(en, 'minimumDuration', en.duration)"
           voiced: "get(en, 'voiced', true)"
     citations:
-      - "DECtalk 4.63 ph_aloph.c:1042-1051 (Rule 3a: after TX, an unstressed vowel (not /UW/) + nasal collapse to syllabic EN)"
+      - "DECtalk 4.63 ph_aloph.c:1042-1051 (Rule 3a: after TX, an unstressed phone except UW plus a nasal collapse to syllabic EN)"
       - "DECtalk 4.63 ph_defs.h (FNASAL nasal feature = M/N/NG)"
       - "DECtalk 4.63 p_us_rom.h us_maltar/us_inhdr (US_EN syllabic-nasal target)"
 
@@ -1999,7 +1997,7 @@ rules:
   #
   # STRESS PRESERVATION: the fused rhotic vowel inherits the ORIGINAL vowel's
   # stress.  The inventory has stressed/unstressed variants (AR1/AR0 ...), so the
-  # target name is DERIVED: fused_base + (prev.stress == 1 ? '1' : '0').  RR is the
+  # target name is DERIVED: fused_base + (prev.stress > 0 ? '1' : '0'). RR is the
   # AX (schwa) case and has no stress variant (always the reduced rhotic), so its
   # name is the bare 'RR'.  This is data-driven (a CEL lookup chain), not a
   # per-stress branch.
@@ -2033,7 +2031,7 @@ rules:
           (p.phoneme in ['AA', 'AH'] ? 'AR' :
           (p.phoneme in ['OW', 'AO'] ? 'OR' :
           (p.phoneme in ['UW', 'UH'] ? 'UR' : ''))))))
-      prev_stressed: "get(p, 'stress', null) == 1"
+      prev_stressed: "get(p, 'stress', 0) > 0"
       fused_name: >-
         fused_base == '' ? '' :
         (fused_base == 'RR' ? 'RR' :
@@ -2048,9 +2046,7 @@ rules:
       range_right: current.sync_right
       insert:
         - copy_from: prev
-          copy_fields:
-            - stress
-            - word
+          copy_fields: *structure_word
           # The phone is named without a stress digit, like every other vowel;
           # the digit only selects the inventory target.
           phoneme: fused_base

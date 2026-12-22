@@ -558,6 +558,8 @@ phases:
       - duration_floor_default
     resolve_scalars:
       - duration
+    # The onset rules sample point anchors at the vowel's left mark.
+    compute_times: true
   - name: formant
     after:
       - duration
@@ -613,6 +615,5 @@ phases:
       - duration
       - prosody
     rules: []
-    compute_times: true
     resolve_points:
       - F0Point

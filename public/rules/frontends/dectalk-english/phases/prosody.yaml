@@ -854,8 +854,7 @@ rules:
   #     end in a comma (dcommacnt 1) and [0] otherwise.
   # Measured against DECtalk: the period and the exclamation, for Paul and for
   # Betty (dectalk-us-empty-clause-v1, dectalk-us-betty-v1). The question and
-  # the comma are from the source alone: the frontend does not yet produce
-  # those two clauses from the texts that have them.
+  # comma baselines follow the same clause-type selection above.
   dectalk_empty_clause_baseline:
     kind: f0_layer
     select: *empty_clause

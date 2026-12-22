@@ -317,7 +317,7 @@ rules:
   # ==========================================================================
 
   # --------------------------------------------------------------------------
-  # Rule 12: Voiceless onset perturbation (+20% F0)
+  # Rule 12: Voiceless onset perturbation (+8% F0)
   # --------------------------------------------------------------------------
   f0_voiceless_onset_perturbation:
     kind: point
@@ -329,7 +329,7 @@ rules:
           - prev != null && prev.type in ['stop_release', 'stop_aspiration', 'fricative']
           - prev != null && voiceless(prev)
     define:
-      prev_f0: prev_point('F0Point')
+      prev_f0: prev_point('F0Point', current, 'f0_onset_perturbation')
     insert_point:
       relation: F0Point
       at: at_sync(current.sync_left)
@@ -340,7 +340,7 @@ rules:
     citations:
       - "O'Shaughnessy 1976"
       - "cf. Hombert et al. 1979 (empirical: ~8% perturbation)"
-      - "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      - "Engineering estimate: cap the perturbation at the speaker's pitch ceiling"
 
   # --------------------------------------------------------------------------
   # Rule 13: Voiced onset perturbation (-5% F0)
@@ -355,7 +355,7 @@ rules:
           - prev != null && prev.type in ['stop_closure', 'stop_release']
           - prev != null && voiced(prev)
     define:
-      prev_f0: prev_point('F0Point')
+      prev_f0: prev_point('F0Point', current, 'f0_onset_perturbation')
     insert_point:
       relation: F0Point
       at: at_sync(current.sync_left)
@@ -365,7 +365,7 @@ rules:
       tag: f0_onset_perturbation
     citations:
       - "O'Shaughnessy 1976"
-      - "Engineering estimate: clamp to speaker pitch range ceiling to prevent compounding runaway"
+      - "Engineering estimate: cap the perturbation at the speaker's pitch ceiling"
 
   # --------------------------------------------------------------------------
   # Rule 14: Continuation rise at clause boundaries

@@ -738,9 +738,12 @@ export function renderLayeredF0(
   outputLeadFrames?: number,
   /** Frames the earlier stretches of the same output ran (kernel scalars[19]). */
   elapsedFrames = 0,
+  userState?: Float64Array,
 ): Array<{ time: number; f0: number }> {
   const framePeriod = requirePositiveNumber(model.frame_period_sec, "f0_model.frame_period_sec");
-  const frameCount = Math.ceil(totalDurationSec / framePeriod) + 1;
+  // Clause durations come from integral controller frames. Keep one
+  // interpolation endpoint even when division rounds just above an integer.
+  const frameCount = (userState ? Math.round : Math.ceil)(totalDurationSec / framePeriod) + 1;
   const alpha = requireFiniteNumber(model.filter.default_alpha, "f0_model.filter.default_alpha");
   const resolvedAlpha = model.filter.alpha_param
     ? (optionalSpeakerNumber(speakerParams, model.filter.alpha_param) ?? alpha)
@@ -995,10 +998,13 @@ export function renderLayeredF0(
     new Float64Array(exports.memory.buffer, ptr, values.length).set(values);
     return { ptr, len: values.length };
   };
+  if (userState && userState.length !== 6)
+    throw new Error("DECtalk pitch state requires six fields");
   const scalarBuffer = allocate(scalars);
   const layerBuffer = allocate(layerDescriptors);
   const commandBuffer = allocate(commandDescriptors);
   const profileBuffer = allocate(profilePool);
+  const carry = userState ? allocate(Array.from(userState)) : undefined;
   const outputPtr = exports.alloc_f64(frameCount);
   try {
     const status = exports.render_f0(
@@ -1012,10 +1018,13 @@ export function renderLayeredF0(
       profilePool.length,
       outputPtr,
       frameCount,
+      carry?.ptr ?? 0,
     );
     if (status !== RENDER_OK) {
       throw new Error(`E_HRG_LOWER_F0_RENDER: ${describeRenderStatus(status)}`);
     }
+    if (carry && userState)
+      userState.set(new Float64Array(exports.memory.buffer, carry.ptr, carry.len));
     const values = new Float64Array(new Float64Array(exports.memory.buffer, outputPtr, frameCount));
     return Array.from(values, (f0, index) => ({
       time: index * framePeriod,
@@ -1023,6 +1032,7 @@ export function renderLayeredF0(
     }));
   } finally {
     if (scalarBuffer.ptr) exports.dealloc_f64(scalarBuffer.ptr, scalarBuffer.len);
+    if (carry) exports.dealloc_f64(carry.ptr, carry.len);
     if (layerBuffer.ptr) exports.dealloc_f64(layerBuffer.ptr, layerBuffer.len);
     if (commandBuffer.ptr) exports.dealloc_f64(commandBuffer.ptr, commandBuffer.len);
     if (profileBuffer.ptr) exports.dealloc_f64(profileBuffer.ptr, profileBuffer.len);
@@ -2144,6 +2154,15 @@ export function lowerToFrames(
     );
   }
 
+  // Point anchors are relative to the first segment. Hold the origin
+  // through the lead-in, then sample the contour on the output clock.
+  if (initialSilenceMs > 0 && f0Points[0]) {
+    f0Points = [
+      f0Points[0],
+      ...f0Points.map((point) => ({ ...point, timeMs: point.timeMs + initialSilenceMs })),
+    ];
+  }
+
   const phraseCommands = utterance.getRelation("PhraseCommand")?.listItems() ?? [];
   const tiltEvents = utterance.getRelation("Tilt")?.listItems() ?? [];
   const f0ControlItems = [...phraseCommands, ...tiltEvents];
@@ -2292,7 +2311,9 @@ export function lowerToFrames(
         clauses[owner]?.members.push(index);
       }
       const output: Array<{ time: number; f0: number }> = [];
-      let elapsedControllerFrames = 0;
+      // Ph_drwt02.c:1597-1645 carries the six user-target fields across clauses.
+      const userState = new Float64Array(6);
+      let flutterFrames = 0;
       clauses.forEach((clause, clauseIndex) => {
         const anchors: Array<{ acousticTime: number; controllerTime: number }> = [];
         let clauseFrames = 0;
@@ -2334,9 +2355,13 @@ export function lowerToFrames(
           clauseFrames * framePeriod,
           scope?.speakerParams ?? context.speakerParams,
           clauseIndex === 0 ? undefined : 0,
-          elapsedControllerFrames,
+          flutterFrames,
+          userState,
         );
-        elapsedControllerFrames += clauseFrames;
+        // Ph_drwt02.c:2258-2298 advances flutter only below SINGING.
+        if (!clauseCommands.some((c) => f0Model.layers[c.layer]?.type === "dectalk_user_target")) {
+          flutterFrames += clauseFrames;
+        }
         const isLast = clauseIndex === clauses.length - 1;
         const keep = isLast
           ? frames.length

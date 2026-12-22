@@ -1176,18 +1176,17 @@ phases:
       - dectalk_clause_break
       - dectalk_clause_break_place
       - dectalk_clause_break_comma
-      # ph_sort.c:1313-1329: looked up on the symbols as they come in, before
-      # any rule below changes a phone or its stress.
-      - dectalk_duration_dictionary
       # ph_sort.c:1055-1110, ahead of the stress rules: a dropped
       # prepositional-phrase start gives its word primary stress.
       - dectalk_pp_start_state
       - dectalk_pp_dropped_stress
-      - dectalk_pp_dropped_unreduce
       - dectalk_phrase_start_follows
       # ph_sort.c structure-word fields that the allophone rules below read.
       - dectalk_breath_group_primary_stress
       - dectalk_exclamation_emphasis
+      # ph_sort.c:1313-1329 looks up the stressed key before phone rewrites.
+      - dectalk_duration_dictionary
+      - dectalk_pp_dropped_unreduce
       # After both: DECtalk's promotion adds to whatever stress the vowel has.
       - dectalk_clause_verb_summary
       - dectalk_helper_verb_class_start
@@ -1226,7 +1225,6 @@ phases:
       - dectalk_insert_voiceless_stop_release_and_aspiration
       - dectalk_insert_voiced_stop_dummy_vowel
       - dectalk_insert_voiced_stop_release
-      - dectalk_insert_voiced_stop_release_final
       - dectalk_weaken_interdental_frication
       - dectalk_add_voiced_fricative_soft_voicing_onset
       - dectalk_add_voiceless_fricative_breathy_onset

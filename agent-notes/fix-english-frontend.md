@@ -9,14 +9,14 @@
 - [x] Fix #501 inactive syllable members | Evidence: annotation-syllable-cluster.test.ts checked the counts and shortening decisions.
 - [x] Fix #503 stop deletion | Evidence: Last week and Old man lose their clustered stop and both vowel controls keep it.
 - [x] Fix #504 glottalization | Evidence: country, industry and entry retained releases and atlas still glottalized.
-- [ ] Push and open a linked PR
+- [x] Push and open a linked PR | Evidence: GitHub lists all ten closing references on https://github.com/ctoth/Qlatt/pull/542.
 - [ ] Follow CI through completion
 
 # Goal
 Fix ten open English frontend issues and submit the changes for review.
 
 ## State
-All ten reports reproduced against master in 62 failing cases. All 218 tests in seven targeted files now pass with eight updated track snapshots.
+All ten reports reproduced against master in 62 failing cases. All 218 tests in seven targeted files passed with eight updated track snapshots. The two files with stronger controls then passed all 132 tests, including a fully unsupported word and the exact GS position before L in atlas.
 
 ## Decisions and why
 Use one branch because the reports share recognition, graph and timing behavior.
@@ -27,4 +27,4 @@ An empty splice needs to close the interval by moving the surviving boundary. Th
 Active vowel counts and the earlier nucleus budget change 19 of 20 phrases in each of the ordinary and fast corpora. Maximum absolute time changes were 169 and 143 ms. Six default pitch traces and the eight Qlatt tone tracks changed. The four DECtalk tone tracks held.
 
 ## Next step
-Publish and follow CI.
+Follow CI and resolve any failures.

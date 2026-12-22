@@ -44,6 +44,18 @@ describe.each(["qlatt-english", "qlatt-beauty"])("%s source readings", (frontend
     expect(normalizeText(text, spec)).toBe(expected);
   });
 
+  it("names the loss when the entire input is unsupported", () => {
+    const diagnostics = createDiagnostics();
+    textToKlattTrackDetailed("привет", undefined, undefined, { frontendId, diagnostics });
+    const warnings = diagnostics
+      .getEntries()
+      .filter((entry) => entry.code === "NORMALIZATION_UNSUPPORTED_CHARACTER");
+    expect(warnings).toHaveLength(6);
+    for (const [index, character] of [..."привет"].entries()) {
+      expect(warnings[index].message).toContain(character);
+    }
+  });
+
   it("reports each unsupported character at its original UTF-16 offset", () => {
     const diagnostics = createDiagnostics();
     textToKlattTrackDetailed("ß5 привет🧩☃", undefined, undefined, { frontendId, diagnostics });

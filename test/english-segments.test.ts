@@ -39,7 +39,9 @@ describe("English postlexical stops", () => {
     expect(segments).not.toContainEqual("T");
   });
   it("glottalizes coda T in atlas", () => {
-    expect(phones("atlas")).toContain("GS");
+    const segments = phones("atlas");
+    expect(segments[segments.indexOf("L") - 1]).toBe("GS");
+    expect(segments).not.toContain("T_CL");
   });
 });
 

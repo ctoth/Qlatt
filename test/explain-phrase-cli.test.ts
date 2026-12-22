@@ -529,7 +529,7 @@ describe("explain phrase cli", () => {
     expect(span).toMatchObject({
       resource: lookup.vocabularyLookup!.resource,
       path: ["maps", "tn_abbreviations", "dr."],
-      line: 7,
+      line: 19,
       column: 10,
     });
     expect(span.resource).toMatch(/normalization\/lexical.yaml$/);

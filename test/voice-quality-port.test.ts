@@ -11,17 +11,19 @@ const experiments = ["klatt80-baseline", "qlatt-beauty"];
 // changes the "hello world" frontend track under every render here (syllable
 // roles and cluster positions of expanded stops); the DSP is untouched. See
 // docs/splice-tree-golden-review.md.
+// #500 and #501 change only the ER duration in "hello world" (English
+// 114 to 139 ms, Beauty 103 to 120 ms). Recaptured with the pinned CI engine.
 const defaultHashes: Record<string, string> = {
   // #54: cited accent/phrase effort; the zero-effort control below preserves #64.
-  "klatt80-baseline": "dc4267df2e04ed72dd913376950ed60474190648f740f00fa3c7bef647b49c83",
+  "klatt80-baseline": "8470d534059e2e326787bae81d0f0e958f46853b2c225345066b11d3e115cc54",
   // #53: beauty requests jitter=0.25, now percent CV (Schoentgen Model II).
-  "qlatt-beauty": "0283229b7e8c184204d7e291291dd6fb94e637c6d76f6e5ca2ab33c027c37657",
+  "qlatt-beauty": "a1db1c1b85c04ba490378d28e213f50f04cb72d0cae195ea05886ec5b7e9fcd3",
 };
 // Captured with jitter explicitly disabled on unchanged #53 base 32c63af5.
 const zeroJitterHashes: Record<string, string> = {
   // #54: default effort contour, with jitter disabled.
-  "klatt80-baseline": "dc4267df2e04ed72dd913376950ed60474190648f740f00fa3c7bef647b49c83",
-  "qlatt-beauty": "126a70c64febbc8da37d128903bc33d73ce492d44050b6981f5bad3f3099360b",
+  "klatt80-baseline": defaultHashes["klatt80-baseline"],
+  "qlatt-beauty": "08dcd7f6210fd2f24ca4b6a8ae1c1b1450f66e23773785487a3f573269c43faa",
 };
 const frontend = (experiment: string) =>
   experiment === "qlatt-beauty" ? "qlatt-beauty" : "qlatt-english";
@@ -65,7 +67,7 @@ describe.each(experiments)("%s Klatt 1990 voice quality", (experimentId) => {
     const output = await render(experimentId, { effort: 0, jitter: 0 });
     expect(hash(output.samples)).toBe(
       experimentId === "klatt80-baseline"
-        ? "f7cd7eff1b1d5421569b12011d92cb71c9dfe8ca64349f365f8a1490966d05d6"
+        ? "32d89ce6e24ef26a974d610ec312f27c16a7f8612176f02b4a5942e589f4d09e"
         : zeroJitterHashes[experimentId],
     );
   }, 30000);

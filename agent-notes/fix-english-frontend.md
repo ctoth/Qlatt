@@ -27,4 +27,4 @@ An empty splice needs to close the interval by moving the surviving boundary. Th
 Active vowel counts and the earlier nucleus budget change 19 of 20 phrases in each of the ordinary and fast corpora. Maximum absolute time changes were 169 and 143 ms. Six default pitch traces and the eight Qlatt tone tracks changed. The four DECtalk tone tracks held.
 
 ## Next step
-Follow CI and resolve any failures.
+Follow CI after updating the native CEL contract, the source position for doctor, the No. abbreviation control and seeded audio expectations. The two CI renders agreed for all six cases. A comparison with master showed that only ER in world changed duration, from 114 to 139 ms in English and 103 to 120 ms in Beauty.

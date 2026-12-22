@@ -76,9 +76,8 @@ functions:
   tn_clean_text:
     params: [text]
     body: >-
-      regexReplace(regexReplace(regexReplace(regexReplace(regexReplace(regexReplace(
-        lower(text), maps.tn_lexical_policy.apostrophe_quotes, "'", 'g'),
-        maps.tn_lexical_policy.double_quotes, '"', 'g'),
+      regexReplace(regexReplace(regexReplace(regexReplace(regexReplace(
+        lower(text), maps.tn_lexical_policy.double_quotes, '"', 'g'),
         maps.tn_lexical_policy.ellipsis, '...', 'g'),
         get(maps.tn_recognition_policy, 'lexical_apostrophe',
           maps.tn_lexical_policy.lexical_apostrophe), '\uE000', 'g'),
@@ -693,11 +692,15 @@ rules:
       relation: Normalization
       where: "current.outputType == 'source' && current.kind in ['', 'word']"
     define:
+      # Each quote here replaces one UTF-16 code unit, so offsets still refer
+      # to the source when folding warns about a later unsupported character.
+      quoted: >-
+        regexReplace(current.text, maps.tn_lexical_policy.apostrophe_quotes, "'", 'g')
       spelling: >-
         get(maps.tn_recognition_policy, 'fold_letters', 'no') == 'yes'
-          ? foldSource(current.text, current.sourceStart, maps.tn_letter_folds,
+          ? foldSource(quoted, current.sourceStart, maps.tn_letter_folds,
               maps.tn_lexical_policy.unlisted, transcription.punctuation_tokens)
-          : current.text
+          : quoted
     expand_text:
       allowed_types: [request]
       tag: normalization_lexical

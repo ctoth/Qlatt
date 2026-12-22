@@ -44,6 +44,17 @@ describe.each(["qlatt-english", "qlatt-beauty"])("%s source readings", (frontend
     expect(normalizeText(text, spec)).toBe(expected);
   });
 
+  it("keeps a curly apostrophe without reporting a lost character", () => {
+    const diagnostics = createDiagnostics();
+    textToKlattTrackDetailed("I can’t.", undefined, undefined, { frontendId, diagnostics });
+    expect(normalizeText("I can’t.", spec)).toBe("i can't .");
+    expect(
+      diagnostics
+        .getEntries()
+        .filter((entry) => entry.code === "NORMALIZATION_UNSUPPORTED_CHARACTER"),
+    ).toEqual([]);
+  });
+
   it("names the loss when the entire input is unsupported", () => {
     const diagnostics = createDiagnostics();
     textToKlattTrackDetailed("привет", undefined, undefined, { frontendId, diagnostics });

@@ -16,6 +16,10 @@ primitives:
     description: "DECtalk 4.63 VTM thread: PH packet words and a speaker definition in, audio out. One frame per 71/11025 s while `run` is high; 11025 Hz samples are DECtalk's exactly, then resampled to the context rate (crates/dectalk-vtm/src/backend.rs, resample.rs). No inputs. Latency: 2 samples at 11025 Hz, 2 + ceil(16 * rate / 11025) samples otherwise."
     worklet: "dectalk-vtm-processor.js"
     wasm: "dectalk-vtm.wasm"
+    options:
+      fricationGainLimit:
+        type: int
+        description: "Highest allowed frication index after speaker adjustment. Must fit the VTM amplitude table."
     params:
       # Frame clock (not DECtalk words; crates/dectalk-vtm/src/backend.rs).
       run:

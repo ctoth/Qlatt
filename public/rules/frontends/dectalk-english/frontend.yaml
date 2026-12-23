@@ -386,8 +386,27 @@ f0_model:
     - "Fujisaki (command-response model: additive phrase + accent layers)"
     - "Klatt 1982 (hat-pattern: baseline + hat + stress + segmental)"
     - "Rabiner 1968 (three-component: archetypal + stress + consonant)"
+    - "DECtalk 4.63 PH/Ph_inton2.c:484-496,809-819,1659-1671 and PH/Ph_drwt02.c:1597-1645,2125-2145,2258-2330,4144-4168"
+  # Ph_inton2.c restarts at each opening pause. tcumdur omits the
+  # terminal pause and uncounted phones. The controller still runs them.
+  controller:
+    layer: segmental
+    clause_start_tag: f0_segmental_initial_silence
+    timed_layers: [hat, stress, user_target]
+    profile_exclude_tags: [f0_segmental_terminal_silence, f0_segmental_uncounted_phone]
+    anchor_exclude_tags: [f0_segmental_terminal_silence]
+  # ph_claus.c packet loop discards the first controller cell once.
+  output_lead_frames: 1
+  # Ph_drwt02.c:2258-2298, two cosine phases accumulated across spoken clauses.
+  flutter:
+    phase_steps: [131, 79]
+    gain_q14: 700
+    scope: utterance
+    pause_on_layers: [user_target]
   filter:
     type: lowpass_2pole_coefficient
+    # Ph_drwt02.c:4144-4168 stores the input and both pole sums in signed shorts.
+    word_bits: 16
     # DECtalk 4.63 Ph_drwt02.c filter_commands() cascades two first-order poles
     # using the speaker's native F0 smoothing coefficient, normalized to [0, 1].
     alpha_param: f0_lp_filter_alpha
@@ -411,7 +430,15 @@ f0_model:
     # [voiceless, plosive, stressed]. The Rust kernel reproduces pht0draw() and
     # filter_seg_commands() in signed Q14 arithmetic.
     segmental:
-      type: dectalk_segmental
+      type: segmental
+      # Ph_drwt02.c:245, 2090-2145, 2206 and filter_seg_commands().
+      response:
+        pole_q14: 3000
+        retention_q14: 16064
+        delay_frames: 3
+        voiceless_hold_frames: 1
+        plosive_hold_frames: 3
+        stressed_plosive_hold_frames: 5
       # Fixed f0-filters ABI; the trailing glottal-gesture flag is optional.
       profile_roles: [voiceless, plosive, stressed, glottal_gesture]
       required_profile_count: 3
@@ -445,7 +472,9 @@ f0_model:
     # Hz * 10; its first flag says the target is a note to sing (the rule is
     # dectalk_user_pitch_command in prosody.yaml).
     user_target:
-      type: dectalk_user_target
+      type: linear_target
+      # Ph_drwt02.c:1597-1645 resets the line and vibrato only at hard initialization.
+      state_scope: utterance
       # 2325-2328: a sung clause's F0 is frac4mul(f0prime, 4190), "change
       # from middle C = 256 Hz to A = 440 Hz".
       note_scale: 4190
@@ -495,12 +524,15 @@ f0_model:
     pivot: 1300
     # DECtalk frac4mul(x,y) = (x*y) >> 12 = (x*y) / 4096.
     divisor: 4096
+    arithmetic: q12
     # DECtalk stores F0 internally as Hz*10; divide by 10 for output Hz.
     output_scale: 0.1
   # Final clamp on the rendered F0 contour.
   # Min: creaky-voice floor (Klatt 1990).
   # DECtalk 4.63 PH/Ph_drwt02.c:243 sets HIGHEST_F0 in tenths of Hz.
   output_clamp:
+    # Ph_drwt02.c:2315-2329 bounds the pitch before concert tuning.
+    note_stage: before_scale
     min_hz: 50
     max_hz: 512.1
 parameters:

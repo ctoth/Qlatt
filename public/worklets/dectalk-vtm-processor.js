@@ -303,6 +303,11 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
         }
         else {
             code = wasm.dectalk_backend_frame(this.state, this.packetPtr, VOICE_PARS, langCurr, volAtt);
+            if (code === FRAME_SAMPLES && !this.repeats.has("frication_gain_clamped")) {
+                const requested = wasm.dectalk_backend_clipped_frication_gain(this.state);
+                if (requested)
+                    this.diagnoseOnce("warn", "frication_gain_clamped", "Frication gain limited to the last amplitude table entry", { requested });
+            }
             if (code !== FRAME_SAMPLES) {
                 const [fault, text] = FAULTS[code] ?? ["unknown", `code ${code}`];
                 this.diagnoseOnce("error", `frame_fault.${fault}`, `Frame fault: ${text}; the frame is silent`, {

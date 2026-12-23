@@ -215,7 +215,7 @@ shared-before-variety ordering. It does not introduce per-rule merging.
 | `dectalk-english` | `dectalk-english` / `dectalk-english`, `dectalk-vtm` | `qlatt-english`, `english`; both own pairs, VTM default. |
 | `qlatt-beauty` | `qlatt-beauty` / `qlatt-beauty` | `qlatt-english`, `english`; its own pair/default. |
 | `klsyn88` | none / `klsyn88` | `qlatt-english`; external pair target, currently rejected by vocabulary checks. |
-| `stevens91` | none / `stevens91` | `qlatt-english`; inherited baseline and external pair target, preparation currently rejects invalid inherited definitions. |
+| `stevens91` | none / `stevens91` | Inherits the baseline backend. No declared frontend pair. |
 | `laine88` | none / `laine88` | `qlatt-english`; inherited baseline and external English frontend pair. |
 | `steinecke95` | none / `steinecke95` | `qlatt-english`; inherited baseline and external English frontend pair. |
 | `english` (language owner) | no synthesizer entries | Shared linguistic resources under the adopted language boundary; not an eighth synthesizer. |

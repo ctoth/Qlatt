@@ -105,14 +105,10 @@ describe("dectalk-english speaking rate", () => {
     expect(result.decision?.reason).toContain("policy.timing.speaking_rate_wpm = 50");
   });
 
-  it("outside the rates whose rules are all ported, it warns", () => {
-    // 50 to 349: every rate-dependent rule this frontend can reach is ported.
-    for (const wpm of [50, 99, 100, 300, 349]) {
+  it("recognizes the ported glottal speed rule at and above 350 wpm", () => {
+    for (const wpm of [50, 99, 100, 300, 349, 350, 550]) {
       expect(speak(wpm / 180).rateCodes, String(wpm)).toEqual([]);
     }
-    // 350 and above: the glottal area's forced speed (ph_draw.c:4069-4072) is not.
-    expect(speak(350 / 180).rateCodes).toEqual(["W_RATE_RULES_NOT_PORTED"]);
-    expect(speak(550 / 180).rateCodes).toEqual(["W_RATE_RULES_NOT_PORTED"]);
   });
 
   it("every allophone lasts a whole number of frames at any rate", () => {

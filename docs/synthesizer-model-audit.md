@@ -35,7 +35,7 @@ establish acoustic compatibility or an implementation's historical ancestry.
 | --- | --- | --- |
 | klatt80-baseline | Extended Klatt-family implementation | Separate original behavior from later features |
 | klsyn88 | Reference-inspired implementation with later LF branch | Date and verify each additional source/control |
-| stevens91 | Approximate HL mapping; currently rejected configuration | Resolve inherited definitions from intended topology |
+| stevens91 | Approximate HL mapping, cascade-only higher formants | Verify the optional aerodynamic model separately |
 | laine88 | Four-zero HPC variant on the inherited baseline | Bound fidelity beyond the verified worked example |
 | steinecke95 | Two-mass-source/tract hybrid | Complete source and coupling equation audit |
 | dectalk-english | DECtalk frontend to Klatt-family acoustic adaptation | Explicit control-by-control adapter coverage |

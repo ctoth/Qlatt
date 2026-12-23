@@ -43,7 +43,6 @@ rules:
     define:
       phoneme: current.phoneme
       ref: "(next == null || next.phoneme == 'SIL') ? prev : next"
-      ref_phoneme: "ref == null ? '' : ref.phoneme"
       ref_is_obstruent: >-
         ref != null &&
         ref.type in ['fricative', 'affricate', 'stop_closure', 'stop_release', 'stop_aspiration']
@@ -53,7 +52,7 @@ rules:
         isTrue(ref, 'front')
       ref_is_back_rounded: >-
         ref != null &&
-        ref_phoneme in ['AO0', 'AO1', 'OW0', 'OW1', 'OY0', 'OY1', 'UH0', 'UH1', 'UW0', 'UW1', 'OR0', 'OR1', 'UR0', 'UR1', 'W']
+        isTrue(ref, 'is_back_rounded')
       following_class: >-
         ref_is_obstruent ? 'obstruent' :
         (ref_is_back_rounded ? 'back_rounded' :

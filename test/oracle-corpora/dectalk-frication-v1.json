@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "v1",
+  "corpusId": "dectalk-frication-v1",
+  "description": "In-range control for frication gain (#540).",
+  "defaults": { "voiceId": "paul", "rate": 180, "sampleRate": 11025, "frontendId": "dectalk-english", "transitionMs": 30 },
+  "entries": [
+    { "id": "gf-80", "text": "[:dv gf 80] She sat down.", "group": "frication" }
+  ]
+}

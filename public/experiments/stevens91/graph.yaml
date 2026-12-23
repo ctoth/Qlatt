@@ -141,7 +141,7 @@ nodes:
     type: lf-source
     params:
       f0: { bind: F0 }
-      rd: { bind: Rd }
+      rd: { bind: effectiveRd }
       lfMode: { bind: lfMode }
 
   impulseSource:
@@ -149,7 +149,7 @@ nodes:
     params:
       f0: { bind: F0 }
       gain: 1.0
-      openPhaseRatio: { bind: openPhaseRatio }
+      openPhaseRatio: { bind: impulseOpenPhase }
 
   noiseSource:
     type: noise-source
@@ -203,14 +203,14 @@ nodes:
     type: edge-detector
     params:
       threshold: 49.0
-      input: { bind: AF }
+      input: { bind: afStep }
 
   # Edge detector for AH (aspiration amplitude)
   ahEdgeDetector:
     type: edge-detector
     params:
       threshold: 49.0
-      input: { bind: AH }
+      input: { bind: ahStep }
 
   # Sum triggers (OR gate - either AF or AH trigger fires the envelope)
   plstepTriggerSum:
@@ -386,7 +386,7 @@ nodes:
       bypassAtZero: true
     params:
       frequency: { bind: FNZ }
-      bandwidth: { bind: BNZ }
+      bandwidth: { bind: nasalCoreBnz }
 
   # Nasal resonator (pole)
   np:
@@ -395,7 +395,7 @@ nodes:
       bypassAtZero: true
     params:
       frequency: { bind: FNP }
-      bandwidth: { bind: BNP }
+      bandwidth: { bind: nasalCoreBnp }
 
   # Parallel nasal resonator
   parallelNasal:
@@ -404,7 +404,7 @@ nodes:
       bypassAtZero: true
     params:
       frequency: { bind: FNP }
-      bandwidth: { bind: BNP }
+      bandwidth: { bind: nasalCoreBnp }
 
   parallelNasalGain:
     type: gain

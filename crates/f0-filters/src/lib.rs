@@ -223,9 +223,12 @@ fn one_pole_lowpass(input: f64, y: &mut f64, alpha: f64) -> f64 {
 fn coefficient_2pole_lowpass(input: f64, y1: &mut i32, y2: &mut i32, alpha: f64) -> f64 {
     let coefficient = (alpha * 16384.0).round() as i32;
     let complement = 16384 - coefficient;
-    let first = q14_multiply(coefficient << 3, input as i32) + q14_multiply(complement, *y1);
+    // Ph_drwt02.c:4144-4168 stores both sums and f0in as signed shorts.
+    let first = (q14_multiply(coefficient << 3, input as i32 as i16 as i32)
+        + q14_multiply(complement, *y1 as i16 as i32)) as i16 as i32;
     *y1 = first;
-    let second = q14_multiply(coefficient, first) + q14_multiply(complement, *y2);
+    let second = (q14_multiply(coefficient, first)
+        + q14_multiply(complement, *y2 as i16 as i32)) as i16 as i32;
     *y2 = second;
     (second >> 3) as f64
 }
@@ -557,7 +560,14 @@ fn render_with_lead(
     output_phase_lead: usize,
     elapsed_frames: usize,
 ) {
-    render_with_options(inp, out, output_phase_lead, elapsed_frames, &DectalkOptions::default());
+    render_with_options(
+        inp,
+        out,
+        output_phase_lead,
+        elapsed_frames,
+        &DectalkOptions::default(),
+        None,
+    );
 }
 
 /// `render_with_lead` with the DECtalk renderer's settable numbers.
@@ -567,6 +577,7 @@ fn render_with_options(
     output_phase_lead: usize,
     elapsed_frames: usize,
     options: &DectalkOptions,
+    carry: Option<&mut [f64; 6]>,
 ) {
     let mut filter_state = IIRFilterState::default();
     let mut one_pole_y = 0.0f64;
@@ -628,18 +639,19 @@ fn render_with_options(
     });
     let allophone_layer =
         (0..n_layers).find(|&li| inp.layers[li].layer_type == LAYER_DECTALK_SEGMENTAL);
-    // Where a clause's first frame finds F0: pht0draw()'s start of a clause
-    // sets f0 to the baseline's first value (Ph_drwt02.c:1787), and leaves
-    // f0start, which the line is drawn from, at the 0 it has had since
-    // start-up (1643). So a command taken in the first frame starts its line
-    // at the baseline, and without one the first frame puts F0 at 0.
-    // Measured on both: "[m<100,180>uw...]" has 148, 164, 180 Hz in its
-    // first packets, "[m<100>uw<400,140>...]" the lowest F0 until the line
-    // from 0 has risen past it.
+    // Ph_drwt02.c:1597-1645 initializes the line and vibrato only at
+    // startup. Each clause resets f0 alone to its first baseline (1787).
+    let saved = carry.as_deref().copied().unwrap_or_default();
     let mut user_state = DectalkUserTargetState {
         f0: inp.init_total as i32,
-        ..DectalkUserTargetState::default()
+        f0start: saved[0] as i32,
+        newnote: saved[1] as i32,
+        delnote: saved[2] as i32,
+        delcum: saved[3] as i32,
+        vibrato: saved[4] != 0.0,
+        timecosvib: saved[5] as i32,
     };
+    let mut carry = carry;
     // f0mode is one for the clause (ph_sort.c:1657-1728): every command
     // carries it as its second flag. The first flag is the command's own:
     // whether its number is a note (set_user_target tests the number, 3976,
@@ -911,7 +923,24 @@ fn render_with_options(
             }
             f0_hz = f0prime as f64 * inp.scale_output;
         }
-        f0_hz = inp.min_hz.max(inp.max_hz.min(f0_hz));
+        // Ph_drwt02.c:2315-2329 clamps before converting to concert pitch.
+        if !user_sings {
+            f0_hz = inp.min_hz.max(inp.max_hz.min(f0_hz));
+        }
+        // Extra endpoint samples are interpolation support, not part of
+        // the controller clock passed on to the next clause.
+        if frame + 2 == inp.num_frames {
+            if let Some(state) = carry.take() {
+                *state = [
+                    user_state.f0start as f64,
+                    user_state.newnote as f64,
+                    user_state.delnote as f64,
+                    user_state.delcum as f64,
+                    u8::from(user_state.vibrato) as f64,
+                    user_state.timecosvib as f64,
+                ];
+            }
+        }
         if frame >= output_phase_lead {
             out[frame - output_phase_lead] = f0_hz;
         }
@@ -1031,7 +1060,8 @@ pub const RENDER_ERR_PHASE_RANGE: i32 = -6;
 ///
 /// # Safety
 /// All pointers must reference valid f64 buffers of the indicated lengths,
-/// allocated in this module's linear memory.
+/// allocated in this module's linear memory. The optional carry pointer
+/// references six independent, writable f64s, initially zero per utterance.
 #[no_mangle]
 #[allow(clippy::missing_safety_doc)]
 pub unsafe extern "C" fn render_f0(
@@ -1045,6 +1075,7 @@ pub unsafe extern "C" fn render_f0(
     n_profiles: usize,
     out_ptr: *mut f64,
     num_frames: usize,
+    carry: *mut [f64; 6],
 ) -> i32 {
     if scalars_ptr.is_null() || scalars_len < 16 {
         return RENDER_ERR_SCALARS;
@@ -1202,7 +1233,7 @@ pub unsafe extern "C" fn render_f0(
     {
         return RENDER_ERR_PHASE_RANGE;
     }
-    render_with_options(&inputs, out, lead, elapsed, &options);
+    render_with_options(&inputs, out, lead, elapsed, &options, carry.as_mut());
     RENDER_OK
 }
 
@@ -2090,6 +2121,7 @@ mod tests {
                 n_profiles,
                 out.as_mut_ptr(),
                 num_frames,
+                core::ptr::null_mut(),
             )
         };
         (status, out)
@@ -2694,6 +2726,7 @@ mod tests {
                 0,
                 core::ptr::null_mut(), // null out
                 4,
+                core::ptr::null_mut(),
             )
         };
         assert_eq!(status, RENDER_ERR_OUT);
@@ -2716,6 +2749,7 @@ mod tests {
                 0,
                 out.as_mut_ptr(),
                 4,
+                core::ptr::null_mut(),
             )
         };
         assert_eq!(status, RENDER_ERR_BUFFER);
@@ -2762,6 +2796,7 @@ mod tests {
                 0,
                 out.as_mut_ptr(),
                 4,
+                core::ptr::null_mut(),
             )
         };
         assert_eq!(status, RENDER_ERR_CMD_RANGE);

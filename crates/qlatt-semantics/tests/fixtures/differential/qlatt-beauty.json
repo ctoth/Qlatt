@@ -1139,6 +1139,13 @@
    "plstepBurstOffsetDb": 75
   },
   "realize": {
+   "afStep": {
+    "expr": "AF",
+    "deps": [
+     "AF"
+    ],
+    "step": true
+   },
    "trachealCoincident": {
     "expr": "(FTP == FTZ && BTP == BTZ) ? 1.0 : 0.0",
     "deps": [
@@ -1645,50 +1652,47 @@
     ],
     "description": "PLSTEP burst amplitude from Klatt 80 PARCOE.FOR"
    },
-   "hfBandBase": {
-    "expr": "dbToLinear(GO + AV + ndbScale.AV)",
-    "deps": [
-     "GO",
-     "AV"
-    ],
+   "hfBandReference": {
+    "expr": "dbToLinear(47.0 + 60.0 + ndbScale.AV)",
+    "deps": [],
     "description": "Voiced reference level for the HF air shelf (engineering estimate; Monson 2012/2014 calibration target)."
    },
    "hf7Gain": {
-    "expr": "hfBandBase * brilliance * 9.0",
+    "expr": "hfBandReference * brilliance * 9.0",
     "deps": [
-     "hfBandBase",
+     "hfBandReference",
      "brilliance"
     ],
     "description": "HF air formant 7 (~7 kHz) make-up gain. -16 dB octave target, naturalness floor (Monson 2014)."
    },
    "hf9Gain": {
-    "expr": "hfBandBase * brilliance * 8.0",
+    "expr": "hfBandReference * brilliance * 8.0",
     "deps": [
-     "hfBandBase",
+     "hfBandReference",
      "brilliance"
     ],
     "description": "HF air formant 9 (~9 kHz) make-up gain (-18 dB, female gender onset)."
    },
    "hf11Gain": {
-    "expr": "hfBandBase * brilliance * 7.0",
+    "expr": "hfBandReference * brilliance * 7.0",
     "deps": [
-     "hfBandBase",
+     "hfBandReference",
      "brilliance"
     ],
     "description": "HF air formant 11 (~11 kHz) make-up gain (-20 dB, singer's 2nd-formant region)."
    },
    "hf13Gain": {
-    "expr": "hfBandBase * brilliance * 6.0",
+    "expr": "hfBandReference * brilliance * 6.0",
     "deps": [
-     "hfBandBase",
+     "hfBandReference",
      "brilliance"
     ],
     "description": "HF air formant 13 (~13 kHz) make-up gain (-22 dB, non-sibilant tail)."
    },
    "hf16Gain": {
-    "expr": "hfBandBase * brilliance * 5.5",
+    "expr": "hfBandReference * brilliance * 5.5",
     "deps": [
-     "hfBandBase",
+     "hfBandReference",
      "brilliance"
     ],
     "description": "HF air formant 16 (~16 kHz) make-up gain (-24 dB, 16-kHz-octave female sparkle cue)."
@@ -2048,364 +2052,369 @@
    "line": 4,
    "column": 1
   },
+  "/realize/afStep": {
+   "resource": "/experiments/qlatt-beauty/semantics.yaml",
+   "line": 651,
+   "column": 11
+  },
   "/realize/trachealCoincident": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 652,
+   "line": 654,
    "column": 5
   },
   "/realize/trachealZeroFreq": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 655,
+   "line": 657,
    "column": 5
   },
   "/realize/trachealPoleFreq": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 658,
+   "line": 660,
    "column": 5
   },
   "/realize/pitchSyncF1Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 662,
+   "line": 664,
    "column": 5
   },
   "/realize/standardF1Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 666,
+   "line": 668,
    "column": 5
   },
   "/realize/pitchSyncOQ": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 671,
+   "line": 673,
    "column": 5
   },
   "/realize/pitchSyncSource": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 675,
+   "line": 677,
    "column": 5
   },
   "/realize/F7": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 695,
+   "line": 697,
    "column": 5
   },
   "/realize/F8": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 699,
+   "line": 701,
    "column": 5
   },
   "/realize/F9": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 703,
+   "line": 705,
    "column": 5
   },
   "/realize/F10": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 707,
+   "line": 709,
    "column": 5
   },
   "/realize/B7": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 713,
+   "line": 715,
    "column": 5
   },
   "/realize/B8": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 717,
+   "line": 719,
    "column": 5
   },
   "/realize/B9": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 721,
+   "line": 723,
    "column": 5
   },
   "/realize/B10": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 725,
+   "line": 727,
    "column": 5
   },
   "/realize/effectiveRd": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 757,
+   "line": 759,
    "column": 5
   },
   "/realize/rdDerivedOpenQuotientPct": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 765,
+   "line": 767,
    "column": 5
   },
   "/realize/glottalModOQ": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 781,
+   "line": 783,
    "column": 5
   },
   "/realize/Ra": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 786,
+   "line": 788,
    "column": 5
   },
   "/realize/RaRef": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 791,
+   "line": 793,
    "column": 5
   },
   "/realize/nasalCouplingClamped": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 797,
+   "line": 799,
    "column": 5
   },
   "/realize/nasalLegacyParamUsed": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 802,
+   "line": 804,
    "column": 5
   },
   "/realize/nasalVowelDerivedPoleTargetHz": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 807,
+   "line": 809,
    "column": 5
   },
   "/realize/nasalCoreFnpTarget": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 812,
+   "line": 814,
    "column": 5
   },
   "/realize/nasalCoreFnp": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 817,
+   "line": 819,
    "column": 5
   },
   "/realize/nasalCoreBnp": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 822,
+   "line": 824,
    "column": 5
   },
   "/realize/nasalCoreBnz": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 827,
+   "line": 829,
    "column": 5
   },
   "/realize/nasalCoreFnzTarget": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 832,
+   "line": 834,
    "column": 5
   },
   "/realize/nasalCoreFnz": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 837,
+   "line": 839,
    "column": 5
   },
   "/realize/nasalPlaceFnz": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 842,
+   "line": 844,
    "column": 5
   },
   "/realize/nasalPlaceBnz": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 847,
+   "line": 849,
    "column": 5
   },
   "/realize/nasalSecondaryCueScale": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 852,
+   "line": 854,
    "column": 5
   },
   "/realize/nasalRuntimeActive": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 857,
+   "line": 859,
    "column": 5
   },
   "/realize/nasalCoreFnpBound": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 863,
+   "line": 865,
    "column": 5
   },
   "/realize/nasalCoreBnpBound": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 869,
+   "line": 871,
    "column": 5
   },
   "/realize/nasalCoreFnzBound": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 875,
+   "line": 877,
    "column": 5
   },
   "/realize/nasalCoreBnzBound": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 881,
+   "line": 883,
    "column": 5
   },
   "/realize/B1": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 887,
+   "line": 889,
    "column": 5
   },
   "/realize/B2": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 901,
+   "line": 903,
    "column": 5
   },
   "/realize/eeCovaryDb": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 909,
+   "line": 911,
    "column": 5
   },
   "/realize/eeGainDb": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 914,
+   "line": 916,
    "column": 5
   },
   "/realize/voiceGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 925,
+   "line": 927,
    "column": 5
   },
   "/realize/aspGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 929,
+   "line": 931,
    "column": 5
   },
   "/realize/fricDbAdjusted": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 939,
+   "line": 941,
    "column": 5
   },
   "/realize/fricGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 943,
+   "line": 945,
    "column": 5
   },
   "/realize/avsGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 947,
+   "line": 949,
    "column": 5
   },
   "/realize/nasalMurmurStrengthClamped": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 954,
+   "line": 956,
    "column": 5
   },
   "/realize/nasalParallelDb": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 958,
+   "line": 960,
    "column": 5
   },
   "/realize/anLinear": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 962,
+   "line": 964,
    "column": 5
   },
   "/realize/abLinear": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 966,
+   "line": 968,
    "column": 5
   },
   "/realize/cascadeGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 972,
+   "line": 974,
    "column": 5
   },
   "/realize/parallelVoiceGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 979,
+   "line": 981,
    "column": 5
   },
   "/realize/lfSourceSwitch": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 986,
+   "line": 988,
    "column": 5
   },
   "/realize/impulseSourceSwitch": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 991,
+   "line": 993,
    "column": 5
   },
   "/realize/sourceBypassSwitch": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 996,
+   "line": 998,
    "column": 5
   },
   "/realize/sourceDirectSwitch": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1001,
+   "line": 1003,
    "column": 5
   },
   "/realize/sourceDiffSwitch": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1006,
+   "line": 1008,
    "column": 5
   },
   "/realize/anGainScaled": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1011,
+   "line": 1013,
    "column": 5
   },
   "/realize/abGainScaled": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1015,
+   "line": 1017,
    "column": 5
   },
   "/realize/fricGainScaled": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1019,
+   "line": 1021,
    "column": 5
   },
   "/realize/nyquistFrequency": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1024,
+   "line": 1026,
    "column": 5
   },
   "/realize/plstepThreshold": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1030,
+   "line": 1032,
    "column": 5
   },
   "/realize/plstepBurstOffsetDb": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1035,
+   "line": 1037,
    "column": 5
   },
   "/realize/plstepAmplitudeDb": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1043,
+   "line": 1045,
    "column": 5
   },
   "/realize/plstepAmplitude": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1049,
+   "line": 1051,
    "column": 5
   },
-  "/realize/hfBandBase": {
+  "/realize/hfBandReference": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1063,
+   "line": 1065,
    "column": 5
   },
   "/realize/hf7Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1067,
+   "line": 1069,
    "column": 5
   },
   "/realize/hf9Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1071,
+   "line": 1073,
    "column": 5
   },
   "/realize/hf11Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1075,
+   "line": 1077,
    "column": 5
   },
   "/realize/hf13Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1079,
+   "line": 1081,
    "column": 5
   },
   "/realize/hf16Gain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1083,
+   "line": 1085,
    "column": 5
   },
   "/realize/singerGain": {
    "resource": "/experiments/qlatt-beauty/semantics.yaml",
-   "line": 1090,
+   "line": 1092,
    "column": 5
   },
   "/realize/cascadeF1Frequency": {
@@ -2511,6 +2520,7 @@
  },
  "order": [
   "plstepThreshold",
+  "afStep",
   "trachealCoincident",
   "trachealZeroFreq",
   "trachealPoleFreq",
@@ -2575,7 +2585,7 @@
   "plstepBurstOffsetDb",
   "plstepAmplitudeDb",
   "plstepAmplitude",
-  "hfBandBase",
+  "hfBandReference",
   "hf7Gain",
   "hf9Gain",
   "hf11Gain",
@@ -2604,6 +2614,7 @@
   "a10Linear"
  ],
  "tolerance": {
+  "afStep": "exact",
   "trachealCoincident": "exact",
   "trachealZeroFreq": "exact",
   "trachealPoleFreq": "exact",
@@ -2669,7 +2680,7 @@
   "plstepBurstOffsetDb": "exact",
   "plstepAmplitudeDb": "exact",
   "plstepAmplitude": "transcendental",
-  "hfBandBase": "transcendental",
+  "hfBandReference": "transcendental",
   "hf7Gain": "transcendental",
   "hf9Gain": "transcendental",
   "hf11Gain": "transcendental",
@@ -4281,6 +4292,7 @@
     "F10": 9500,
     "B10": 4750,
     "A10": 0,
+    "afStep": 0,
     "trachealCoincident": 1,
     "trachealZeroFreq": 0,
     "trachealPoleFreq": 0,
@@ -4339,12 +4351,12 @@
     "plstepBurstOffsetDb": 75,
     "plstepAmplitudeDb": -28,
     "plstepAmplitude": 0.03937253280921478,
-    "hfBandBase": 0,
-    "hf7Gain": 0,
-    "hf9Gain": 0,
-    "hf11Gain": 0,
-    "hf13Gain": 0,
-    "hf16Gain": 0,
+    "hfBandReference": 0.25,
+    "hf7Gain": 2.25,
+    "hf9Gain": 2,
+    "hf11Gain": 1.75,
+    "hf13Gain": 1.5,
+    "hf16Gain": 1.375,
     "singerGain": 0.35,
     "cascadeF1Frequency": 500,
     "cascadeF2Frequency": 1500,
@@ -4435,6 +4447,11 @@
     "sourceDiffSwitch": 1,
     "plstepAmplitudeDb": -75,
     "plstepAmplitude": 0,
+    "hf7Gain": 0,
+    "hf9Gain": 0,
+    "hf11Gain": 0,
+    "hf13Gain": 0,
+    "hf16Gain": 0,
     "singerGain": 0,
     "cascadeF1Frequency": 200,
     "cascadeF2Frequency": 0,
@@ -4526,6 +4543,7 @@
     "F10": 10000,
     "B10": 4500,
     "A10": 40,
+    "afStep": 40,
     "trachealCoincident": 0,
     "trachealZeroFreq": 1650,
     "trachealPoleFreq": 1650,
@@ -4553,7 +4571,7 @@
     "voiceGain": 0.008566337719298246,
     "aspGain": 0.003480073117735702,
     "fricDbAdjusted": 40,
-    "fricGain": 0.011048543456039804,
+    "fricGain": 0.011048543456039806,
     "avsGain": 1.9842513149602492,
     "nasalMurmurStrengthClamped": 0.5,
     "nasalParallelDb": 30,
@@ -4561,15 +4579,14 @@
     "abLinear": -0.0062007853592507805,
     "anGainScaled": 0.03937253280921478,
     "abGainScaled": -0.0062007853592507805,
-    "fricGainScaled": 0.011048543456039804,
+    "fricGainScaled": 0.011048543456039806,
     "plstepAmplitudeDb": -35,
     "plstepAmplitude": 0.017538469504833957,
-    "hfBandBase": 0.011048543456039804,
-    "hf7Gain": 0.14915533665653735,
-    "hf9Gain": 0.13258252147247765,
-    "hf11Gain": 0.11600970628841795,
-    "hf13Gain": 0.09943689110435824,
-    "hf16Gain": 0.09115048351232838,
+    "hf7Gain": 3.375,
+    "hf9Gain": 3,
+    "hf11Gain": 2.625,
+    "hf13Gain": 2.25,
+    "hf16Gain": 2.0625,
     "singerGain": 0.5249999999999999,
     "cascadeF1Frequency": 600,
     "cascadeF2Frequency": 1750,
@@ -4667,6 +4684,7 @@
     "F10": 12000,
     "B10": 8000,
     "A10": 80,
+    "afStep": 80,
     "trachealCoincident": 0,
     "trachealZeroFreq": 3000,
     "trachealPoleFreq": 3000,
@@ -4697,7 +4715,7 @@
     "aspGain": 143.67514218359977,
     "fricDbAdjusted": 80,
     "fricGain": 114.03503592196341,
-    "avsGain": 57926.18751480197,
+    "avsGain": 57926.187514801975,
     "nasalMurmurStrengthClamped": 1,
     "nasalParallelDb": 60,
     "anLinear": 1.2599210498948732,
@@ -4712,13 +4730,12 @@
     "abGainScaled": -0.6299605249474366,
     "fricGainScaled": 114.03503592196341,
     "plstepAmplitudeDb": 5,
-    "plstepAmplitude": 1.7817974362806788,
-    "hfBandBase": 114.03503592196341,
-    "hf7Gain": 3078.9459698930123,
-    "hf9Gain": 2736.840862127122,
-    "hf11Gain": 2394.7357543612316,
-    "hf13Gain": 2052.630646595341,
-    "hf16Gain": 1881.5780927123963,
+    "plstepAmplitude": 1.7817974362806785,
+    "hf7Gain": 6.75,
+    "hf9Gain": 6,
+    "hf11Gain": 5.25,
+    "hf13Gain": 4.5,
+    "hf16Gain": 4.125,
     "singerGain": 1.0499999999999998,
     "cascadeF1Frequency": 1000,
     "cascadeF2Frequency": 3000,
@@ -4732,7 +4749,7 @@
     "cascadeF10Frequency": 12000,
     "a1Linear": 579.4689946618571,
     "a2Linear": -1788.7332224533538,
-    "a3Linear": 1546.690735244727,
+    "a3Linear": 1546.6907352447272,
     "a4Linear": -1046.9655854569314,
     "a5Linear": 694.607592674694,
     "a6Linear": -256.50963953287555,
@@ -4965,6 +4982,9 @@
     "A10": {
      "$f64": "NaN"
     },
+    "afStep": {
+     "$f64": "NaN"
+    },
     "trachealCoincident": 0,
     "trachealZeroFreq": {
      "$f64": "NaN"
@@ -4984,6 +5004,21 @@
     "sourceDirectSwitch": 0,
     "sourceDiffSwitch": 1,
     "plstepAmplitudeDb": {
+     "$f64": "NaN"
+    },
+    "hf7Gain": {
+     "$f64": "NaN"
+    },
+    "hf9Gain": {
+     "$f64": "NaN"
+    },
+    "hf11Gain": {
+     "$f64": "NaN"
+    },
+    "hf13Gain": {
+     "$f64": "NaN"
+    },
+    "hf16Gain": {
      "$f64": "NaN"
     },
     "singerGain": {
@@ -5024,12 +5059,6 @@
     "abGainScaled",
     "fricGainScaled",
     "plstepAmplitude",
-    "hfBandBase",
-    "hf7Gain",
-    "hf9Gain",
-    "hf11Gain",
-    "hf13Gain",
-    "hf16Gain",
     "a1Linear",
     "a2Linear",
     "a3Linear",
@@ -5196,36 +5225,6 @@
      "rule": "plstepAmplitude",
      "kind": "builtin",
      "message": "dbToLinear expected finite numeric argument at index 0"
-    },
-    {
-     "rule": "hfBandBase",
-     "kind": "builtin",
-     "message": "dbToLinear expected finite numeric argument at index 0"
-    },
-    {
-     "rule": "hf7Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf9Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf11Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf13Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf16Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
     },
     {
      "rule": "a1Linear",
@@ -5505,6 +5504,9 @@
     "A10": {
      "$f64": "Infinity"
     },
+    "afStep": {
+     "$f64": "Infinity"
+    },
     "pitchSyncF1Gain": 1,
     "standardF1Gain": 0,
     "pitchSyncSource": 1,
@@ -5522,6 +5524,21 @@
     "sourceDirectSwitch": 0,
     "sourceDiffSwitch": 1,
     "plstepAmplitudeDb": {
+     "$f64": "Infinity"
+    },
+    "hf7Gain": {
+     "$f64": "Infinity"
+    },
+    "hf9Gain": {
+     "$f64": "Infinity"
+    },
+    "hf11Gain": {
+     "$f64": "Infinity"
+    },
+    "hf13Gain": {
+     "$f64": "Infinity"
+    },
+    "hf16Gain": {
      "$f64": "Infinity"
     },
     "singerGain": {
@@ -5587,12 +5604,6 @@
     "abGainScaled",
     "fricGainScaled",
     "plstepAmplitude",
-    "hfBandBase",
-    "hf7Gain",
-    "hf9Gain",
-    "hf11Gain",
-    "hf13Gain",
-    "hf16Gain",
     "a1Linear",
     "a2Linear",
     "a3Linear",
@@ -5759,36 +5770,6 @@
      "rule": "plstepAmplitude",
      "kind": "builtin",
      "message": "dbToLinear expected finite numeric argument at index 0"
-    },
-    {
-     "rule": "hfBandBase",
-     "kind": "builtin",
-     "message": "dbToLinear expected finite numeric argument at index 0"
-    },
-    {
-     "rule": "hf7Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf9Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf11Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf13Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
-    },
-    {
-     "rule": "hf16Gain",
-     "kind": "unknown_variable",
-     "message": "Unknown variable: hfBandBase"
     },
     {
      "rule": "a1Linear",
@@ -6326,7 +6307,7 @@
     "a6Linear": -0.22329514936263045,
     "a7Linear": 0.05382864420069948,
     "a8Linear": -0.008280531799634313,
-    "a9Linear": 0.0008559093669327118
+    "a9Linear": 0.0008559093669327119
    },
    "absent": [],
    "errors": [],

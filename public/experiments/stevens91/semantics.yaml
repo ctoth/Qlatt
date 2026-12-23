@@ -78,7 +78,27 @@ params:
     default: 0
     description: "0=legacy Klatt gains, 1=drive source gains from aerodynamic model"
 
+# The graph's Rabiner higher formants are cascade-only (graph.yaml).
+# Override inherited parallel gains for the absent branches.
+realize_each:
+  - index: n
+    over: [7, 8, 9, 10]
+    rules:
+      "fricA{n}": { expr: "0.0", deps: [] }
+      "fricA{n}Linear": { expr: "0.0", deps: [] }
+
 realize:
+  # Stevens & Bickley 1991 model outputs are additive AudioParam inputs.
+  # With that model off, use the inherited Klatt nasal controls.
+  FNP:
+    expr: "useAerodynamicModel == 1 ? 0.0 : nasalCoreFnp"
+    deps: [useAerodynamicModel, nasalCoreFnp]
+  FNZ:
+    expr: "useAerodynamicModel == 1 ? 0.0 : nasalCoreFnz"
+    deps: [useAerodynamicModel, nasalCoreFnz]
+  impulseOpenPhase:
+    expr: "useAerodynamicModel == 1 ? 0.0 : openPhaseRatio"
+    deps: [useAerodynamicModel, openPhaseRatio]
   # Map HL natural frequencies to KL formants.
   # Keep track compatibility by default; HL mapping is opt-in via useHlFormants.
   F0:

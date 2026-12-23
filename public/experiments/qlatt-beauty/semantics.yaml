@@ -647,6 +647,8 @@ constants:
 
 # Realize rules - convert input params to realized values
 realize:
+  # Klatt 1980 PLSTEP detects adjacent frame jumps. Keep source gains ramped.
+  afStep: { expr: "AF", deps: [AF], step: true }
   # Klatt & Klatt 1990 Table XII; klsyn88 coincidence transparency port.
   trachealCoincident:
     expr: "(FTP == FTZ && BTP == BTZ) ? 1.0 : 0.0"
@@ -1053,35 +1055,35 @@ realize:
   # ===========================================================================
   # BEAUTY realize — HF "air" shelf make-up gains + singer's-formant ring.
   # ===========================================================================
-  # Voiced reference level (near-zero in silence; tracks GO+AV). The HF shelf is
-  # tapped from the radiated source whose HF is naturally rolled off, so each
+  # Voice gain is already applied upstream. Calibrate at the default GO (47)
+  # and AV 60 dB (#527). The radiated source rolls off at high frequencies, so each
   # band needs a make-up BOOST to reach the Monson 2012 octave calibration
   # (8-kHz oct -16 dB, 16-kHz oct -24 dB vs overall). The multipliers are
   # engineering estimates tuned by `npm run measure` band-energy against the
   # klatt80 baseline (which lacks any >5 kHz energy).
-  hfBandBase:
-    expr: "dbToLinear(GO + AV + ndbScale.AV)"
-    deps: [GO, AV]
+  hfBandReference:
+    expr: "dbToLinear(47.0 + 60.0 + ndbScale.AV)"
+    deps: []
     description: "Voiced reference level for the HF air shelf (engineering estimate; Monson 2012/2014 calibration target)."
   hf7Gain:
-    expr: "hfBandBase * brilliance * 9.0"
-    deps: [hfBandBase, brilliance]
+    expr: "hfBandReference * brilliance * 9.0"
+    deps: [hfBandReference, brilliance]
     description: "HF air formant 7 (~7 kHz) make-up gain. -16 dB octave target, naturalness floor (Monson 2014)."
   hf9Gain:
-    expr: "hfBandBase * brilliance * 8.0"
-    deps: [hfBandBase, brilliance]
+    expr: "hfBandReference * brilliance * 8.0"
+    deps: [hfBandReference, brilliance]
     description: "HF air formant 9 (~9 kHz) make-up gain (-18 dB, female gender onset)."
   hf11Gain:
-    expr: "hfBandBase * brilliance * 7.0"
-    deps: [hfBandBase, brilliance]
+    expr: "hfBandReference * brilliance * 7.0"
+    deps: [hfBandReference, brilliance]
     description: "HF air formant 11 (~11 kHz) make-up gain (-20 dB, singer's 2nd-formant region)."
   hf13Gain:
-    expr: "hfBandBase * brilliance * 6.0"
-    deps: [hfBandBase, brilliance]
+    expr: "hfBandReference * brilliance * 6.0"
+    deps: [hfBandReference, brilliance]
     description: "HF air formant 13 (~13 kHz) make-up gain (-22 dB, non-sibilant tail)."
   hf16Gain:
-    expr: "hfBandBase * brilliance * 5.5"
-    deps: [hfBandBase, brilliance]
+    expr: "hfBandReference * brilliance * 5.5"
+    deps: [hfBandReference, brilliance]
     description: "HF air formant 16 (~16 kHz) make-up gain (-24 dB, 16-kHz-octave female sparkle cue)."
   # Singer's-formant ring: modest boost added to the cascade output (which
   # already carries the voiced envelope), so this is a small fraction, not AV-

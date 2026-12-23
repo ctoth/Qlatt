@@ -64,8 +64,9 @@
   },
   {
    "id": "stevens91",
-   "status": "rejected-by-preparation",
-   "reason": "E_SEMANTICS_REFERENCE: stevens91: /experiments/klatt80-baseline/semantics.yaml:1119:15 /realize/fricA7/expr: Unknown semantic reference 'A7'"
+   "status": "compared",
+   "file": "stevens91.json",
+   "frames": 111
   },
   {
    "id": "test-inherit",

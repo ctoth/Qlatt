@@ -892,9 +892,29 @@ function buildEvaluationScope(
         ? { leftMarkId: markId, rightMarkId: markId, ratio: 0, offsetMs: offset }
         : null;
     },
-    prev_point: (name) => {
+    prev_point: (name, source, excludedTag) => {
       const candidates = relationItems(name);
-      const candidate = candidates[candidates.length - 1];
+      let candidate: Item | undefined;
+      if (source === undefined) {
+        candidate = candidates.at(-1);
+      } else {
+        const item = resolveItem(source);
+        const interval = item && utterance.intervalAnchor(item);
+        if (interval) transaction.dependOn(interval.decisionId);
+        const end = interval ? utterance.axis.getMarkTime(interval.leftMarkId) : null;
+        if (end == null)
+          throw new Error("E_TIME_NO_BASE_SUPPORT: prev_point needs a resolved mark");
+        let latest = -Infinity;
+        for (const point of candidates) {
+          if (transaction.read(point, "tag") === excludedTag) continue;
+          const time = utterance.resolveAnchorTime(point);
+          // Match lowering: last write wins at coincident anchors.
+          if (time != null && time <= end && time >= latest) {
+            latest = time;
+            candidate = point;
+          }
+        }
+      }
       const anchor = candidate ? utterance.temporalAnchor(candidate) : undefined;
       if (anchor) transaction.dependOn(anchor.decisionId);
       return view(candidate);

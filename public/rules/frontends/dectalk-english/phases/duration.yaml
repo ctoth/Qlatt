@@ -20,8 +20,7 @@ version: v1
 # intermediate state DECtalk records for the oracle corpora.
 # scripts/oracle/compare-durations.ts compares this file's result with DECtalk.
 #
-# Not ported: the FHAT_ENDS branch of Rule 7 (p_us_tim.c:497-508), which needs
-# the hat pattern from the intonation rules.
+# dectalk_timing_7_hat_fall handles FHAT_ENDS (p_us_tim.c:497-508).
 rules:
   # Rule 1 (p_us_tim.c:225-277). The pause at a clause boundary: nfcomma or
   # nfperiod frames, scaled by the speaking rate (dectalk_pause_frames).

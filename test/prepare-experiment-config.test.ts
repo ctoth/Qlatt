@@ -33,12 +33,6 @@ const authored = (): ExperimentConfig => ({
 
 describe("checked experiment preparation", () => {
   it.each(manifest.experiments)("checks every resolved manifest entry: $id", async ({ id }) => {
-    if (id === "stevens91") {
-      await expect(loadExperimentConfig(id)).rejects.toThrow(
-        /E_SEMANTICS_REFERENCE: stevens91: \/experiments\/klatt80-baseline\/semantics\.yaml:1119:.*\/realize\/fricA7\/expr: Unknown semantic reference 'A7'/,
-      );
-      return;
-    }
     const config = await loadExperimentConfig(id);
     expect(config.graph.meta?.formantBanks).toBeUndefined();
     expect(JSON.parse(JSON.stringify(config))).toEqual(config);

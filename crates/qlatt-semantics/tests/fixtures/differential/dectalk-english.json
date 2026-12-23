@@ -1243,6 +1243,20 @@
    "plstepBurstOffsetDb": 75
   },
   "realize": {
+   "afStep": {
+    "expr": "AF",
+    "deps": [
+     "AF"
+    ],
+    "step": true
+   },
+   "ahStep": {
+    "expr": "AH",
+    "deps": [
+     "AH"
+    ],
+    "step": true
+   },
    "effortVoiced": {
     "expr": "F0 > 0 && (AV > 0 || AVS > 0)",
     "deps": []
@@ -2460,539 +2474,549 @@
    "line": 14,
    "column": 1
   },
+  "/realize/afStep": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 566,
+   "column": 11
+  },
+  "/realize/ahStep": {
+   "resource": "/experiments/klatt80-baseline/semantics.yaml",
+   "line": 567,
+   "column": 11
+  },
   "/realize/effortVoiced": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 569,
+   "line": 572,
    "column": 5
   },
   "/realize/effortDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 573,
+   "line": 576,
    "column": 5
   },
   "/realize/F0": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 579,
+   "line": 582,
    "column": 5
   },
   "/realize/F1": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 583,
+   "line": 586,
    "column": 5
   },
   "/realize/AV": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 587,
+   "line": 590,
    "column": 5
   },
   "/realize/AVS": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 590,
+   "line": 593,
    "column": 5
   },
   "/realize/A1": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 596,
+   "line": 599,
    "column": 5
   },
   "/realize/A2": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 599,
+   "line": 602,
    "column": 5
   },
   "/realize/A3": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 602,
+   "line": 605,
    "column": 5
   },
   "/realize/OQ": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 608,
+   "line": 611,
    "column": 5
   },
   "/realize/effortBaseTL": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 613,
+   "line": 616,
    "column": 5
   },
   "/realize/TL": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 620,
+   "line": 623,
    "column": 5
   },
   "/realize/hpcLength": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 626,
+   "line": 629,
    "column": 5
   },
   "/realize/hpcF1": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 630,
+   "line": 633,
    "column": 5
   },
   "/realize/hpcF2": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 634,
+   "line": 637,
    "column": 5
   },
   "/realize/hpcF3": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 638,
+   "line": 641,
    "column": 5
   },
   "/realize/hpcF4": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 642,
+   "line": 645,
    "column": 5
   },
   "/realize/hpcB1": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 646,
+   "line": 649,
    "column": 5
   },
   "/realize/hpcB2": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 650,
+   "line": 653,
    "column": 5
   },
   "/realize/hpcB3": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 654,
+   "line": 657,
    "column": 5
   },
   "/realize/hpcB4": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 658,
+   "line": 661,
    "column": 5
   },
   "/realize/trachealCoincident": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 663,
+   "line": 666,
    "column": 5
   },
   "/realize/trachealZeroFreq": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 666,
+   "line": 669,
    "column": 5
   },
   "/realize/trachealPoleFreq": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 669,
+   "line": 672,
    "column": 5
   },
   "/realize/pitchSyncF1Gain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 673,
+   "line": 676,
    "column": 5
   },
   "/realize/standardF1Gain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 677,
+   "line": 680,
    "column": 5
   },
   "/realize/pitchSyncOQ": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 682,
+   "line": 685,
    "column": 5
   },
   "/realize/pitchSyncSource": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 686,
+   "line": 689,
    "column": 5
   },
   "/realize/F7": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 709,
+   "line": 712,
    "column": 5
   },
   "/realize/F8": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 713,
+   "line": 716,
    "column": 5
   },
   "/realize/F9": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 717,
+   "line": 720,
    "column": 5
   },
   "/realize/F10": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 721,
+   "line": 724,
    "column": 5
   },
   "/realize/B7": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 727,
+   "line": 730,
    "column": 5
   },
   "/realize/B8": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 731,
+   "line": 734,
    "column": 5
   },
   "/realize/B9": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 735,
+   "line": 738,
    "column": 5
   },
   "/realize/B10": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 739,
+   "line": 742,
    "column": 5
   },
   "/realize/effectiveRd": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 771,
+   "line": 774,
    "column": 5
   },
   "/realize/rdDerivedOpenQuotientPct": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 779,
+   "line": 782,
    "column": 5
   },
   "/realize/glottalModOQ": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 795,
+   "line": 798,
    "column": 5
   },
   "/realize/Ra": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 800,
+   "line": 803,
    "column": 5
   },
   "/realize/RaRef": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 805,
+   "line": 808,
    "column": 5
   },
   "/realize/nasalCouplingClamped": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 811,
+   "line": 814,
    "column": 5
   },
   "/realize/nasalCoreFnp": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 819,
+   "line": 822,
    "column": 5
   },
   "/realize/nasalCoreBnp": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 824,
+   "line": 827,
    "column": 5
   },
   "/realize/nasalCoreBnz": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 830,
+   "line": 833,
    "column": 5
   },
   "/realize/nasalCoreFnz": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 837,
+   "line": 840,
    "column": 5
   },
   "/realize/nasalSecondPoleBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 843,
+   "line": 846,
    "column": 5
   },
   "/realize/nasalSecondZeroBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 849,
+   "line": 852,
    "column": 5
   },
   "/realize/nasalPlaceFnz": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 855,
+   "line": 858,
    "column": 5
   },
   "/realize/nasalPlaceBnz": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 861,
+   "line": 864,
    "column": 5
   },
   "/realize/nasalSecondaryCueScale": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 867,
+   "line": 870,
    "column": 5
   },
   "/realize/nasalRuntimeActive": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 874,
+   "line": 877,
    "column": 5
   },
   "/realize/nasalCoreFnpBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 880,
+   "line": 883,
    "column": 5
   },
   "/realize/nasalCoreBnpBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 886,
+   "line": 889,
    "column": 5
   },
   "/realize/nasalCoreFnzBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 892,
+   "line": 895,
    "column": 5
   },
   "/realize/nasalCoreBnzBound": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 898,
+   "line": 901,
    "column": 5
   },
   "/realize/B1": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 904,
+   "line": 907,
    "column": 5
   },
   "/realize/B2": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 918,
+   "line": 921,
    "column": 5
   },
   "/realize/eeCovaryDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 926,
+   "line": 929,
    "column": 5
   },
   "/realize/eeGainDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 931,
+   "line": 934,
    "column": 5
   },
   "/realize/voiceGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 942,
+   "line": 945,
    "column": 5
   },
   "/realize/aspGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 946,
+   "line": 949,
    "column": 5
   },
   "/realize/fricActive": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 956,
+   "line": 959,
    "column": 5
   },
   "/realize/fricLegacyMix": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 960,
+   "line": 963,
    "column": 5
   },
   "/realize/fricSourceArea": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 964,
+   "line": 967,
    "column": 5
   },
   "/realize/fricPressureKpa": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 969,
+   "line": 972,
    "column": 5
   },
   "/realize/fricDriveGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 973,
+   "line": 976,
    "column": 5
   },
   "/realize/fricDbAdjusted": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 977,
+   "line": 980,
    "column": 5
   },
   "/realize/fricGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 983,
+   "line": 986,
    "column": 5
   },
   "/realize/fricCavityHz": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 990,
+   "line": 993,
    "column": 5
   },
   "/realize/fricBypassDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 997,
+   "line": 1000,
    "column": 5
   },
   "/realize/avsGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1001,
+   "line": 1004,
    "column": 5
   },
   "/realize/nasalMurmurStrengthClamped": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1008,
+   "line": 1011,
    "column": 5
   },
   "/realize/nasalParallelDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1012,
+   "line": 1015,
    "column": 5
   },
   "/realize/anLinear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1016,
+   "line": 1019,
    "column": 5
   },
   "/realize/abLinear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1020,
+   "line": 1023,
    "column": 5
   },
   "/realize/cascadeGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1026,
+   "line": 1029,
    "column": 5
   },
   "/realize/parallelVoiceGain": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1033,
+   "line": 1036,
    "column": 5
   },
   "/realize/lfSourceSwitch": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1040,
+   "line": 1043,
    "column": 5
   },
   "/realize/sourceBypassSwitch": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1050,
+   "line": 1053,
    "column": 5
   },
   "/realize/sourceDirectSwitch": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1055,
+   "line": 1058,
    "column": 5
   },
   "/realize/anGainScaled": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1065,
+   "line": 1068,
    "column": 5
   },
   "/realize/abGainScaled": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1069,
+   "line": 1072,
    "column": 5
   },
   "/realize/fricGainScaled": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1073,
+   "line": 1076,
    "column": 5
   },
   "/realize/nyquistFrequency": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1078,
+   "line": 1081,
    "column": 5
   },
   "/realize/plstepThreshold": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1084,
+   "line": 1087,
    "column": 5
   },
   "/realize/plstepBurstOffsetDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1089,
+   "line": 1092,
    "column": 5
   },
   "/realize/plstepAmplitudeDb": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1097,
+   "line": 1100,
    "column": 5
   },
   "/realize/plstepAmplitude": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1103,
+   "line": 1106,
    "column": 5
   },
   "/realize/fricA2": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA3": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA4": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA5": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA6": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA7": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA8": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA9": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA10": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1119,
+   "line": 1122,
    "column": 9
   },
   "/realize/fricA2Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA3Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA4Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA5Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA6Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA7Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA8Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA9Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/fricA10Linear": {
    "resource": "/experiments/klatt80-baseline/semantics.yaml",
-   "line": 1124,
+   "line": 1127,
    "column": 9
   },
   "/realize/a9Linear": {
@@ -3103,6 +3127,8 @@
  },
  "order": [
   "plstepThreshold",
+  "afStep",
+  "ahStep",
   "effortVoiced",
   "effortDb",
   "F0",
@@ -3232,6 +3258,8 @@
   "a1Linear"
  ],
  "tolerance": {
+  "afStep": "exact",
+  "ahStep": "exact",
   "effortVoiced": "exact",
   "effortDb": "exact",
   "F0": "exact",
@@ -5163,6 +5191,8 @@
     "F8": 7500,
     "B8": 1250,
     "A8": 0,
+    "afStep": 0,
+    "ahStep": 0,
     "effortVoiced": false,
     "effortDb": 0,
     "effortBaseTL": 52.96428446703787,
@@ -5345,7 +5375,7 @@
     "plstepAmplitudeDb": -75,
     "plstepAmplitude": 0,
     "fricA2Linear": -1215.9103595729414,
-    "fricA3Linear": 110.76992841503613,
+    "fricA3Linear": 110.76992841503612,
     "fricA4Linear": -24.66167025810675,
     "fricA5Linear": 11.281699076957825,
     "fricA6Linear": -4.555410743283472,
@@ -5361,7 +5391,7 @@
     "cascadeF8Frequency": 0,
     "a1Linear": 2275.914439982541,
     "a2Linear": -1215.9103595729414,
-    "a3Linear": 110.76992841503613,
+    "a3Linear": 110.76992841503612,
     "a4Linear": -24.66167025810675,
     "a5Linear": 11.281699076957825,
     "a6Linear": -4.555410743283472,
@@ -5451,6 +5481,8 @@
     "A7": 40,
     "B8": 1700,
     "A8": 40,
+    "afStep": 40,
+    "ahStep": 40,
     "effortVoiced": true,
     "effortDb": 1,
     "effortBaseTL": 20.5,
@@ -5473,7 +5505,7 @@
     "fricPressureKpa": 0.051300000000000005,
     "fricDriveGain": 0.3513641844631533,
     "fricDbAdjusted": 40,
-    "fricGain": 0.011048543456039804,
+    "fricGain": 0.011048543456039806,
     "fricCavityHz": 1429.1666666666667,
     "fricBypassDb": 40,
     "avsGain": 2.2272467953508484,
@@ -5484,7 +5516,7 @@
     "impulseSourceSwitch": 0,
     "anGainScaled": 0.03937253280921478,
     "abGainScaled": -0.0062007853592507805,
-    "fricGainScaled": 0.011048543456039804,
+    "fricGainScaled": 0.011048543456039806,
     "plstepAmplitudeDb": -35,
     "plstepAmplitude": 0.017538469504833957,
     "fricA2": 40.24,
@@ -5610,6 +5642,8 @@
     "F8": 9000,
     "B8": 3000,
     "A8": 80,
+    "afStep": 80,
+    "ahStep": 80,
     "effortVoiced": true,
     "effortDb": 6.5,
     "effortBaseTL": 41,
@@ -5643,7 +5677,7 @@
     "fricDbAdjusted": 67.85089953570663,
     "fricGain": 114.03503592196341,
     "fricCavityHz": 714.5833333333334,
-    "avsGain": 122741.31573773778,
+    "avsGain": 122741.31573773781,
     "nasalMurmurStrengthClamped": 1,
     "nasalParallelDb": 60,
     "anLinear": 1.2599210498948732,
@@ -5655,7 +5689,7 @@
     "anGainScaled": 1.2599210498948732,
     "fricGainScaled": 114.03503592196341,
     "plstepAmplitudeDb": 5,
-    "plstepAmplitude": 1.7817974362806788,
+    "plstepAmplitude": 1.7817974362806785,
     "fricA2": 26.041872595006147,
     "fricA3": 20.81885044112944,
     "fricA4": 16.840035007912235,
@@ -5937,6 +5971,12 @@
      "$f64": "NaN"
     },
     "A8": {
+     "$f64": "NaN"
+    },
+    "afStep": {
+     "$f64": "NaN"
+    },
+    "ahStep": {
      "$f64": "NaN"
     },
     "trachealCoincident": 0,
@@ -6526,6 +6566,12 @@
      "$f64": "Infinity"
     },
     "A8": {
+     "$f64": "Infinity"
+    },
+    "afStep": {
+     "$f64": "Infinity"
+    },
+    "ahStep": {
      "$f64": "Infinity"
     },
     "effortVoiced": true,
@@ -7230,10 +7276,10 @@
     "fricLegacyMix": 0,
     "fricSourceArea": 5e-324,
     "fricDbAdjusted": -194.99999999999997,
-    "fricGain": 0.044194173824159216,
+    "fricGain": 0.04419417382415922,
     "fricBypassDb": 60,
     "abGainScaled": -0.0625,
-    "fricGainScaled": 0.044194173824159216,
+    "fricGainScaled": 0.04419417382415922,
     "fricA2Linear": 0,
     "fricA3Linear": 0,
     "fricA4Linear": 0,
@@ -7280,14 +7326,14 @@
    "values": {
     "B7": 721.9999999999999,
     "fricA2Linear": -7.636898596333603,
-    "fricA3Linear": 3.1265140172963974,
+    "fricA3Linear": 3.126514017296398,
     "fricA4Linear": -1.1692279328929054,
     "fricA5Linear": 0.4660708284137292,
     "fricA6Linear": -0.12172820893654844,
     "fricA8Linear": -0.0016122607215732301,
     "a1Linear": 7.216768927415889,
     "a2Linear": -7.636898596333603,
-    "a3Linear": 3.1265140172963974,
+    "a3Linear": 3.126514017296398,
     "a4Linear": -1.1692279328929054,
     "a5Linear": 0.4660708284137292,
     "a6Linear": -0.12172820893654844,
@@ -7311,14 +7357,14 @@
    "values": {
     "B7": 722.0000000000001,
     "fricA2Linear": -7.636898596333603,
-    "fricA3Linear": 3.1265140172963974,
+    "fricA3Linear": 3.126514017296398,
     "fricA4Linear": -1.1692279328929054,
     "fricA5Linear": 0.4660708284137292,
     "fricA6Linear": -0.12172820893654844,
     "fricA8Linear": -0.0016122607215732301,
     "a1Linear": 7.216768927415889,
     "a2Linear": -7.636898596333603,
-    "a3Linear": 3.1265140172963974,
+    "a3Linear": 3.126514017296398,
     "a4Linear": -1.1692279328929054,
     "a5Linear": 0.4660708284137292,
     "a6Linear": -0.12172820893654844,
@@ -7477,22 +7523,22 @@
    "frame": "boundary:F1:below:0",
    "values": {
     "F1": -5e-324,
-    "fricA2Linear": -6.783920954218013,
-    "fricA3Linear": 2.999845332368401,
+    "fricA2Linear": -6.783920954218014,
+    "fricA3Linear": 2.9998453323684005,
     "fricA4Linear": -1.1448108910471488,
     "fricA5Linear": 0.4601012391719312,
     "fricA6Linear": -0.12066357915138956,
     "fricA7Linear": 0.01858743391770115,
-    "fricA8Linear": -0.0016043169778553862,
+    "fricA8Linear": -0.001604316977855386,
     "cascadeF1Frequency": -5e-324,
     "a1Linear": 5.830313780843529,
-    "a2Linear": -6.783920954218013,
-    "a3Linear": 2.999845332368401,
+    "a2Linear": -6.783920954218014,
+    "a3Linear": 2.9998453323684005,
     "a4Linear": -1.1448108910471488,
     "a5Linear": 0.4601012391719312,
     "a6Linear": -0.12066357915138956,
     "a7Linear": 0.01858743391770115,
-    "a8Linear": -0.0016043169778553862
+    "a8Linear": -0.001604316977855386
    },
    "absent": [],
    "errors": [],
@@ -7503,22 +7549,22 @@
    "frame": "boundary:F1:at:0",
    "values": {
     "F1": 0,
-    "fricA2Linear": -6.783920954218013,
-    "fricA3Linear": 2.999845332368401,
+    "fricA2Linear": -6.783920954218014,
+    "fricA3Linear": 2.9998453323684005,
     "fricA4Linear": -1.1448108910471488,
     "fricA5Linear": 0.4601012391719312,
     "fricA6Linear": -0.12066357915138956,
     "fricA7Linear": 0.01858743391770115,
-    "fricA8Linear": -0.0016043169778553862,
+    "fricA8Linear": -0.001604316977855386,
     "cascadeF1Frequency": 0,
     "a1Linear": 5.830313780843529,
-    "a2Linear": -6.783920954218013,
-    "a3Linear": 2.999845332368401,
+    "a2Linear": -6.783920954218014,
+    "a3Linear": 2.9998453323684005,
     "a4Linear": -1.1448108910471488,
     "a5Linear": 0.4601012391719312,
     "a6Linear": -0.12066357915138956,
     "a7Linear": 0.01858743391770115,
-    "a8Linear": -0.0016043169778553862
+    "a8Linear": -0.001604316977855386
    },
    "absent": [],
    "errors": [],
@@ -7529,22 +7575,22 @@
    "frame": "boundary:F1:above:0",
    "values": {
     "F1": 5e-324,
-    "fricA2Linear": -6.783920954218013,
-    "fricA3Linear": 2.999845332368401,
+    "fricA2Linear": -6.783920954218014,
+    "fricA3Linear": 2.9998453323684005,
     "fricA4Linear": -1.1448108910471488,
     "fricA5Linear": 0.4601012391719312,
     "fricA6Linear": -0.12066357915138956,
     "fricA7Linear": 0.01858743391770115,
-    "fricA8Linear": -0.0016043169778553862,
+    "fricA8Linear": -0.001604316977855386,
     "cascadeF1Frequency": 5e-324,
     "a1Linear": 5.830313780843529,
-    "a2Linear": -6.783920954218013,
-    "a3Linear": 2.999845332368401,
+    "a2Linear": -6.783920954218014,
+    "a3Linear": 2.9998453323684005,
     "a4Linear": -1.1448108910471488,
     "a5Linear": 0.4601012391719312,
     "a6Linear": -0.12066357915138956,
     "a7Linear": 0.01858743391770115,
-    "a8Linear": -0.0016043169778553862
+    "a8Linear": -0.001604316977855386
    },
    "absent": [],
    "errors": [],

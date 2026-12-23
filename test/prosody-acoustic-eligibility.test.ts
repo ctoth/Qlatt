@@ -18,7 +18,8 @@ function readDocument(path: string): Document {
 }
 
 // #67 moves acoustic accent eligibility to symbolic association. Point
-// realization consumes those links; its existing output snapshots stay below.
+// realization consumes those links. #497 refreshes onset values against the
+// preceding contour without changing eligibility or the matched rules.
 function eligibilityRuleId(ruleId: string): string {
   return ruleId === "tobi_accent" ? "associate_accent_tones" : ruleId;
 }

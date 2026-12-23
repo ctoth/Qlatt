@@ -248,7 +248,7 @@ nodes:
     type: lf-source
     params:
       f0: { bind: F0 }
-      rd: { bind: Rd }
+      rd: { bind: effectiveRd }
       lfMode: { bind: lfMode }
       oq: { bind: OQ }
       tl: { bind: TL }
@@ -307,7 +307,7 @@ nodes:
     type: edge-detector
     params:
       threshold: { bind: plstepThreshold }  # Klatt 80: 49 dB rise (from semantics constant)
-      input: { bind: AF }  # Monitor frication amplitude
+      input: { bind: afStep }  # Monitor frication amplitude
 
   # Sum triggers into the envelope.
   plstepTriggerSum:

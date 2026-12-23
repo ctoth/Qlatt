@@ -7,6 +7,7 @@ import {
   loadBundledRulepackSpec,
   loadInventorySpecFromPath,
 } from "../src/declarative-frontend/rule-pack";
+import { textToKlattTrackDetailed } from "../src/tts-frontend";
 import { isPlainObject } from "../src/yaml-loader";
 import { historicalLoweringColumns } from "./historical-lowering-columns";
 
@@ -222,9 +223,72 @@ function buildUtterance(
 }
 
 describe("HRG lowering explicit F0 points", () => {
+  it.each([0, 30])("aligns a point to its segment after %i ms of silence", (silence) => {
+    const { segments: source, policy } = readFixture();
+    const segments = source.filter((s) => s.type === "vowel").slice(0, 2);
+    const options = {
+      ...policy,
+      timeline: { ...policy.timeline, initial_silence_ms: { value: silence } },
+    };
+    const boundary = effectiveDuration(segments[0]!, options);
+    const graph = buildUtterance(
+      segments,
+      [
+        { id: "start", timeMs: 0, valueHz: 110 },
+        { id: "boundary", timeMs: boundary, valueHz: 150 },
+      ],
+      options,
+    );
+    const { frames } = lowerToFrames(graph, options);
+    const first = frames.find((f) => f.segmentId === segments[0]!.id)!;
+    const second = frames.find((f) => f.segmentId === segments[1]!.id)!;
+    expect(first.time * 1000).toBeCloseTo(silence);
+    expect(first.params.F0).toBeCloseTo(110);
+    expect(second.time * 1000).toBeCloseTo(boundary + silence);
+    expect(second.params.F0).toBeCloseTo(150);
+  });
+  it.each([
+    "hello world",
+    "Bad dogs dug big beds beside dead gardens and began barking behind Bob's bigger garden bed.",
+  ])(
+    "samples the underlying contour before each onset in %s",
+    (text) => {
+      const { utterance } = textToKlattTrackDetailed(text, 110, 30, {
+        frontendId: "qlatt-english",
+      });
+      const points = utterance
+        .relation("F0Point")
+        .listItems()
+        .map((item) => ({
+          time: utterance.resolveAnchorTime(item)!,
+          value: Number(item.get("value")),
+          tag: item.get("tag"),
+        }));
+      const onsets = points.filter((p) => p.tag === "f0_onset_perturbation");
+      expect(onsets.length).toBeGreaterThan(text === "hello world" ? 0 : 5);
+      for (const onset of onsets) {
+        const preceding = points
+          .slice(0, points.indexOf(onset))
+          .filter((p) => p.tag !== "f0_onset_perturbation");
+        if (text === "hello world") expect(preceding.some((p) => p.time > onset.time)).toBe(true);
+        const base = preceding
+          .filter((p) => p.time <= onset.time)
+          .sort((a, b) => a.time - b.time)
+          .at(-1)!;
+        if (text === "hello world")
+          expect(onset.value).toBeCloseTo(Math.min(190, base.value * 1.08));
+        expect(onset.value).toBeGreaterThanOrEqual(base.value * 0.95);
+      }
+    },
+    30000,
+  );
   it("matches every qlatt-English emitted contour cell against production", () => {
     const baseline = readFixture();
-    const utterance = buildUtterance(baseline.segments, baseline.points, baseline.policy);
+    // This historical capture stores absolute output times. Convert them
+    // to segment-relative positions before replaying the old track (#496).
+    const lead = baseline.policy.timeline.initial_silence_ms.value;
+    const relative = baseline.points.map((p) => ({ ...p, timeMs: Math.max(0, p.timeMs - lead) }));
+    const utterance = buildUtterance(baseline.segments, relative, baseline.policy);
     const lowered = lowerToFrames(utterance, baseline.policy);
     const segmentFrames = lowered.frames.filter((frame) => frame.segmentId != null);
 
@@ -233,7 +297,7 @@ describe("HRG lowering explicit F0 points", () => {
     expect(utterance.diagnostics.getEntries()).toContainEqual(
       expect.objectContaining({
         code: "F0_POINT_COINCIDENT_OVERRIDE",
-        data: expect.objectContaining({ droppedHz: 122, keptHz: 190, timeMs: 380 }),
+        data: expect.objectContaining({ droppedHz: 122, keptHz: 190, timeMs: 380 - lead }),
       }),
     );
     for (const frame of segmentFrames) {

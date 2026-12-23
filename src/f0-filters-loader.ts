@@ -34,6 +34,7 @@ export interface F0FilterExports {
     nProfiles: number,
     outPtr: number,
     numFrames: number,
+    userStatePtr?: number,
   ): number;
 }
 

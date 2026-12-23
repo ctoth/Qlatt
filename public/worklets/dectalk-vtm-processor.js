@@ -113,6 +113,7 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
     speakerAttempted = false;
     epoch = 0;
     frameIndex = 0;
+    fricationGainLimit;
     // Per run: how often each diagnostic code occurred after its first report.
     repeats = new Map();
     static get parameterDescriptors() {
@@ -125,6 +126,7 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
     constructor(options) {
         super(options);
         const settings = options?.processorOptions;
+        this.fricationGainLimit = settings?.fricationGainLimit;
         this.nodeId = settings?.nodeId ?? "dectalk-vtm";
         this.port.onmessage = (event) => {
             if (event.data?.type === "dispose") {
@@ -143,6 +145,13 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
             const instance = loaded instanceof WebAssembly.Instance ? loaded : loaded.instance;
             this.wasm = instance.exports;
             this.state = this.wasm.dectalk_backend_new(sampleRate);
+            if (this.state &&
+                this.fricationGainLimit !== undefined &&
+                (typeof this.fricationGainLimit !== "number" ||
+                    !this.wasm.dectalk_backend_set_frication_limit(this.state, this.fricationGainLimit))) {
+                this.release();
+                throw new Error("fricationGainLimit must be an integer amplitude table index");
+            }
             this.output = new WasmBuffer(this.wasm);
             this.spdefPtr = this.wasm.dectalk_vtm_alloc_i16(SPDEF_PARS);
             this.packetPtr = this.wasm.dectalk_vtm_alloc_i16(VOICE_PARS);
@@ -306,7 +315,7 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
             if (code === FRAME_SAMPLES && !this.repeats.has("frication_gain_clamped")) {
                 const requested = wasm.dectalk_backend_clipped_frication_gain(this.state);
                 if (requested)
-                    this.diagnoseOnce("warn", "frication_gain_clamped", "Frication gain limited to the last amplitude table entry", { requested });
+                    this.diagnoseOnce("warn", "frication_gain_clamped", "Frication gain limited to the configured amplitude table index", { requested, limit: this.fricationGainLimit });
             }
             if (code !== FRAME_SAMPLES) {
                 const [fault, text] = FAULTS[code] ?? ["unknown", `code ${code}`];

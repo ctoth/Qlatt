@@ -122,6 +122,38 @@ step-sensitive branch controls. Missing required timing or lowering data is an
 error with diagnostics; it is not replaced by an implicit 30 ms or 100 ms
 fallback.
 
+### Layered pitch clocks and arithmetic
+
+The selected frontend's `f0_model` owns the rendering policy. See
+`public/rules/frontends/dectalk-english/frontend.yaml` for a complete example.
+
+* `controller.layer` names the segmental commands that supply frame counts.
+  Its `clause_start_tag` starts a new clause. The commands in `timed_layers`
+  keep their offsets from acoustic boundaries when projected onto that clock.
+  `anchor_exclude_tags` skips durations when placing those boundaries.
+  `profile_exclude_tags` independently skips durations when sizing the pitch
+  profile. Both leave the full clause duration intact.
+* `output_lead_frames` skips zero or one initial controller cell once per
+  utterance. A `linear_target` layer with `state_scope: utterance` carries
+  its interpolation and vibrato across clauses. Clause scope resets both.
+* `flutter` declares a pair of phase increments and a Q14 gain. With utterance
+  scope its clock advances across clauses unless a clause contains a command
+  on a layer in `pause_on_layers`. Clause scope restarts the phases each time.
+* The `segmental` layer declares its Q14 pole and retention, delay and hold
+  times in `response`. `filter.word_bits` selects signed 16- or 32-bit
+  arithmetic. `speaker_scale.arithmetic` selects floating point or Q12.
+  `output_clamp.note_stage` places the pitch bounds before or after note tuning.
+
+These layers replace the former `dectalk_segmental` and `dectalk_user_target`
+names. Custom frontends using those names need the new declarations.
+Lowering passes the response in scalar slots 29 through 40 of `render_f0`.
+Older direct WASM callers with at most 29 scalars retain their previous defaults.
+
+The VTM graph sets `fricationGainLimit` on the processor. The value is the
+largest allowed amplitude table index for the combined frication gain. The
+processor rejects invalid indices at initialization and keeps the limit across
+speaker resets.
+
 ## Interpreter: Parameter Scheduling
 
 **Location**: `src/klatt-interpreter.ts`

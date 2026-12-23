@@ -378,6 +378,7 @@ pub struct Vtm {
     APgain: i16,
     AFgain: i16,
     AFcgain: i16,
+    frication_gain_limit: i16,
     r3cg: i16,
     r2cg: i16,
     r1cg: i16,
@@ -501,6 +502,7 @@ impl Vtm {
             APgain: 0,
             AFgain: 0,
             AFcgain: 0,
+            frication_gain_limit: AMPTABLE.len() as i16 - 1,
             r3cg: 0,
             r2cg: 0,
             r1cg: 0,
@@ -1022,7 +1024,7 @@ impl Vtm {
         // vtm3.c:831-836: scale the frication amplitudes by spdef GF.
         // A legal speaker gain plus packet gain can exceed the table (#540).
         // Keep the requested index for the host's per-utterance warning.
-        let afc = i32::from(self.amptable(self.AFcgain.min(AMPTABLE.len() as i16 - 1)));
+        let afc = i32::from(self.amptable(self.AFcgain.min(self.frication_gain_limit)));
         r2pg = frac1mul(i32::from(r2pg), afc) as i16;
         r3pg = frac1mul(i32::from(r3pg), afc) as i16;
         r4pa = frac1mul(i32::from(r4pa), afc) as i16;

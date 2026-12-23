@@ -34,7 +34,7 @@ const LAYER_GLIDE: i32 = 3;
 // fixed-point two-pole state, with a one-pole injection for voiceless
 // allophones, and is added immediately before speaker scaling.
 // Source: DECtalk 4.63 Ph_drwt02.c pht0draw()/filter_seg_commands().
-const LAYER_DECTALK_SEGMENTAL: i32 = 4;
+const LAYER_SEGMENTAL: i32 = 4;
 // A command on this layer adds its value to the speaker's F0 range for the
 // rest of the render. DECtalk's female routine scales an exclamation by
 // `f0scalefac + 500` (Ph_drwt02.c:3805-3808); the 500 is the command's value.
@@ -44,16 +44,17 @@ const LAYER_RANGE: i32 = 5;
 // stage overwrites f0minimum around a clause break it inserts
 // (LTS/ls_util.c:829-837); the value written is the command's.
 const LAYER_FLOOR: i32 = 6;
-// F0 targets a user wrote on phonemes (DectalkUserTargetState). A stretch
+// F0 targets a user wrote on phonemes (LinearTargetState). A stretch
 // whose layer of this type has a command is drawn from that layer alone.
-const LAYER_DECTALK_USER_TARGET: i32 = 7;
+const LAYER_LINEAR_TARGET: i32 = 7;
 const FILTER_ONE_POLE: i32 = 1;
 const FILTER_COEFFICIENT_2POLE: i32 = 2;
 
-/// Numbers of the DECtalk coefficient renderer that a caller may set. All 0:
-/// the filter runs at full scale and no glottal-stop gesture is drawn.
+/// Controls common to the pitch renderers. The first 29 scalar slots of
+/// render_f0 predate the explicit response parameters below.
 #[derive(Clone, Copy, Default)]
-struct DectalkOptions {
+struct RenderOptions {
+    response: Response,
     /// Bits the command filter's state and input are shifted down, and its
     /// output up. The female copy of pht0draw() has 1: the state starts at
     /// (f0basestart << 3) >> 1 (Ph_drwt02.c:3182-3183), the input is
@@ -69,7 +70,7 @@ struct DectalkOptions {
     /// The frame of an allophone at which the gesture waiting at its end
     /// becomes the current one (set_tglst, 4124: nframg == 8).
     gesture_latch_frame: i32,
-    /// LAYER_DECTALK_USER_TARGET. What a sung clause's F0 is multiplied by,
+    /// LAYER_LINEAR_TARGET. What a sung clause's F0 is multiplied by,
     /// out of 4096 (Ph_drwt02.c:2325-2328: frac4mul(f0prime, 4190), from
     /// middle C = 256 Hz to A = 440 Hz).
     note_scale: i32,
@@ -82,6 +83,68 @@ struct DectalkOptions {
     /// frame, times four (set_user_target, 3981: (newnote - f0) >> 2, "so
     /// transition happens over 16 frames").
     note_transition_shift: u32,
+}
+
+#[derive(Clone, Copy, Default)]
+struct Response {
+    short_words: bool,
+    clamp_before_scale: bool,
+    q12_scale: bool,
+    flutter_steps: [i32; 2],
+    flutter_gain: i32,
+    pole: i32,
+    retention: i32,
+    delay: i32,
+    voiceless_hold: i32,
+    plosive_hold: i32,
+    stressed_hold: i32,
+}
+
+impl Response {
+    /// Compatibility for callers of the original short scalar header.
+    /// Ph_drwt02.c:245, 2090-2145, 2206, 2279-2289 and 2315-2329.
+    fn legacy(inp: &RenderInputs) -> Self {
+        let scaled = inp.filter_mode == FILTER_COEFFICIENT_2POLE && inp.has_scale;
+        Self {
+            short_words: true,
+            clamp_before_scale: true,
+            q12_scale: scaled && inp.scale_divisor == 4096.0,
+            flutter_steps: [DECTALK_TIMECOS5_STEP, DECTALK_TIMECOS3_STEP],
+            flutter_gain: if scaled { 700 } else { 0 },
+            pole: 3000,
+            retention: 16064,
+            delay: 3,
+            voiceless_hold: 1,
+            plosive_hold: 3,
+            stressed_hold: 5,
+        }
+    }
+
+    fn decode(s: &[f64]) -> Option<Self> {
+        // Slots 29..40 are sent together. Reject partial or unsafe headers.
+        if s.len() < 41 || !s[29..41].iter().all(|v| v.is_finite() && v.fract() == 0.0)
+            || !matches!(s[29], 16.0 | 32.0)
+            || !s[30..32].iter().all(|v| matches!(*v, 0.0 | 1.0))
+            || !s[32..34].iter().all(|v| (0.0..4096.0).contains(v))
+            || !s[34..37].iter().all(|v| (0.0..=16384.0).contains(v))
+            || !s[37..41].iter().all(|v| (0.0..=32767.0).contains(v))
+        {
+            return None;
+        }
+        Some(Self {
+            short_words: s[29] == 16.0,
+            clamp_before_scale: s[30] != 0.0,
+            q12_scale: s[31] != 0.0,
+            flutter_steps: [s[32] as i32, s[33] as i32],
+            flutter_gain: s[34] as i32,
+            pole: s[35] as i32,
+            retention: s[36] as i32,
+            delay: s[37] as i32,
+            voiceless_hold: s[38] as i32,
+            plosive_hold: s[39] as i32,
+            stressed_hold: s[40] as i32,
+        })
+    }
 }
 
 // DECtalk 4.63 ph_romi.c getcosine table used by Ph_drwt02.c's deterministic
@@ -134,12 +197,12 @@ fn dectalk_pseudojitter(timecos5: i32, timecos3: i32) -> Option<i32> {
 
 /// Whether every frame of a stretch has a pseudojitter: `elapsed_frames`
 /// frames ran before it and it runs `frames` more.
-fn dectalk_pseudojitter_in_range(elapsed_frames: usize, frames: usize) -> bool {
+fn dectalk_pseudojitter_in_range(elapsed_frames: usize, frames: usize, steps: [i32; 2]) -> bool {
     let mut timecos5 = 0i32;
     let mut timecos3 = 0i32;
     for frame in 0..elapsed_frames + frames {
-        timecos5 = advance_dectalk_phase(timecos5, DECTALK_TIMECOS5_STEP);
-        timecos3 = advance_dectalk_phase(timecos3, DECTALK_TIMECOS3_STEP);
+        timecos5 = advance_dectalk_phase(timecos5, steps[0]);
+        timecos3 = advance_dectalk_phase(timecos3, steps[1]);
         if frame >= elapsed_frames && dectalk_pseudojitter(timecos5, timecos3).is_none() {
             return false;
         }
@@ -220,15 +283,22 @@ fn one_pole_lowpass(input: f64, y: &mut f64, alpha: f64) -> f64 {
 }
 
 /// DECtalk 4.63 Ph_drwt02.c filter_commands() signed-Q14 recurrence.
-fn coefficient_2pole_lowpass(input: f64, y1: &mut i32, y2: &mut i32, alpha: f64) -> f64 {
+fn coefficient_2pole_lowpass(
+    input: f64,
+    y1: &mut i32,
+    y2: &mut i32,
+    alpha: f64,
+    short_words: bool,
+) -> f64 {
     let coefficient = (alpha * 16384.0).round() as i32;
     let complement = 16384 - coefficient;
     // Ph_drwt02.c:4144-4168 stores both sums and f0in as signed shorts.
-    let first = (q14_multiply(coefficient << 3, input as i32 as i16 as i32)
-        + q14_multiply(complement, *y1 as i16 as i32)) as i16 as i32;
+    let word = |v: i32| if short_words { v as i16 as i32 } else { v };
+    let first = word(q14_multiply(coefficient << 3, word(input as i32))
+        .wrapping_add(q14_multiply(complement, word(*y1))));
     *y1 = first;
-    let second = (q14_multiply(coefficient, first)
-        + q14_multiply(complement, *y2 as i16 as i32)) as i16 as i32;
+    let second = word(q14_multiply(coefficient, first)
+        .wrapping_add(q14_multiply(complement, word(*y2))));
     *y2 = second;
     (second >> 3) as f64
 }
@@ -271,7 +341,7 @@ struct CmdDesc {
 }
 
 #[derive(Default)]
-struct DectalkSegmentalState {
+struct SegmentalState {
     command_index: Option<usize>,
     nframs: i32,
     segment_duration: i32,
@@ -286,7 +356,7 @@ fn q14_multiply(left: i32, right: i32) -> i32 {
     ((left as i64 * right as i64) >> 14) as i32
 }
 
-impl DectalkSegmentalState {
+impl SegmentalState {
     fn command_flag(command: &CmdDesc, profile_points: &[f64], offset: usize) -> bool {
         command.profile_count > offset
             && profile_points
@@ -294,7 +364,12 @@ impl DectalkSegmentalState {
                 .is_some_and(|value| *value != 0.0)
     }
 
-    fn render_frame(&mut self, commands: &[CmdDesc], profile_points: &[f64]) -> f64 {
+    fn render_frame(
+        &mut self,
+        commands: &[CmdDesc],
+        profile_points: &[f64],
+        response: &Response,
+    ) -> f64 {
         let can_advance = self.command_index.map_or(!commands.is_empty(), |index| {
             index + 1 < commands.len() && self.nframs >= self.segment_duration + self.extra_duration
         });
@@ -310,24 +385,24 @@ impl DectalkSegmentalState {
             // Source delay compensation when initialized SI advances to the
             // first spoken allophone.
             if next_index == 1 {
-                self.nframs = -3;
+                self.nframs = -response.delay;
             }
 
             let next_is_voiceless = commands
                 .get(next_index + 1)
                 .is_some_and(|next| Self::command_flag(next, profile_points, 0));
-            self.extra_duration = if next_is_voiceless { 0 } else { -3 };
+            self.extra_duration = if next_is_voiceless { 0 } else { -response.delay };
 
             let target = command.value as i32;
             if Self::command_flag(command, profile_points, 0) {
                 self.slow_target = 0;
                 self.fast_target = target;
-                self.extra_duration = 1;
+                self.extra_duration = response.voiceless_hold;
                 if Self::command_flag(command, profile_points, 1) {
                     self.extra_duration = if Self::command_flag(command, profile_points, 2) {
-                        5
+                        response.stressed_hold
                     } else {
-                        3
+                        response.plosive_hold
                     };
                 }
             } else {
@@ -336,12 +411,12 @@ impl DectalkSegmentalState {
             }
         }
 
-        self.slow_target = q14_multiply(self.slow_target, 16064);
-        let first = q14_multiply(3000 << 3, self.slow_target)
-            + q14_multiply(16384 - 3000, self.first_pole_state);
+        self.slow_target = q14_multiply(self.slow_target, response.retention);
+        let first = q14_multiply(response.pole << 3, self.slow_target)
+            + q14_multiply(16384 - response.pole, self.first_pole_state);
         self.first_pole_state = first;
-        let second = q14_multiply(3000, first + (self.fast_target << 3))
-            + q14_multiply(16384 - 3000, self.second_pole_state);
+        let second = q14_multiply(response.pole, first + (self.fast_target << 3))
+            + q14_multiply(16384 - response.pole, self.second_pole_state);
         self.second_pole_state = second;
         self.nframs += 1;
         (second >> 3) as f64
@@ -354,7 +429,7 @@ impl DectalkSegmentalState {
 /// on a clock of its own (npg, nframg, segdrg). Whether an allophone has a
 /// gesture at its end is the fourth flag of its command; the conditions
 /// (4057-4119) are the frontend's rule.
-struct DectalkGlottalState {
+struct GlottalState {
     /// npg: -1 before the first allophone (Ph_drwt02.c:1758).
     index: i32,
     nframg: i32,
@@ -365,7 +440,7 @@ struct DectalkGlottalState {
     tglstn: i32,
 }
 
-impl DectalkGlottalState {
+impl GlottalState {
     fn new() -> Self {
         Self {
             index: -1,
@@ -381,7 +456,7 @@ impl DectalkGlottalState {
         &mut self,
         commands: &[CmdDesc],
         profile_points: &[f64],
-        options: &DectalkOptions,
+        options: &RenderOptions,
     ) -> f64 {
         let next_index = (self.index + 1) as usize;
         // Past the last allophone DECtalk would read durations it never
@@ -399,7 +474,7 @@ impl DectalkGlottalState {
             if self.tglstp > 0 {
                 self.tglstp = 0;
             }
-            self.tglstn = if DectalkSegmentalState::command_flag(command, profile_points, 3) {
+            self.tglstn = if SegmentalState::command_flag(command, profile_points, 3) {
                 self.segdrg
             } else {
                 -200
@@ -430,7 +505,7 @@ impl DectalkGlottalState {
 /// table, by the frontend's rule); its first flag says the target is a sung
 /// note.
 #[derive(Default)]
-struct DectalkUserTargetState {
+struct LinearTargetState {
     /// pDph_t->f0.
     f0: i32,
     f0start: i32,
@@ -441,7 +516,7 @@ struct DectalkUserTargetState {
     timecosvib: i32,
 }
 
-impl DectalkUserTargetState {
+impl LinearTargetState {
     /// set_user_target(): `transition_frames` is allodurs[npg + 1], the
     /// allophone after the one the gesture clock stands in.
     fn take(
@@ -449,7 +524,7 @@ impl DectalkUserTargetState {
         target: i32,
         note: bool,
         transition_frames: i32,
-        options: &DectalkOptions,
+        options: &RenderOptions,
     ) {
         self.newnote = target;
         self.vibrato = note;
@@ -474,7 +549,7 @@ impl DectalkUserTargetState {
     }
 
     /// linear_interp(): one frame's unscaled F0.
-    fn render_frame(&mut self, options: &DectalkOptions) -> i32 {
+    fn render_frame(&mut self, options: &RenderOptions) -> i32 {
         self.delcum += self.delnote;
         self.f0 = self.f0start + (self.delcum >> 2);
         let past = if self.delnote >= 0 {
@@ -565,7 +640,7 @@ fn render_with_lead(
         out,
         output_phase_lead,
         elapsed_frames,
-        &DectalkOptions::default(),
+        &RenderOptions { response: Response::legacy(inp), ..RenderOptions::default() },
         None,
     );
 }
@@ -576,18 +651,19 @@ fn render_with_options(
     out: &mut [f64],
     output_phase_lead: usize,
     elapsed_frames: usize,
-    options: &DectalkOptions,
+    options: &RenderOptions,
     carry: Option<&mut [f64; 6]>,
 ) {
     let mut filter_state = IIRFilterState::default();
     let mut one_pole_y = 0.0f64;
     let mut coefficient_2pole_y1 = 0i32;
     let mut coefficient_2pole_y2 = 0i32;
+    let response = &options.response;
     let mut dectalk_timecos3 = 0i32;
     let mut dectalk_timecos5 = 0i32;
     for _ in 0..elapsed_frames {
-        dectalk_timecos5 = advance_dectalk_phase(dectalk_timecos5, DECTALK_TIMECOS5_STEP);
-        dectalk_timecos3 = advance_dectalk_phase(dectalk_timecos3, DECTALK_TIMECOS3_STEP);
+        dectalk_timecos5 = advance_dectalk_phase(dectalk_timecos5, response.flutter_steps[0]);
+        dectalk_timecos3 = advance_dectalk_phase(dectalk_timecos3, response.flutter_steps[1]);
     }
 
     // Pre-fill filter state to avoid startup transient (init_total computed in TS
@@ -619,11 +695,11 @@ fn render_with_options(
     let mut floor = inp.f0_minimum;
     let mut glide_totals = vec![0.0f64; n_layers];
     let mut active_glides: Vec<Vec<ActiveGlide>> = (0..n_layers).map(|_| Vec::new()).collect();
-    let mut segmental_states: Vec<DectalkSegmentalState> = (0..n_layers)
-        .map(|_| DectalkSegmentalState::default())
+    let mut segmental_states: Vec<SegmentalState> = (0..n_layers)
+        .map(|_| SegmentalState::default())
         .collect();
-    let mut glottal_states: Vec<DectalkGlottalState> =
-        (0..n_layers).map(|_| DectalkGlottalState::new()).collect();
+    let mut glottal_states: Vec<GlottalState> =
+        (0..n_layers).map(|_| GlottalState::new()).collect();
     // profile_data: index into profile_points + count for the currently active profile.
     let mut profile_active: Vec<Option<(usize, usize)>> = vec![None; n_layers];
     let mut profile_last_base = vec![0i32; n_layers];
@@ -635,14 +711,14 @@ fn render_with_options(
     // F0 written on phonemes: the layer that has such commands, if any, and
     // the allophones the gesture clock steps through (allodurs[]).
     let user_layer = (0..n_layers).find(|&li| {
-        inp.layers[li].layer_type == LAYER_DECTALK_USER_TARGET && inp.layers[li].cmd_count > 0
+        inp.layers[li].layer_type == LAYER_LINEAR_TARGET && inp.layers[li].cmd_count > 0
     });
     let allophone_layer =
-        (0..n_layers).find(|&li| inp.layers[li].layer_type == LAYER_DECTALK_SEGMENTAL);
+        (0..n_layers).find(|&li| inp.layers[li].layer_type == LAYER_SEGMENTAL);
     // Ph_drwt02.c:1597-1645 initializes the line and vibrato only at
     // startup. Each clause resets f0 alone to its first baseline (1787).
     let saved = carry.as_deref().copied().unwrap_or_default();
-    let mut user_state = DectalkUserTargetState {
+    let mut user_state = LinearTargetState {
         f0: inp.init_total as i32,
         f0start: saved[0] as i32,
         newnote: saved[1] as i32,
@@ -657,7 +733,7 @@ fn render_with_options(
     // whether its number is a note (set_user_target tests the number, 3976,
     // not the mode).
     let user_sings = user_layer.is_some_and(|li| {
-        DectalkSegmentalState::command_flag(
+        SegmentalState::command_flag(
             &inp.cmds[inp.layers[li].cmd_start],
             inp.profile_points,
             1,
@@ -672,7 +748,7 @@ fn render_with_options(
         // Process pending commands for each layer up to current time.
         for li in 0..n_layers {
             let layer = &inp.layers[li];
-            if layer.layer_type == LAYER_DECTALK_SEGMENTAL {
+            if layer.layer_type == LAYER_SEGMENTAL {
                 continue;
             }
             let mut cursor = command_cursors[li];
@@ -737,7 +813,7 @@ fn render_with_options(
                                 glide_totals[li] += cmd.value;
                             }
                         }
-                        LAYER_DECTALK_USER_TARGET => {
+                        LAYER_LINEAR_TARGET => {
                             // trandur = allodurs[npg + 1] (Ph_drwt02.c:4003):
                             // the allophone after the gesture clock's.
                             let transition_frames = allophone_layer.map_or(0, |seg| {
@@ -752,7 +828,7 @@ fn render_with_options(
                             });
                             user_state.take(
                                 cmd.value as i32,
-                                DectalkSegmentalState::command_flag(cmd, inp.profile_points, 0),
+                                SegmentalState::command_flag(cmd, inp.profile_points, 0),
                                 transition_frames,
                                 options,
                             );
@@ -837,7 +913,7 @@ fn render_with_options(
                 LAYER_GLIDE => {
                     total += glide_totals[li];
                 }
-                LAYER_DECTALK_SEGMENTAL => {}
+                LAYER_SEGMENTAL => {}
                 _ => {}
             }
         }
@@ -845,13 +921,6 @@ fn render_with_options(
         // Apply IIR low-pass filter.
         let filtered = if inp.filter_mode == FILTER_ONE_POLE {
             one_pole_lowpass(total, &mut one_pole_y, inp.one_pole_alpha)
-        } else if inp.filter_mode == FILTER_COEFFICIENT_2POLE && options.filter_scale_shift == 0 {
-            coefficient_2pole_lowpass(
-                total,
-                &mut coefficient_2pole_y1,
-                &mut coefficient_2pole_y2,
-                inp.one_pole_alpha,
-            )
         } else if inp.filter_mode == FILTER_COEFFICIENT_2POLE {
             let scaled_down = ((total as i32) >> options.filter_scale_shift) as f64;
             let filtered = coefficient_2pole_lowpass(
@@ -859,6 +928,7 @@ fn render_with_options(
                 &mut coefficient_2pole_y1,
                 &mut coefficient_2pole_y2,
                 inp.one_pole_alpha,
+                response.short_words,
             );
             ((filtered as i32) << options.filter_scale_shift) as f64
         } else {
@@ -871,11 +941,11 @@ fn render_with_options(
         let mut gesture = 0.0f64;
         for li in 0..n_layers {
             let layer = &inp.layers[li];
-            if layer.layer_type != LAYER_DECTALK_SEGMENTAL {
+            if layer.layer_type != LAYER_SEGMENTAL {
                 continue;
             }
             let commands = &inp.cmds[layer.cmd_start..layer.cmd_start + layer.cmd_count];
-            segmental += segmental_states[li].render_frame(commands, inp.profile_points);
+            segmental += segmental_states[li].render_frame(commands, inp.profile_points, response);
             gesture += glottal_states[li].render_frame(commands, inp.profile_points, options);
         }
         let mut unscaled_f0 = filtered + segmental + gesture;
@@ -883,19 +953,19 @@ fn render_with_options(
         // The active non-singing DECtalk renderer advances both zero-initialized
         // cosine phases on every output frame, then adds signed-Q14 pseudojitter
         // after the main and segmental filters and before speaker scaling.
-        if inp.filter_mode == FILTER_COEFFICIENT_2POLE && inp.has_scale {
-            dectalk_timecos5 = advance_dectalk_phase(dectalk_timecos5, DECTALK_TIMECOS5_STEP);
-            dectalk_timecos3 = advance_dectalk_phase(dectalk_timecos3, DECTALK_TIMECOS3_STEP);
+        if response.flutter_gain != 0 && user_layer.is_none() {
+            dectalk_timecos5 = advance_dectalk_phase(dectalk_timecos5, response.flutter_steps[0]);
+            dectalk_timecos3 = advance_dectalk_phase(dectalk_timecos3, response.flutter_steps[1]);
             // render_f0 refuses a stretch with a frame that has none
             // (RENDER_ERR_PHASE_RANGE) before anything is rendered.
             let pseudojitter =
                 dectalk_pseudojitter(dectalk_timecos5, dectalk_timecos3).unwrap_or(0);
-            unscaled_f0 += q14_multiply(pseudojitter, 700) as f64;
+            unscaled_f0 += q14_multiply(pseudojitter, response.flutter_gain) as f64;
         }
 
         // Speaker scaling (DECtalk Ph_drwt02.c) or pass-through.
         let mut f0_hz = if inp.has_scale {
-            if inp.filter_mode == FILTER_COEFFICIENT_2POLE && inp.scale_divisor == 4096.0 {
+            if response.q12_scale {
                 let scaled_internal = floor as i32
                     + (((unscaled_f0 as i32 - inp.scale_pivot as i32)
                         * (inp.f0_scale_factor + range_added) as i32)
@@ -917,14 +987,16 @@ fn render_with_options(
             let lowest = (inp.min_hz / inp.scale_output).round() as i32;
             let highest = (inp.max_hz / inp.scale_output).round() as i32;
             let mut f0prime = user_state.render_frame(options) + gesture as i32;
-            f0prime = f0prime.clamp(lowest, highest);
+            if response.clamp_before_scale {
+                f0prime = f0prime.clamp(lowest, highest);
+            }
             if user_sings {
                 f0prime = (f0prime * options.note_scale) >> 12;
             }
             f0_hz = f0prime as f64 * inp.scale_output;
         }
         // Ph_drwt02.c:2315-2329 clamps before converting to concert pitch.
-        if !user_sings {
+        if !user_sings || !response.clamp_before_scale {
             f0_hz = inp.min_hz.max(inp.max_hz.min(f0_hz));
         }
         // Extra endpoint samples are interpolation support, not part of
@@ -1203,7 +1275,7 @@ pub unsafe extern "C" fn render_f0(
     // run and discard, and scalars[19] the frames earlier stretches ran;
     // absent, the renderer's own defaults apply.
     // scalars[20..25], when present, are the DECtalk renderer's numbers
-    // (DectalkOptions, in its field order); absent, all are 0.
+    // (RenderOptions, in its field order); absent, all are 0.
     let lead = if scalars_len > 18 && s[18] >= 0.0 {
         s[18] as usize
     } else {
@@ -1212,8 +1284,16 @@ pub unsafe extern "C" fn render_f0(
     let elapsed = if scalars_len > 19 && s[19] > 0.0 { s[19] as usize } else { 0 };
     // scalars[25..29], when present, are the user-target layer's numbers.
     let user_numbers = scalars_len > 28;
+    let response = if scalars_len <= 29 {
+        Response::legacy(&inputs)
+    } else if let Some(response) = Response::decode(s) {
+        response
+    } else {
+        return RENDER_ERR_SCALARS;
+    };
     let options = if scalars_len > 24 {
-        DectalkOptions {
+        RenderOptions {
+            response,
             filter_scale_shift: s[20].max(0.0) as u32,
             dip_depth: s[21] as i32,
             dip_slope: s[22] as i32,
@@ -1225,11 +1305,10 @@ pub unsafe extern "C" fn render_f0(
             note_transition_shift: if user_numbers { s[28].clamp(0.0, 31.0) as u32 } else { 0 },
         }
     } else {
-        DectalkOptions::default()
+        RenderOptions { response, ..RenderOptions::default() }
     };
-    if inputs.filter_mode == FILTER_COEFFICIENT_2POLE
-        && inputs.has_scale
-        && !dectalk_pseudojitter_in_range(elapsed, lead.saturating_add(out.len()))
+    if response.flutter_gain != 0
+        && !dectalk_pseudojitter_in_range(elapsed, lead.saturating_add(out.len()), response.flutter_steps)
     {
         return RENDER_ERR_PHASE_RANGE;
     }
@@ -1415,9 +1494,9 @@ mod tests {
         let mut y2 = 0;
         let alpha = 2100.0 / 16384.0;
         let values = [
-            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha),
-            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha),
-            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha),
+            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha, true),
+            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha, true),
+            coefficient_2pole_lowpass(1000.0, &mut y1, &mut y2, alpha, true),
         ];
         assert_eq!(values, [16.0, 44.0, 82.0]);
     }
@@ -1988,7 +2067,7 @@ mod tests {
         // DECtalk 4.63 Ph_drwt02.c us_f0msegtars, pht0draw(), and
         // filter_seg_commands(); ph_defs.h mlsh1 Q14 arithmetic.
         let layers = vec![LayerDesc {
-            layer_type: LAYER_DECTALK_SEGMENTAL,
+            layer_type: LAYER_SEGMENTAL,
             decay_mode: 0,
             initial_decay_divisor: 0.0,
             termination_threshold: 0.0,
@@ -2266,8 +2345,8 @@ mod tests {
         assert_eq!(dectalk_pseudojitter(131, DECTALK_TWOPI), None);
         assert_eq!(dectalk_pseudojitter(-64, 79), None);
         // The two steps never produce that, from any number of earlier frames.
-        assert!(dectalk_pseudojitter_in_range(0, 20000));
-        assert!(dectalk_pseudojitter_in_range(4090, 12));
+        assert!(dectalk_pseudojitter_in_range(0, 20000, [DECTALK_TIMECOS5_STEP, DECTALK_TIMECOS3_STEP]));
+        assert!(dectalk_pseudojitter_in_range(4090, 12, [DECTALK_TIMECOS5_STEP, DECTALK_TIMECOS3_STEP]));
     }
 
     #[test]
@@ -2356,7 +2435,7 @@ mod tests {
                 1e9,
                 1001.0,
                 0.0,
-                // Default lead, no earlier frames, then DectalkOptions.
+                // Default lead, no earlier frames, then RenderOptions.
                 -1.0,
                 0.0,
                 filter_scale_shift,
@@ -2438,7 +2517,7 @@ mod tests {
             1e9,
             0.0,
             0.0,
-            // Default lead, no earlier frames, then DectalkOptions: no filter
+            // Default lead, no earlier frames, then RenderOptions: no filter
             // shift; depth 550, slope 70, reach 7 frames, latch at frame 8.
             -1.0,
             0.0,
@@ -2448,7 +2527,7 @@ mod tests {
             7.0,
             8.0,
         ];
-        let layers = [LAYER_DECTALK_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0];
+        let layers = [LAYER_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0];
         let cmds = [0.0, 0.0, 3.0, 0.0, 4.0, 0.0, 0.0, 12.0, 4.0, 4.0];
         let flags = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0];
 
@@ -2511,7 +2590,7 @@ mod tests {
 
     /// Scalars for a user-target render in DECtalk's units (output scale 1):
     /// F0 held between 500 and 5121, the baseline's first value `start`,
-    /// then DectalkOptions with the note scale 4190, the vibrato's step 165
+    /// then RenderOptions with the note scale 4190, the vibrato's step 165
     /// and shift 3, and the note transition shift 2.
     fn user_target_scalars(start: f64) -> [f64; 29] {
         [
@@ -2557,8 +2636,8 @@ mod tests {
         // Its packets hold 50 Hz until the line passes it (51.1 Hz at
         // k = 23), and 140 Hz from k = 63 on.
         let layers = [
-            LAYER_DECTALK_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0,
-            LAYER_DECTALK_USER_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 3.0, 1.0,
+            LAYER_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0,
+            LAYER_LINEAR_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 3.0, 1.0,
         ];
         let cmds = [
             0.0, 0.0, 4.0, 0.0, 3.0,
@@ -2592,8 +2671,8 @@ mod tests {
         // stock say.exe's first packets (the first frame is not sent) hold
         // 148, 164 and 180 Hz.
         let layers = [
-            LAYER_DECTALK_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0,
-            LAYER_DECTALK_USER_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0,
+            LAYER_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0,
+            LAYER_LINEAR_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0,
         ];
         let cmds = [
             0.0, 0.0, 4.0, 0.0, 3.0,
@@ -2618,8 +2697,8 @@ mod tests {
         // packets hold 51.1 Hz before the move (500 scaled) and 62.0 Hz in
         // its fifth frame: (598 + 9) * 4190 >> 12 = 620.
         let layers = [
-            LAYER_DECTALK_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
-            LAYER_DECTALK_USER_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0,
+            LAYER_SEGMENTAL as f64, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+            LAYER_LINEAR_TARGET as f64, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0,
         ];
         let cmds = [
             0.0, 0.0, 40.0, 0.0, 3.0,

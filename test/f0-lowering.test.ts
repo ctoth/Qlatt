@@ -91,12 +91,14 @@ describe("f0CommandClause", () => {
 describe("renderLayeredF0 range and floor layers", () => {
   // A level of 1000 held by a two-point profile; scaled as
   // floor + (level - 0) * range / 4096 with range 4096, so the output is the
-  // floor plus the level. The coefficient renderer adds its fixed pseudojitter,
+  // floor plus the level. The model adds its declared pseudojitter,
   // -1, -1, -2, -2 in the first four frames it emits (f0-filters,
   // coefficient_2pole_matches_dectalk_output_phase_jitter_and_integer_scale).
   const model: LayeredF0ModelConfig = {
     type: "layered_additive",
     frame_period_sec: FRAME,
+    output_lead_frames: 1,
+    flutter: { phase_steps: [131, 79], gain_q14: 700, scope: "utterance", pause_on_layers: [] },
     filter: { type: "lowpass_2pole_coefficient", default_alpha: 0.5 },
     layers: {
       level: { type: "profile" },
@@ -104,6 +106,7 @@ describe("renderLayeredF0 range and floor layers", () => {
       floor: { type: "floor" },
     },
     speaker_scale: {
+      arithmetic: "q12",
       minimum_param: "floor",
       range_param: "range",
       pivot: 0,
@@ -121,6 +124,61 @@ describe("renderLayeredF0 range and floor layers", () => {
 
   it("scales from the speaker's floor and range when no command says otherwise", () => {
     expect(firstFour([level])).toEqual([1499, 1499, 1498, 1498]);
+  });
+
+  it("has no implicit flutter from combining a filter and speaker scale", () => {
+    const quiet = { ...model, flutter: undefined };
+    expect(renderLayeredF0([level], quiet, 0.05, speaker).every((frame) => frame.f0 === 1500)).toBe(
+      true,
+    );
+    const equal = { ...model, flutter: { ...model.flutter!, phase_steps: [79, 79] as const } };
+    expect(renderLayeredF0([level], equal, 0.05, speaker)).toEqual(
+      renderLayeredF0([level], quiet, 0.05, speaker),
+    );
+  });
+
+  it("uses the declared signed width for both filter poles", () => {
+    const render = (word_bits: 16 | 32) =>
+      renderLayeredF0(
+        [{ ...level, profilePoints: [5000, 5000] }],
+        {
+          ...model,
+          flutter: undefined,
+          speaker_scale: undefined,
+          filter: { ...model.filter, word_bits, default_alpha: 1 },
+        },
+        0.05,
+        speaker,
+      )[0].f0;
+    // Unity poles store 5000 * 8 = 40000. A signed short holds -25536.
+    expect(render(16)).toBe(-3192);
+    expect(render(32)).toBe(5000);
+  });
+
+  it("selects Q12 truncation independently of the scale divisor", () => {
+    const render = (arithmetic: "q12" | "float") =>
+      renderLayeredF0(
+        [level],
+        { ...model, flutter: undefined, speaker_scale: { ...model.speaker_scale!, arithmetic } },
+        0.05,
+        { ...speaker, range: 4097 },
+      )[0].f0;
+    expect(render("q12")).toBe(1500);
+    expect(render("float")).toBe(1500 + 1000 / 4096);
+  });
+
+  it("rejects an unresolvable flutter clock and invalid arithmetic", () => {
+    const render = (overrides: Partial<LayeredF0ModelConfig>) =>
+      renderLayeredF0([level], { ...model, ...overrides }, 0.05, speaker);
+    expect(() => render({ flutter: { ...model.flutter!, pause_on_layers: ["missing"] } })).toThrow(
+      "pause_on_layers",
+    );
+    expect(() => render({ flutter: { ...model.flutter!, phase_steps: [2, 3] } })).toThrow(
+      "phase_steps",
+    );
+    expect(() => render({ speaker_scale: { ...model.speaker_scale!, divisor: 20 } })).toThrow(
+      "arithmetic",
+    );
   });
 
   it("adds a range command's value to the range", () => {

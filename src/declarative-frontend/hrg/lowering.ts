@@ -49,21 +49,24 @@ type LayerType =
   | "persistent"
   | "impulse"
   | "glide"
-  | "dectalk_segmental"
+  | "segmental"
   | "range"
   | "floor"
-  | "dectalk_user_target";
+  | "linear_target";
 type DecayMode = "halving" | "step_plus_ramp" | "exponential" | "step_plus_rise";
 
-/**
- * Layers whose commands DECtalk's make_f0_command() issues on the controller
- * clock (ph_inton1.c:1857-1902: steps, impulses, glides and user targets), as
- * against the per-allophone and whole-clause layers.
- */
-const isClockedCommandLayer = (type: LayerType | undefined): boolean =>
-  type === "persistent" || type === "impulse" || type === "glide" || type === "dectalk_user_target";
+type StateScope = "clause" | "utterance";
 
 type LayerConfig = {
+  state_scope?: StateScope;
+  response?: {
+    pole_q14: number;
+    retention_q14: number;
+    delay_frames: number;
+    voiceless_hold_frames: number;
+    plosive_hold_frames: number;
+    stressed_plosive_hold_frames: number;
+  };
   type: LayerType;
   /** Fixed positional flag ABI of the owning segmental model, including optional trailing roles. */
   profile_roles?: readonly string[];
@@ -73,7 +76,7 @@ type LayerConfig = {
   termination_threshold?: number;
   exponential_factor?: number;
   /**
-   * On a dectalk_segmental layer: the dip in F0 around a glottal-stop
+   * On a segmental layer: the dip in F0 around a glottal-stop
    * gesture, `distance * slope - depth` within `reach_frames` of it, and the
    * frame of an allophone at which the gesture at its end is taken up.
    * Absent: no dip.
@@ -85,7 +88,7 @@ type LayerConfig = {
     latch_frame: number;
   };
   /**
-   * On a dectalk_user_target layer (F0 a user wrote on phonemes: DECtalk
+   * On a linear_target layer (F0 a user wrote on phonemes: DECtalk
    * 4.63 Ph_drwt02.c set_user_target 3953-4026, linear_interp 4249-4290). A
    * command's value is its target in Hz * 10 and its first profile point says
    * the target is a sung note. A stretch with such a command is drawn from
@@ -103,6 +106,7 @@ type LayeredFilterConfig = {
   type: "lowpass_2pole_coefficient";
   alpha_param?: string;
   default_alpha: number;
+  word_bits?: 16 | 32;
   /**
    * Bits the filter's state and input are shifted down and its output up
    * (default 0). The shift drops bits, so it changes the output.
@@ -111,6 +115,7 @@ type LayeredFilterConfig = {
 };
 
 type SpeakerScaleConfig = {
+  arithmetic?: "float" | "q12";
   minimum_param: string;
   range_param: string;
   pivot: number;
@@ -127,10 +132,25 @@ export type LayeredF0ModelConfig = {
   type: "layered_additive";
   frame_period_sec: number;
   output_frame_period_sec?: number;
+  citations?: readonly string[];
+  output_lead_frames?: 0 | 1;
+  controller?: {
+    layer: string;
+    clause_start_tag: string;
+    timed_layers: readonly string[];
+    profile_exclude_tags: readonly string[];
+    anchor_exclude_tags: readonly string[];
+  };
+  flutter?: {
+    phase_steps: readonly [number, number];
+    gain_q14: number;
+    scope: StateScope;
+    pause_on_layers: readonly string[];
+  };
   filter: LayeredFilterConfig;
   layers: Readonly<Record<string, LayerConfig>>;
   speaker_scale?: SpeakerScaleConfig;
-  output_clamp: { min_hz: number; max_hz: number };
+  output_clamp: { min_hz: number; max_hz: number; note_stage?: "before_scale" | "after_scale" };
   /**
    * What the model takes instead for a voice of the keyed sex: the filter,
    * layers and speaker-scale fields given replace the model's own.
@@ -635,6 +655,107 @@ function requirePositiveNumber(value: unknown, path: string): number {
   return number;
 }
 
+function failPolicy(field: string): never {
+  throw new Error(`E_HRG_LOWER_F0_MODEL: invalid f0_model.${field}`);
+}
+
+function validateNames(
+  values: readonly string[],
+  field: string,
+  layers?: LayeredF0ModelConfig["layers"],
+) {
+  if (
+    !Array.isArray(values) ||
+    values.some((v) => typeof v !== "string" || !v.trim() || (layers && !Object.hasOwn(layers, v)))
+  )
+    failPolicy(field);
+}
+
+function controllerForModel({ controller, layers }: LayeredF0ModelConfig) {
+  if (controller === undefined) return undefined;
+  if (
+    !controller ||
+    !Object.hasOwn(layers, controller.layer) ||
+    layers[controller.layer]?.type !== "segmental"
+  )
+    failPolicy("controller.layer");
+  validateNames([controller.clause_start_tag], "controller.clause_start_tag");
+  validateNames(controller.timed_layers, "controller.timed_layers", layers);
+  validateNames(controller.profile_exclude_tags, "controller.profile_exclude_tags");
+  validateNames(controller.anchor_exclude_tags, "controller.anchor_exclude_tags");
+  return controller;
+}
+
+/** Pack the declared response in render_f0 scalar slots 29..40. */
+function kernelPolicy(model: LayeredF0ModelConfig): number[] {
+  const integer = (value: number, max: number, field: string) => {
+    if (!Number.isInteger(value) || value < 0 || value > max) failPolicy(field);
+    return value;
+  };
+  const { flutter, filter, speaker_scale: scale, output_clamp: clamp } = model;
+  const scopes = ["clause", "utterance"];
+  let response: LayerConfig["response"];
+  for (const [name, layer] of Object.entries(model.layers)) {
+    if (
+      layer.state_scope !== undefined &&
+      (layer.type !== "linear_target" || !scopes.includes(layer.state_scope))
+    )
+      failPolicy(`layers.${name}.state_scope`);
+    if (layer.type === "segmental") {
+      if (response || !layer.response) failPolicy(`layers.${name}.response`);
+      response = layer.response;
+    }
+  }
+  if (flutter) {
+    if (!scopes.includes(flutter.scope)) failPolicy("flutter.scope");
+    validateNames(flutter.pause_on_layers, "flutter.pause_on_layers", model.layers);
+    // Odd increments meet the end of the 4096-unit cosine cycle together.
+    if (
+      !Array.isArray(flutter.phase_steps) ||
+      flutter.phase_steps.length !== 2 ||
+      flutter.phase_steps.some((step) => integer(step, 4095, "flutter.phase_steps") % 2 !== 1)
+    )
+      failPolicy("flutter.phase_steps");
+    integer(flutter.gain_q14, 16384, "flutter.gain_q14");
+  }
+  integer(model.output_lead_frames ?? 0, 1, "output_lead_frames");
+  integer(filter.scale_shift ?? 0, 30, "filter.scale_shift");
+  const bits = filter.word_bits ?? 32;
+  if (bits !== 16 && bits !== 32) failPolicy("filter.word_bits");
+  if (
+    scale &&
+    (!["float", "q12"].includes(scale.arithmetic ?? "float") ||
+      (scale.arithmetic === "q12" && scale.divisor !== 4096))
+  )
+    failPolicy("speaker_scale.arithmetic");
+  if (
+    clamp.min_hz > clamp.max_hz ||
+    !["before_scale", "after_scale"].includes(clamp.note_stage ?? "after_scale")
+  )
+    failPolicy("output_clamp");
+  return [
+    bits,
+    Number(clamp.note_stage === "before_scale"),
+    Number(scale?.arithmetic === "q12"),
+    ...(flutter?.phase_steps ?? [0, 0]),
+    flutter?.gain_q14 ?? 0,
+    ...(response
+      ? [
+          integer(response.pole_q14, 16384, "response.pole_q14"),
+          integer(response.retention_q14, 16384, "response.retention_q14"),
+          integer(response.delay_frames, 32767, "response.delay_frames"),
+          integer(response.voiceless_hold_frames, 32767, "response.voiceless_hold_frames"),
+          integer(response.plosive_hold_frames, 32767, "response.plosive_hold_frames"),
+          integer(
+            response.stressed_plosive_hold_frames,
+            32767,
+            "response.stressed_plosive_hold_frames",
+          ),
+        ]
+      : [0, 0, 0, 0, 0, 0]),
+  ];
+}
+
 function isUnknownObject(value: unknown): value is Readonly<Record<string, unknown>> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -732,8 +853,8 @@ export function renderLayeredF0(
   totalDurationSec: number,
   speakerParams?: Readonly<Record<string, unknown>>,
   /**
-   * Leading internal frames the kernel runs and discards. Omitted: the
-   * kernel's own default. A stretch that continues an earlier one passes 0.
+   * Leading internal frames the kernel runs and discards. Defaults to the
+   * model's lead or zero. A stretch that continues an earlier one passes 0.
    */
   outputLeadFrames?: number,
   /** Frames the earlier stretches of the same output ran (kernel scalars[19]). */
@@ -767,14 +888,15 @@ export function renderLayeredF0(
   const minHz = requireFiniteNumber(model.output_clamp?.min_hz, "f0_model.output_clamp.min_hz");
   const maxHz = requireFiniteNumber(model.output_clamp?.max_hz, "f0_model.output_clamp.max_hz");
 
+  const policy = kernelPolicy(model);
   const layerNames = Object.keys(model.layers);
-  // f0-filters/src/lib.rs: DectalkSegmentalState::render_frame reads offsets
-  // 0/1/2 as voiceless/plosive/stressed; DectalkGlottalState reads offset 3.
+  // f0-filters/src/lib.rs: SegmentalState::render_frame reads offsets
+  // 0/1/2 as voiceless/plosive/stressed; GlottalState reads offset 3.
   // Validate the effective model, including voice overlays, before packing it.
   const segmentalRoles = ["voiceless", "plosive", "stressed", "glottal_gesture"];
   for (const name of layerNames) {
     const layer = model.layers[name];
-    if (layer.type !== "dectalk_segmental") continue;
+    if (layer.type !== "segmental") continue;
     if (
       !Array.isArray(layer.profile_roles) ||
       layer.profile_roles.length !== segmentalRoles.length ||
@@ -797,30 +919,18 @@ export function renderLayeredF0(
     if (!layerCommands) throw new Error(`E_HRG_LOWER_F0_MODEL: unknown layer '${command.layer}'`);
     layerCommands.push(command);
   }
-  const dectalkControllerFrames = layerNames.reduce((total, name) => {
-    if (model.layers[name]?.type !== "dectalk_segmental") return total;
-    return (
-      total +
-      (commandsByLayer.get(name) ?? []).reduce(
-        // Ph_inton2.c's tcumdur excludes the final GEN_SIL even though
-        // pht0draw() consumes that allophone in the segmental controller.
-        // It also excludes every allophone from the one at which phinton
-        // leaves its loop early (Ph_inton2.c:809-819, 1659-1671); the rules
-        // tag those commands.
-        (layerTotal, command) =>
-          layerTotal +
-          (command.tag === "f0_segmental_terminal_silence" ||
-          command.tag === "f0_segmental_uncounted_phone"
+  const clock = controllerForModel(model);
+  const profileFrames = clock
+    ? (commandsByLayer.get(clock.layer) ?? []).reduce(
+        (total, command) =>
+          total +
+          (command.tag && clock.profile_exclude_tags.includes(command.tag)
             ? 0
             : (command.durationFrames ?? 0)),
         0,
       )
-    );
-  }, 0);
-  // Ph_drwt02.c clocks its 17-point baseline over tcumdur, the controller
-  // allophones through the dummy carrier; terminal silence is not in tcumdur.
-  const profileDurationSec =
-    dectalkControllerFrames > 0 ? dectalkControllerFrames * framePeriod : totalDurationSec;
+    : 0;
+  const profileDurationSec = profileFrames > 0 ? profileFrames * framePeriod : totalDurationSec;
   let initialTotal = 0;
   for (const name of layerNames) {
     const config = model.layers[name];
@@ -838,10 +948,10 @@ export function renderLayeredF0(
     persistent: 1,
     impulse: 2,
     glide: 3,
-    dectalk_segmental: 4,
+    segmental: 4,
     range: 5,
     floor: 6,
-    dectalk_user_target: 7,
+    linear_target: 7,
   };
   const decayCodes: Record<DecayMode, number> = {
     halving: 0,
@@ -872,11 +982,9 @@ export function renderLayeredF0(
     ),
     requireFiniteNumber(gesture.latch_frame, `f0_model.layers.${name}.glottal_gesture.latch_frame`),
   ])[0] ?? [0, 0, 0, 0];
-  const userTargets = layerNames.filter(
-    (name) => model.layers[name]?.type === "dectalk_user_target",
-  );
+  const userTargets = layerNames.filter((name) => model.layers[name]?.type === "linear_target");
   if (userTargets.length > 1) {
-    throw new Error("E_HRG_LOWER_F0_MODEL: only one layer may be a dectalk_user_target");
+    throw new Error("E_HRG_LOWER_F0_MODEL: only one layer may be a linear_target");
   }
   const userTarget = userTargets.map((name) => {
     const config = model.layers[name];
@@ -898,7 +1006,7 @@ export function renderLayeredF0(
     const layerCommands = commandsByLayer.get(name) ?? [];
     const commandStart = commandDescriptors.length / commandDescriptorWidth;
     const impulse = config.type === "impulse";
-    const dectalkSegmental = config.type === "dectalk_segmental";
+    const segmental = config.type === "segmental";
     const decayCode = impulse && config.decay ? decayCodes[config.decay] : 0;
     const initialDecayDivisor =
       impulse && config.decay === "halving"
@@ -926,18 +1034,18 @@ export function renderLayeredF0(
       const reachable = cursorLive && command.time <= maximumCommandTime;
       if (!reachable) cursorLive = false;
       const durationFrames =
-        (impulse && reachable) || dectalkSegmental
+        (impulse && reachable) || segmental
           ? requirePositiveNumber(command.durationFrames, `f0_control.${name}.durationFrames`)
           : typeof command.durationFrames === "number" && Number.isFinite(command.durationFrames)
             ? command.durationFrames
             : 0;
       const profileStart = profilePool.length;
       const profileCount =
-        config.type === "profile" || dectalkSegmental || config.type === "dectalk_user_target"
+        config.type === "profile" || segmental || config.type === "linear_target"
           ? (command.profilePoints?.length ?? 0)
           : 0;
       if (
-        dectalkSegmental &&
+        segmental &&
         (profileCount < config.required_profile_count! ||
           profileCount > config.profile_roles!.length)
       ) {
@@ -954,6 +1062,7 @@ export function renderLayeredF0(
         profileCount,
       );
     }
+    if (!Object.hasOwn(layerTypeCodes, config.type)) failPolicy(`layers.${name}.type`);
     layerDescriptors.push(
       layerTypeCodes[config.type],
       decayCode,
@@ -984,12 +1093,12 @@ export function renderLayeredF0(
     maxHz,
     initialTotal,
     scalePivot,
-    // -1: the kernel's own default lead.
-    outputLeadFrames ?? -1,
+    outputLeadFrames ?? model.output_lead_frames ?? 0,
     elapsedFrames,
     filterScaleShift,
     ...glottalGesture,
     ...userTarget,
+    ...policy,
   ];
   const exports = getF0FilterExports();
   const allocate = (values: readonly number[]): { ptr: number; len: number } => {
@@ -999,7 +1108,7 @@ export function renderLayeredF0(
     return { ptr, len: values.length };
   };
   if (userState && userState.length !== 6)
-    throw new Error("DECtalk pitch state requires six fields");
+    throw new Error("Linear target state requires six fields");
   const scalarBuffer = allocate(scalars);
   const layerBuffer = allocate(layerDescriptors);
   const commandBuffer = allocate(commandDescriptors);
@@ -2187,9 +2296,10 @@ export function lowerToFrames(
     }
     const clauseModel = context.f0Model;
     const f0Model = f0ModelForVoice(clauseModel, context.speakerSex);
-    const usesSegmentalControllerClock = f0ControlItems.some(
-      (item) => f0Model.layers[String(item.get("layer"))]?.type === "dectalk_segmental",
-    );
+    const clock = controllerForModel(f0Model);
+    const usesSegmentalControllerClock =
+      clock && f0ControlItems.some((item) => item.get("layer") === clock.layer);
+    const isTimed = (layer: string) => (clock ? clock.timed_layers.includes(layer) : true);
     // Command times before the clamp at 0, in seconds, by command index.
     const unclampedCommandTimes: number[] = [];
     // The time of the place each command is anchored to, without the
@@ -2224,12 +2334,7 @@ export function lowerToFrames(
           )
         : undefined;
       const tag = item.get("tag");
-      const layerType = f0Model.layers[layer]?.type;
-      // Without DECtalk controller allophones, project speech-relative
-      // commands across the synthesized initial-silence edge. When the exact
-      // segmental stream exists, its integer durations own this projection
-      // below; acoustic Segment timing is not the DECtalk command clock.
-      const outputTimeMs = isClockedCommandLayer(layerType)
+      const outputTimeMs = isTimed(layer)
         ? timeMs + (usesSegmentalControllerClock ? 0 : initialSilenceMs)
         : timeMs;
       unclampedCommandTimes.push(outputTimeMs / 1000);
@@ -2250,17 +2355,14 @@ export function lowerToFrames(
     // a clause's first frame is drawn, and Ph_inton2.c:484-496 starts that
     // clause's command clock afresh. A clause is the run of segmental commands
     // from one opening-pause command up to the next.
-    const isSegmentalCommand = (command: F0LayerCommand): boolean =>
-      f0Model.layers[command.layer]?.type === "dectalk_segmental";
+    const isSegmentalCommand = (command: F0LayerCommand): boolean => command.layer === clock?.layer;
     const acousticCommands = commands.slice();
     // In time order: the commands come in rule order, and the opening pauses
     // of different clauses may come from different rules.
     const clauseStarts = usesSegmentalControllerClock
       ? f0CommandsInTimeOrder(
           acousticCommands.flatMap((command, index) =>
-            isSegmentalCommand(command) && command.tag === "f0_segmental_initial_silence"
-              ? [index]
-              : [],
+            isSegmentalCommand(command) && command.tag === clock.clause_start_tag ? [index] : [],
           ),
           unclampedCommandTimes,
         )
@@ -2317,55 +2419,62 @@ export function lowerToFrames(
       clauses.forEach((clause, clauseIndex) => {
         const anchors: Array<{ acousticTime: number; controllerTime: number }> = [];
         let clauseFrames = 0;
+        let anchorFrames = 0;
         for (const index of clause.members) {
           const command = acousticCommands[index] as F0LayerCommand;
           if (!isSegmentalCommand(command)) continue;
           const acousticTime = unclampedCommandTimes[index] ?? 0;
           const existing = anchors.find((anchor) => anchor.acousticTime === acousticTime);
-          if (existing) existing.controllerTime = clauseFrames * framePeriod;
-          else anchors.push({ acousticTime, controllerTime: clauseFrames * framePeriod });
+          if (existing) existing.controllerTime = anchorFrames * framePeriod;
+          else anchors.push({ acousticTime, controllerTime: anchorFrames * framePeriod });
+          if (!command.tag || !clock?.anchor_exclude_tags.includes(command.tag))
+            anchorFrames += command.durationFrames ?? 0;
           clauseFrames += command.durationFrames ?? 0;
         }
         anchors.sort((left, right) => left.acousticTime - right.acousticTime);
         const outputOffsetFrames = output.length;
         const clauseCommands = clause.members.map((index): F0LayerCommand => {
           const command = acousticCommands[index] as F0LayerCommand;
-          const layerType = f0Model.layers[command.layer]?.type;
           const time = unclampedCommandTimes[index] ?? 0;
           let localTime = 0;
-          if (isClockedCommandLayer(layerType)) {
+          if (isTimed(command.layer)) {
             localTime = f0CommandControllerTime(anchors, time, framePeriod) ?? 0;
           }
           commands[index] = { ...command, time: outputOffsetFrames * framePeriod + localTime };
           return { ...command, time: localTime };
         });
-        // The first clause's first controller frame is never emitted, which is
-        // the kernel's default lead; a later clause's first frame is the one
-        // after the previous clause's last.
         // A clause whose commands are in a parameter scope is rendered with
         // that scope's voice: the scope of the command that opens the clause.
         const opening = f0ControlItems[clauseStarts[clauseIndex] as number];
         const scopeName = opening?.get(PARAMETER_SCOPE_FEATURE);
         const scope = typeof scopeName === "string" ? context.scopes?.[scopeName] : undefined;
-        const frames = renderLayeredF0(
-          clauseCommands,
+        const model =
           scope?.speakerSex !== undefined
             ? f0ModelForVoice(clauseModel, scope.speakerSex)
-            : f0Model,
+            : f0Model;
+        const lead = clauseIndex === 0 ? (model.output_lead_frames ?? 0) : 0;
+        const carry = Object.values(model.layers).some(
+          (layer) => layer.state_scope === "utterance",
+        );
+        if (!carry) userState.fill(0);
+        const frames = renderLayeredF0(
+          clauseCommands,
+          model,
           clauseFrames * framePeriod,
           scope?.speakerParams ?? context.speakerParams,
-          clauseIndex === 0 ? undefined : 0,
+          lead,
           flutterFrames,
           userState,
         );
-        // Ph_drwt02.c:2258-2298 advances flutter only below SINGING.
-        if (!clauseCommands.some((c) => f0Model.layers[c.layer]?.type === "dectalk_user_target")) {
+        const flutter = model.flutter;
+        if (
+          flutter?.scope === "utterance" &&
+          !clauseCommands.some((c) => flutter.pause_on_layers.includes(c.layer))
+        ) {
           flutterFrames += clauseFrames;
         }
         const isLast = clauseIndex === clauses.length - 1;
-        const keep = isLast
-          ? frames.length
-          : Math.min(frames.length, clauseIndex === 0 ? clauseFrames - 1 : clauseFrames);
+        const keep = isLast ? frames.length : Math.min(frames.length, clauseFrames - lead);
         for (let frame = 0; frame < keep; frame += 1) {
           output.push({ time: output.length * framePeriod, f0: frames[frame]?.f0 ?? 0 });
         }
@@ -2380,7 +2489,7 @@ export function lowerToFrames(
       f0CommandsInTimeOrder(segmentalSlots, unclampedCommandTimes).map(
         (index) => commands[index] as F0LayerCommand,
       );
-    if (usesSegmentalControllerClock) {
+    if (usesSegmentalControllerClock && clauseStarts.length <= 1) {
       // Ph_inton2.c and pht0draw() share the ordered allodurs[] controller
       // clock. Preserve a command's offset from its following acoustic
       // allophone boundary, but place that boundary at the cumulative native
@@ -2393,7 +2502,7 @@ export function lowerToFrames(
       // inside a clause, between phones).
       for (const command of segmentalCommandsInTimeOrder()) {
         controllerTimeByAcousticTime.set(command.time, controllerFrames * f0Model.frame_period_sec);
-        if (command.tag !== "f0_segmental_terminal_silence") {
+        if (!command.tag || !clock.anchor_exclude_tags.includes(command.tag)) {
           controllerFrames += command.durationFrames ?? 0;
         }
       }
@@ -2403,8 +2512,7 @@ export function lowerToFrames(
       for (let index = 0; index < commands.length; index += 1) {
         const command = commands[index];
         if (!command) continue;
-        const layerType = f0Model.layers[command.layer]?.type;
-        if (!isClockedCommandLayer(layerType)) continue;
+        if (!isTimed(command.layer)) continue;
         // The command's time before its clamp at 0: one meant before the
         // first phone lies in the opening pause, not at the phone's start.
         const mappedTime = f0CommandControllerTime(
@@ -2654,6 +2762,7 @@ export function lowerToFrames(
     ];
     const sample = writer.derive("_f0ContourSample", resolved.valueHz, "f0_sample", parents, [
       "Qlatt #243: existing point interpolation or layered F0 kernel at control time",
+      ...(layeredF0 ? (context.f0Model?.citations ?? []) : []),
     ]);
     writeValue(params, "F0", resolved.valueHz, "f0_sample", [sample]);
   };

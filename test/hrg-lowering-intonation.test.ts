@@ -322,6 +322,126 @@ function buildUtterance(
 }
 
 describe("HRG lowering layered intonation", () => {
+  it("uses the declared clause tag, target lifetime and paused flutter layers", () => {
+    const { f0Model, policy, segments, speakerParams } = readFixture();
+    const voice = segments.find((segment) => segment.params.AV > 0)!;
+    const segment = { ...voice, id: "vowel", duration: 256 };
+    const events: BaselineCommand[] = [
+      {
+        id: "first",
+        timeMs: 0,
+        layer: "segmental",
+        tag: "opening",
+        durationFrames: 4,
+        value: 0,
+        profilePoints: [0, 0, 0],
+      },
+      {
+        id: "phone",
+        timeMs: 25.6,
+        layer: "segmental",
+        durationFrames: 16,
+        value: 0,
+        profilePoints: [0, 0, 0],
+      },
+      { id: "note", timeMs: 25.6, layer: "user_target", value: 2000, profilePoints: [1, 1] },
+      {
+        id: "second",
+        timeMs: 153.6,
+        layer: "segmental",
+        tag: "opening",
+        durationFrames: 4,
+        value: 0,
+        profilePoints: [0, 0, 0],
+      },
+      {
+        id: "vowel2",
+        timeMs: 153.6,
+        layer: "segmental",
+        durationFrames: 16,
+        value: 0,
+        profilePoints: [0, 0, 0],
+      },
+      { id: "level", timeMs: 153.6, layer: "baseline", value: 0, profilePoints: [1300, 1300] },
+    ];
+    const model = {
+      ...f0Model,
+      controller: { ...f0Model.controller!, clause_start_tag: "opening" },
+    };
+    const render = (controls: BaselineCommand[], options: LayeredF0ModelConfig) => {
+      const result = lowerToFrames(buildUtterance([segment], controls, policy), policy, {
+        f0Model: options,
+        speakerParams,
+      });
+      return result.frames.map((f) => f.params.F0);
+    };
+    const sung = [
+      ...events,
+      { id: "note2", timeMs: 211.2, layer: "user_target", value: 2200, profilePoints: [1, 1] },
+    ];
+    const reset = {
+      ...model,
+      layers: {
+        ...model.layers,
+        user_target: { ...model.layers.user_target, state_scope: "clause" as const },
+      },
+    };
+    const sustained = render(sung, model);
+    const early = render(sung, {
+      ...model,
+      controller: { ...model.controller, anchor_exclude_tags: ["opening"] },
+    });
+    expect(early.length).toBe(sustained.length);
+    const onset = (values: number[]) => values.findIndex((pitch) => pitch > 180);
+    expect(onset(early)).toBeGreaterThanOrEqual(0);
+    expect(onset(early)).toBeLessThan(onset(sustained));
+    expect(() =>
+      render(sung, { ...model, controller: { ...model.controller, timed_layers: ["absent"] } }),
+    ).toThrow("E_HRG_LOWER_F0_MODEL: invalid f0_model.controller.timed_layers");
+    const restarted = render(sung, reset);
+    expect(sustained.some((f, i) => f > 180 && restarted[i] < 60)).toBe(true);
+    const continuous = { ...model, flutter: { ...model.flutter!, pause_on_layers: [] } };
+    expect(render(events, continuous)).not.toEqual(render(events, model));
+    expect(
+      render(events, { ...continuous, flutter: { ...continuous.flutter, scope: "clause" } }),
+    ).toEqual(render(events, model));
+  });
+
+  it("clamps before or after note scaling at the model's request", () => {
+    const { f0Model, speakerParams } = readFixture();
+    const high = [{ layer: "user_target", time: 0, value: 6000, profilePoints: [1, 1] }];
+    const peak = (model: LayeredF0ModelConfig) =>
+      Math.max(...renderLayeredF0(high, model, 0.25, speakerParams).map((p) => p.f0));
+    expect(peak(f0Model)).toBeGreaterThan(f0Model.output_clamp.max_hz);
+    expect(
+      peak({ ...f0Model, output_clamp: { ...f0Model.output_clamp, note_stage: "after_scale" } }),
+    ).toBeCloseTo(f0Model.output_clamp.max_hz);
+  });
+
+  it("uses the declared pole for segmental targets", () => {
+    const { f0Model, speakerParams } = readFixture();
+    const layer = f0Model.layers.segmental;
+    const flat = {
+      ...f0Model,
+      layers: {
+        ...f0Model.layers,
+        segmental: { ...layer, response: { ...layer.response!, pole_q14: 0 } },
+      },
+    };
+    const render = (model: LayeredF0ModelConfig, value: number) =>
+      renderLayeredF0(
+        [
+          { layer: "baseline", time: 0, value: 0, profilePoints: [1300, 1300] },
+          { layer: "segmental", time: 0, durationFrames: 20, value, profilePoints: [0, 0, 0] },
+        ],
+        model,
+        0.1,
+        speakerParams,
+      );
+    expect(render(flat, 150)).toEqual(render(f0Model, 0));
+    expect(render(flat, 150)).not.toEqual(render(f0Model, 150));
+  });
+
   it("projects every emitted PhraseCommand/Tilt F0 cell with provenance", () => {
     const baseline = readFixture();
     const utterance = buildUtterance(baseline.segments, baseline.commands, baseline.policy);

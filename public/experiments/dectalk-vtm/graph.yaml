@@ -14,6 +14,10 @@ meta:
 nodes:
   vtm:
     type: dectalk-vtm
+    options:
+      # DECtalk 4.63 vtm3.c:831-836. Saturate the combined frame and
+      # speaker gain at the last valid AMPTABLE index (Qlatt #540).
+      fricationGainLimit: 87
     params:
       run: { bind: run }
       speaker_epoch: { bind: speaker_epoch }

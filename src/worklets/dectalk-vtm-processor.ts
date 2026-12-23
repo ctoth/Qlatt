@@ -39,6 +39,7 @@ interface DectalkVtmExports {
     tiltm: number,
   ): number;
   dectalk_backend_clipped_frication_gain(state: number): number;
+  dectalk_backend_set_frication_limit(state: number, limit: number): number;
   dectalk_backend_frame(
     state: number,
     packet: number,
@@ -161,6 +162,7 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
   private speakerAttempted = false;
   private epoch = 0;
   private frameIndex = 0;
+  private readonly fricationGainLimit?: number;
   // Per run: how often each diagnostic code occurred after its first report.
   private repeats = new Map<string, number>();
 
@@ -174,7 +176,12 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
 
   constructor(options?: unknown) {
     super(options);
-    const settings = (options as BaseProcessorOptions | undefined)?.processorOptions;
+    const settings = (
+      options as
+        | (BaseProcessorOptions & { processorOptions?: { fricationGainLimit?: number } })
+        | undefined
+    )?.processorOptions;
+    this.fricationGainLimit = settings?.fricationGainLimit;
     this.nodeId = settings?.nodeId ?? "dectalk-vtm";
     this.port.onmessage = (event: MessageEvent<{ type?: string }>) => {
       if (event.data?.type === "dispose") {
@@ -191,6 +198,15 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
         const instance = loaded instanceof WebAssembly.Instance ? loaded : loaded.instance;
         this.wasm = instance.exports as unknown as DectalkVtmExports;
         this.state = this.wasm.dectalk_backend_new(sampleRate);
+        if (
+          this.state &&
+          this.fricationGainLimit !== undefined &&
+          (typeof this.fricationGainLimit !== "number" ||
+            !this.wasm.dectalk_backend_set_frication_limit(this.state, this.fricationGainLimit))
+        ) {
+          this.release();
+          throw new Error("fricationGainLimit must be an integer amplitude table index");
+        }
         this.output = new WasmBuffer(this.wasm);
         this.spdefPtr = this.wasm.dectalk_vtm_alloc_i16(SPDEF_PARS);
         this.packetPtr = this.wasm.dectalk_vtm_alloc_i16(VOICE_PARS);
@@ -409,8 +425,8 @@ class DectalkVtmProcessor extends AudioWorkletProcessor {
           this.diagnoseOnce(
             "warn",
             "frication_gain_clamped",
-            "Frication gain limited to the last amplitude table entry",
-            { requested },
+            "Frication gain limited to the configured amplitude table index",
+            { requested, limit: this.fricationGainLimit },
           );
       }
       if (code !== FRAME_SAMPLES) {

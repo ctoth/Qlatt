@@ -202,7 +202,9 @@ impl Backend {
     /// state.
     pub fn start(&mut self) {
         self.io = VtmIo::new();
+        let limit = self.vtm.frication_gain_limit;
         self.vtm = Vtm::new();
+        self.vtm.frication_gain_limit = limit;
         self.resampler.clear();
         self.running = true;
         self.speaker_loaded = false;
@@ -506,6 +508,23 @@ pub unsafe extern "C" fn dectalk_backend_frame(
     }
 }
 
+/// Set the highest permitted combined frication index for this node.
+/// Reject an invalid table index without changing the current limit.
+///
+/// # Safety
+/// `ptr` must be null or a live pointer returned by `dectalk_backend_new`.
+#[no_mangle]
+pub unsafe extern "C" fn dectalk_backend_set_frication_limit(ptr: *mut Backend, limit: f64) -> bool {
+    let Some(backend) = ptr.as_mut() else {
+        return false;
+    };
+    if limit.fract() != 0.0 || !(0.0..super::AMPTABLE.len() as f64).contains(&limit) {
+        return false;
+    }
+    backend.vtm.frication_gain_limit = limit as i16;
+    true
+}
+
 /// Requested index when the last frame saturated its frication gain, else zero.
 ///
 /// # Safety
@@ -516,7 +535,7 @@ pub unsafe extern "C" fn dectalk_backend_clipped_frication_gain(ptr: *const Back
         return 0;
     };
     let requested = backend.vtm.AFcgain;
-    if requested >= super::AMPTABLE.len() as i16 {
+    if requested > backend.vtm.frication_gain_limit {
         i32::from(requested)
     } else {
         0

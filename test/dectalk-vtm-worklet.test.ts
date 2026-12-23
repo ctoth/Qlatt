@@ -72,16 +72,17 @@ async function loadProcessor(rate: number): Promise<void> {
   await import("../src/worklets/dectalk-vtm-processor.ts");
 }
 
-async function create(): Promise<Processor> {
+async function create(fricationGainLimit?: number, expected = "ready"): Promise<Processor> {
   const processor = new Constructor({
     processorOptions: {
       wasmBytes: readFileSync("public/worklets/dectalk-vtm.wasm"),
       nodeId: "vtm",
+      fricationGainLimit,
     },
   });
   live.push(processor);
   await vi.waitFor(() =>
-    expect(processor.messages).toContainEqual(expect.objectContaining({ type: "ready" })),
+    expect(processor.messages).toContainEqual(expect.objectContaining({ type: expected })),
   );
   return processor;
 }
@@ -287,6 +288,31 @@ describe("dectalk-vtm processor at 11025 Hz", () => {
 });
 
 describe("dectalk-vtm processor faults", () => {
+  it.each([-1, 88, 1.5])("rejects frication index %s before starting a run", async (limit) => {
+    await loadProcessor(11025);
+    const node = await create(limit, "error");
+    expect(node.messages[0].message).toMatch(/fricationGainLimit/);
+    node.port.onmessage?.({ data: { type: "ping" } });
+    expect(node.messages.map((message) => message.type)).toEqual(["error"]);
+  });
+
+  it("applies the graph limit once per run after resetting the synthesizer", async () => {
+    await loadProcessor(11025);
+    const track = vtmEventsToTrack(readVtmFixture(fixtureDir, "paul-cat").events);
+    const blocks = Math.ceil((track.at(-1)!.time * 11025 + FRAME_SAMPLES) / BLOCK);
+    const control = play(await create(), track, 11025, blocks);
+    const node = await create(0);
+    for (let run = 1; run <= 2; run++) {
+      const limited = play(node, track, 11025, blocks);
+      expect(limited.some((sample, i) => sample !== control[i])).toBe(true);
+      expect(problems(node)).toHaveLength(run);
+      expect(problems(node).at(-1)).toMatchObject({
+        level: "warn",
+        code: "dectalk-vtm.frication_gain_clamped",
+        data: { limit: 0 },
+      });
+    }
+  });
   // The speaker definition and the first 60 packets of "cat". Packets 40 and
   // 41 are inside the vowel, where the stock WAV peaks near 10000.
   const speakerAndPackets = (): VtmEvent[] =>

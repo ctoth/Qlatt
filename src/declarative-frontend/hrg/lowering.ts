@@ -853,8 +853,8 @@ export function renderLayeredF0(
   totalDurationSec: number,
   speakerParams?: Readonly<Record<string, unknown>>,
   /**
-   * Leading internal frames the kernel runs and discards. Omitted: the
-   * kernel's own default. A stretch that continues an earlier one passes 0.
+   * Leading internal frames the kernel runs and discards. Defaults to the
+   * model's lead or zero. A stretch that continues an earlier one passes 0.
    */
   outputLeadFrames?: number,
   /** Frames the earlier stretches of the same output ran (kernel scalars[19]). */

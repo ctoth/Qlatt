@@ -387,6 +387,14 @@ describe("HRG lowering layered intonation", () => {
       },
     };
     const sustained = render(sung, model);
+    const early = render(sung, {
+      ...model,
+      controller: { ...model.controller, anchor_exclude_tags: ["opening"] },
+    });
+    expect(early.length).toBe(sustained.length);
+    const onset = (values: number[]) => values.findIndex((pitch) => pitch > 180);
+    expect(onset(early)).toBeGreaterThanOrEqual(0);
+    expect(onset(early)).toBeLessThan(onset(sustained));
     expect(() =>
       render(sung, { ...model, controller: { ...model.controller, timed_layers: ["absent"] } }),
     ).toThrow("E_HRG_LOWER_F0_MODEL: invalid f0_model.controller.timed_layers");

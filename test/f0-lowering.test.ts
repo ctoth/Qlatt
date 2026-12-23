@@ -137,6 +137,36 @@ describe("renderLayeredF0 range and floor layers", () => {
     );
   });
 
+  it("uses the declared signed width for both filter poles", () => {
+    const render = (word_bits: 16 | 32) =>
+      renderLayeredF0(
+        [{ ...level, profilePoints: [5000, 5000] }],
+        {
+          ...model,
+          flutter: undefined,
+          speaker_scale: undefined,
+          filter: { ...model.filter, word_bits, default_alpha: 1 },
+        },
+        0.05,
+        speaker,
+      )[0].f0;
+    // Unity poles store 5000 * 8 = 40000. A signed short holds -25536.
+    expect(render(16)).toBe(-3192);
+    expect(render(32)).toBe(5000);
+  });
+
+  it("selects Q12 truncation independently of the scale divisor", () => {
+    const render = (arithmetic: "q12" | "float") =>
+      renderLayeredF0(
+        [level],
+        { ...model, flutter: undefined, speaker_scale: { ...model.speaker_scale!, arithmetic } },
+        0.05,
+        { ...speaker, range: 4097 },
+      )[0].f0;
+    expect(render("q12")).toBe(1500);
+    expect(render("float")).toBe(1500 + 1000 / 4096);
+  });
+
   it("rejects an unresolvable flutter clock and invalid arithmetic", () => {
     const render = (overrides: Partial<LayeredF0ModelConfig>) =>
       renderLayeredF0([level], { ...model, ...overrides }, 0.05, speaker);
